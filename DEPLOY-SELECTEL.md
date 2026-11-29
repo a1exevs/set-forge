@@ -270,11 +270,6 @@ SERVER_STATIC=static
 SERVER_LOGS=logs
 JWT_SECRET_KEY=long_random_string_1
 SIGN_IN_LIMIT_SECRET_KEY=long_random_string_2
-
-# Current legal-document versions (default 1). Bump when a document changes
-# materially — users who accepted an older version are prompted to re-accept.
-TERMS_VERSION=1
-PRIVACY_VERSION=2
 ```
 
 Generate secrets:
@@ -295,11 +290,12 @@ The app ships a Privacy Policy (`/privacy`) and Terms of Use (`/terms`) and requ
 npm run prod:up   # rebuilds images (client-prod picks up the new build args)
 ```
 
-**Document versions (server, runtime).** `TERMS_VERSION` and `PRIVACY_VERSION` (`server/.production.env`, default `1`) record which version a user accepted. When you change a document materially:
-
-1. Update the document text (`client/src/pages/privacy/config/privacy-policy-content.ts` or `.../terms/config/terms-content.ts`) and bump its `*_EFFECTIVE_DATE`.
-2. Increment the matching `TERMS_VERSION` / `PRIVACY_VERSION` in `server/.production.env`.
-3. Restart `server-prod` (`npm run prod:up`). Users who accepted an older version are shown a blocking re-consent gate on their next visit and must re-accept or log out.
+**Document versions (release).** The required Privacy Policy / Terms versions ship with the release, together with the
+document text (`server/src/common/constants/document-versions.ts`); nothing is set on the server. A release that
+changes a document requires its new version as soon as it runs: users who accepted an older version see a blocking
+re-consent gate on their next visit and must re-accept or log out. A rollback to an older release brings back its text
+and version together. `TERMS_VERSION` / `PRIVACY_VERSION` left in `server/.production.env` by older releases have no
+effect and may be deleted.
 
 See the [personal-data-compliance rule](.claude/rules/personal-data-compliance.md) for what triggers a version bump and the
 [`/privacy-audit` skill](.claude/skills/privacy-audit/SKILL.md) for the full checklist.
@@ -381,9 +377,8 @@ Expect HTTP 200.
 
 ### 12.1. Update to a release
 
-After a new release (GitHub tag), read its release notes — a release that changes a legal document says so, and
-then increment `TERMS_VERSION` / `PRIVACY_VERSION` in `server/.production.env` first ([§8.3](#83-legal-documents--privacy)).
-Then one command:
+After a new release (GitHub tag), read its release notes; a changed legal document needs nothing on the server — its
+version ships with the release ([§8.3](#83-legal-documents--privacy)). Then one command:
 
 ```bash
 cd ~/set-forge

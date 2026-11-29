@@ -35,9 +35,11 @@ export type ApiStack = {
   stop: () => Promise<void>;
   /**
    * Stops Nest and starts it again on the same database with `env` added — a state the server reaches only by its
-   * configuration (raised document versions). Resolves with the new process once it is spawned.
+   * configuration. Resolves with the new process once it is spawned.
    */
   restartNest: (env: Record<string, string>) => Promise<ChildProcess>;
+  /** Runs SQL on the stack's own database — for a state the public API cannot reach. */
+  executeSql: (sql: string) => Promise<void>;
 };
 
 type StartApiStackOptions = {
@@ -322,6 +324,10 @@ export async function startApiStack({
     return nest;
   };
 
+  const executeSql = async (sql: string): Promise<void> => {
+    await container.executeQuery(sql, [`--database=${container.getDatabase()}`]);
+  };
+
   return {
     get nest(): ChildProcess {
       return nest;
@@ -329,5 +335,6 @@ export async function startApiStack({
     containerIds,
     stop,
     restartNest,
+    executeSql,
   };
 }

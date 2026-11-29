@@ -20,7 +20,8 @@ schema the previous release runs on.
   1. release N — expand, and the code writes both shapes and reads the new one;
   2. release N+1 — contract: the code of release N no longer reads the old shape.
 - A contract migration says so in a comment: `@contract vX.Y.Z` — the release whose code stopped using what it
-  removes. The marker is the author's claim that the previous release does not need it; review checks the claim.
+  removes, already out: an existing release tag, so a migration of the same release cannot name it. The marker is
+  the author's claim that the previous release does not need it; review checks the claim.
 - A migration that narrows the schema but keeps the old shape working in the same step says how:
   `@compatible <how>`. The usual case is a table rename: the old name stays as an updatable view
   (`CREATE VIEW old AS SELECT * FROM new`), and a later contract migration drops the view. Review checks that the
@@ -37,4 +38,5 @@ checked. The check reads the newer ones only.
 | Rule | Checked by |
 |---|---|
 | A migration whose `up` narrows the schema carries `@contract vX.Y.Z` or `@compatible <how>` | `npm run lint:root` · `scripts/check-migrations.ts` |
+| `@contract vX.Y.Z` names an existing release tag | `npm run lint:root` · `scripts/check-migrations.ts` · `npm run test:scripts` · `scripts/specs/migration-contracts.spec.ts` |
 | The marked release really stopped using what the migration removes; a `@compatible` step really keeps the previous release working; data the previous release reads is kept | ❌ review |

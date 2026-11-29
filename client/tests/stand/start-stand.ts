@@ -187,7 +187,7 @@ async function main(): Promise<void> {
     await waitForUrl(`${serverOrigin}/api/1.0/health`, failed);
     await waitForUrl(clientOrigin, failed);
 
-    const notes = await applyPreset(preset, serverOrigin);
+    const notes = await applyPreset(preset, serverOrigin, stack.executeSql);
     const serverEnv = presetServerEnv(preset);
     if (serverEnv) {
       restartingNest = true;

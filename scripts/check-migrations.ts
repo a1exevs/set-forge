@@ -2,14 +2,15 @@
 // runs on the new schema until the switch, so a migration newer than BASELINE whose `up` narrows the schema — drops,
 // renames or changes a column, a table or a view — must carry `@contract vX.Y.Z`, the release that stopped using it,
 // or `@compatible <how>` when the same migration keeps the old shape working (a renamed table kept as a view).
-// Only `up` is read: every `down` of an additive migration removes what it added.
-// Exit code 1 lists every violation.
+// Only `up` is read: every `down` of an additive migration removes what it added. A `@contract` names a release
+// tag that exists (migration-contracts.ts). Exit code 1 lists every violation.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-import { rootDir } from './common.ts';
+import { releaseTags, rootDir } from './common.ts';
+import { contractReleases, unreleasedContracts } from './migration-contracts.ts';
 
 const MIGRATIONS_DIR = join(rootDir, 'server', 'database', 'migrations');
 /** The newest migration written before the rule; older ones are history and stay as they are. */
@@ -37,6 +38,25 @@ type Migration = { up?: unknown };
 const load = createRequire(import.meta.url);
 const errors: string[] = [];
 let checked = 0;
+// Read once and only when a migration names a release: without contracts the check needs no tags.
+let releases: string[] | null = null;
+
+/** The problems of the releases a migration's `@contract` markers name. */
+function contractProblems(name: string, source: string): string[] {
+  if (contractReleases(source).length === 0) {
+    return [];
+  }
+  releases ??= releaseTags();
+  const latest = releases[0];
+  if (!latest) {
+    return [`${name}: \`@contract\` names a release, and this checkout has no release tags — git fetch --tags origin`];
+  }
+  return unreleasedContracts(source, releases).map(
+    release =>
+      `${name}: \`@contract ${release}\` names no release — the latest is ${latest}. A contract migration ships after ` +
+      'the release whose code stopped using the old shape is out (.claude/rules/database-migrations.md).',
+  );
+}
 
 for (const name of readdirSync(MIGRATIONS_DIR).sort()) {
   if (!name.endsWith('.js') || name.slice(0, BASELINE.length) <= BASELINE) {
@@ -49,10 +69,12 @@ for (const name of readdirSync(MIGRATIONS_DIR).sort()) {
     errors.push(`${name}: no \`up\` function`);
     continue;
   }
+  const source = readFileSync(path, 'utf8');
+  errors.push(...contractProblems(name, source));
   const found = NARROWING.filter(({ pattern }) => pattern.test(migration.up?.toString() ?? '')).map(
     ({ name: what }) => what,
   );
-  if (found.length > 0 && !MARKER.test(readFileSync(path, 'utf8'))) {
+  if (found.length > 0 && !MARKER.test(source)) {
     errors.push(
       `${name}: \`up\` narrows the schema (${found.join(', ')}), while the previous release still runs on it ` +
         'during an update. Expand now — add the new shape and keep the old one — and contract in a later ' +

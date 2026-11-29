@@ -6,6 +6,7 @@ paths:
   - "server/src/security/**"
   - "server/database/migrations/**"
   - "server/src/common/constants/document-versions.ts"
+  - "scripts/legal-documents.ts"
   - "client/src/entities/session/**"
   - "client/src/pages/privacy/**"
   - "client/src/pages/terms/**"
@@ -47,11 +48,11 @@ EN ones of the policy; the RU text has the same numbering.
   bump `PRIVACY_EFFECTIVE_DATE`.
 - **Terms text (RU + EN):** `client/src/pages/terms/config/terms-content.ts` — update both languages; bump
   `TERMS_EFFECTIVE_DATE`.
-- **Required versions (server, runtime):** `TERMS_VERSION` / `PRIVACY_VERSION` env (read via
-  `server/src/common/constants/document-versions.ts`); update `server/.production.env.example` and the deploy guide.
-  Increment the number so users with a lower stored version are re-prompted.
-- **Effective date and env version must move together:** a text change without a version bump means users silently
-  keep an outdated acceptance; a version bump without a text/date change forces a pointless re-consent.
+- **Required versions:** `TERMS_VERSION` / `PRIVACY_VERSION` in `server/src/common/constants/document-versions.ts`,
+  shipped with the release; never in the server env. A changed visible text takes the version of the last release
+  plus one, once per release — users with a lower accepted version are re-prompted.
+- **Text, effective date and version move together** (`session/version-follows-text`): a text change without a bump
+  means users silently keep an outdated acceptance; a bump without a text change forces a pointless re-consent.
 
 ## Hard invariants (do not break)
 
@@ -91,5 +92,6 @@ A new PD-bearing entity meets invariant 3, the first row of the trigger table, a
 | Separate, explicit consent and terms acceptance at registration | `npm run server:test:unit` · `server/src/auth/dto/register.request.spec.ts` |
 | Account deletion removes all user-owned data | `npm run server:test:e2e` · `server/test/e2e/account-deletion-cascade.e2e-spec.ts` |
 | Re-consent gate stays closed on the legal pages and blocks the other routes | `npm run client:test:unit` · `client/src/widgets/document-reconsent/ui/specs/document-reconsent-gate.spec.unit.tsx` |
-| Policy / terms text matches the data handling; versions and dates bumped together | ❌ review (run `/privacy-audit`) |
+| Text, effective date and version move together against the last release | `npm run lint:root` · `scripts/check-document-versions.ts` · `npm run test:scripts` · `scripts/specs/legal-documents.spec.ts` |
+| Policy / terms text matches the data handling | ❌ review (run `/privacy-audit`) |
 | No real operator identity in the repo; no new PD without a policy update | ❌ review |

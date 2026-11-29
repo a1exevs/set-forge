@@ -1,6 +1,7 @@
 /**
  * The states a stand starts in. Each preset builds its data through the public API — the same validation and
- * business rules a user goes through — so a preset never holds a state the app could not reach.
+ * business rules a user goes through — so a preset never holds a state the app could not reach. The one exception,
+ * `reconsent`, writes the accepted versions of an older release, which a release never lets the API stamp.
  */
 
 /** Test values for a throwaway database: the stand's MySQL lives only as long as the stand. */
@@ -17,7 +18,7 @@ export const STAND_PRESETS = {
   user: `a registered user ${STAND_USER.email} without data`,
   data: `a registered user ${STAND_USER.email} with two workout lists and one completed session`,
   history: `the data of "data" plus a one-set list finished ${EXTRA_HISTORY_SESSIONS} times — history has a second page`,
-  reconsent: `the user of "user", who accepted the documents of version 1, and a server that now requires version 2 — the re-consent gate after login`,
+  reconsent: `the user of "user", whose accepted version of every document is one below the current — the re-consent gate after login`,
   'rate-limit': `the user of "user" and a server with the production limit of sign-in attempts a minute; requests may carry X-Forwarded-For`,
 } as const;
 
@@ -27,14 +28,8 @@ export function isStandPreset(value: string): value is StandPreset {
   return Object.hasOwn(STAND_PRESETS, value);
 }
 
-/**
- * The server configuration a preset moves to once its data is in: a document update is a raised required version, and
- * a user who accepted the old one can be made only before it; the production limit would stop the preset's own sign-ins.
- */
+/** The server configuration a preset moves to once its data is in: the production limit would stop its own sign-ins. */
 export function presetServerEnv(preset: StandPreset): Record<string, string> | null {
-  if (preset === 'reconsent') {
-    return { TERMS_VERSION: '2', PRIVACY_VERSION: '2' };
-  }
   if (preset === 'rate-limit') {
     return { SIGN_IN_ATTEMPTS_PER_MINUTE: PRODUCTION_SIGN_IN_ATTEMPTS_PER_MINUTE };
   }
@@ -147,12 +142,27 @@ async function seedHistory(serverOrigin: string, auth: Auth): Promise<void> {
   }
 }
 
+/** Turns the user's acceptance into one of the previous release (session/version-follows-text). */
+async function acceptPreviousVersions(executeSql: (sql: string) => Promise<void>): Promise<void> {
+  await executeSql(
+    'UPDATE users SET accepted_terms_version = accepted_terms_version - 1, ' +
+      `accepted_privacy_version = accepted_privacy_version - 1 WHERE email = '${STAND_USER.email}'`,
+  );
+}
+
 /** Builds the preset's data and returns what to tell the person or agent who uses the stand. */
-export async function applyPreset(preset: StandPreset, serverOrigin: string): Promise<string[]> {
+export async function applyPreset(
+  preset: StandPreset,
+  serverOrigin: string,
+  executeSql: (sql: string) => Promise<void>,
+): Promise<string[]> {
   if (preset === 'empty') {
     return [];
   }
   await register(serverOrigin);
+  if (preset === 'reconsent') {
+    await acceptPreviousVersions(executeSql);
+  }
   if (preset === 'data' || preset === 'history') {
     const auth = await login(serverOrigin);
     await seedData(serverOrigin, auth);
@@ -162,7 +172,7 @@ export async function applyPreset(preset: StandPreset, serverOrigin: string): Pr
   }
   const notes = [`log in as ${STAND_USER.email} / ${STAND_USER.password}`];
   if (preset === 'reconsent') {
-    notes.push('the documents are at version 2: the re-consent gate opens after login');
+    notes.push('the user accepted the previous document versions: the re-consent gate opens after login');
   }
   if (preset === 'rate-limit') {
     notes.push(

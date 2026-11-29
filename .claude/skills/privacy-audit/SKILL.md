@@ -28,7 +28,8 @@ For each relevant change:
    rule's "Where to change things", with the purpose and legal basis of new data, inside the audited change itself;
    a document update left for a later PR is a finding.
 2. **Versions bumped** — the row's version and effective date move together, in the places "Where to change things"
-   lists; a text change without a bump, or a bump without a text / date change, is a finding.
+   lists; a text change without a bump, or a bump without a text / date change, is a finding. `npm run
+   lint:documents` checks it against the last release — run it and report its output.
 3. **Invariants intact** — the rule's "Hard invariants" 1–5: for 1–3 every `session/*` id they link that the
    change touches (consent, pending acceptance, the gate with its `/privacy` / `/terms` exception, user-owned data)
    still holds with its `@invariant` test and the code convention of its item; 4–5 as the rule states them.
