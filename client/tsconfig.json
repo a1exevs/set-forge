@@ -42,7 +42,8 @@
       ]
     },
   },
-  "include": ["src"],
+  // i18next.config.ts imports from src/, so it is checked here rather than in tsconfig.linter.json.
+  "include": ["src", "i18next.config.ts"],
   "exclude": [
     "node_modules",
     "dist",

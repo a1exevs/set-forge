@@ -14,7 +14,8 @@ x-mysql-common: &mysql-common
     MYSQL_USER: ${MYSQL_USER}
     MYSQL_PASSWORD: ${MYSQL_PASSWORD}
   healthcheck:
-    test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+    # TCP, not the socket: on a fresh volume the init-time temporary server answers the socket without networking.
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
     interval: 10s
     timeout: 5s
     retries: 10
@@ -93,10 +94,8 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-    # Writable mounts for the only two paths the app writes to:
-    #   - SERVER_STATIC=static  → user uploads (avatars, post images) via files.service.ts
-    #   - SERVER_LOGS=logs      → error logs via logger.service.ts
-    # Both live under /app/dist/<name> because __dirname in the compiled code is /app/dist/src/...
+    # The static files the API serves (SERVER_STATIC, app.module.ts) and its error logs (SERVER_LOGS, logger.service.ts).
+    # Both resolve from __dirname, /app/dist/src/... (rootDir in server/tsconfig.build.json), hence /app/dist/<name>.
     volumes:
       - server_static:/app/dist/static
       - server_logs:/app/dist/logs
