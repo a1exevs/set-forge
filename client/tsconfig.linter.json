@@ -20,6 +20,7 @@
     "verbatimModuleSyntax": false,
     "types": ["node"]
   },
-  "include": ["linter/**/*.ts", "eslint.config.ts", "i18next.config.ts", "src/shared/lib/i18n/languages.ts"],
+  // Nothing of src/ here: tsconfig.json would read it from the emitted .d.ts, absent in a clean copy (TS6305).
+  "include": ["linter/**/*.ts", "eslint.config.ts"],
   "exclude": ["node_modules", "dist", "build", "coverage"]
 }

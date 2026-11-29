@@ -47,6 +47,7 @@ npm run client:e2e:install # once, for the client e2e
 | [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, client unit + snap, server unit |
 | [E2E Tests](.github/workflows/e2e-tests.yml) | `windows-latest` + `ubuntu-latest` | Client Playwright e2e; server Jest e2e (Docker + Testcontainers) |
 | [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client/server build, Storybook build |
+| [Production images](.github/workflows/production-images.yml) | `ubuntu-latest` | The production images build from a clean checkout; the stack (without Caddy) starts with the example config, migrates and answers the health check through nginx |
 | [Chromatic](.github/workflows/chromatic.yml) | — | Visual regression (Storybook) |
 
 ## Available scripts
