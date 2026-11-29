@@ -1,0 +1,46 @@
+name: Production images
+
+on:
+  pull_request:
+    branches: [ develop, testing, main ]
+
+jobs:
+  production-stack:
+    name: Build and start the production stack
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22.23.2
+
+      # The example configuration: the check needs a working stack, not the real secrets.
+      - name: Prepare production env
+        run: npm run setup:env -- --prod
+
+      # The steps of `npm run prod:update` (scripts/prod-update.ts) without the backup, the version and the TLS proxy.
+      - name: Build the images
+        run: docker compose --profile prod build
+
+      - name: Start the database
+        run: docker compose --profile prod up -d --wait mysql redis
+
+      - name: Migrate the database
+        run: docker compose --profile prod run --rm --no-deps server-prod npx sequelize-cli db:migrate
+
+      - name: Start the API and the client
+        run: docker compose --profile prod up -d --wait --wait-timeout 180 server-prod client-prod
+
+      - name: Check the app and the API through nginx
+        run: |
+          docker compose --profile prod exec -T client-prod wget -q -O /dev/null http://127.0.0.1/
+          docker compose --profile prod exec -T client-prod wget -q -O - http://127.0.0.1/api/1.0/health
+
+      - name: Logs of the stack
+        if: ${{ failure() }}
+        run: docker compose --profile prod logs --no-color
+
+      - name: Stop the stack
+        if: ${{ always() }}
+        run: docker compose --profile prod down -v

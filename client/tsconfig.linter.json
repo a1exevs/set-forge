@@ -15,9 +15,12 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    // @set-forge/eslint-config imports its files with `.ts`: Node runs it as is.
+    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false,
     "types": ["node"]
   },
+  // Nothing of src/ here: tsconfig.json would read it from the emitted .d.ts, absent in a clean copy (TS6305).
   "include": ["linter/**/*.ts", "eslint.config.ts"],
   "exclude": ["node_modules", "dist", "build", "coverage"]
 }

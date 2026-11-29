@@ -3,13 +3,15 @@ import { LogIn, UserPlus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ChangeEvent, FC, FormEvent } from 'react';
 
-import { BrandWordmark, Button, PasswordField } from '@shared/ui';
+import { type Progress, Trans, type Translate } from '@shared/lib';
+import { BrandWordmark, Button, LanguageSelect, PasswordField } from '@shared/ui';
 import { LegalFooter } from '@widgets/legal-footer';
 
 import classes from './auth-page.module.scss';
 import type { AuthTab } from '../model/auth-tab';
 
 type Props = {
+  t: Translate;
   activeTab: AuthTab;
   email: string;
   password: string;
@@ -26,7 +28,9 @@ type Props = {
   termsError: string | null;
   captchaError: string | null;
   formError: string | null;
-  isSubmitting: boolean;
+  /** A submit is in flight: the fields wait for its answer. */
+  locked: boolean;
+  submitProgress: Progress;
   onEmailChange: (v: string) => void;
   onPasswordChange: (v: string) => void;
   onConfirmPasswordChange: (v: string) => void;
@@ -60,6 +64,7 @@ const TabLink: FC<TabLinkProps> = ({ to, active, children, icon, search }) => (
 );
 
 const AuthPage: FC<Props> = ({
+  t,
   activeTab,
   email,
   password,
@@ -76,7 +81,8 @@ const AuthPage: FC<Props> = ({
   termsError,
   captchaError,
   formError,
-  isSubmitting,
+  locked,
+  submitProgress,
   onEmailChange,
   onPasswordChange,
   onConfirmPasswordChange,
@@ -93,17 +99,17 @@ const AuthPage: FC<Props> = ({
       <div className={classes.card}>
         <header className={classes.header}>
           <BrandWordmark title="Set Forge" titleAs="h1" className={classes.wordmark} />
-          <p className={classes.subtitle}>Sign in to sync workouts across devices</p>
+          <p className={classes.subtitle}>{t('auth.subtitle')}</p>
         </header>
 
-        <div className={classes.tabs} role="tablist" aria-label="Authentication">
+        <div className={classes.tabs} role="tablist" aria-label={t('auth.tabs.label')}>
           <TabLink
             to="/login"
             active={activeTab === 'login'}
             search={redirectSearch}
             icon={<LogIn size={18} strokeWidth={1.75} aria-hidden />}
           >
-            Log in
+            {t('auth.tabs.login')}
           </TabLink>
           <TabLink
             to="/register"
@@ -111,13 +117,13 @@ const AuthPage: FC<Props> = ({
             search={redirectSearch}
             icon={<UserPlus size={18} strokeWidth={1.75} aria-hidden />}
           >
-            Register
+            {t('auth.tabs.register')}
           </TabLink>
         </div>
 
         <form className={classes.form} onSubmit={onSubmit} noValidate>
           <label className={classes.label} htmlFor="auth-email">
-            Email
+            {t('auth.email')}
           </label>
           <input
             id="auth-email"
@@ -126,19 +132,21 @@ const AuthPage: FC<Props> = ({
             autoComplete="email"
             value={email}
             onChange={(e: ChangeEvent<HTMLInputElement>): void => onEmailChange(e.target.value)}
-            disabled={isSubmitting}
+            disabled={locked}
           />
           {emailError && <p className={classes.fieldError}>{emailError}</p>}
 
           <label className={classes.label} htmlFor="auth-password">
-            Password
+            {t('auth.password')}
           </label>
           <PasswordField
+            showPasswordLabel={t('auth.showPassword')}
+            hidePasswordLabel={t('auth.hidePassword')}
             id="auth-password"
             name="password"
             value={password}
             autoComplete={isRegister ? 'new-password' : 'current-password'}
-            disabled={isSubmitting}
+            disabled={locked}
             revealable={!isRegister}
             onChange={onPasswordChange}
           />
@@ -147,14 +155,16 @@ const AuthPage: FC<Props> = ({
           {isRegister && (
             <>
               <label className={classes.label} htmlFor="auth-password-confirm">
-                Confirm password
+                {t('auth.confirmPassword')}
               </label>
               <PasswordField
+                showPasswordLabel={t('auth.showPassword')}
+                hidePasswordLabel={t('auth.hidePassword')}
                 id="auth-password-confirm"
                 name="password-confirm"
                 value={confirmPassword}
                 autoComplete="new-password"
-                disabled={isSubmitting}
+                disabled={locked}
                 revealable={false}
                 onChange={onConfirmPasswordChange}
               />
@@ -164,12 +174,18 @@ const AuthPage: FC<Props> = ({
 
           {showCaptcha && (
             <>
-              <p className={classes.captchaHint}>Enter the characters from the image (session protected login).</p>
+              <p className={classes.captchaHint}>{t('auth.captcha.hint')}</p>
               {captchaImageUrl && (
-                <img src={captchaImageUrl} alt="Captcha" className={classes.captchaImg} width={200} height={60} />
+                <img
+                  src={captchaImageUrl}
+                  alt={t('auth.captcha.imageAlt')}
+                  className={classes.captchaImg}
+                  width={200}
+                  height={60}
+                />
               )}
               <label className={classes.label} htmlFor="auth-captcha">
-                Captcha
+                {t('auth.captcha.label')}
               </label>
               <input
                 id="auth-captcha"
@@ -178,7 +194,7 @@ const AuthPage: FC<Props> = ({
                 autoComplete="off"
                 value={captcha}
                 onChange={(e: ChangeEvent<HTMLInputElement>): void => onCaptchaChange(e.target.value)}
-                disabled={isSubmitting}
+                disabled={locked}
               />
               {captchaError && <p className={classes.fieldError}>{captchaError}</p>}
             </>
@@ -193,13 +209,18 @@ const AuthPage: FC<Props> = ({
                   className={classes.consentCheckbox}
                   checked={consent}
                   onChange={(e: ChangeEvent<HTMLInputElement>): void => onConsentChange(e.target.checked)}
-                  disabled={isSubmitting}
+                  disabled={locked}
                 />
                 <span>
-                  I consent to the processing of my personal data as described in the{' '}
-                  <Link to="/privacy" className={classes.consentLink} target="_blank" rel="noopener noreferrer">
-                    Privacy Policy
-                  </Link>
+                  <Trans
+                    t={t}
+                    i18nKey="consent.personalData"
+                    components={{
+                      policy: (
+                        <Link to="/privacy" className={classes.consentLink} target="_blank" rel="noopener noreferrer" />
+                      ),
+                    }}
+                  />
                 </span>
               </label>
               {consentError && <p className={classes.fieldError}>{consentError}</p>}
@@ -211,13 +232,18 @@ const AuthPage: FC<Props> = ({
                   className={classes.consentCheckbox}
                   checked={termsAccepted}
                   onChange={(e: ChangeEvent<HTMLInputElement>): void => onTermsChange(e.target.checked)}
-                  disabled={isSubmitting}
+                  disabled={locked}
                 />
                 <span>
-                  I accept the{' '}
-                  <Link to="/terms" className={classes.consentLink} target="_blank" rel="noopener noreferrer">
-                    Terms of Use
-                  </Link>
+                  <Trans
+                    t={t}
+                    i18nKey="consent.terms"
+                    components={{
+                      terms: (
+                        <Link to="/terms" className={classes.consentLink} target="_blank" rel="noopener noreferrer" />
+                      ),
+                    }}
+                  />
                 </span>
               </label>
               {termsError && <p className={classes.fieldError}>{termsError}</p>}
@@ -226,12 +252,15 @@ const AuthPage: FC<Props> = ({
 
           {formError && <p className={classes.formError}>{formError}</p>}
 
-          <Button type="submit" size="lg" disabled={isSubmitting} className={classes.submit}>
-            {isRegister ? 'Create account' : 'Log in'}
+          <Button type="submit" size="lg" progress={submitProgress} className={classes.submit}>
+            {isRegister ? t('auth.submit.register') : t('auth.submit.login')}
           </Button>
         </form>
 
-        <LegalFooter className={classes.legal} />
+        <div className={classes.footer}>
+          <LegalFooter />
+          <LanguageSelect variant="compact" ariaLabel={t('language.label')} />
+        </div>
       </div>
     </div>
   );

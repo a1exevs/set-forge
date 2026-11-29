@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import { useConfirm } from '@shared/lib';
+import { toastError, useConfirm, useProgress, useT } from '@shared/lib';
 import { useMainTabSwipe } from '@widgets/main-tabs-bar';
 
 import ProfilePage from './profile-page';
@@ -8,35 +8,57 @@ import ProfilePage from './profile-page';
 type Props = {
   email: string;
   avatarLetter: string;
-  onLogout: () => void | Promise<void>;
-  isLoggingOut: boolean;
+  /** Never rejects. */
+  onLogout: () => Promise<void>;
+  /** Resolves once the session has ended; rejects when the account stays and the user stays signed in. */
   onDeleteAccount: () => Promise<void>;
-  isDeletingAccount: boolean;
+  /** Leaves the profile once the session has ended (session/logout-ends-on-login). */
+  onLeave: () => void;
 };
 
-const ProfilePageLogicLayer: FC<Props> = ({ onDeleteAccount, isDeletingAccount, ...props }) => {
+const ProfilePageLogicLayer: FC<Props> = ({ email, avatarLetter, onLogout, onDeleteAccount, onLeave }) => {
+  const { t } = useT();
   const swipeRef = useMainTabSwipe();
   const confirmDialog = useConfirm();
+  // Only logout locks the other action: deletion runs inside its confirm dialog.
+  const { run, progressOf } = useProgress<'logout' | 'deleteAccount'>();
+
+  const handleLogout = async (): Promise<void> => {
+    if (await run('logout', onLogout)) {
+      onLeave();
+    }
+  };
 
   const handleDeleteAccount = async (): Promise<void> => {
     const ok = await confirmDialog({
-      title: 'Delete account?',
-      description:
-        'This permanently deletes your account and all your data (workout lists, exercises, and session history). This cannot be undone.',
-      confirmationText: 'Delete account',
-      cancellationText: 'Cancel',
+      title: t('profile.deleteAccountDialog.title'),
+      description: t('profile.deleteAccountDialog.description'),
+      confirmationText: t('profile.deleteAccount'),
+      cancellationText: t('common.cancel'),
+      onConfirm: async (): Promise<void> => {
+        try {
+          await onDeleteAccount();
+        } catch (error: unknown) {
+          toastError(t('profile.toasts.deleteAccountFailed'));
+          throw error;
+        }
+      },
     });
     if (ok) {
-      await onDeleteAccount();
+      onLeave();
     }
   };
 
   return (
     <ProfilePage
-      {...props}
+      t={t}
       swipeRef={swipeRef}
+      email={email}
+      avatarLetter={avatarLetter}
+      logoutProgress={progressOf('logout')}
+      deleteAccountProgress={progressOf('deleteAccount')}
+      onLogout={handleLogout}
       onDeleteAccount={handleDeleteAccount}
-      isDeletingAccount={isDeletingAccount}
     />
   );
 };

@@ -2,6 +2,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 
+import { t, tRu } from 'tests/common/translate';
+
+import { type MuscleGroup, muscleGroupLabel } from '@entities/workout-exercise';
 import type { WorkoutSession } from '@entities/workout-session';
 
 import HistoryPage from '../history-page';
@@ -37,17 +40,20 @@ const SESSION: WorkoutSession = {
 };
 
 const baseProps = {
+  t,
+  language: 'en' as const,
   swipeRef: createRef<HTMLDivElement>(),
   sessions: [SESSION],
   total: 1,
-  isLoading: false,
+  loadingPhase: 'content' as const,
   isError: false,
-  isFetchingNextPage: false,
+  showNextPageSkeleton: false,
   expandedIds: {},
   onToggle: (): void => undefined,
   sentinelRef: createRef<HTMLDivElement>(),
   formatSessionDate: (iso: string | null): string => iso ?? '',
   formatSummary: (): string => '1/1 exercise · 60 min',
+  formatMuscleGroup: (group: MuscleGroup): string => muscleGroupLabel(group, t),
 };
 
 describe('HistoryPage', () => {
@@ -62,11 +68,27 @@ describe('HistoryPage', () => {
   });
 
   it('shows the skeleton while history loads', () => {
-    render(<HistoryPage {...baseProps} sessions={[]} total={0} isLoading />);
+    render(<HistoryPage {...baseProps} sessions={[]} total={0} loadingPhase="skeleton" />);
 
     expect(screen.getByRole('status', { name: 'Loading history' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
     expect(screen.queryByText('Loading history…')).not.toBeInTheDocument();
+  });
+
+  it('shows nothing in the body during the first 300 ms of loading', () => {
+    render(<HistoryPage {...baseProps} sessions={[]} total={0} loadingPhase="blank" />);
+
+    expect(screen.queryByRole('status', { name: 'Loading history' })).not.toBeInTheDocument();
+    expect(screen.queryByText('No completed workouts yet')).not.toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('closes the list with two placeholder rows while the next page loads', () => {
+    const { container } = render(<HistoryPage {...baseProps} showNextPageSkeleton />);
+
+    const placeholder = screen.getByRole('status', { name: 'Loading more history' });
+    expect(placeholder.children).toHaveLength(2);
+    expect(container).not.toHaveTextContent('Loading more…');
   });
 
   it('shows the error state', () => {
@@ -101,5 +123,49 @@ describe('HistoryPage', () => {
     await user.click(screen.getByRole('button', { expanded: false }));
 
     expect(onToggle).toHaveBeenCalledWith('sess-1');
+  });
+
+  // AC-2 of #112: workouts and reps in the plural form of the language
+  it.each([
+    ['ru', 1, '1 тренировка'],
+    ['ru', 2, '2 тренировки'],
+    ['ru', 5, '5 тренировок'],
+    ['ru', 11, '11 тренировок'],
+    ['ru', 21, '21 тренировка'],
+    ['ru', 22, '22 тренировки'],
+    ['en', 1, '1 workout'],
+    ['en', 2, '2 workouts'],
+  ] as const)('counts %s workouts: %i', (language, total, text) => {
+    render(<HistoryPage {...baseProps} t={language === 'ru' ? tRu : t} language={language} total={total} />);
+
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['ru', 1, '60 кг × 1 повтор'],
+    ['ru', 2, '60 кг × 2 повтора'],
+    ['ru', 5, '60 кг × 5 повторов'],
+    ['ru', 11, '60 кг × 11 повторов'],
+    ['ru', 21, '60 кг × 21 повтор'],
+    ['ru', 22, '60 кг × 22 повтора'],
+    ['en', 1, '60 kg × 1 rep'],
+    ['en', 2, '60 kg × 2 reps'],
+  ] as const)('shows the reps in %s: %i', (language, reps, text) => {
+    const [session] = baseProps.sessions;
+    if (!session) {
+      throw new Error('no session in the fixture');
+    }
+    const withReps = { ...session, exercises: session.exercises.map(exercise => ({ ...exercise, weight: 60, reps })) };
+    render(
+      <HistoryPage
+        {...baseProps}
+        t={language === 'ru' ? tRu : t}
+        language={language}
+        sessions={[withReps]}
+        expandedIds={{ [withReps.id]: true }}
+      />,
+    );
+
+    expect(screen.getAllByText(text).length).toBeGreaterThan(0);
   });
 });

@@ -4,6 +4,7 @@ paths:
   - "client/**"
   - "server/**"
   - "scripts/**"
+  - "packages/**"
   - "eslint.config.ts"
   - "lint-staged.config.cjs"
   - "package.json"
@@ -41,8 +42,7 @@ function calculateTotal(items: Item[]): number {
   `*.d.ts` such as `vite-env.d.ts`) is the exception.
 - `type` — everything else: DTOs and payloads, unions, intersections, props, view models, anything in `shared`.
   Doubt? It's a `type`.
-- Public API files re-export types with `export type { X }` or inline `type X`; files are named by purpose, never
-  `types.ts`.
+- Public API files re-export types with `export type { X }` or inline `type X`; file names: see fsd-architecture §4.
 
 ## General practices
 
@@ -62,8 +62,9 @@ if (!value) {
 ## Node built-ins
 
 Node's own modules are imported with the `node:` scheme — `import { join } from 'node:path'`,
-`const { existsSync } = require('node:fs')` — in TypeScript, CommonJS configs and inline `node -e` alike. They are part of Node, never
-npm dependencies; the scheme says so at the import and no package of the same name can stand in for them.
+`const { existsSync } = require('node:fs')` — in TypeScript, CommonJS configs and inline `node -e` alike. They are
+part of Node, never npm dependencies; the scheme says so at the import and no package of the same name can stand in
+for them.
 
 Take what the file uses by name — `import { existsSync, readFileSync } from 'node:fs'`,
 `const { join } = require('node:path')` — not the whole module (`import path from`, `import * as fs from`). A name
@@ -72,8 +73,9 @@ exception is a spec that spies on the module: `jest.spyOn(fs, 'existsSync')` nee
 
 ## Node scripts
 
-Repository scripts (`scripts/`, `client/scripts/`, the Playwright API stack, the verification stand) are TypeScript
-that Node runs as is — `node scripts/check-domain-docs.ts`, no ts-node, no build. Node only strips the types, hence:
+Repository scripts (`scripts/`, `client/scripts/`, the Playwright API stack, the verification stand) and the
+`packages/` workspaces are TypeScript that Node runs as is — `node scripts/check-domain-docs.ts`, no ts-node, no
+build. Node only strips the types, hence:
 
 - erasable syntax only: no `enum` (an `as const` object + a union type), `namespace` or constructor parameter
   properties;
@@ -93,9 +95,9 @@ Node does not type-check either, so every script folder is covered by a `tsc` pr
 | Curly braces | `npm run client:lint` · `npm run server:lint` · ESLint `curly` |
 | Explicit return types (client) | `npm run client:lint` · ESLint `@typescript-eslint/explicit-function-return-type` · `client/linter/rules/return-type-rule.ts` |
 | `interface` only in `entities/*/model` (client) | `npm run client:lint` · ESLint `@typescript-eslint/consistent-type-definitions` · `client/eslint.config.ts` |
-| No `any`, explicit return types, `interface` vs `type` (server) | ❌ review (`no-explicit-any` is off in `server/eslint.config.ts` until the typing clean-up) |
+| No `any`, explicit return types, `interface` vs `type` (server) | ❌ review (`no-explicit-any` is off in `server/eslint.config.ts`) |
 | Minimal `as`, DTOs as `type` inside entity models | ❌ review |
 | Node built-ins via `node:` | `npm run lint:root` · `npm run client:lint` · `npm run server:lint` · ESLint `import/enforce-node-protocol-usage` |
 | Node built-ins imported by name, `* as` only for `jest.spyOn` | ❌ review |
 | `node:` where no linter reads: `server/database/config.js`, `server/.sequelizerc`, inline `node -e` (`package.json`, `docker-compose.yml`) | ❌ review |
-| Node scripts: erasable syntax, strict types | `npm run lint:root` · `scripts/tsconfig.json` · `npm run client:lint` · `client/tsconfig.scripts.json` |
+| Node scripts: erasable syntax, strict types | `npm run lint:root` · `scripts/tsconfig.json` · `packages/eslint-config/tsconfig.json` · `npm run client:lint` · `client/tsconfig.scripts.json` |

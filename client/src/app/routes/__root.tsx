@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet, redirect } from '@tanstack/react-router';
 
 import { bootstrapSessionAndPrimeCache, getCachedCurrentUser } from '@entities/session';
+import { createSingleFlight } from '@shared/lib';
 import { DocumentReconsentGate } from '@widgets/document-reconsent';
 
 // Guest-only pages: a signed-in user has no reason to see the auth forms, so send them home.
@@ -28,33 +29,21 @@ const buildRedirectTarget = (pathname: string, search: unknown): string => {
   return pathname;
 };
 
-// The session is verified once per app open. The cache is empty only on the first protected route of this open and
-// after the session-expired handler cleared it; every later navigation reads the cached user synchronously, so a
-// screen starts loading its own data at once, and a session that ended on the server is discovered by that data
-// request (401 → refresh → /login). The router may run `beforeLoad` several times while the first bootstrap is still
-// pending (the initial load and the mount of the provider overlap), so concurrent runs share one bootstrap.
+// The router may run `beforeLoad` again while the first bootstrap is pending: those runs share it, and later
+// navigations read the cached user (session/bootstrap-once).
 type SessionUser = Awaited<ReturnType<typeof bootstrapSessionAndPrimeCache>>;
 
-let bootstrapInFlight: Promise<SessionUser> | null = null;
+const sharedBootstrap = createSingleFlight(bootstrapSessionAndPrimeCache);
 
-const resolveSessionUser = (queryClient: QueryClient): SessionUser | Promise<SessionUser> => {
-  const cached = getCachedCurrentUser(queryClient);
-  if (cached) {
-    return cached;
-  }
-  bootstrapInFlight ??= bootstrapSessionAndPrimeCache(queryClient).finally(() => {
-    bootstrapInFlight = null;
-  });
-  return bootstrapInFlight;
-};
+const resolveSessionUser = (queryClient: QueryClient): SessionUser | Promise<SessionUser> =>
+  getCachedCurrentUser(queryClient) ?? sharedBootstrap(queryClient);
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: async ({ context, location }) => {
     const path = location.pathname;
 
-    // Legal documents are open to everyone — never redirect and never require a session.
-    // Do not bootstrap here: signed-in users with pending reconsent must still be able to
-    // read these pages; the reconsent gate is suppressed on these paths in the widget.
+    // Legal documents are open to everyone, without a bootstrap: a user with pending re-acceptance still reads them
+    // (session/route-guards, session/reconsent-gate).
     if (ALWAYS_PUBLIC_PATHS.has(path)) {
       return;
     }

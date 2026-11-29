@@ -1,16 +1,20 @@
 import { Link } from '@tanstack/react-router';
 import { ChangeEvent, FC } from 'react';
 
+import { type Progress, Trans, type Translate } from '@shared/lib';
 import { Button, Dialog } from '@shared/ui';
 
 import classes from './document-reconsent-gate.module.scss';
 
 type Props = {
+  t: Translate;
   open: boolean;
   busy: boolean;
   isError: boolean;
   consent: boolean;
   termsAccepted: boolean;
+  acceptProgress: Progress;
+  logoutProgress: Progress;
   onConsentChange: (value: boolean) => void;
   onTermsChange: (value: boolean) => void;
   onAccept: () => void;
@@ -18,21 +22,24 @@ type Props = {
 };
 
 const DocumentReconsentGate: FC<Props> = ({
+  t,
   open,
   busy,
   isError,
   consent,
   termsAccepted,
+  acceptProgress,
+  logoutProgress,
   onConsentChange,
   onTermsChange,
   onAccept,
   onLogout,
 }) => {
   return (
-    <Dialog open={open} onClose={(): void => undefined} disableAnimation ariaLabel="Updated documents">
+    <Dialog open={open} onClose={(): void => undefined} disableAnimation ariaLabel={t('reconsent.title')}>
       <div className={classes.content}>
-        <h2 className={classes.title}>We’ve updated our documents</h2>
-        <p className={classes.text}>Please review and accept the updated documents to keep using Set Forge.</p>
+        <h2 className={classes.title}>{t('reconsent.title')}</h2>
+        <p className={classes.text}>{t('reconsent.text')}</p>
 
         <label className={classes.check}>
           {/** TODO implement shared chackbox via Headless UI and use it **/}
@@ -44,10 +51,13 @@ const DocumentReconsentGate: FC<Props> = ({
             disabled={busy}
           />
           <span>
-            I consent to the processing of my personal data as described in the{' '}
-            <Link to="/privacy" className={classes.link} target="_blank" rel="noopener noreferrer">
-              Privacy Policy
-            </Link>
+            <Trans
+              t={t}
+              i18nKey="consent.personalData"
+              components={{
+                policy: <Link to="/privacy" className={classes.link} target="_blank" rel="noopener noreferrer" />,
+              }}
+            />
           </span>
         </label>
 
@@ -61,25 +71,34 @@ const DocumentReconsentGate: FC<Props> = ({
             disabled={busy}
           />
           <span>
-            I accept the{' '}
-            <Link to="/terms" className={classes.link} target="_blank" rel="noopener noreferrer">
-              Terms of Use
-            </Link>
+            <Trans
+              t={t}
+              i18nKey="consent.terms"
+              components={{
+                terms: <Link to="/terms" className={classes.link} target="_blank" rel="noopener noreferrer" />,
+              }}
+            />
           </span>
         </label>
 
-        {isError && <p className={classes.error}>Something went wrong. Please try again.</p>}
+        {isError && <p className={classes.error}>{t('reconsent.acceptFailed')}</p>}
 
         <div className={classes.actions}>
-          <Button variant="secondary" onClick={(): void => onLogout()} disabled={busy} className={classes.action}>
-            Log out
-          </Button>
           <Button
-            onClick={(): void => onAccept()}
-            disabled={busy || !consent || !termsAccepted}
+            variant="secondary"
+            progress={logoutProgress}
+            onClick={(): void => onLogout()}
             className={classes.action}
           >
-            Accept
+            {t('common.logOut')}
+          </Button>
+          <Button
+            progress={acceptProgress}
+            onClick={(): void => onAccept()}
+            disabled={!consent || !termsAccepted}
+            className={classes.action}
+          >
+            {t('reconsent.accept')}
           </Button>
         </div>
       </div>
