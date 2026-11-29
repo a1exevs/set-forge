@@ -32,7 +32,6 @@
 
 **Full Changelog**: https://github.com/a1exevs/set-forge/compare/v0.7.0...v0.8.0
 
-
 # Release v0.7.0
 ## What's Changed
 * [Common] RELEASE-NOTES.md update v0.6.2 by @a1exevs in https://github.com/a1exevs/set-forge/pull/89
