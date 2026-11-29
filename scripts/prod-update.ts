@@ -6,6 +6,7 @@
 // A failure before the switch puts the checkout back and leaves the running release untouched; a failure after
 // it prints the rollback. Migrations keep the previous release working: .claude/rules/database-migrations.md.
 
+import { releaseTags } from './common.ts';
 import { backupAndPrune } from './prod-backup.ts';
 import { capture, compose, fail, isRunning, messageOf, run, succeeds } from './prod-compose.ts';
 
@@ -18,11 +19,6 @@ const DEPLOYED_REF = 'refs/set-forge/deployed';
 /** Prints the step being started. */
 function step(index: number, title: string): void {
   process.stdout.write(`\n[update] ${index}/${STEPS} ${title}\n`);
-}
-
-/** The newest release tag, or null when there is none. */
-function latestTag(): string | null {
-  return capture('git', ['tag', '--list', 'v*', '--sort=-v:refname']).split(/\r?\n/)[0] || null;
 }
 
 /** The release tag of a commit, or null when it has none. */
@@ -54,10 +50,10 @@ try {
   fail(`Cannot fetch the release tags: ${messageOf(error)}\nNothing was changed.`);
 }
 if (!version) {
-  fail(`Usage: npm run prod:update -- <version>. The latest release: ${latestTag() ?? 'none'}.`, 2);
+  fail(`Usage: npm run prod:update -- <version>. The latest release: ${releaseTags()[0] ?? 'none'}.`, 2);
 }
 if (!succeeds('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${version}^{commit}`])) {
-  fail(`No release tag ${version}. The latest release: ${latestTag() ?? 'none'}.`, 2);
+  fail(`No release tag ${version}. The latest release: ${releaseTags()[0] ?? 'none'}.`, 2);
 }
 const changes = capture('git', ['status', '--porcelain']);
 if (changes) {

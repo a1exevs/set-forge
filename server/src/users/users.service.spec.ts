@@ -3,7 +3,7 @@ import { getConnectionToken, getModelToken } from '@nestjs/sequelize';
 import { Test, TestingModule } from '@nestjs/testing';
 import { FindOptions, UniqueConstraintError } from 'sequelize';
 
-import { ErrorMessages } from '@common/constants';
+import { ErrorMessages, PRIVACY_VERSION, TERMS_VERSION } from '@common/constants';
 import { ErrorItemResponse } from '@common/dto';
 import { Role } from '@roles/roles.model';
 import { RolesService } from '@roles/roles.service';
@@ -83,8 +83,8 @@ describe('UsersService', () => {
       expect(model.create).toBeCalledWith(
         expect.objectContaining({
           ...dto,
-          acceptedTermsVersion: 1,
-          acceptedPrivacyVersion: 1,
+          acceptedTermsVersion: TERMS_VERSION,
+          acceptedPrivacyVersion: PRIVACY_VERSION,
           acceptedAt: expect.any(Date),
         }),
         { transaction },
@@ -162,8 +162,8 @@ describe('UsersService', () => {
         expect(model.create).toBeCalledWith(
           expect.objectContaining({
             ...dto,
-            acceptedTermsVersion: 1,
-            acceptedPrivacyVersion: 1,
+            acceptedTermsVersion: TERMS_VERSION,
+            acceptedPrivacyVersion: PRIVACY_VERSION,
             acceptedAt: expect.any(Date),
           }),
           { transaction },
@@ -240,8 +240,8 @@ describe('UsersService', () => {
       expect(model.update).toBeCalledTimes(1);
       expect(model.update).toBeCalledWith(
         expect.objectContaining({
-          acceptedTermsVersion: 1,
-          acceptedPrivacyVersion: 1,
+          acceptedTermsVersion: TERMS_VERSION,
+          acceptedPrivacyVersion: PRIVACY_VERSION,
           acceptedAt: expect.any(Date),
         }),
         { where: { id: userId } },

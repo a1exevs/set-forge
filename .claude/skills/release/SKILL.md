@@ -95,7 +95,9 @@ Precondition: the promotion PR of Phase B is merged into `testing`.
 
 Precondition: the promotion PR of Phase C is merged into `main`.
 
-1. `git fetch origin`
+1. `git fetch origin`; the checks of the Phase C promotion PR are green (`gh pr checks <n>`) — they run `lint:root`,
+   which measures the document versions and the contract migrations against the last release
+   (`npm run lint:documents`, `npm run lint:migrations`). A red or missing check → STOP: the tag is not created.
 2. Generate draft release notes (do not publish yet), e.g.:
    - `gh release create vX.X.X --target main --generate-notes --draft`
    - If the tag/release already exists as draft, edit/reuse it instead of duplicating.

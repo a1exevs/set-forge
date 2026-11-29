@@ -18,8 +18,9 @@ documents, logout and account deletion. Legal duties behind this domain: `.claud
   the server as pseudonyms of the email and the address; the captcha comes from it.
 - **Consent** — agreement to personal-data processing; **terms acceptance** — agreement to the Terms of Use. Two
   separate, explicit acts at registration.
-- **Document versions** — the required Privacy Policy / Terms versions (server env); the user's accepted versions are
-  stamped on acceptance.
+- **Document versions** — the required Privacy Policy / Terms versions, shipped with the release together with the
+  text; the user's accepted versions are stamped on acceptance.
+- **Last release** — the newest `vX.Y.Z` tag; document versions and contract migrations are measured against it.
 - **Pending acceptance** — the user accepted an older version (or none, legacy users); derived, never stored.
 - **Re-consent gate** — a blocking dialog: accept the current documents or log out.
 - **Interface language** — the language of the interface on this device (English or Russian); a device preference,
@@ -37,6 +38,7 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 | register-password-confirmed | Registration requires the password typed twice and both values equal; the confirmation never leaves the browser |
 | pending-derived | Pending acceptance is derived from accepted vs required versions (legacy users included) |
 | acceptance-stamps | Acceptance stamps the current versions and the time |
+| version-follows-text | A document whose visible text (in any language) changed since the last release requires that release's version plus one and a later effective date; an unchanged one keeps both — every change asks users to re-accept, and nothing else does; one release raises a document once |
 | reconsent-gate | The gate blocks app routes until accept or logout, and stays closed on `/privacy` and `/terms` |
 | deletion-cascade | Account deletion removes every user-owned row (DB cascade) |
 | refresh-single-flight | Concurrent token refreshes share one request |
@@ -78,8 +80,9 @@ login or registration shows the server's errors in the chosen language, each und
 
 ### Re-accepting documents
 
-When the required versions go up, a signed-in user sees the gate on every app route: accepting stamps the new
-versions, logging out ends the auth session.
+A release whose document text changed requires its new version as soon as it runs — nothing is set on the server,
+and a rollback brings back the older text and version together. A signed-in user who accepted a lower version sees
+the gate on every app route: accepting stamps the new versions, logging out ends the auth session.
 
 ### Choosing the language
 
@@ -116,7 +119,7 @@ the shared cookie at the same moment get one new token between them: the other t
 | Legal UI and gate | `client/src/widgets/legal-document` · `client/src/widgets/legal-footer` · `client/src/widgets/document-reconsent` |
 | Server modules | `server/src/auth` · `server/src/users` · `server/src/roles` · `server/src/security` · `server/src/redis` |
 | Models | `server/src/users/users.model.ts` · `server/src/users/users-roles.model.ts` · `server/src/roles/roles.model.ts` · `server/src/auth/refresh-tokens.model.ts` · `server/src/auth/trusted-devices.model.ts` |
-| Document versions | `server/src/common/constants/document-versions.ts` |
+| Document versions | `server/src/common/constants/document-versions.ts` · `scripts/legal-documents.ts` (the check against the last release) |
 | HTTP contract | `server/src/auth/auth.controller.ts` (Swagger) |
 
 ## Related

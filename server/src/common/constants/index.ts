@@ -3,4 +3,4 @@ export type { ErrorCode, ErrorParams } from '@common/constants/error-messages';
 export { ResultCodes } from '@common/constants/result-codes';
 export { API_PREFIX, Routes } from '@common/constants/routes';
 export { Docs } from '@common/constants/docs';
-export { DocumentVersions } from '@common/constants/document-versions';
+export { DocumentVersions, PRIVACY_VERSION, TERMS_VERSION } from '@common/constants/document-versions';

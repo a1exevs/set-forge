@@ -8,7 +8,7 @@ import { LoginRequest, RegisterRequest } from '@auth/dto';
 import { SignInAttempt, SignInAttemptsService } from '@auth/sign-in-attempts.service';
 import { TokensService } from '@auth/tokens.service';
 import { TrustedDevicesService } from '@auth/trusted-devices.service';
-import { ResultCodes } from '@common/constants';
+import { PRIVACY_VERSION, ResultCodes, TERMS_VERSION } from '@common/constants';
 import { ErrorItemResponse } from '@common/dto';
 import { AppException } from '@common/exceptions';
 import { SecurityService } from '@security/security.service';
@@ -528,8 +528,8 @@ describe('AuthService', () => {
         id: userId,
         email: userEmail,
         password: 'asdfsafas',
-        acceptedTermsVersion: 1,
-        acceptedPrivacyVersion: 1,
+        acceptedTermsVersion: TERMS_VERSION,
+        acceptedPrivacyVersion: PRIVACY_VERSION,
       };
       jest.spyOn(userService, 'getUserById').mockImplementation(async () => {
         return Promise.resolve(mockUser as User);
@@ -614,8 +614,8 @@ describe('AuthService', () => {
         id: userId,
         email: 'user@yandex.ru',
         password: 'x',
-        acceptedTermsVersion: 1,
-        acceptedPrivacyVersion: 1,
+        acceptedTermsVersion: TERMS_VERSION,
+        acceptedPrivacyVersion: PRIVACY_VERSION,
       };
       jest.spyOn(userService, 'getUserById').mockImplementation(async () => Promise.resolve(mockUser as User));
       const updateSpy = jest
