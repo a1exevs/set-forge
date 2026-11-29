@@ -6,6 +6,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query';
 
+import type { Captcha } from './captcha';
 import type { CurrentUser } from './current-user';
 import { sessionQueryKeys } from './session-keys';
 import {
@@ -13,28 +14,27 @@ import {
   deleteAccount,
   deleteLogout,
   fetchCurrentUser,
-  getCaptchaUrl,
+  getCaptcha,
   patchDocumentsAcceptance,
   postLogin,
   postRegistration,
 } from '../api/session-api';
 
-// Session mutations own the session cache only. Where the user goes next (home, redirect target, /login) is the
-// caller's flow — see pages/auth, pages/profile and features/logout.
+// Session mutations own the session cache only; where the user goes next is the caller's flow
+// (session/hooks-dont-navigate).
 
 export function useCurrentUserQuery(enabled: boolean): UseQueryResult<CurrentUser | null> {
   return useQuery<CurrentUser | null>({
     queryKey: sessionQueryKeys.me,
     queryFn: fetchCurrentUser,
     enabled,
-    // The session is verified once per app open (the root route primes this query); it stays fresh for the life of
-    // the app, so a page mount or a window focus never asks the server who the user is again. A session that ended
-    // on the server is discovered by the next data request (401 → refresh → /login), not by refetching this one.
+    // session/bootstrap-once: fresh for the life of the app — a session that ended is found by the next data request,
+    // not by refetching this one.
     staleTime: Infinity,
   });
 }
 
-type LoginVars = { email: string; password: string; captcha?: string };
+type LoginVars = { email: string; password: string; captcha?: { id: string; answer: string } };
 type RegisterVars = {
   email: string;
   password: string;
@@ -71,15 +71,9 @@ export function useRegisterMutation(): UseMutationResult<AuthData, Error, Regist
   });
 }
 
+// Logout and account deletion leave the cache to `useClearSessionCache`: the caller decides when the data goes.
 export function useLogoutMutation(): UseMutationResult<void, Error, void> {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteLogout,
-    onSettled: () => {
-      qc.clear();
-    },
-  });
+  return useMutation({ mutationFn: deleteLogout });
 }
 
 export function useAcceptDocumentsMutation(): UseMutationResult<CurrentUser, Error, void> {
@@ -94,18 +88,17 @@ export function useAcceptDocumentsMutation(): UseMutationResult<CurrentUser, Err
 }
 
 export function useDeleteAccountMutation(): UseMutationResult<void, Error, void> {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteAccount,
-    onSettled: () => {
-      // The account is gone: drop every cached query (profile, workout lists, sessions, history).
-      qc.clear();
-    },
-  });
+  return useMutation({ mutationFn: deleteAccount });
 }
 
-/** Loads a fresh captcha image URL (after the server answered a login with "captcha required"). */
-export function useCaptchaUrlMutation(): UseMutationResult<string, Error, void> {
-  return useMutation({ mutationFn: getCaptchaUrl });
+/** Drops every cached query once the session has ended on this device. */
+export function useClearSessionCache(): () => void {
+  const qc = useQueryClient();
+
+  return (): void => qc.clear();
+}
+
+/** Loads a new captcha (after the server answered a login with "captcha required"). */
+export function useCaptchaMutation(): UseMutationResult<Captcha, Error, void> {
+  return useMutation({ mutationFn: getCaptcha });
 }

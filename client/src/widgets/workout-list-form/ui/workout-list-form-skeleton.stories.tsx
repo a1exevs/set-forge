@@ -7,7 +7,7 @@ import {
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
 
-import WorkoutListFormSkeleton from './workout-list-form-skeleton';
+import WorkoutListFormSkeleton from './workout-list-form-skeleton-logic-layer';
 
 const meta = {
   title: 'Widgets/WorkoutListFormSkeleton',
@@ -32,5 +32,5 @@ export const Desktop4k = buildDesktop4KStoryObj<typeof meta>({});
 export const Desktop = buildDesktopStoryObj<typeof meta>({});
 /** The loading form on a tablet. */
 export const Tablet = buildTabletStoryObj<typeof meta>({});
-/** The loading form on a phone: the everyday form of the page. */
+/** The loading form on a phone. */
 export const Mobile = buildMobileStoryObj<typeof meta>({});

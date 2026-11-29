@@ -1,23 +1,11 @@
-import { Injectable, UnprocessableEntityException } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { SignOptions, TokenExpiredError } from 'jsonwebtoken';
 
-import { RefreshToken } from '@auth/refresh-tokens.model';
+import { hashOpaqueToken, newOpaqueToken } from '@auth/opaque-token';
 import { RefreshTokensService } from '@auth/refresh-tokens.service';
-import { ErrorMessages } from '@common/constants';
+import { AppException } from '@common/exceptions';
 import { User } from '@users/users.model';
 import { UsersService } from '@users/users.service';
-
-// TODO Replace
-const BASE_OPTIONS: SignOptions = {
-  issuer: 'https://sowa-api.com',
-  audience: 'https://sowa-api.com',
-};
-
-export interface RefreshTokenPayload {
-  jti: number;
-  sub: number;
-}
 
 @Injectable()
 export class TokensService {
@@ -33,29 +21,22 @@ export class TokensService {
 
   public async generateAccessToken(user: User): Promise<string> {
     const payload = { email: user.email, id: user.id, roles: user.roles };
-    const opts: SignOptions = {
-      ...BASE_OPTIONS,
-      subject: String(user.id),
-    };
-
-    return this.jwtService.signAsync(payload, opts);
+    return this.jwtService.signAsync(payload, { subject: String(user.id) });
   }
 
-  public async generateRefreshToken(user: User, expiresIn: number): Promise<string> {
-    const token = await this.refreshTokensService.createRefreshToken(user, expiresIn);
+  /**
+   * An opaque random value, not a JWT: only its stored record gives it meaning — session/access-token-only.
+   * `null` when the user no longer exists, so no token is issued (session/deletion-during-sign-in).
+   */
+  public async generateRefreshToken(user: User, ttl: number): Promise<string | null> {
+    const refreshToken = newOpaqueToken();
+    const stored = await this.refreshTokensService.createRefreshToken(user.id, hashOpaqueToken(refreshToken), ttl);
 
-    const opts: SignOptions = {
-      ...BASE_OPTIONS,
-      expiresIn,
-      subject: String(user.id),
-      jwtid: String(token.uuid),
-    };
-
-    return this.jwtService.signAsync({}, opts);
+    return stored ? refreshToken : null;
   }
 
   public async updateAccessRefreshTokensFromRefreshToken(
-    refresh: string,
+    refresh: unknown,
   ): Promise<{ refreshToken: string; accessToken: string; user: User }> {
     const { user, newRefreshToken } = await this.updateRefreshToken(refresh);
     const accessToken = await this.generateAccessToken(user);
@@ -63,15 +44,13 @@ export class TokensService {
     return { user, accessToken, refreshToken: newRefreshToken };
   }
 
-  public async removeRefreshToken(refreshToken: string): Promise<boolean> {
-    const payload = await this.decodeRefreshToken(refreshToken);
-    const tokenId = payload.jti;
-
-    if (!tokenId) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_IS_MALFORMED);
+  /** Removes the stored record of the token whatever its state; a value naming no record leaves nothing to remove. */
+  public async revokeRefreshToken(refreshToken: unknown): Promise<void> {
+    if (typeof refreshToken !== 'string') {
+      return;
     }
 
-    return !!(await this.refreshTokensService.removeTokenByUUId(tokenId));
+    await this.refreshTokensService.removeTokenByHash(hashOpaqueToken(refreshToken));
   }
 
   public static getRefreshTokenExpiresIn(): number {
@@ -84,60 +63,42 @@ export class TokensService {
     return expiration;
   }
 
-  private async updateRefreshToken(encoded: string): Promise<{ user: User; newRefreshToken: string }> {
-    const payload = await this.decodeRefreshToken(encoded);
-    const token = await this.getStoredTokenFromRefreshTokenPayload(payload);
+  private async updateRefreshToken(refreshToken: unknown): Promise<{ user: User; newRefreshToken: string }> {
+    if (typeof refreshToken !== 'string') {
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_NOT_FOUND');
+    }
 
-    await this.removeRefreshToken(encoded);
+    const tokenHash = hashOpaqueToken(refreshToken);
+    const token = await this.refreshTokensService.findTokenByHash(tokenHash);
 
     if (!token) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_NOT_FOUND);
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_NOT_FOUND');
     }
 
-    if (token.isRevoked) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_REVOKED);
+    // Only the request whose delete removed the record goes on, so a token racing itself or a logout is spent once
+    // (session/refresh-token-single-use); it goes before any further check, so a refused token is spent as well.
+    if ((await this.refreshTokensService.removeTokenByHash(tokenHash)) === 0) {
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_NOT_FOUND');
     }
 
-    const user = await this.getUserFromRefreshTokenPayload(payload);
+    // session/refresh-token-lifetime
+    if (token.expires.getTime() <= Date.now()) {
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_EXPIRED');
+    }
+
+    const user = await this.usersService.getUserById(token.userId);
 
     if (!user) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_IS_MALFORMED);
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_NOT_FOUND');
     }
 
     const newRefreshToken = await this.generateRefreshToken(user, TokensService.getRefreshTokenExpiresIn());
 
+    // session/deletion-during-sign-in: answered as when the user was gone at the lookup above.
+    if (!newRefreshToken) {
+      throw AppException.of(HttpStatus.UNAUTHORIZED, 'REFRESH_TOKEN_NOT_FOUND');
+    }
+
     return { user, newRefreshToken };
-  }
-
-  private async decodeRefreshToken(token: string): Promise<RefreshTokenPayload> {
-    try {
-      return await this.jwtService.verifyAsync(token);
-    } catch (e) {
-      if (e instanceof TokenExpiredError) {
-        throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_EXPIRED);
-      } else {
-        throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_IS_MALFORMED);
-      }
-    }
-  }
-
-  private async getUserFromRefreshTokenPayload(payload: RefreshTokenPayload): Promise<User> {
-    const subId = payload.sub;
-
-    if (!subId) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_IS_MALFORMED);
-    }
-
-    return this.usersService.getUserById(subId);
-  }
-
-  private async getStoredTokenFromRefreshTokenPayload(payload: RefreshTokenPayload): Promise<RefreshToken | null> {
-    const tokenId = payload.jti;
-
-    if (!tokenId) {
-      throw new UnprocessableEntityException(ErrorMessages.REFRESH_TOKEN_IS_MALFORMED);
-    }
-
-    return this.refreshTokensService.findTokenByUUId(tokenId);
   }
 }

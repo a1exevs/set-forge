@@ -262,15 +262,14 @@ MYSQL_DB=set_forge
 MYSQL_PASSWORD=strong_db_password
 MYSQL_PORT=3306
 
+# `redis` is the docker-compose service name.
+REDIS_HOST=redis
+REDIS_PORT=6379
+
 SERVER_STATIC=static
 SERVER_LOGS=logs
 JWT_SECRET_KEY=long_random_string_1
-SESSION_SECRET_KEY=long_random_string_2
-
-# Current legal-document versions (default 1). Bump when a document changes
-# materially — users who accepted an older version are prompted to re-accept.
-TERMS_VERSION=1
-PRIVACY_VERSION=1
+SIGN_IN_LIMIT_SECRET_KEY=long_random_string_2
 ```
 
 Generate secrets:
@@ -291,13 +290,15 @@ The app ships a Privacy Policy (`/privacy`) and Terms of Use (`/terms`) and requ
 npm run prod:up   # rebuilds images (client-prod picks up the new build args)
 ```
 
-**Document versions (server, runtime).** `TERMS_VERSION` and `PRIVACY_VERSION` (`server/.production.env`, default `1`) record which version a user accepted. When you change a document materially:
+**Document versions (release).** The required Privacy Policy / Terms versions ship with the release, together with the
+document text (`server/src/common/constants/document-versions.ts`); nothing is set on the server. A release that
+changes a document requires its new version as soon as it runs: users who accepted an older version see a blocking
+re-consent gate on their next visit and must re-accept or log out. A rollback to an older release brings back its text
+and version together. `TERMS_VERSION` / `PRIVACY_VERSION` left in `server/.production.env` by older releases have no
+effect and may be deleted.
 
-1. Update the document text (`client/src/pages/privacy/config/privacy-policy-content.ts` or `.../terms/config/terms-content.ts`) and bump its `*_EFFECTIVE_DATE`.
-2. Increment the matching `TERMS_VERSION` / `PRIVACY_VERSION` in `server/.production.env`.
-3. Restart `server-prod` (`npm run prod:up`). Users who accepted an older version are shown a blocking re-consent gate on their next visit and must re-accept or log out.
-
-See the [personal-data-compliance rule](.claude/rules/personal-data-compliance.md) for the full checklist.
+See the [personal-data-compliance rule](.claude/rules/personal-data-compliance.md) for what triggers a version bump and the
+[`/privacy-audit` skill](.claude/skills/privacy-audit/SKILL.md) for the full checklist.
 
 ---
 
@@ -374,22 +375,113 @@ Expect HTTP 200.
 
 ## 12. Update the application
 
-After a new release (GitHub tag):
+### 12.1. Update to a release
+
+After a new release (GitHub tag), read its release notes; a changed legal document needs nothing on the server — its
+version ships with the release ([§8.3](#83-legal-documents--privacy)). Then one command:
 
 ```bash
 cd ~/set-forge
-git fetch --tags
-git checkout vX.X.X          # new version
-npm run prod:down
-npm run prod:up
-npm run prod:db:migrate      # if the release includes new migrations
+npm run prod:update -- vX.X.X
 ```
 
-If needed — new seeders (rare):
+Without a version it prints the latest release and changes nothing. The steps ([`scripts/prod-update.ts`](scripts/prod-update.ts)):
+
+| # | Step | The site |
+|---|------|----------|
+| 1 | Check the checkout: the tag exists, no local changes, the stack is running | serves the running release |
+| 2 | Check out the release tag | serves the running release |
+| 3 | Build the images | serves the running release |
+| 4 | Back up the database ([§12.2](#122-backups)) | serves the running release |
+| 5 | Apply the migrations with the new image | serves the running release on the new schema |
+| 6 | Switch: recreate the changed containers and wait until they are healthy | down for the seconds of the switch |
+| 7 | Check `/api/1.0/health` through nginx | serves the new release |
+| 8 | Remove the unused (dangling) images | serves the new release |
+
+- **A failure in steps 2–5** puts the checkout back on the running release; the running containers are not touched.
+  The message names the step and the backup. A migration that failed half-way may leave part of its changes — check
+  `npm run prod:db:migrate:status` and [restore the backup](#123-restore-from-a-backup) if the schema is broken.
+- **A failure in steps 6–7** exits with an error and prints the [rollback](#124-roll-back-a-release).
+- The running release keeps serving on the new schema until the switch, and it is the rollback target — so every
+  migration keeps the previous release working (the [database-migrations rule](.claude/rules/database-migrations.md)).
+- Seeders are not run by the update; a release that adds one says so — then `npm run prod:db:seed`.
+
+**First update to a release with `prod:update`.** A checkout of an older release has no `prod:update` yet: check
+out the new release by hand once, then run the command with the same version.
 
 ```bash
-npm run prod:db:seed
+git fetch --tags
+git checkout vX.X.X
+npm run prod:update -- vX.X.X
 ```
+
+### 12.2. Backups
+
+Every update backs up the database before the migrations; `npm run prod:db:backup` takes one by hand (an optional
+label: `npm run prod:db:backup -- daily`). A backup is a gzip `mysqldump` of the database in `~/set-forge-backups/`
+(or the folder in the `BACKUP_DIR` environment variable), named `set-forge-<UTC date-time>-<label>.sql.gz` — the
+label is `before-<version>` for an update, `manual` by default. A `before-<version>` backup holds the schema and data
+of the release that ran before that version.
+
+- Each new backup removes the ones older than **30 days** and keeps at most the **10** newest
+  ([`scripts/prod-backup.ts`](scripts/prod-backup.ts)). The 30 days are what the Privacy Policy promises for the
+  personal data in backups ("Where and how long data is stored") — a change of the period is a change of the policy
+  ([personal-data-compliance rule](.claude/rules/personal-data-compliance.md)).
+- A backup holds every user's personal data: the files are readable by their owner only, and they stay on the VDS —
+  except a copy for local debugging ([§15](#15-copy-production-database-to-local-dev)), deleted after use.
+
+**Daily backup (required, once per server).** Old backups are removed only when a new one is taken, so without
+releases a backup would outlive the 30 days. A daily backup keeps the promise and bounds the data you can lose to a
+day. As the user that runs the stack (in the `docker` group), `crontab -e` and add:
+
+```bash
+15 3 * * * cd "$HOME/set-forge" && npm run prod:db:backup -- daily >> "$HOME/set-forge-backup.log" 2>&1
+```
+
+With a custom `BACKUP_DIR`, set it in the same line (`BACKUP_DIR=/path npm run …`). Check it the next day:
+`ls -lt ~/set-forge-backups/ && tail ~/set-forge-backup.log`.
+
+### 12.3. Restore from a backup
+
+> **Warning:** this replaces the whole production database with the backup; everything written after it is lost.
+
+```bash
+cd ~/set-forge
+ls -lt ~/set-forge-backups/                      # pick the backup
+docker compose --profile prod stop server-prod client-prod
+
+docker compose --profile prod exec -T mysql sh -c \
+  'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "DROP DATABASE \`$MYSQL_DATABASE\`; CREATE DATABASE \`$MYSQL_DATABASE\`;"'
+
+gunzip -c ~/set-forge-backups/<backup>.sql.gz | docker compose --profile prod exec -T mysql sh -c \
+  'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot "$MYSQL_DATABASE"'
+
+npm run prod:update -- <release of the backup>
+```
+
+The last command starts the stack on the release whose schema the backup holds (for `before-vX.X.X` — the release
+that ran before `vX.X.X`); its migrations are already applied, so step 5 changes nothing.
+
+### 12.4. Roll back a release
+
+```bash
+npm run prod:update -- <previous version>
+```
+
+The previous release runs on the schema of the newer one (the migrations keep it working —
+[database-migrations rule](.claude/rules/database-migrations.md)), so a rollback is an update to the older tag; the
+update prints this command when its health check fails. That holds for **one release back**, and only for migrations
+newer than the rule's baseline:
+
+- **Further back than one release** — a newer release may already have removed what the older one reads.
+- **A release with migrations from before the rule** (up to its baseline) may break the previous release, and its
+  release notes say so. Then, while the newer release still runs — its image has the migration files — undo its
+  migrations first, newest first, once per migration of the release: `npm run prod:db:migrate:undo`. Only then update
+  to the older tag. Or [restore the backup](#123-restore-from-a-backup) taken before the release instead.
+
+When the newer release has broken the data, restore the backup taken before it. A successful update removes the
+images of the previous release (step 8), so a rollback builds them again — minutes, while the newer release keeps
+serving.
 
 ---
 
@@ -397,10 +489,13 @@ npm run prod:db:seed
 
 | Command | Description |
 |---------|-------------|
+| `npm run prod:update -- vX.X.X` | Update to a release: build, back up, migrate, switch, check ([§12.1](#121-update-to-a-release)) |
+| `npm run prod:db:backup` | Back up the database ([§12.2](#122-backups)) |
 | `npm run prod:up` | Build and start the stack |
 | `npm run prod:down` | Stop and remove containers |
 | `npm run prod:logs` | Logs for Caddy, API, client, MySQL |
 | `npm run prod:db:migrate` | Migrations in the prod container |
+| `npm run prod:db:migrate:status` | Applied and pending migrations |
 | `npm run prod:db:seed` | Initial data (roles) |
 | `docker compose --profile prod ps` | Container status |
 
@@ -617,40 +712,21 @@ Use this when you need real prod data on your Mac (debugging, TablePlus inspecti
 ```bash
 ssh root@185.10.20.30          # replace with your VDS IP
 cd ~/set-forge
-
-docker compose --profile prod exec mysql sh -c \
-  'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" \
-    --single-transaction \
-    --routines \
-    --triggers \
-    "$MYSQL_DATABASE"' \
-  > ~/set-forge-prod-$(date +%Y%m%d-%H%M).sql
-
-ls -lh ~/set-forge-prod-*.sql
-head -20 ~/set-forge-prod-*.sql
+npm run prod:db:backup         # prints the path of the new backup
 ```
 
-- `--single-transaction` — consistent dump without locking InnoDB tables.
-- `--routines --triggers` — stored procedures and triggers (if any).
-
-Optional — compress a large dump:
-
-```bash
-gzip ~/set-forge-prod-*.sql
-```
+The dump is a regular backup ([§12.2](#122-backups)): a consistent `mysqldump` (`--single-transaction`, with
+routines and triggers), gzip-compressed, in `~/set-forge-backups/`.
 
 ### 15.2. Download the dump to your Mac
 
 ```bash
-scp root@185.10.20.30:~/set-forge-prod-*.sql ~/Downloads/
+scp root@185.10.20.30:~/set-forge-backups/set-forge-YYYYMMDD-HHMMSSZ-manual.sql.gz ~/Downloads/
+gunzip ~/Downloads/set-forge-YYYYMMDD-HHMMSSZ-manual.sql.gz
 ```
 
-If you compressed the file:
-
-```bash
-scp root@185.10.20.30:~/set-forge-prod-*.sql.gz ~/Downloads/
-gunzip ~/Downloads/set-forge-prod-*.sql.gz
-```
+Replace the name with the one `prod:db:backup` printed. Delete the local copy when you are done — it holds every
+user's personal data.
 
 ### 15.3. Start local MySQL
 
@@ -674,7 +750,7 @@ Before importing, make sure **both** local env files use the **same** name:
 If names differ, import may fail on `USE set_forge` statements inside the dump. Either align the values or rewrite the dump:
 
 ```bash
-sed 's/set_forge/change_me_db/g' ~/Downloads/set-forge-prod-*.sql > ~/Downloads/set-forge-local.sql
+sed 's/set_forge/change_me_db/g' ~/Downloads/set-forge-*-manual.sql > ~/Downloads/set-forge-local.sql
 ```
 
 ### 15.5. Wipe local data and import
@@ -689,10 +765,10 @@ docker compose --profile dev exec mysql-dev sh -c \
 
 docker compose --profile dev exec -T mysql-dev sh -c \
   'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' \
-  < ~/Downloads/set-forge-prod-YYYYMMDD-HHMM.sql
+  < ~/Downloads/set-forge-YYYYMMDD-HHMMSSZ-manual.sql
 ```
 
-Replace `set-forge-prod-YYYYMMDD-HHMM.sql` with the actual filename.
+Replace `set-forge-YYYYMMDD-HHMMSSZ-manual.sql` with the actual filename.
 
 Verify:
 
@@ -701,7 +777,7 @@ docker compose --profile dev exec mysql-dev sh -c \
   'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE" -e "SHOW TABLES;"'
 ```
 
-Expected tables include `roles`, `users`, `users_roles`, `refreshTokens`, `workout_lists`, `workout_exercises`, `SequelizeMeta`, and possibly `sessions`.
+Expected tables include `roles`, `users`, `users_roles`, `refreshTokens`, `workout_lists`, `workout_exercises`, `SequelizeMeta`.
 
 No `npm run server:db:migrate` or `server:db:seed` after a full dump — schema and data are already included.
 
@@ -762,7 +838,7 @@ Wait until `mysql-dev` is **healthy** (`docker compose --profile dev ps`), then 
 | Topic | What to expect |
 |-------|----------------|
 | Prod user passwords | Work locally — bcrypt hashes are in the dump |
-| Prod sessions / JWT | May not work — local `SESSION_SECRET_KEY` and `JWT_SECRET_KEY` differ |
+| Prod sign-ins / JWT | May not work — local `JWT_SECRET_KEY` differs; Redis (captchas, failed sign-in counts) is not in the dump |
 | Static uploads (avatars) | Not in the SQL dump — files live in the `server_static` Docker volume on the VDS |
 
 ---
@@ -780,9 +856,52 @@ Internet
    │
    ├──► [server-prod :5000]  ← Nest API
    │         │
-   │         ▼
-   └──    [mysql :3306]  ← Docker network only
+   │         ├──► [mysql :3306]  ← Docker network only
+   │         └──► [redis :6379]  ← captchas, failed sign-in counts, sign-in rate limit
 ```
+
+The API sees the client's own address because it trusts the two proxies in front of it: `TRUST_PROXY_HOPS: 2` is set
+on `server-prod` in [`docker-compose.yml`](docker-compose.yml), next to this chain. Adding or removing a proxy in front
+of the API changes that number in the same edit — otherwise every client is counted as one address and the sign-in
+rate limit (20 attempts a minute per address) refuses them all together. Caddy ignores an `X-Forwarded-For` sent by a
+client, so the address cannot be forged from outside.
+
+Caddy also sends HSTS (`Strict-Transport-Security`, one year) for the public hostname — not for `localhost` — so no
+cookie of the app can be planted over plain HTTP. A browser that has seen it refuses plain HTTP to that hostname for
+a year: keep the hostname on HTTPS once it is served.
+
+**Check after the first deploy that clients keep their own addresses.** Over IPv4 Docker forwards a published port
+with the client's address intact; an IPv6 connection goes through Docker's userland proxy instead (IPv6 off in the
+Docker daemon), and every such client arrives as the address of the Docker gateway, sharing one sign-in rate limit.
+Clients come over IPv6 only when the hostname has an AAAA record and the VDS a public IPv6 address: an `sslip.io` name
+resolves to IPv4 only, and a domain gets an AAAA record only when you add one.
+
+Every sign-in attempt, a successful one too, keeps a key `sign-in:address:<pseudonym of the address>` in Redis for a
+minute, one key per address the API sees. The check, within one minute:
+
+1. Sign in from a computer on its usual network.
+2. Sign in from a phone on mobile data (Wi-Fi off) — another network, so another address.
+3. On the VDS, list the keys:
+
+   ```bash
+   docker compose --profile prod exec redis redis-cli --scan --pattern 'sign-in:address:*'
+   ```
+
+   Two keys (or more, when someone else signed in meanwhile) — the API tells the clients apart. One key for both
+   sign-ins — the addresses are merged into one. The keys expire by themselves after the minute.
+
+If the addresses are merged:
+
+1. Take no IPv6 — the default: `docker-compose.yml` publishes the ports of `caddy` on IPv4 only (`0.0.0.0:`), so with
+   an AAAA record IPv6 clients cannot connect and browsers fall back to IPv4. If the check still fails, the ports were
+   changed — restore `0.0.0.0:`.
+2. Or, when IPv6 clients are wanted, enable IPv6 for Docker and the compose network, so a published port keeps the
+   client's IPv6 address (Docker docs, "Use IPv6 networking").
+   Before that, the sign-in rate limit and the account + address count have to count an IPv6 client by its /64
+   network rather than its full address: a client is usually given a whole /64 and could change its address on every
+   attempt. They count full addresses today — a task of its own.
+
+Then repeat the check.
 
 ---
 

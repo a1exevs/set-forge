@@ -4,9 +4,10 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { resolve } from 'node:path';
 
-import { AuthModule, RefreshToken } from '@src/auth';
+import { AuthModule, RefreshToken, TrustedDevice } from '@src/auth';
 import { HealthModule } from '@src/health/health.module';
 import { LoggerModule } from '@src/logger';
+import { RedisModule } from '@src/redis';
 import { Role, RolesModule } from '@src/roles';
 import { SecurityModule } from '@src/security';
 import { User, UserRole, UsersModule } from '@src/users';
@@ -37,17 +38,18 @@ import { WorkoutSession, WorkoutSessionExercise, WorkoutSessionsModule } from '@
         Role,
         UserRole,
         RefreshToken,
+        TrustedDevice,
         WorkoutList,
         WorkoutExercise,
         WorkoutSession,
         WorkoutSessionExercise,
       ],
       autoLoadModels: true,
-      // Schema is owned by sequelize-cli migrations under server/database/migrations.
-      // Keep this `false` in every environment so dev and prod share one source of truth
-      // and accidental model edits never silently mutate the database.
+      // The schema is owned by the migrations (server/database/migrations) in every environment: a model edit never
+      // changes the database.
       synchronize: false,
     }),
+    RedisModule,
     UsersModule,
     RolesModule,
     AuthModule,

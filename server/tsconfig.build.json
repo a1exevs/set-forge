@@ -1,5 +1,7 @@
 {
   "extends": "./tsconfig.json",
+  // Pins the output to dist/src/: the image's CMD and the static / logs volumes (docker-compose.yml) expect it.
+  "compilerOptions": { "rootDir": "." },
   "exclude": [
     "node_modules",
     "test",
@@ -7,7 +9,6 @@
     ".stack",
     "**/*spec.ts",
     "coverage",
-    "_stub",
     "assets",
     "test-environment.ts",
     "linter",

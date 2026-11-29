@@ -1,9 +1,13 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import confetti from 'canvas-confetti';
 
+import { answerWith } from 'tests/common/answer-confirm';
+
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
+import { ApiRequestError } from '@shared/api';
+import { useLanguageStore } from '@shared/lib';
 
 import WorkoutModePageLogicLayer from '../workout-mode-page-logic-layer';
 
@@ -88,12 +92,12 @@ describe('WorkoutModePageLogicLayer', () => {
     confirmDialogMock.mockResolvedValue('cancel');
   });
 
-  it('renders the skeleton while the workout list is loading', () => {
+  it('renders the skeleton after 300 ms while the workout list is loading', () => {
+    jest.useFakeTimers();
     render(
       <WorkoutModePageLogicLayer
         workoutList={undefined}
         session={null}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -101,9 +105,14 @@ describe('WorkoutModePageLogicLayer', () => {
       />,
     );
 
+    expect(screen.queryByRole('status', { name: 'Loading workout' })).not.toBeInTheDocument();
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
     expect(screen.getByRole('status', { name: 'Loading workout' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '← Back' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Start workout|Finish workout/ })).not.toBeInTheDocument();
+    jest.useRealTimers();
   });
 
   it('starts a session from preview when Start workout is clicked', async () => {
@@ -114,7 +123,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
-        isStarting={false}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -137,7 +145,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
-        isStarting={false}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -148,20 +155,49 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Start workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith(error, 'Failed to start workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to start workout session');
+    });
+  });
+
+  it('toasts the server error of a failed start in the chosen language', async () => {
+    const user = userEvent.setup();
+    act((): void => useLanguageStore.getState().setLanguage('ru'));
+    const startSession = jest.fn().mockRejectedValue(
+      new ApiRequestError(400, {
+        data: null,
+        messages: ['Bad request'],
+        fieldsErrors: [{ code: 'BAD_REQUEST', params: {}, message: 'Bad request' }],
+        resultCode: 1,
+      }),
+    );
+
+    render(
+      <WorkoutModePageLogicLayer
+        workoutList={WORKOUT_LIST}
+        session={null}
+        startSession={startSession}
+        incrementProgress={jest.fn()}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Начать тренировку' }));
+
+    await waitFor((): void => {
+      expect(toastErrorMock).toHaveBeenCalledWith('Некорректный запрос');
     });
   });
 
   it('finishes the session when confirm returns confirm', async () => {
     const user = userEvent.setup();
-    confirmDialogMock.mockResolvedValue('confirm');
+    confirmDialogMock.mockImplementation(answerWith('confirm'));
     const finishSession = jest.fn().mockResolvedValue(undefined);
 
     render(
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -187,7 +223,7 @@ describe('WorkoutModePageLogicLayer', () => {
 
   it('shows error toast when finish session fails', async () => {
     const user = userEvent.setup();
-    confirmDialogMock.mockResolvedValue('confirm');
+    confirmDialogMock.mockImplementation(answerWith('confirm'));
     const error = new Error('Finish failed');
     const finishSession = jest.fn().mockRejectedValue(error);
 
@@ -195,7 +231,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -206,20 +241,19 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Finish workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith(error, 'Failed to finish workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to finish workout session');
     });
   });
 
   it('discards the session when confirm returns alternate', async () => {
     const user = userEvent.setup();
-    confirmDialogMock.mockResolvedValue('alternate');
+    confirmDialogMock.mockImplementation(answerWith('alternate'));
     const discardSession = jest.fn().mockResolvedValue(undefined);
 
     render(
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -244,7 +278,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -268,7 +301,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={COMPLETE_ACTIVE_SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -290,7 +322,6 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
-        isStarting={false}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -303,5 +334,28 @@ describe('WorkoutModePageLogicLayer', () => {
     });
 
     expect(finishSession).not.toHaveBeenCalled();
+  });
+
+  it('shows Start progress like every action button and starts one session on a double press', async () => {
+    const user = userEvent.setup();
+    const startSession = jest.fn(() => new Promise<void>((): void => undefined));
+
+    render(
+      <WorkoutModePageLogicLayer
+        workoutList={WORKOUT_LIST}
+        session={null}
+        startSession={startSession}
+        incrementProgress={jest.fn()}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Start workout' }));
+    await user.click(screen.getByRole('button', { name: 'Start workout' }));
+
+    expect(startSession).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Start workout' })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.queryByText('Starting…')).not.toBeInTheDocument();
   });
 });

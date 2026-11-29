@@ -8,8 +8,11 @@ import {
   buildMobileStoryObj,
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
+import { withTranslate } from 'storybook-dir/with-translate';
 
-import DocumentReconsentGate from './document-reconsent-gate';
+import DocumentReconsentGatePresentation from './document-reconsent-gate';
+
+const DocumentReconsentGate = withTranslate(DocumentReconsentGatePresentation);
 
 const meta = {
   title: 'Widgets/DocumentReconsentGate',
@@ -28,6 +31,8 @@ const renderGateWithRouter = (): ReactElement => {
         isError={false}
         consent={false}
         termsAccepted={false}
+        acceptProgress="idle"
+        logoutProgress="idle"
         onConsentChange={(): void => undefined}
         onTermsChange={(): void => undefined}
         onAccept={(): void => undefined}

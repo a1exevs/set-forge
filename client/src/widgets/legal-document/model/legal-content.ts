@@ -1,6 +1,3 @@
-// TODO Support language switcher across the site
-export type LegalLang = 'ru' | 'en';
-
 /** An inline link inside paragraph text: `to` for an in-app route, `href` for external (e.g. mailto:). */
 export type LegalLink = { text: string; to?: '/privacy' | '/terms'; href?: string };
 
@@ -15,7 +12,7 @@ export type LegalSection = {
   blocks: LegalBlock[];
 };
 
-/** One language version of a legal document (privacy policy, terms of use). */
+/** One language version of a legal document. */
 export type LegalContent = {
   title: string;
   effectiveLabel: string;

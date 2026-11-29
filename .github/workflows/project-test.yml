@@ -26,6 +26,8 @@ jobs:
 
       - name: Unit tests
         run: |
+          npm run eslint-config:test
+          npm run test:scripts
           npm run client:test:unit
           npm run server:test:unit
 

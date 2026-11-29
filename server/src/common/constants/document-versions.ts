@@ -1,14 +1,16 @@
-/**
- * Current required versions of the legal documents, read from the environment
- * (`TERMS_VERSION` / `PRIVACY_VERSION`, default `1`). Bump the env value when a document
- * changes materially — users whose stored accepted version is lower (or null) are asked to
- * re-accept on their next visit. Read at call time so runtime env changes are picked up.
- */
+// The required versions of the legal documents ship with the release, together with their text and effective date;
+// raised by one when the visible text changes (session/version-follows-text) — `npm run lint:documents` checks it.
+// Keep this module free of imports: the check also loads it from the last release tag.
+
+export const TERMS_VERSION = 1;
+export const PRIVACY_VERSION = 2;
+
+/** A lower accepted version is pending (session/pending-derived). */
 export const DocumentVersions = {
   terms(): number {
-    return Number(process.env.TERMS_VERSION) || 1;
+    return TERMS_VERSION;
   },
   privacy(): number {
-    return Number(process.env.PRIVACY_VERSION) || 1;
+    return PRIVACY_VERSION;
   },
 };

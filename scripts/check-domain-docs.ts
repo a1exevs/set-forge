@@ -171,7 +171,7 @@ function scanTags(dir: string): void {
     }
   }
 }
-for (const dir of ['client/src', 'client/tests', 'server/src', 'server/test']) {
+for (const dir of ['client/src', 'client/tests', 'server/src', 'server/test', 'scripts']) {
   scanTags(join(repoRoot, dir));
 }
 for (const [key, { file, review }] of invariantsById) {

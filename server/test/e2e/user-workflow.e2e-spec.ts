@@ -1,5 +1,3 @@
-import '@root/string.extensions';
-
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
 
@@ -61,11 +59,11 @@ describe('User workflow', () => {
           });
       });
 
-      it('Register user (bad request - user was registered before)', () => {
+      it('Register user (conflict - user was registered before)', () => {
         return request(app.getHttpServer())
           .post(`${api}/${Routes.ENDPOINT_AUTH}/registration`)
           .send({ email: userEmail, password: userPassword, consent: true, termsAccepted: true })
-          .expect(HttpStatus.BAD_REQUEST)
+          .expect(HttpStatus.CONFLICT)
           .expect(response => {
             expect(response.body.data).toBeNull();
             expect(response.body.messages[0]).toBe(ErrorMessages.USER_ALREADY_EXISTS);
@@ -112,6 +110,7 @@ describe('User workflow', () => {
           .expect(response => {
             expect(response.body.data.captchaURL).toBeDefined();
             expect(response.body.data.captchaURL.startsWith('data:image/svg+xml;base64,')).toBeTruthy();
+            expect(response.body.data.captchaId).toMatch(/^[0-9a-f-]{36}$/);
             expect(response.body.resultCode).toBe(ResultCodes.OK);
           });
       });
@@ -293,7 +292,7 @@ describe('User workflow', () => {
           .set('Cookie', cookies)
           .expect(HttpStatus.OK)
           .expect(response => {
-            expect(response.body.result).toBe(true);
+            expect(response.body.data.result).toBe(true);
             cookies = response.get('Set-Cookie');
             expect(cookies[0]).toBeDefined();
             expect(cookies[0].includes('refreshToken=;')).toBeTruthy();

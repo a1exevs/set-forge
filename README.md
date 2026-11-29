@@ -14,6 +14,7 @@ Workspaces:
 |--------|------|----------------------|
 | **@set-forge/client** | [`client/`](client/) | React / Vite web app |
 | **@set-forge/server** | [`server/`](server/) | Nest API / backend   |
+| **@set-forge/eslint-config** | [`packages/eslint-config/`](packages/eslint-config/) | ESLint rules shared by the client, the server and the root |
 
 Shared release notes: [`RELEASE-NOTES.md`](RELEASE-NOTES.md) (repository root).
 
@@ -34,7 +35,7 @@ Without Claude, the same steps by hand: install the prerequisites, then
 ```bash
 npm install
 npm run setup:env          # .env, server/.development.env, server/.e2e.env from their examples
-npm run db:up              # wait until `docker compose --profile dev ps` shows mysql-dev healthy (~20 s on the first run)
+npm run db:up              # wait until `docker compose --profile dev ps` shows mysql-dev and redis-dev healthy (~20 s on the first run)
 npm run server:db:migrate && npm run server:db:seed
 npm run client:e2e:install # once, for the client e2e
 ```
@@ -43,9 +44,10 @@ npm run client:e2e:install # once, for the client e2e
 
 | Workflow | Runs on | What it checks |
 |----------|---------|----------------|
-| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | Client unit + snap, server unit |
+| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, client unit + snap, server unit |
 | [E2E Tests](.github/workflows/e2e-tests.yml) | `windows-latest` + `ubuntu-latest` | Client Playwright e2e; server Jest e2e (Docker + Testcontainers) |
 | [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client/server build, Storybook build |
+| [Production images](.github/workflows/production-images.yml) | `ubuntu-latest` | The production images build from a clean checkout; the stack (without Caddy) starts with the example config, migrates and answers the health check through nginx |
 | [Chromatic](.github/workflows/chromatic.yml) | — | Visual regression (Storybook) |
 
 ## Available scripts
@@ -59,8 +61,9 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run setup:env` / `npm run setup:env -- --fix` | Create the missing dev env files (`.env`, `server/.development.env`, `server/.e2e.env`) from their examples and check (or sync) the MySQL credentials between the root `.env` and `server/.development.env` ([`scripts/setup-env.ts`](scripts/setup-env.ts)) |
 | `npm run setup:env -- --prod` / `-- --prod --fix` | Same for the prod stack: `.env` + `server/.production.env` (see [`DEPLOY-SELECTEL.md`](DEPLOY-SELECTEL.md#8-configure-environment-variables)) |
 | `npm run prepare` | Husky install (runs automatically after `npm install` unless `HUSKY=0`) |
-| `npm run format:root` / `npm run format:root:check` | Prettier for `scripts/**/*.ts` and the root `eslint.config.ts` (root `.prettierrc.cjs`) |
-| `npm run lint:root` / `npm run lint:scripts` / `npm run lint:config` / `npm run lint:eslint` / `npm run lint:docs` | Repo-wide checks (what CI runs): the repo scripts type-check (`scripts/tsconfig.json`), the root ESLint config type-checks (`tsconfig.json`), ESLint over `scripts/`, `lint-staged.config.cjs` and `eslint.config.ts`, domain docs in `docs/domains` are thin and point at real code |
+| `npm run format:root` / `npm run format:root:check` | Prettier for `scripts/**/*.ts`, `packages/**/*.ts` and the root `eslint.config.ts` (root `.prettierrc.cjs`) |
+| `npm run lint:root` / `npm run lint:scripts` / `npm run lint:packages` / `npm run lint:config` / `npm run lint:eslint` / `npm run lint:docs` | Repo-wide checks (what CI runs): the repo scripts type-check (`scripts/tsconfig.json`), the packages type-check (`packages/eslint-config/tsconfig.json`), the root ESLint config type-checks (`tsconfig.json`), ESLint over `scripts/`, `packages/`, `lint-staged.config.cjs` and `eslint.config.ts`, domain docs in `docs/domains` are thin and point at real code |
+| `npm run eslint-config:test` | Tests of the shared ESLint rules (`packages/eslint-config`, `node --test`) |
 | `npm run lint:eslint:fix` | ESLint autofix for the same root files |
 | `npm run version:patch` / `npm run version:minor` / `npm run version:major` | Bump version via `scripts/increase-version.ts` |
 | `npm run update-version:patch` / `npm run update-version:minor` / `npm run update-version:major` | Version bump branch (`scripts/update-version.ts`), run by `/release` in phase A |
@@ -73,13 +76,14 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run client:build` | Production build (`tsc && vite build`) |
 | `npm run client:preview` | Preview production build (`client/dist`) |
 | `npm run client:format` / `npm run client:format:check` | Prettier |
-| `npm run client:lint` | Structure, stories, rules, linter config types, ESLint, Steiger, knip (what CI runs) |
+| `npm run client:lint` | Structure, stories, rules, linter config types, ESLint, Steiger, dictionaries, knip (what CI runs) |
 | `npm run client:lint:structure` | FSD layers, slices, segments, public API, names by purpose, kebab-case |
 | `npm run client:lint:stories` | A stories file next to every component, titles by FSD layer, pages in every viewport |
 | `npm run client:lint:rules` | Claude Code rules in `.claude/rules` have one shape and their Enforcement references resolve |
 | `npm run client:lint:config` | Types of `eslint.config.ts` and `linter/` (`tsconfig.linter.json`) |
 | `npm run client:lint:eslint` / `npm run client:lint:eslint:fix` | ESLint (`:fix` applies its autofixes) |
 | `npm run client:lint:fsd` | Steiger (FSD boundaries) |
+| `npm run client:lint:i18n` | Dictionaries: every key used in code is in every language, none unused, none empty |
 | `npm run client:lint:unused` | knip (unused files, exports, dependencies) |
 | `npm run client:test:unit` / `npm run client:test:unit-cov` | Jest unit tests |
 | `npm run client:test:snap` / `npm run client:test:snap-cov` / `npm run client:test:snap-update` | Snapshot tests |
@@ -120,7 +124,7 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 
 | Command | Description |
 |--------|-------------|
-| `npm run db:up` | `docker compose --profile dev up -d mysql-dev` |
+| `npm run db:up` | `docker compose --profile dev up -d mysql-dev redis-dev` |
 | `npm run db:down` | `docker compose --profile dev down` |
 | `npm run db:logs` | MySQL logs (`-f`) |
 
@@ -128,7 +132,9 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 
 | Command | Description |
 |--------|-------------|
-| `npm run prod:up` | Production compose up (`--build -d`): Caddy + client (nginx) + server + MySQL |
+| `npm run prod:update -- vX.X.X` | Update the production stack to a release: build, back up, migrate, switch, check health ([`DEPLOY-SELECTEL.md`](DEPLOY-SELECTEL.md#12-update-the-application)) |
+| `npm run prod:db:backup` | Back up the production database (kept 30 days, at most 10) |
+| `npm run prod:up` | Production compose up (`--build -d`): Caddy + client (nginx) + server + MySQL + Redis |
 | `npm run prod:down` | Production compose down |
 | `npm run prod:logs` | Caddy + server + client + MySQL logs (`-f`) |
 | `npm run prod:db:migrate` / `:undo` / `:status` | Run Sequelize migrations inside the running prod `server-prod` container |
@@ -136,10 +142,11 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 
 #### Production topology (`--profile prod`)
 
-A single `npm run prod:up` builds and starts four containers:
+A single `npm run prod:up` builds and starts five containers:
 
 - `mysql` — no host port (API reaches it as `mysql:3306` on the compose network only).
-- **Dev:** `mysql-dev` (profile `dev`) maps `127.0.0.1:${MYSQL_PUBLIC_PORT:-3306}` for tools on the host (`npm run db:up`).
+- `redis` — no host port (API reaches it as `redis:6379`): the captcha answers and the failed sign-in counts, append-only file on the `redis_data_prod` volume.
+- **Dev:** `mysql-dev` (profile `dev`) maps `127.0.0.1:${MYSQL_PUBLIC_PORT:-3306}` and `redis-dev` maps `127.0.0.1:${REDIS_PUBLIC_PORT:-6379}` for tools on the host (`npm run db:up`).
 - `server-prod` — Nest API, **internal-only** (no host port; reachable inside the compose network as `server-prod:5000`).
 - `client-prod` — nginx (image built from [`client/Dockerfile`](client/Dockerfile)) serving the built SPA on internal port 80. nginx also reverse-proxies `/api/` to `server-prod:5000` (see [`client/nginx.conf`](client/nginx.conf)).
 - `caddy` — public TLS reverse proxy in front of `client-prod`; binds `${HTTP_PORT:-80}` and `${HTTPS_PORT:-443}` on the host and serves the whole app on one HTTPS origin.
@@ -159,7 +166,7 @@ Create these files before running `npm run prod:up` (`npm run setup:env -- --pro
 
 - Root `.env` (copy from [`.env.example`](.env.example)): compose-level values such as MySQL bootstrap credentials, `SITE_ADDRESS`, `VITE_PUBLIC_ORIGIN` (OG meta for the client Docker build), the legal/privacy build args `VITE_PRIVACY_OPERATOR_NAME_RU` / `VITE_PRIVACY_OPERATOR_NAME_EN` (per-language data-controller name shown in the Privacy Policy / Terms; `VITE_PRIVACY_OPERATOR_NAME` is an optional shared fallback) and `VITE_PRIVACY_CONTACT_EMAIL`, and optional host port overrides.
 - `client/.env` (copy from [`client/.env.example`](client/.env.example), **local dev only**): Vite dev overrides such as `VITE_DEV_API_PROXY`, `VITE_PUBLIC_ORIGIN`, and `VITE_PRIVACY_OPERATOR_NAME_RU` / `VITE_PRIVACY_OPERATOR_NAME_EN` / `VITE_PRIVACY_CONTACT_EMAIL` for manual `vite build`.
-- `server/.production.env` (copy from [`server/.production.env.example`](server/.production.env.example)): Nest runtime values such as `SERVER_URL`, `CLIENT_URL`, MySQL connection credentials, JWT/session secrets, `SERVER_STATIC`, `SERVER_LOGS`, and the legal-document versions `TERMS_VERSION` / `PRIVACY_VERSION` (bump to trigger re-consent).
+- `server/.production.env` (copy from [`server/.production.env.example`](server/.production.env.example)): Nest runtime values such as `SERVER_URL`, `CLIENT_URL`, MySQL connection credentials, JWT/session secrets, `SERVER_STATIC` and `SERVER_LOGS`. The legal-document versions are not set here: they ship with the release (`server/src/common/constants/document-versions.ts`).
 
 For local HTTPS checks on Windows, ports 80/443 are often occupied by `HTTP.sys`. Use this in the root `.env` and open `https://localhost:8443/`:
 
@@ -201,6 +208,8 @@ npm run prod:db:migrate         # creates roles, users, users_roles, refreshToke
 npm run prod:db:seed            # inserts default `user` / `admin` roles (idempotent)
 ```
 
+Later releases are applied with `npm run prod:update -- vX.X.X`, which runs the pending migrations itself; every migration keeps the previous release working ([database-migrations rule](.claude/rules/database-migrations.md)).
+
 For local development against `mysql-dev`, the equivalent flow is `npm run db:up` → `npm run server:db:migrate` → `npm run server:db:seed`. See [`server/README.md`](server/README.md#database-schema-sequelize-migrations) for full details and how to add new migrations.
 
 ## Development workflow
@@ -214,8 +223,8 @@ task, branch and title rules are in the skills under
 
 ## Release
 
-Run `/release <patch|minor|major>` in Claude Code. The phases, PR titles and labels are in
-[`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md), the branch model in
+Run `/release <patch|minor|major>` in Claude Code. The phases and PR titles are in
+[`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md), the branch model and the labels in
 [`.claude/skills/branches/SKILL.md`](.claude/skills/branches/SKILL.md).
 
 ## Deploy

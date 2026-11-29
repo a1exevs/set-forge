@@ -2,26 +2,30 @@ export const Docs = {
   AUTHORIZATION_CONTROLLER: 'Authentication',
 
   REGISTRATION_ENDPOINT: 'Register a user',
-  REGISTRATION_SUCCESSFUL_RESULT: 'User registered successfully',
+  REGISTRATION_SUCCESSFUL_RESULT:
+    'User registered successfully; sets the `refreshToken` cookie and the `__Host-trustedDevice` cookie of this device',
   REGISTRATION_BAD_REQUEST: 'Bad request',
+  REGISTRATION_CONFLICT: 'A user with this email already exists',
+  REGISTRATION_SERVICE_UNAVAILABLE: 'Service is unavailable: the user role is not configured',
   EMAIL_FORMAT: 'login@domain',
 
   AUTHORIZATION_ENDPOINT: 'Log in',
-  AUTHORIZATION_SUCCESSFUL_RESULT: 'User authenticated successfully',
-  AUTHORIZATION_UNAUTHORIZED: 'Unauthorized',
+  AUTHORIZATION_SUCCESSFUL_RESULT:
+    'User authenticated successfully; sets the `refreshToken` cookie and the `__Host-trustedDevice` cookie of this device',
+  AUTHORIZATION_BAD_REQUEST: 'Bad request',
+  AUTHORIZATION_TOO_MANY_REQUESTS: 'Too many sign-in attempts from this address within a minute; Retry-After says when',
+  AUTHORIZATION_UNAUTHORIZED: 'Wrong email or password, or the captcha is required or wrong',
 
   REFRESH_TOKENS_ENDPOINT: 'Refresh access tokens',
   REFRESH_TOKENS_SUCCESSFUL_RESULT: 'Tokens refreshed successfully',
-  REFRESH_TOKENS_UNPROCESSABLE_ENTITY: 'Unprocessable entity',
-  REFRESH_TOKENS_UNAUTHORIZED: 'Unauthorized',
+  REFRESH_TOKENS_UNAUTHORIZED: 'No refresh cookie, or its token is unknown or expired',
 
   GET_CURRENT_USER_ENDPOINT: 'Get current user',
   GET_CURRENT_USER_SUCCESSFUL_RESULT: 'Current user retrieved successfully',
   GET_CURRENT_USER_UNAUTHORIZED: 'Unauthorized',
 
   LOGOUT_ENDPOINT: 'Log out',
-  LOGOUT_SUCCESSFUL_RESULT: 'Session closed successfully',
-  LOGOUT_UNPROCESSABLE_ENTITY: 'Unprocessable entity',
+  LOGOUT_SUCCESSFUL_RESULT: 'Session closed, also when its refresh token was damaged, expired or already revoked',
   LOGOUT_UNAUTHORIZED: 'Unauthorized',
 
   DELETE_ACCOUNT_ENDPOINT: 'Delete the current user account and all related data',
@@ -35,6 +39,8 @@ export const Docs = {
   SECURITY_CONTROLLER: 'Security',
 
   GET_CAPTCHA_URL_ENDPOINT: 'Get captcha URL',
+  GET_CAPTCHA_URL_SUCCESSFUL_RESULT: 'A new captcha image and the id to send with its answer',
+  SIGN_IN_SERVICE_UNAVAILABLE: 'Sign-in is temporarily unavailable: its store does not answer',
 
   WORKOUT_LISTS_CONTROLLER: 'Workout lists',
 
