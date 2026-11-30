@@ -1,3 +1,37 @@
+# Release v0.8.0
+## Upgrade notes
+- **First update with `prod:update`**: v0.7.0 has no `prod:update` — run `git fetch --tags && git checkout v0.8.0` once, then `npm run prod:update -- v0.8.0`.
+- **New settings in `server/.production.env`**: `REDIS_HOST=redis`, `REDIS_PORT=6379`, `SIGN_IN_LIMIT_SECRET_KEY` (`openssl rand -hex 32`). `TERMS_VERSION` / `PRIVACY_VERSION` are no longer read and may be deleted. A new `redis` container joins the stack.
+- **Rollback to v0.7.0 is not a plain `prod:update`**: the three migrations of this release (opaque refresh tokens, drop sessions, trusted devices) predate the migration rule. Either run `npm run prod:db:migrate:undo` three times while v0.8.0 still runs and then update to v0.7.0, or restore the `before-v0.8.0` backup.
+- **Signing in again**: refresh tokens become opaque, so existing sessions end and every user signs in once more.
+
+## What's Changed
+* [Common] RELEASE-NOTES.md update v0.7.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/126
+* [121][Improvement] Showing the progress of action buttons and timing the loading skeletons by @a1exevs in https://github.com/a1exevs/set-forge/pull/128
+* [116][Refactoring] Sharing one single-flight helper for the token refresh and the session bootstrap by @a1exevs in https://github.com/a1exevs/set-forge/pull/129
+* [122][Refactoring] Rendering the screen states in the presentation layer by @a1exevs in https://github.com/a1exevs/set-forge/pull/130
+* [Common] Supporting parent issues with sub-issues in the workflow skills and CI by @a1exevs in https://github.com/a1exevs/set-forge/pull/132
+* [Common] Linking sub-issue branches to their issues by @a1exevs in https://github.com/a1exevs/set-forge/pull/133
+* [Common] Keeping the session in the main checkout and working in the task's checkout by @a1exevs in https://github.com/a1exevs/set-forge/pull/134
+* [Common] Adding the diff horizon to the autonomous mode of /developer by @a1exevs in https://github.com/a1exevs/set-forge/pull/136
+* [109][Feature] Adding the multi-language interface (English and Russian) by @a1exevs in https://github.com/a1exevs/set-forge/pull/144
+* [117][Common] Keeping comments short, pointing at their rule and within their layer by @a1exevs in https://github.com/a1exevs/set-forge/pull/145
+* [115][Improvement] Answering the sign-in flow with status codes that match their meaning by @a1exevs in https://github.com/a1exevs/set-forge/pull/146
+* [127][Bugfix] Keeping the user signed in when account deletion fails by @a1exevs in https://github.com/a1exevs/set-forge/pull/148
+* [Bugfix] Ending refresh tokens at their stated lifetime by @a1exevs in https://github.com/a1exevs/set-forge/pull/149
+* [Improvement] Making refresh tokens opaque and keeping the other devices signed in by @a1exevs in https://github.com/a1exevs/set-forge/pull/150
+* [Bugfix] Keeping the auth rules when requests overlap by @a1exevs in https://github.com/a1exevs/set-forge/pull/152
+* [147][Improvement] Limiting sign-in guessing whatever cookies the client sends by @a1exevs in https://github.com/a1exevs/set-forge/pull/160
+* [151][Common] Updating production with one command, a database backup and safe migrations by @a1exevs in https://github.com/a1exevs/set-forge/pull/154
+* [161][Bugfix] Building and running the production images again by @a1exevs in https://github.com/a1exevs/set-forge/pull/162
+* [163][Improvement] Releasing the legal document versions together with their text by @a1exevs in https://github.com/a1exevs/set-forge/pull/164
+* [Common] Version increase v0.8.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/165
+* [Testing] Release v0.8.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/166
+* Release v0.8.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/167
+
+
+**Full Changelog**: https://github.com/a1exevs/set-forge/compare/v0.7.0...v0.8.0
+
 # Release v0.7.0
 ## What's Changed
 * [Common] RELEASE-NOTES.md update v0.6.2 by @a1exevs in https://github.com/a1exevs/set-forge/pull/89
