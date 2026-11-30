@@ -221,6 +221,7 @@
       "nameRequired": "Please enter a list name",
       "saveFailed": "An error occurred while editing the workout list"
     },
+    "dragExercise": "Drag to reorder",
     "editTitle": "Editing {{name}}",
     "errors": {
       "repsInvalid": "Enter a valid number of reps",
@@ -234,6 +235,8 @@
     "exerciseNamePlaceholder": "Bench Press",
     "exercises": "Exercises",
     "loading": "Loading workout list",
+    "moveExerciseDown": "Move down",
+    "moveExerciseUp": "Move up",
     "muscleGroup": "Muscle Group",
     "name": "List Name *",
     "namePlaceholder": "e.g., Push Day",

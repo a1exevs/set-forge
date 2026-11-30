@@ -37,8 +37,9 @@ Each id is proven by the tests tagged `// @invariant workout-list/<id>`; `npm ru
 
 ### Create / edit
 
-The same form creates and edits a list; while it is saved the form is locked. A save the server rejects shows each
-field error under its field (a list or an exercise field), the rest in a toast. Editing a list with an active workout
+The same form creates and edits a list; while it is saved the form is locked. Exercises are reordered by up / down
+buttons or by dragging a handle; the order, like any edit, is saved only with the list. A save the server rejects
+shows each field error under its field (a list or an exercise field), the rest in a toast. Editing a list with an active workout
 session asks about resync — see
 [workout session](workout-session.md#editing-a-list-during-a-workout-session).
 

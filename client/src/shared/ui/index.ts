@@ -10,6 +10,8 @@ export { default as NumericField } from './numeric-field/numeric-field-logic-lay
 export { default as PasswordField } from './password-field/password-field-logic-layer';
 export { default as Select, type SelectOption } from './select/select';
 export { default as Skeleton } from './skeleton/skeleton';
+export { type SortableHandle } from './sortable-list/sortable-item';
+export { default as SortableList } from './sortable-list/sortable-list-logic-layer';
 export { default as TabsBar, type TabsBarItem } from './tabs-bar/tabs-bar';
 export { default as Toaster } from './toaster/toaster-data-layer';
 export { default as Transition } from './transition/transition';
