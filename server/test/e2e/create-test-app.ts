@@ -10,7 +10,8 @@ export async function createTestApp(): Promise<INestApplication> {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
   const app = moduleRef.createNestApplication({ bufferLogs: true });
   await configureApp(app);
-  await app.init();
+  // Unbound, supertest listens per request and closes the server when one ends, resetting overlapping siblings.
+  await app.listen(0, '127.0.0.1');
 
   return app;
 }
