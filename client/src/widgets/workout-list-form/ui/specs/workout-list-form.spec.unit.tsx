@@ -285,7 +285,7 @@ describe('WorkoutListForm', () => {
       expect(screen.getByText('Must not be less than 1')).toBeInTheDocument();
     });
 
-    it('drops the exercise errors when an exercise is added, since the positions shift', async () => {
+    it('keeps the exercise errors when an exercise is added at the end', async () => {
       const user = userEvent.setup();
       render(
         <ConfirmDialogProvider>
@@ -300,7 +300,7 @@ describe('WorkoutListForm', () => {
 
       await user.click(screen.getByRole('button', { name: '+ Add Exercise' }));
 
-      expect(screen.queryByText('Must not be less than 1')).not.toBeInTheDocument();
+      expect(screen.getByText('Must not be less than 1')).toBeInTheDocument();
       expect(screen.getByText('Must be a string')).toBeInTheDocument();
     });
   });
@@ -412,14 +412,35 @@ describe('WorkoutListForm', () => {
       ]);
     });
 
-    it('drops the exercise errors on a move, since the positions shift', async () => {
+    const exerciseServerErrors = {
+      name: 'Must be a string',
+      'exercises.0.name': 'Bench Press is taken',
+      'exercises.2.name': 'Squat is taken',
+    };
+
+    it('keeps each exercise error under its exercise on a move', async () => {
       const user = userEvent.setup();
-      renderEdit({ serverFieldErrors: { name: 'Must be a string', 'exercises.0.sets': 'Must not be less than 1' } });
+      renderEdit({ serverFieldErrors: exerciseServerErrors });
 
       await user.click(nth(screen.getAllByRole('button', { name: 'Move down' }), 0));
 
-      expect(screen.queryByText('Must not be less than 1')).not.toBeInTheDocument();
+      expect(exerciseNames()).toEqual(['Overhead Press', 'Bench Press', 'Squat']);
+      expect(screen.getByDisplayValue('Bench Press').parentElement).toHaveTextContent('Bench Press is taken');
+      expect(screen.getByDisplayValue('Squat').parentElement).toHaveTextContent('Squat is taken');
+      expect(screen.getByDisplayValue('Overhead Press').parentElement).not.toHaveTextContent(/is taken/);
       expect(screen.getByText('Must be a string')).toBeInTheDocument();
+    });
+
+    it('drops the errors of a removed exercise and keeps the others under theirs', async () => {
+      const user = userEvent.setup();
+      renderEdit({ serverFieldErrors: exerciseServerErrors });
+
+      await user.click(nth(screen.getAllByRole('button', { name: 'Remove exercise' }), 0));
+
+      expect(exerciseNames()).toEqual(['Overhead Press', 'Squat']);
+      expect(screen.queryByText('Bench Press is taken')).not.toBeInTheDocument();
+      expect(screen.getByDisplayValue('Squat').parentElement).toHaveTextContent('Squat is taken');
+      expect(screen.getByDisplayValue('Overhead Press').parentElement).not.toHaveTextContent(/is taken/);
     });
 
     it('locks the move controls while the list is saved', () => {

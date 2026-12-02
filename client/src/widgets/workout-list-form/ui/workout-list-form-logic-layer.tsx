@@ -15,7 +15,7 @@ import {
   hasInvalidExerciseNumericFields,
   toExerciseSubmitPayload,
 } from '../model/exercise-numeric-validation';
-import { exerciseFieldPath, isExerciseField } from '../model/form-fields';
+import { exerciseFieldPath, isExerciseField, reindexExerciseErrors } from '../model/form-fields';
 import { moveButtonId, type MoveDirection, moveExercise } from '../model/move-exercise';
 
 type BaseProps = {
@@ -79,13 +79,18 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
     }
   }, [focusAfterMove]);
 
-  // An edited field drops its server error; adding, removing or moving an exercise shifts the positions they point to.
+  // An edited field drops its server error
   const dropServerErrors = (matches: (field: string) => boolean): void => {
     setServerErrors(prev =>
       Object.keys(prev).some(matches)
         ? Object.fromEntries(Object.entries(prev).filter(([field]: [string, string]) => !matches(field)))
         : prev,
     );
+  };
+
+  // The exercise errors are keyed by position: they follow their exercises when the positions change
+  const reorderServerErrors = (order: readonly number[]): void => {
+    setServerErrors(prev => reindexExerciseErrors(prev, order));
   };
 
   const changeName = (value: string): void => {
@@ -116,7 +121,6 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
   }, [mode, initialData]);
 
   const addExercise = (): void => {
-    dropServerErrors(field => field.startsWith('exercises.'));
     setExercises(prev => [
       ...prev,
       {
@@ -131,7 +135,8 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
   };
 
   const removeExercise = (tempId: string): void => {
-    dropServerErrors(field => field.startsWith('exercises.'));
+    const removed = exercises.findIndex(ex => ex.tempId === tempId);
+    reorderServerErrors(exercises.map((_ex, index) => index).filter(index => index !== removed));
     setExercises(prev => prev.filter(ex => ex.tempId !== tempId));
   };
 
@@ -139,7 +144,13 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
     if (moveExercise(exercises, from, to) === exercises) {
       return;
     }
-    dropServerErrors(field => field.startsWith('exercises.'));
+    reorderServerErrors(
+      moveExercise(
+        exercises.map((_ex, index) => index),
+        from,
+        to,
+      ),
+    );
     setExercises(prev => moveExercise(prev, from, to));
   };
 
