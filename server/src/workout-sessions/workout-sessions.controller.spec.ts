@@ -5,7 +5,7 @@ import { Response } from 'express';
 
 import { sendPseudoError } from '@test/unit/helpers';
 import { SESSION_STATUS } from '@workout-sessions/constants/session-status';
-import { WorkoutSessionResponse } from '@workout-sessions/dto';
+import { GetYearRecapQuery, WorkoutSessionResponse, YearRecapResponse } from '@workout-sessions/dto';
 import { WorkoutSessionsController } from '@workout-sessions/workout-sessions.controller';
 import { WorkoutSessionsService } from '@workout-sessions/workout-sessions.service';
 
@@ -50,6 +50,7 @@ describe('WorkoutSessionsController', () => {
             start: jest.fn(x => x),
             getActive: jest.fn(x => x),
             getHistory: jest.fn(x => x),
+            getYearRecap: jest.fn(x => x),
             incrementProgress: jest.fn(x => x),
             finish: jest.fn(x => x),
             resync: jest.fn(x => x),
@@ -159,6 +160,29 @@ describe('WorkoutSessionsController', () => {
 
       expect(service.getHistory).toBeCalledWith(userId, 20, 0);
       expect(result).toEqual(page);
+    });
+  });
+
+  describe('getYearRecap', () => {
+    it('returns the recap of the current user for the year and time zone of the query', async () => {
+      const recap = new YearRecapResponse.Dto({ year: 2026, version: 'starter', workouts: 2, details: null });
+      jest.spyOn(service, 'getYearRecap').mockResolvedValue(recap);
+
+      const result = await controller.getYearRecap({ year: 2026, timeZone: 'Europe/Moscow' }, request);
+
+      expect(service.getYearRecap).toBeCalledWith(userId, 2026, 'Europe/Moscow');
+      expect(result).toBe(recap);
+    });
+
+    it('hands the service a numeric year when the query keeps it as a string', async () => {
+      jest
+        .spyOn(service, 'getYearRecap')
+        .mockResolvedValue(new YearRecapResponse.Dto({ year: 2026, version: 'none', workouts: 0, details: null }));
+      const rawQuery = { year: '2026', timeZone: 'UTC' } as unknown as GetYearRecapQuery.Dto;
+
+      await controller.getYearRecap(rawQuery, request);
+
+      expect(service.getYearRecap).toBeCalledWith(userId, 2026, 'UTC');
     });
   });
 

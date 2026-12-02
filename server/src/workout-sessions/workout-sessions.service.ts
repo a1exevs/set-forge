@@ -1,14 +1,16 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/sequelize';
-import { Transaction } from 'sequelize';
+import { Op, Transaction } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
 
 import { WorkoutExercise } from '@workout-lists/workout-exercise.model';
 import { WorkoutList } from '@workout-lists/workout-list.model';
 import { SESSION_STATUS } from '@workout-sessions/constants/session-status';
-import { WorkoutHistoryResponse, WorkoutSessionResponse } from '@workout-sessions/dto';
+import { WorkoutHistoryResponse, WorkoutSessionResponse, YearRecapResponse } from '@workout-sessions/dto';
 import { WorkoutSessionExercise } from '@workout-sessions/workout-session-exercise.model';
 import { WorkoutSession } from '@workout-sessions/workout-session.model';
+import { utcSearchRangeOf } from '@workout-sessions/year-recap/local-time';
+import { calculateYearRecap } from '@workout-sessions/year-recap/year-recap.calculator';
 
 export interface StartWorkoutSessionResult {
   session: WorkoutSessionResponse.Dto;
@@ -59,6 +61,16 @@ export class WorkoutSessionsService {
       total: count,
       hasMore: skip + rows.length < count,
     });
+  }
+
+  /** workout-session/recap-completed-only: the calculator keeps the sessions that started in the local `year`. */
+  public async getYearRecap(userId: number, year: number, timeZone: string): Promise<YearRecapResponse.Dto> {
+    const { from, to } = utcSearchRangeOf(year);
+    const sessions = await this.workoutSessionRepository.findAll({
+      where: { userId, status: SESSION_STATUS.COMPLETED, startedAt: { [Op.gte]: from, [Op.lt]: to } },
+      include: [WorkoutSessionExercise],
+    });
+    return new YearRecapResponse.Dto(calculateYearRecap(sessions, { year, timeZone, now: new Date() }));
   }
 
   // Idempotent start: returns the existing active session for the list, or snapshots a new one.

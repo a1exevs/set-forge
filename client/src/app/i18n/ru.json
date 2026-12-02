@@ -61,6 +61,7 @@
     "INVALID_IMPORT_FILE_FORMAT": "Неверный формат файла импорта",
     "MUST_BE_A_NUMBER": "Должно быть числом",
     "MUST_BE_A_STRING": "Должно быть строкой",
+    "MUST_BE_A_TIME_ZONE": "Должно быть часовым поясом IANA",
     "MUST_BE_A_UUID": "Должно быть идентификатором UUID",
     "MUST_BE_AN_ARRAY": "Должно быть списком",
     "MUST_BE_AN_INTEGER_NUMBER": "Должно быть целым числом",

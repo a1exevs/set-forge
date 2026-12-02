@@ -119,4 +119,9 @@ export const Docs = {
   GET_WORKOUT_HISTORY_SUCCESSFUL_RESULT: 'Workout history retrieved successfully',
   GET_WORKOUT_HISTORY_BAD_REQUEST: 'limit or offset is invalid',
   GET_WORKOUT_HISTORY_UNAUTHORIZED: 'Unauthorized',
+
+  GET_YEAR_RECAP_ENDPOINT: 'Get the recap of a calendar year, counted in the time zone of the device',
+  GET_YEAR_RECAP_SUCCESSFUL_RESULT: 'Year recap retrieved successfully',
+  GET_YEAR_RECAP_BAD_REQUEST: 'year or timeZone is missing or invalid',
+  GET_YEAR_RECAP_UNAUTHORIZED: 'Unauthorized',
 };
