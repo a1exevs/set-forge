@@ -349,8 +349,9 @@ another session's stand. Code: `client/tests/stand/`.
   slot <k>` in `status.md`.
 - Presets — the state the stand starts in, built through the public API (`client/tests/stand/stand-presets.ts`):
   `empty` (no users — for flows that start at registration), `user` (a registered user without data), `data` (a
-  registered user with two lists and one completed workout session), `history` (`data` plus enough completed workout
-  sessions for a second page of history), `reconsent` (the `user` user with every accepted document version one
+  registered user with two lists and one completed workout session), `active-session` (`data` plus an active workout
+  session of the first list with one set logged — resync after a list edit), `history` (`data` plus enough completed
+  workout sessions for a second page of history), `reconsent` (the `user` user with every accepted document version one
   below the current, written to the stand's database — the re-consent gate after login),
   `rate-limit` (the `user` user and a server restarted with the production limit of sign-in attempts). The stand
   trusts one proxy hop, so API requests may carry `X-Forwarded-For` to act from another address. A criterion

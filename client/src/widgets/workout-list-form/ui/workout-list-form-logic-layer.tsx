@@ -15,7 +15,8 @@ import {
   hasInvalidExerciseNumericFields,
   toExerciseSubmitPayload,
 } from '../model/exercise-numeric-validation';
-import { exerciseFieldPath, isExerciseField } from '../model/form-fields';
+import { exerciseFieldPath, isExerciseField, reindexExerciseErrors } from '../model/form-fields';
+import { moveButtonId, type MoveDirection, moveExercise } from '../model/move-exercise';
 
 type BaseProps = {
   onCancel: () => void;
@@ -69,13 +70,27 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
     setServerErrors(serverFieldErrors ?? {});
   }, [serverFieldErrors]);
 
-  // An edited field drops its server error; adding or removing an exercise shifts the positions the errors point to.
+  // The move button pressed last gets the focus back: a reorder may move its node out from under the focus
+  const [focusAfterMove, setFocusAfterMove] = useState<{ tempId: string; direction: MoveDirection } | null>(null);
+
+  useEffect((): void => {
+    if (focusAfterMove) {
+      document.getElementById(moveButtonId(focusAfterMove.tempId, focusAfterMove.direction))?.focus();
+    }
+  }, [focusAfterMove]);
+
+  // An edited field drops its server error
   const dropServerErrors = (matches: (field: string) => boolean): void => {
     setServerErrors(prev =>
       Object.keys(prev).some(matches)
         ? Object.fromEntries(Object.entries(prev).filter(([field]: [string, string]) => !matches(field)))
         : prev,
     );
+  };
+
+  // The exercise errors are keyed by position: they follow their exercises when the positions change
+  const reorderServerErrors = (order: readonly number[]): void => {
+    setServerErrors(prev => reindexExerciseErrors(prev, order));
   };
 
   const changeName = (value: string): void => {
@@ -106,7 +121,6 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
   }, [mode, initialData]);
 
   const addExercise = (): void => {
-    dropServerErrors(field => field.startsWith('exercises.'));
     setExercises(prev => [
       ...prev,
       {
@@ -121,8 +135,29 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
   };
 
   const removeExercise = (tempId: string): void => {
-    dropServerErrors(field => field.startsWith('exercises.'));
+    const removed = exercises.findIndex(ex => ex.tempId === tempId);
+    reorderServerErrors(exercises.map((_ex, index) => index).filter(index => index !== removed));
     setExercises(prev => prev.filter(ex => ex.tempId !== tempId));
+  };
+
+  const reorderExercise = (from: number, to: number): void => {
+    if (moveExercise(exercises, from, to) === exercises) {
+      return;
+    }
+    reorderServerErrors(
+      moveExercise(
+        exercises.map((_ex, index) => index),
+        from,
+        to,
+      ),
+    );
+    setExercises(prev => moveExercise(prev, from, to));
+  };
+
+  const stepExercise = (tempId: string, direction: MoveDirection): void => {
+    const index = exercises.findIndex(ex => ex.tempId === tempId);
+    reorderExercise(index, direction === 'up' ? index - 1 : index + 1);
+    setFocusAfterMove({ tempId, direction });
   };
 
   const updateExercise = (
@@ -237,6 +272,8 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
       onAddExercise={addExercise}
       onRemoveExercise={removeExercise}
       onUpdateExercise={updateExercise}
+      onMoveExercise={reorderExercise}
+      onStepExercise={stepExercise}
       onSubmit={handleSubmit}
       onCancel={onCancel}
       submitAttempted={submitAttempted}

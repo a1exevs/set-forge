@@ -229,6 +229,7 @@
       "nameRequired": "Введите название списка",
       "saveFailed": "Не удалось сохранить список тренировок"
     },
+    "dragExercise": "Перетащите, чтобы изменить порядок",
     "editTitle": "Редактирование: {{name}}",
     "errors": {
       "repsInvalid": "Введите корректное число повторов",
@@ -242,6 +243,8 @@
     "exerciseNamePlaceholder": "Жим лёжа",
     "exercises": "Упражнения",
     "loading": "Загрузка списка тренировок",
+    "moveExerciseDown": "Переместить ниже",
+    "moveExerciseUp": "Переместить выше",
     "muscleGroup": "Группа мышц",
     "name": "Название списка *",
     "namePlaceholder": "Например, День жима",

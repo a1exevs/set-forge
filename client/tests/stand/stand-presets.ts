@@ -17,6 +17,7 @@ export const STAND_PRESETS = {
   empty: 'no users — for flows that start from registration',
   user: `a registered user ${STAND_USER.email} without data`,
   data: `a registered user ${STAND_USER.email} with two workout lists and one completed session`,
+  'active-session': `the data of "data" plus an active session of Push Day with one set of Bench Press logged — resync after a list edit`,
   history: `the data of "data" plus a one-set list finished ${EXTRA_HISTORY_SESSIONS} times — history has a second page`,
   reconsent: `the user of "user", whose accepted version of every document is one below the current — the re-consent gate after login`,
   'rate-limit': `the user of "user" and a server with the production limit of sign-in attempts a minute; requests may carry X-Forwarded-For`,
@@ -128,11 +129,33 @@ async function completeSession(serverOrigin: string, workoutListId: string, auth
   }
 }
 
-/** Two lists and one completed session of the first. */
-async function seedData(serverOrigin: string, auth: Auth): Promise<void> {
+/** Two lists and one completed session of the first; returns the first list. */
+async function seedData(serverOrigin: string, auth: Auth): Promise<string> {
   const { data: pushDay } = await call<SeededList>(serverOrigin, 'POST', '/workout-lists', PUSH_DAY, auth);
   await call<SeededList>(serverOrigin, 'POST', '/workout-lists', LEG_DAY, auth);
   await completeSession(serverOrigin, pushDay.id, auth);
+  return pushDay.id;
+}
+
+/** Starts a session of the list and logs one set of its first exercise; the session stays active. */
+async function startSession(serverOrigin: string, workoutListId: string, auth: Auth): Promise<void> {
+  const { data: session } = await call<SeededSession>(
+    serverOrigin,
+    'POST',
+    '/workout-sessions',
+    { workoutListId },
+    auth,
+  );
+  const [first] = session.exercises;
+  if (first) {
+    await call<SeededSession>(
+      serverOrigin,
+      'PATCH',
+      `/workout-sessions/${session.id}/exercises/${first.id}/progress`,
+      undefined,
+      auth,
+    );
+  }
 }
 
 async function seedHistory(serverOrigin: string, auth: Auth): Promise<void> {
@@ -163,9 +186,12 @@ export async function applyPreset(
   if (preset === 'reconsent') {
     await acceptPreviousVersions(executeSql);
   }
-  if (preset === 'data' || preset === 'history') {
+  if (preset === 'data' || preset === 'history' || preset === 'active-session') {
     const auth = await login(serverOrigin);
-    await seedData(serverOrigin, auth);
+    const pushDayId = await seedData(serverOrigin, auth);
+    if (preset === 'active-session') {
+      await startSession(serverOrigin, pushDayId, auth);
+    }
     if (preset === 'history') {
       await seedHistory(serverOrigin, auth);
     }
