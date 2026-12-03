@@ -9,6 +9,7 @@ export const ErrorMessages = {
   MUST_BE_A_STRING: 'Must be a string',
   MUST_BE_AN_ARRAY: 'Must be an array',
   MUST_BE_A_UUID: 'Must be a UUID',
+  MUST_BE_A_TIME_ZONE: 'Must be an IANA time zone',
   MUST_BE_ONE_OF: 'Must be one of: {values}',
   MUST_HAS_EMAIL_FORMAT: 'Invalid email format',
   CONSENT_TO_PERSONAL_DATA_PROCESSING_IS_REQUIRED: 'Consent to the processing of personal data is required',

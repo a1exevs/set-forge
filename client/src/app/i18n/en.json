@@ -61,6 +61,7 @@
     "INVALID_IMPORT_FILE_FORMAT": "Invalid import file format",
     "MUST_BE_A_NUMBER": "Must be a number",
     "MUST_BE_A_STRING": "Must be a string",
+    "MUST_BE_A_TIME_ZONE": "Must be an IANA time zone",
     "MUST_BE_A_UUID": "Must be a UUID",
     "MUST_BE_AN_ARRAY": "Must be an array",
     "MUST_BE_AN_INTEGER_NUMBER": "Must be an integer",
