@@ -59,14 +59,19 @@ an error.
 2. The server counts every figure from the history of that year in that zone: the full version from three workout
    sessions, a starter version for one or two, nothing below. A figure without data comes back empty and its slide is
    skipped.
-3. Finishing a workout session refreshes the recap together with the history.
+3. Outside the window the page says the recap is not available and asks for nothing; a year without workout
+   sessions shows that there is nothing to sum up yet.
+4. The user pages the slides themselves — tap right or left, the arrow keys — and leaves by the close button or
+   Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks and
+   the transitions.
+5. Finishing a workout session refreshes the recap together with the history.
 
 ## Map
 
 | Part | Code |
 |---|---|
 | Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` |
-| Screens | `client/src/pages/workout-mode` · `client/src/pages/history` |
+| Screens | `client/src/pages/workout-mode` · `client/src/pages/history` · `client/src/pages/recap` |
 | Server module (endpoints, rules) | `server/src/workout-sessions` |
 | Server rules | `server/src/workout-sessions/workout-sessions.service.ts` · `server/src/workout-sessions/year-recap` |
 | Models | `server/src/workout-sessions/workout-session.model.ts` · `server/src/workout-sessions/workout-session-exercise.model.ts` |

@@ -1,0 +1,85 @@
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { FC, ReactNode } from 'react';
+
+import classes from './story-player.module.scss';
+import IconButton from '../icon-button/icon-button';
+
+type Props = {
+  slide: ReactNode;
+  current: number;
+  total: number;
+  label: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  position: string;
+  onPrevious: () => void;
+  onNext: () => void;
+  onClose: () => void;
+};
+
+const StoryPlayerView: FC<Props> = ({
+  slide,
+  current,
+  total,
+  label,
+  closeLabel,
+  previousLabel,
+  nextLabel,
+  position,
+  onPrevious,
+  onNext,
+  onClose,
+}) => {
+  const isFirst = current === 0;
+  const isLast = current >= total - 1;
+
+  return (
+    <section className={classes.player} aria-label={label} aria-roledescription="carousel">
+      <div className={classes.top}>
+        <div className={classes.bars} aria-hidden="true">
+          {Array.from({ length: total }, (_: unknown, bar: number) => (
+            <span key={bar} className={classes.bar} data-filled={bar <= current || undefined} />
+          ))}
+        </div>
+        <IconButton className={classes.close} aria-label={closeLabel} onClick={onClose}>
+          <X size={20} aria-hidden="true" />
+        </IconButton>
+      </div>
+
+      <div key={current} className={classes.slide} role="group" aria-roledescription="slide" aria-label={position}>
+        {slide}
+      </div>
+
+      <div className={classes.tapZones} aria-hidden="true">
+        <div className={classes.tapPrevious} onClick={onPrevious} />
+        <div className={classes.tapNext} onClick={onNext} />
+      </div>
+
+      <IconButton
+        className={`${classes.arrow} ${classes.previous}`}
+        shape="circle"
+        aria-label={previousLabel}
+        disabled={isFirst}
+        onClick={onPrevious}
+      >
+        <ChevronLeft size={22} aria-hidden="true" />
+      </IconButton>
+      <IconButton
+        className={`${classes.arrow} ${classes.next}`}
+        shape="circle"
+        aria-label={nextLabel}
+        disabled={isLast}
+        onClick={onNext}
+      >
+        <ChevronRight size={22} aria-hidden="true" />
+      </IconButton>
+
+      <p className={classes.position} aria-live="polite">
+        {position}
+      </p>
+    </section>
+  );
+};
+
+export default StoryPlayerView;

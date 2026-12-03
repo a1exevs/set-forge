@@ -1,0 +1,144 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`StoryPlayer matches snapshot on the first of two slides 1`] = `
+<div>
+  <section
+    aria-label="Year recap"
+    aria-roledescription="carousel"
+    class="player"
+  >
+    <div
+      class="top"
+    >
+      <div
+        aria-hidden="true"
+        class="bars"
+      >
+        <span
+          class="bar"
+          data-filled="true"
+        />
+        <span
+          class="bar"
+        />
+      </div>
+      <button
+        aria-label="Close"
+        class="iconButton ghost square md close"
+        data-headlessui-state=""
+        type="button"
+      >
+        <span
+          class="label"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-x"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M18 6 6 18"
+            />
+            <path
+              d="m6 6 12 12"
+            />
+          </svg>
+        </span>
+      </button>
+    </div>
+    <div
+      aria-label="Slide 1 of 2"
+      aria-roledescription="slide"
+      class="slide"
+      role="group"
+    >
+      <p>
+        First
+      </p>
+    </div>
+    <div
+      aria-hidden="true"
+      class="tapZones"
+    >
+      <div
+        class="tapPrevious"
+      />
+      <div
+        class="tapNext"
+      />
+    </div>
+    <button
+      aria-label="Previous"
+      class="iconButton ghost circle md arrow previous"
+      data-disabled=""
+      data-headlessui-state="disabled"
+      disabled=""
+      type="button"
+    >
+      <span
+        class="label"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-chevron-left"
+          fill="none"
+          height="22"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m15 18-6-6 6-6"
+          />
+        </svg>
+      </span>
+    </button>
+    <button
+      aria-label="Next"
+      class="iconButton ghost circle md arrow next"
+      data-headlessui-state=""
+      type="button"
+    >
+      <span
+        class="label"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-chevron-right"
+          fill="none"
+          height="22"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m9 18 6-6-6-6"
+          />
+        </svg>
+      </span>
+    </button>
+    <p
+      aria-live="polite"
+      class="position"
+    >
+      Slide 1 of 2
+    </p>
+  </section>
+</div>
+`;
