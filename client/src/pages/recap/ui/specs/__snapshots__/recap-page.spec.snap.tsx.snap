@@ -276,7 +276,7 @@ exports[`RecapPage matches snapshot outside the window 1`] = `
         <p
           class="messageHint"
         >
-          Your year opens on 15 December and stays until 15 January
+          Your year recap opens on 15 December and stays until 15 January
         </p>
       </div>
     </div>
