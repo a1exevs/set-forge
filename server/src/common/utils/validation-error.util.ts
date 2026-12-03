@@ -9,10 +9,26 @@ export type ValidationErrorContext = {
   params: ErrorParams;
 };
 
-/** Options of a class-validator decorator: the English text and, in `context`, the code with its params. */
-export function validationError(code: ErrorCode, params: ErrorParams = {}): ValidationOptions {
-  const context: ValidationErrorContext = { code, params };
-  return { message: formatMessage(ErrorMessages[code], params), context };
+/**
+ * Options of a class-validator decorator: the English text and, in `context`, the code with its params. Params given
+ * as a function are read on every validation, for a bound that moves with time.
+ */
+export function validationError(code: ErrorCode, params: ErrorParams | (() => ErrorParams) = {}): ValidationOptions {
+  const read = (): ErrorParams => (typeof params === 'function' ? params() : params);
+  // class-validator copies the context with Object.assign, which reads the getter at validation time
+  const context: ValidationErrorContext = {
+    code,
+    get params(): ErrorParams {
+      return read();
+    },
+  };
+  return {
+    message:
+      typeof params === 'function'
+        ? (): string => formatMessage(ErrorMessages[code], read())
+        : formatMessage(ErrorMessages[code], params),
+    context,
+  };
 }
 
 /** Whether a `ValidationError.contexts` entry is the one `validationError(...)` put there. */

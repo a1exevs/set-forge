@@ -1,19 +1,33 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsInt, IsString, IsTimeZone, Max, Min } from 'class-validator';
+import { IsInt, IsString, IsTimeZone, Min, ValidateBy } from 'class-validator';
 
 import { validationError } from '@common/utils';
 
 export namespace GetYearRecapQuery {
   export const MIN_YEAR = 2000;
-  export const MAX_YEAR = 2100;
+
+  /** The latest year to sum up: the next one by UTC, for a device already past midnight of 1 January. */
+  export function latestYear(now: Date = new Date()): number {
+    return now.getUTCFullYear() + 1;
+  }
 
   export class Dto {
-    @ApiProperty({ example: 2026, minimum: MIN_YEAR, maximum: MAX_YEAR, description: 'Calendar year to sum up' })
+    @ApiProperty({
+      example: 2026,
+      minimum: MIN_YEAR,
+      description: 'Calendar year to sum up, not later than the next one',
+    })
     @Type(() => Number)
     @IsInt(validationError('MUST_BE_AN_INTEGER_NUMBER'))
     @Min(MIN_YEAR, validationError('NUMERIC_MUST_NOT_BE_LESS_THAN_N', { min: MIN_YEAR }))
-    @Max(MAX_YEAR, validationError('NUMERIC_MUST_NOT_BE_GREATER_THAN_N', { max: MAX_YEAR }))
+    @ValidateBy(
+      {
+        name: 'max',
+        validator: { validate: (value: unknown): boolean => typeof value === 'number' && value <= latestYear() },
+      },
+      validationError('NUMERIC_MUST_NOT_BE_GREATER_THAN_N', () => ({ max: latestYear() })),
+    )
     readonly year: number;
 
     @ApiProperty({
