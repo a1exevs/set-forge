@@ -64,7 +64,9 @@ an error.
 4. The user pages the slides themselves — tap right or left, the arrow keys — and leaves by the close button or
    Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks, the
    count-ups, the charts and the transitions. The playful comparisons follow the interface language.
-5. Finishing a workout session refreshes the recap together with the history.
+5. The last slide's card is saved on the device or handed to the device's share menu as an image in the theme on
+   screen, without any identifier of the account; making and saving the image never reaches the server.
+6. Finishing a workout session refreshes the recap together with the history.
 
 ## Map
 

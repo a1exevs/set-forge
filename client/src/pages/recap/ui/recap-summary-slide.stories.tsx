@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react';
-import type { ReactElement } from 'react';
+import { fn } from '@storybook/test';
+import { type ReactElement, useEffect, useRef, useState } from 'react';
 
 import {
   buildDesktop4KStoryObj,
@@ -10,6 +11,9 @@ import {
 
 import pageClasses from './recap-page.module.scss';
 import RecapSummarySlide from './recap-summary-slide';
+import storyClasses from './recap-summary-slide.stories.module.scss';
+import { RECAP_POSTER_TEXTS, renderRecapPoster } from '../lib/recap-poster';
+import type { RecapSummary } from '../lib/recap-summary';
 
 const meta = {
   title: 'Pages/RecapSummarySlide',
@@ -28,6 +32,13 @@ const meta = {
         { key: 'growth', label: 'Growth', value: 'Barbell Squat +25 kg' },
       ],
     },
+    cardRef: { current: null },
+    saveLabel: 'Save',
+    shareLabel: 'Share',
+    saveProgress: 'idle',
+    shareProgress: 'idle',
+    onSave: fn(),
+    onShare: fn(),
   },
   render: (args): ReactElement => (
     <div className={pageClasses.page}>
@@ -38,7 +49,13 @@ const meta = {
   ),
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: 'The last slide of the year recap: the rank and the figures on one card.' } },
+    docs: {
+      description: {
+        component:
+          'The last slide of the year recap: the rank and the figures on one card, saved or shared as an image; ' +
+          'Share only where the device shares files.',
+      },
+    },
   },
 } satisfies Meta<typeof RecapSummarySlide>;
 
@@ -89,3 +106,59 @@ export const LongestMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** A device without a share menu for files: Save alone (AC-3 of #174). */
+export const NoShareMobile = buildMobileStoryObj<typeof meta>({ args: { shareLabel: null } });
+
+/** Saving: the indicator on Save, Share locked until it ends. */
+export const SavingMobile = buildMobileStoryObj<typeof meta>({
+  args: { saveProgress: 'shown', shareProgress: 'locked' },
+});
+
+type PosterDemoProps = { summary: RecapSummary };
+
+// The card and the image it gives side by side: a change of one without the other shows in the same snapshot
+const PosterDemo = ({ summary }: PosterDemoProps): ReactElement => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [poster, setPoster] = useState<string | null>(null);
+  useEffect(() => {
+    let url: string | null = null;
+    if (cardRef.current) {
+      void renderRecapPoster(summary, RECAP_POSTER_TEXTS, cardRef.current).then((blob: Blob) => {
+        url = URL.createObjectURL(blob);
+        setPoster(url);
+      });
+    }
+    return (): void => {
+      if (url) {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, [summary]);
+  return (
+    <div className={`${pageClasses.page} ${storyClasses.pair}`}>
+      <div className={pageClasses.frame}>
+        <RecapSummarySlide
+          eyebrow="Your card"
+          summary={summary}
+          cardRef={cardRef}
+          saveLabel="Save"
+          shareLabel="Share"
+          saveProgress="idle"
+          shareProgress="idle"
+          onSave={fn()}
+          onShare={fn()}
+        />
+      </div>
+      {poster && <img className={storyClasses.poster} src={poster} alt="The share image of the card" />}
+    </div>
+  );
+};
+
+/** The card beside the 1080 × 1920 image it is saved and shared as. */
+export const WithPosterDesktop = buildDesktopStoryObj<typeof meta>({
+  render: (args): ReactElement => <PosterDemo summary={args.summary} />,
+});
+
+/** The image by day: it follows the theme on screen. */
+export const WithPosterLightDesktop = { ...WithPosterDesktop, ...LIGHT };

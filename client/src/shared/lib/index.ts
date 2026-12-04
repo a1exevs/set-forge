@@ -1,7 +1,9 @@
 export { ConfirmContext, type ConfirmOptions, type ConfirmResult } from './confirm/confirm-context';
 export { useConfirm } from './confirm/use-confirm';
 export { cssVars } from './css-vars';
-export { downloadJsonFile } from './download-json-file';
+export { downloadJsonFile } from './file/download-json-file';
+export { saveFile } from './file/save-file';
+export { canShareFiles, shareFile } from './file/share-file';
 export { formatBadgeCount } from './format-badge-count';
 export { formatDate, formatNumber } from './i18n/format';
 export { type Dictionaries, initI18n } from './i18n/init-i18n';

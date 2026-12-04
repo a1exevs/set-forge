@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn, userEvent, within } from '@storybook/test';
+import { expect, fn, userEvent, within } from '@storybook/test';
 import type { ReactElement } from 'react';
 
 import { withFrame } from 'storybook-dir/showcase';
 
 import StoryPlayer from './story-player-logic-layer';
 import classes from './story-player.stories.module.scss';
+import Button from '../button/button';
 
 const SLIDES = ['One', 'Two', 'Three', 'Four'];
 
@@ -58,5 +59,28 @@ export const LastSlide: Story = {
     for (let page = 1; page < SLIDES.length; page += 1) {
       await userEvent.click(next);
     }
+  },
+};
+
+const onControlPress = fn();
+
+/** A slide with its own button: the button presses, the tap zones under the slide stay for its empty space. */
+export const WithControl: Story = {
+  render: (args): ReactElement => (
+    <div className={classes.phone}>
+      <StoryPlayer {...args}>
+        <div className={classes.slide}>
+          One
+          <Button onClick={onControlPress}>Save</Button>
+        </div>
+        <div className={classes.slide}>Two</div>
+      </StoryPlayer>
+    </div>
+  ),
+  play: async ({ canvasElement }): Promise<void> => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+    await expect(onControlPress).toHaveBeenCalledTimes(1);
+    await expect(canvas.getByRole('group', { name: 'Slide 1 of 2' })).toBeInTheDocument();
   },
 };

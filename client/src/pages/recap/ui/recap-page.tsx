@@ -15,7 +15,7 @@ import RecapRankSlide from './recap-rank-slide';
 import RecapSparks from './recap-sparks-logic-layer';
 import RecapStarterSlide from './recap-starter-slide';
 import RecapStreakSlide from './recap-streak-slide';
-import RecapSummarySlide from './recap-summary-slide';
+import RecapSummarySlide from './recap-summary-slide-logic-layer';
 import RecapTimeSlide from './recap-time-slide';
 import RecapTonnageSlide from './recap-tonnage-slide';
 import RecapWorkoutsSlide from './recap-workouts-slide';
@@ -160,9 +160,7 @@ const RecapPage: FC<Props> = ({
           <RecapRankSlide key={slide.kind} eyebrow={t('recap.rank.eyebrow')} view={numbers.rank} />
         ) : null;
       case 'summary':
-        return summary ? (
-          <RecapSummarySlide key={slide.kind} eyebrow={t('recap.summary.eyebrow')} summary={summary} />
-        ) : null;
+        return summary ? <RecapSummarySlide key={slide.kind} summary={summary} year={covered.year} /> : null;
       default:
         return null;
     }

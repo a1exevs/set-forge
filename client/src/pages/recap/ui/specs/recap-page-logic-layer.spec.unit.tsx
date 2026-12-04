@@ -98,6 +98,8 @@ describe('RecapPageLogicLayer', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByText('Forge 2026')).toBeInTheDocument();
     expect(screen.getByText('6 workouts to Apprentice')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
     expect(screen.getByText('4 h')).toBeInTheDocument();
     expect(screen.queryByText('Tonnage')).not.toBeInTheDocument();
   });

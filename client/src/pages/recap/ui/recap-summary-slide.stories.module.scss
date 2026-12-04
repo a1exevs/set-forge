@@ -1,0 +1,13 @@
+// The card's phone frame and the poster it gives, side by side
+.pair {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $spacing-xl;
+}
+
+.poster {
+  width: 360px;
+  height: 640px;
+  border-radius: $radius-xl;
+  box-shadow: 0 0 0 1px var(--recap-coal-edge);
+}

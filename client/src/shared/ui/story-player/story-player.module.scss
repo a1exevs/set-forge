@@ -40,11 +40,17 @@
   color: inherit;
 }
 
+// Over the tap zones but see-through: a tap on empty space pages, the slide's own controls stay pressable
 .slide {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: none;
   animation: story-slide-in 0.35s ease;
+
+  :is(a, button, input, select, textarea, label, [role='button'], [tabindex]) {
+    pointer-events: auto;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -63,11 +69,10 @@
   }
 }
 
-// Over the slides and under the top row: a control inside a slide has to be lifted above the zones to be pressed
 .tapZones {
   position: absolute;
   inset: 3rem 0 0;
-  z-index: 2;
+  z-index: 1;
   display: grid;
   grid-template-columns: 30% 70%;
 }
