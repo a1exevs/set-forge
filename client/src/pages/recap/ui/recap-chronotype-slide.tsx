@@ -23,7 +23,7 @@ const RecapChronotypeSlide: FC<Props> = ({ eyebrow, view }) => (
           key={column.hour}
           className={classes.hour}
           data-peak={column.peak || undefined}
-          style={cssVars({ '--recap-bar': String(column.scale) })}
+          style={cssVars({ '--forge-bar': String(column.scale) })}
         />
       ))}
     </div>
