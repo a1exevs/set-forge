@@ -148,3 +148,233 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.figureUnit {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--recap-heat);
+}
+
+// Time runs left to right: four weeks to a column, so a column is about a month and sits over its label
+.weeks {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.week {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--recap-coal);
+}
+
+.weekLit {
+  @extend .week;
+  background: var(--recap-ember);
+  box-shadow: 0 0 8px var(--recap-glow);
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-mono;
+  font-size: 0.625rem;
+  color: var(--recap-muted);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.375rem;
+}
+
+.icon {
+  display: block;
+  width: 3.5rem;
+}
+
+// A share of the unit: the icon is cut at its share and faded, the rest left out
+.iconPartial {
+  @extend .icon;
+  opacity: 0.45;
+  clip-path: inset(0 calc(100% - 100% * var(--recap-share, 1)) 0 0);
+}
+
+.overflow {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--recap-heat);
+}
+
+.bell,
+.whale {
+  display: block;
+  width: 100%;
+}
+
+.bellBody {
+  fill: var(--recap-heat);
+  stroke: var(--recap-ember);
+  stroke-width: 1.5;
+}
+
+.bellRim {
+  stroke: var(--recap-ember);
+  stroke-width: 2;
+}
+
+.whaleBody {
+  fill: var(--recap-frost);
+}
+
+.whaleEye {
+  fill: var(--recap-surface);
+}
+
+.whaleSpout {
+  fill: none;
+  stroke: var(--recap-frost);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.25rem;
+}
+
+// A film reel lit to its share: a whole screening fills it, the last one only partly
+.reel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  border: 1px solid var(--recap-coal-edge);
+  background: var(--recap-coal);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    left: 18%;
+    width: calc(64% * var(--recap-share, 1));
+    border-radius: 1px;
+    background: var(--recap-frost);
+    opacity: 0.7;
+  }
+}
+
+.favouriteName {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--recap-coal);
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: var(--recap-muted);
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.runnersUp {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.runnerUp {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px dashed var(--recap-coal-edge);
+  font-size: $font-size-sm;
+  color: var(--recap-muted);
+}
+
+.runnerUpName {
+  color: var(--recap-text);
+}
+
+.ranks {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.rank {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  background: var(--recap-coal);
+  color: var(--recap-muted);
+
+  &[data-state='current'] {
+    background: linear-gradient(90deg, var(--recap-glow), transparent);
+    box-shadow: inset 0 0 0 1px var(--recap-ember);
+  }
+}
+
+.rankDot {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  border: 2px solid var(--recap-coal-edge);
+
+  [data-state='passed'] > & {
+    background: var(--recap-coal-edge);
+  }
+
+  [data-state='current'] > & {
+    border-color: var(--recap-heat);
+    background: var(--recap-ember);
+    box-shadow: 0 0 12px var(--recap-ember);
+  }
+}
+
+.rankLabel {
+  font-weight: 700;
+  color: var(--recap-text);
+
+  [data-state='current'] > & {
+    color: var(--recap-heat);
+  }
+}
+
+.rankFrom {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+}

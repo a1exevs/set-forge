@@ -197,11 +197,31 @@
       "hint": "Please try again later",
       "title": "Could not load your recap"
     },
+    "favourite": {
+      "eyebrow": "Favourite hammer",
+      "runnersUpTitle": "The rest of the top",
+      "runnerUp_one": "{{value}} workout",
+      "runnerUp_other": "{{value}} workouts",
+      "sets_one": "set this year",
+      "sets_other": "sets this year",
+      "title": "Most often you forged",
+      "workouts_one": "workout with it",
+      "workouts_other": "workouts with it"
+    },
     "label": "Year recap",
     "loading": "Loading your year recap",
     "next": "Next slide",
     "position": "Slide {{current}} of {{total}}",
     "previous": "Previous slide",
+    "rank": {
+      "eyebrow": "Rank of the year",
+      "from": "from {{value}}",
+      "noRankTitle": "The forge is waiting for your first rank",
+      "title": "The forge gives you the rank",
+      "toNext_one": "{{value}} workout left to {{rank}}",
+      "toNext_other": "{{value}} workouts left to {{rank}}",
+      "top": "You are at the top of the forge"
+    },
     "ranks": {
       "apprentice": "Apprentice",
       "forgeLegend": "Forge legend",
@@ -234,9 +254,37 @@
       "weeks_other": "{{count}} weeks",
       "workouts": "Workouts"
     },
+    "time": {
+      "comparison_one": "Enough to watch Home Alone {{value}} time. But you chose iron",
+      "comparison_other": "Enough to watch Home Alone {{value}} times. But you chose iron",
+      "comparisonShare": "That's {{percent}}% of Home Alone. But you chose iron",
+      "eyebrow": "Time at the anvil",
+      "title": "You spent in the gym",
+      "unit_one": "hour",
+      "unit_other": "hours"
+    },
+    "tonnage": {
+      "bodyweight_one": "Plus {{value}} rep with your own weight",
+      "bodyweight_other": "Plus {{value}} reps with your own weight",
+      "comparison_one": "That's {{value}} blue whale. One weighs about {{weight}} tonnes, and you lifted it",
+      "comparison_other": "That's {{value}} blue whales. Each weighs about {{weight}} tonnes, and you lifted them",
+      "comparisonShare": "That's {{percent}}% of a blue whale, which weighs about {{weight}} tonnes",
+      "eyebrow": "Tonnage",
+      "title": "Through your hands passed",
+      "unit_one": "tonne",
+      "unit_other": "tonnes"
+    },
     "unavailable": {
       "hint": "Your year recap opens on 15 December and stays until 15 January",
       "title": "The recap is still in the forge"
+    },
+    "workouts": {
+      "eyebrow": "Warm-up",
+      "title": "You kept the forge burning",
+      "unit_one": "workout",
+      "unit_other": "workouts",
+      "weeks_one": "The fire burned {{count}} week out of {{total}}",
+      "weeks_other": "The fire burned {{count}} weeks out of {{total}}"
     }
   },
   "reconsent": {

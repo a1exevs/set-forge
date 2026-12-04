@@ -6,10 +6,16 @@ import { formatNumber, type Language, type LoadingPhase, type Translate } from '
 import { IconButton, Skeleton, StoryPlayer } from '@shared/ui';
 
 import RecapCoverSlide from './recap-cover-slide';
+import RecapFavouriteSlide from './recap-favourite-slide';
 import classes from './recap-page.module.scss';
+import RecapRankSlide from './recap-rank-slide';
 import RecapSparks from './recap-sparks-logic-layer';
 import RecapStarterSlide from './recap-starter-slide';
 import RecapSummarySlide from './recap-summary-slide';
+import RecapTimeSlide from './recap-time-slide';
+import RecapTonnageSlide from './recap-tonnage-slide';
+import RecapWorkoutsSlide from './recap-workouts-slide';
+import type { RecapNumberSlides } from '../lib/recap-number-slides';
 import type { RecapSummary } from '../lib/recap-summary';
 import type { RecapSlide } from '../model/recap-slides';
 
@@ -24,6 +30,8 @@ type Props = {
   slides: RecapSlide[];
   /** The figures of the summary card; `null` without the full version. */
   summary: RecapSummary | null;
+  /** The figures of the number slides; `null` without the full version. */
+  numbers: RecapNumberSlides | null;
   positionLabel: (current: number, total: number) => string;
   onClose: () => void;
 };
@@ -37,6 +45,7 @@ const RecapPage: FC<Props> = ({
   recap,
   slides,
   summary,
+  numbers,
   positionLabel,
   onClose,
 }) => {
@@ -75,6 +84,47 @@ const RecapPage: FC<Props> = ({
             encouragement={t('recap.starter.encouragement')}
           />
         );
+      case 'workouts':
+        return numbers ? (
+          <RecapWorkoutsSlide
+            key={slide.kind}
+            eyebrow={t('recap.workouts.eyebrow')}
+            title={t('recap.workouts.title')}
+            view={numbers.workouts}
+          />
+        ) : null;
+      case 'tonnage':
+        return numbers?.tonnage ? (
+          <RecapTonnageSlide
+            key={slide.kind}
+            eyebrow={t('recap.tonnage.eyebrow')}
+            title={t('recap.tonnage.title')}
+            view={numbers.tonnage}
+          />
+        ) : null;
+      case 'time':
+        return numbers?.time ? (
+          <RecapTimeSlide
+            key={slide.kind}
+            eyebrow={t('recap.time.eyebrow')}
+            title={t('recap.time.title')}
+            view={numbers.time}
+          />
+        ) : null;
+      case 'favourite':
+        return numbers?.favourite ? (
+          <RecapFavouriteSlide
+            key={slide.kind}
+            eyebrow={t('recap.favourite.eyebrow')}
+            title={t('recap.favourite.title')}
+            runnersUpTitle={t('recap.favourite.runnersUpTitle')}
+            view={numbers.favourite}
+          />
+        ) : null;
+      case 'rank':
+        return numbers ? (
+          <RecapRankSlide key={slide.kind} eyebrow={t('recap.rank.eyebrow')} view={numbers.rank} />
+        ) : null;
       case 'summary':
         return summary ? (
           <RecapSummarySlide key={slide.kind} eyebrow={t('recap.summary.eyebrow')} summary={summary} />
