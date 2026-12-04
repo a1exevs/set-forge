@@ -15,6 +15,7 @@ import { useT } from '@shared/lib';
 
 import RecapPage from './recap-page';
 import RecapPageLogicLayer from './recap-page-logic-layer';
+import { buildRecapChartSlides } from '../lib/recap-chart-slides';
 import { buildRecapNumberSlides } from '../lib/recap-number-slides';
 import { buildRecapSummary } from '../lib/recap-summary';
 import { buildRecapSlides } from '../model/recap-slides';
@@ -45,6 +46,7 @@ const renderRecapPage =
             slides={recap ? buildRecapSlides(recap) : []}
             summary={recap?.details ? buildRecapSummary(recap, recap.details, t, language) : null}
             numbers={recap?.details ? buildRecapNumberSlides(recap, recap.details, t, language) : null}
+            charts={recap?.details ? buildRecapChartSlides(recap, recap.details, t, language) : null}
             positionLabel={(current: number, total: number): string => t('recap.position', { current, total })}
             onClose={fn()}
           />

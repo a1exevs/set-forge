@@ -21,13 +21,15 @@ type Details = NonNullable<YearRecap['details']>;
 type DemoProps = {
   /** Figures that differ from the full year of the fixture. */
   details?: Partial<Details>;
+  /** The completed workouts of the year, when they differ from the fixture. */
+  workouts?: number;
 };
 
 // The slide as the page builds it: the figures of the fixture in the toolbar language
-const Demo = ({ details }: DemoProps): ReactElement | null => {
+const Demo = ({ details, workouts }: DemoProps): ReactElement | null => {
   const { t, language } = useT();
   const view = buildRecapNumberSlides(
-    mockFullYearRecap,
+    { ...mockFullYearRecap, workouts: workouts ?? mockFullYearRecap.workouts },
     { ...mockFullYearRecapDetails, ...details },
     t,
     language,
@@ -75,4 +77,21 @@ export const LightMobile = { ...buildMobileStoryObj<typeof meta>(), ...LIGHT };
 /** The year so far in December: fewer weeks, a few of them active. */
 export const DecemberMobile = buildMobileStoryObj<typeof meta>({
   args: { details: { weeks: { active: 3, total: 50, activeWeekIndexes: [0, 24, 49] } } },
+});
+
+/** The upper edge: a four-digit count and every one of the 53 weeks lit. */
+export const BusiestMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    workouts: 1_234,
+    details: {
+      weeks: {
+        active: 53,
+        total: 53,
+        activeWeekIndexes: [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+          30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+        ],
+      },
+    },
+  },
 });

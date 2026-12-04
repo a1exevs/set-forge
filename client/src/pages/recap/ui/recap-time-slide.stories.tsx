@@ -70,3 +70,9 @@ export const ShareMobile = buildMobileStoryObj<typeof meta>({ args: { details: {
 
 /** More screenings than reels: the rest as a number. */
 export const OverflowMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 14_200 } } });
+
+/** Exactly as many screenings as reels: no overflow yet. */
+export const FullReelsMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 60 * 184 } } });
+
+/** The upper edge: a four-digit number of hours and the overflow. */
+export const LongestMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 599_940 } } });

@@ -5,16 +5,21 @@ import type { YearRecap } from '@entities/workout-session';
 import { formatNumber, type Language, type LoadingPhase, type Translate } from '@shared/lib';
 import { IconButton, Skeleton, StoryPlayer } from '@shared/ui';
 
+import RecapChronotypeSlide from './recap-chronotype-slide';
 import RecapCoverSlide from './recap-cover-slide';
 import RecapFavouriteSlide from './recap-favourite-slide';
+import RecapMusclesSlide from './recap-muscles-slide';
 import classes from './recap-page.module.scss';
+import RecapProgressSlide from './recap-progress-slide';
 import RecapRankSlide from './recap-rank-slide';
 import RecapSparks from './recap-sparks-logic-layer';
 import RecapStarterSlide from './recap-starter-slide';
+import RecapStreakSlide from './recap-streak-slide';
 import RecapSummarySlide from './recap-summary-slide';
 import RecapTimeSlide from './recap-time-slide';
 import RecapTonnageSlide from './recap-tonnage-slide';
 import RecapWorkoutsSlide from './recap-workouts-slide';
+import type { RecapChartSlides } from '../lib/recap-chart-slides';
 import type { RecapNumberSlides } from '../lib/recap-number-slides';
 import type { RecapSummary } from '../lib/recap-summary';
 import type { RecapSlide } from '../model/recap-slides';
@@ -32,6 +37,8 @@ type Props = {
   summary: RecapSummary | null;
   /** The figures of the number slides; `null` without the full version. */
   numbers: RecapNumberSlides | null;
+  /** The figures and the geometry of the chart slides; `null` without the full version. */
+  charts: RecapChartSlides | null;
   positionLabel: (current: number, total: number) => string;
   onClose: () => void;
 };
@@ -46,6 +53,7 @@ const RecapPage: FC<Props> = ({
   slides,
   summary,
   numbers,
+  charts,
   positionLabel,
   onClose,
 }) => {
@@ -119,6 +127,32 @@ const RecapPage: FC<Props> = ({
             title={t('recap.favourite.title')}
             runnersUpTitle={t('recap.favourite.runnersUpTitle')}
             view={numbers.favourite}
+          />
+        ) : null;
+      case 'muscles':
+        return charts?.muscles ? (
+          <RecapMusclesSlide
+            key={slide.kind}
+            eyebrow={t('recap.muscles.eyebrow')}
+            title={t('recap.muscles.title')}
+            view={charts.muscles}
+          />
+        ) : null;
+      case 'progress':
+        return charts?.progress ? (
+          <RecapProgressSlide key={slide.kind} eyebrow={t('recap.progress.eyebrow')} view={charts.progress} />
+        ) : null;
+      case 'chronotype':
+        return charts ? (
+          <RecapChronotypeSlide key={slide.kind} eyebrow={t('recap.chronotype.eyebrow')} view={charts.chronotype} />
+        ) : null;
+      case 'streak':
+        return charts ? (
+          <RecapStreakSlide
+            key={slide.kind}
+            eyebrow={t('recap.streak.eyebrow')}
+            title={t('recap.streak.title')}
+            view={charts.streak}
           />
         ) : null;
       case 'rank':

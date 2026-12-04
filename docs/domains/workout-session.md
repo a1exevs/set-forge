@@ -63,7 +63,7 @@ an error.
    sessions shows that there is nothing to sum up yet.
 4. The user pages the slides themselves — tap right or left, the arrow keys — and leaves by the close button or
    Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks, the
-   count-ups and the transitions. The playful comparisons follow the interface language.
+   count-ups, the charts and the transitions. The playful comparisons follow the interface language.
 5. Finishing a workout session refreshes the recap together with the history.
 
 ## Map

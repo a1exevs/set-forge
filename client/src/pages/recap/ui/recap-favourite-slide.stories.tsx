@@ -85,3 +85,21 @@ export const AloneMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** The upper edge: long names everywhere and four-digit figures. */
+export const LongNamesMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      favourite: {
+        name: 'Incline Dumbbell Bench Press with a Pause at the Bottom',
+        workouts: 1_234,
+        sets: 9_876,
+        runnersUp: [
+          { name: 'Bulgarian Split Squat with Dumbbells and a Long Name', workouts: 1_111 },
+          { name: 'Single-Arm Cable Lateral Raise Behind the Back', workouts: 1_010 },
+          { name: 'Hanging Leg Raise', workouts: 999 },
+        ],
+      },
+    },
+  },
+});

@@ -32,7 +32,7 @@ const RecapFavouriteSlide: FC<Props> = ({ eyebrow, title, runnersUpTitle, view }
           {view.runnersUp.map((runnerUp: RecapRunnerUp) => (
             <li key={runnerUp.name} className={classes.runnerUp}>
               <span className={classes.runnerUpName}>{runnerUp.name}</span>
-              <span>{runnerUp.workouts}</span>
+              <span className={classes.runnerUpCount}>{runnerUp.workouts}</span>
             </li>
           ))}
         </ol>

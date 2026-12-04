@@ -74,7 +74,7 @@ describe('RecapPageLogicLayer', () => {
 
   it('plays the full version from the cover to the summary card, skipping the slides without data', async () => {
     render(<RecapPageLogicLayer year={2026} recap={FULL} isLoading={false} isError={false} />);
-    expect(screen.getByText('Slide 1 of 5', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.getByText('Slide 1 of 7', { selector: 'p' })).toBeInTheDocument();
 
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByText('You kept the forge burning')).toBeInTheDocument();
@@ -83,6 +83,13 @@ describe('RecapPageLogicLayer', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByText('You spent in the gym')).toBeInTheDocument();
     expect(screen.getByText('Enough to watch Home Alone 2.3 times. But you chose iron')).toBeInTheDocument();
+
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByText('Evening smith')).toBeInTheDocument();
+
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByText('Longest streak')).toBeInTheDocument();
+    expect(screen.getByText('in a row, from November 23 to December 6')).toBeInTheDocument();
 
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByText('The forge is waiting for your first rank')).toBeInTheDocument();

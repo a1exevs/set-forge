@@ -16,14 +16,14 @@ type IconProps = { kind: RecapTonnageView['icon'] };
 
 const TonnageIcon: FC<IconProps> = ({ kind }) =>
   kind === 'bell' ? (
-    <svg className={classes.bell} viewBox="0 0 60 64">
+    <svg className={classes.bell} viewBox="0 0 60 52">
       <path className={classes.bellBody} d="M30 6 c-13 0 -19 11 -19 27 l-7 12 h52 l-7 -12 c0 -16 -6 -27 -19 -27z" />
       <rect className={classes.bellBody} x="26" y="1" width="8" height="7" rx="2" />
-      <circle className={classes.lightHeat} cx="30" cy="51" r="5" />
+      <circle className={classes.lightHeat} cx="30" cy="47" r="4" />
       <path className={classes.bellRim} d="M14 40 h32" />
     </svg>
   ) : (
-    <svg className={classes.whale} viewBox="0 0 80 48">
+    <svg className={classes.whale} viewBox="0 4 80 42">
       <path
         className={classes.whaleBody}
         d="M4 28 c4 -12 26 -18 46 -12 c8 2 14 7 18 10 l9 -9 l-2 13 l3 12 l-10 -7 c-8 8 -32 12 -48 6 c-9 -3 -15 -7 -16 -13z"
@@ -46,12 +46,13 @@ const RecapTonnageSlide: FC<Props> = ({ eyebrow, title, view }) => (
     <div className={classes.spacer} />
     <div className={classes.icons} aria-hidden="true">
       {view.comparison.icons.map((share: number, index: number) => (
-        <span
-          key={index}
-          className={share < 1 ? classes.iconPartial : classes.icon}
-          style={cssVars({ '--recap-share': String(share) })}
-        >
-          <TonnageIcon kind={view.icon} />
+        <span key={index} className={classes.icon} style={cssVars({ '--recap-share': String(share) })}>
+          <span className={classes.iconOutline}>
+            <TonnageIcon kind={view.icon} />
+          </span>
+          <span className={classes.iconFill}>
+            <TonnageIcon kind={view.icon} />
+          </span>
         </span>
       ))}
       {view.comparison.overflow && <span className={classes.overflow}>{view.comparison.overflow}</span>}
