@@ -79,3 +79,13 @@ export const LongMobile = buildMobileStoryObj<typeof meta>({
 export const OneWeekMobile = buildMobileStoryObj<typeof meta>({
   args: { details: { streak: { weeks: 1, from: '2026-11-30', to: '2026-12-06' } } },
 });
+
+/** Exactly as many weeks as links: no overflow yet. */
+export const FullChainMobile = buildMobileStoryObj<typeof meta>({
+  args: { details: { streak: { weeks: 16, from: '2026-05-04', to: '2026-08-23' } } },
+});
+
+/** The upper edge: every week of the year in a row. */
+export const WholeYearMobile = buildMobileStoryObj<typeof meta>({
+  args: { details: { streak: { weeks: 53, from: '2026-01-01', to: '2026-12-31' } } },
+});

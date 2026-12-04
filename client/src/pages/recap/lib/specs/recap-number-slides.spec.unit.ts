@@ -51,7 +51,7 @@ describe('buildRecapNumberSlides', () => {
 
     expect(english?.comparison.text).toBe("That's 2.7 blue whales. Each weighs about 150 tonnes, and you lifted them");
     expect(english?.comparison.icons).toHaveLength(3);
-    expect(russian?.comparison.text).toBe('Это 2 Царь-колокола. Каждый весит около 202 тонн, а ты их ещё и поднимал');
+    expect(russian?.comparison.text).toBe('Столько весят 2 Царь-колокола (один — около 202 тонн), и всё это поднял ты');
     expect(english?.tonnes.unit).toBe('tonnes');
     expect(english?.tonnes.format(412.3)).toBe('412');
   });

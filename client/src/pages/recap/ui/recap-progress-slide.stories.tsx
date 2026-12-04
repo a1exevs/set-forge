@@ -85,3 +85,19 @@ export const GapsMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** The upper edge: a long name, heavy weights and only the first and the last month with data. */
+export const LongNameHeavyMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      progress: {
+        name: 'Trap Bar Deadlift from Blocks with Chains',
+        fromKilograms: 250,
+        toKilograms: 302.5,
+        fromMonth: 1,
+        toMonth: 12,
+        monthlyMaxKilograms: [250, null, null, null, null, null, null, null, null, null, null, 302.5],
+      },
+    },
+  },
+});

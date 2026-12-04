@@ -21,12 +21,19 @@ type Details = NonNullable<YearRecap['details']>;
 type DemoProps = {
   /** Figures that differ from the full year of the fixture. */
   details?: Partial<Details>;
+  /** The completed workouts of the year, when they differ from the fixture. */
+  workouts?: number;
 };
 
 // The slide as the page builds it: the figures of the fixture in the toolbar language
-const Demo = ({ details }: DemoProps): ReactElement | null => {
+const Demo = ({ details, workouts }: DemoProps): ReactElement | null => {
   const { t, language } = useT();
-  const view = buildRecapNumberSlides(mockFullYearRecap, { ...mockFullYearRecapDetails, ...details }, t, language).rank;
+  const view = buildRecapNumberSlides(
+    { ...mockFullYearRecap, workouts: workouts ?? mockFullYearRecap.workouts },
+    { ...mockFullYearRecapDetails, ...details },
+    t,
+    language,
+  ).rank;
   return (
     <div className={pageClasses.page}>
       <div className={pageClasses.frame}>
@@ -73,4 +80,9 @@ export const NoRankMobile = buildMobileStoryObj<typeof meta>({
 /** The top rank: nothing left to reach. */
 export const LegendMobile = buildMobileStoryObj<typeof meta>({
   args: { details: { rank: { current: 'forge-legend', next: null, workoutsToNext: null } } },
+});
+
+/** The upper edge: the top rank with a four-digit count of workouts. */
+export const LegendBusiestMobile = buildMobileStoryObj<typeof meta>({
+  args: { workouts: 1_234, details: { rank: { current: 'forge-legend', next: null, workoutsToNext: null } } },
 });

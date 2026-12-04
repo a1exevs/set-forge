@@ -70,3 +70,22 @@ export const FewFiguresMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** The upper edge: long names and big figures on every line of the card. */
+export const LongestMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    eyebrow: 'Your card',
+    summary: {
+      heading: 'Forge 2026',
+      rank: 'Forge legend',
+      items: [
+        { key: 'workouts', label: 'Workouts', value: '1,234' },
+        { key: 'tonnage', label: 'Tonnage', value: '12,345 t' },
+        { key: 'time', label: 'In the gym', value: '9,999 h' },
+        { key: 'streak', label: 'Streak', value: '53 weeks' },
+        { key: 'favourite', label: 'Favourite', value: 'Incline Dumbbell Bench Press with a Pause at the Bottom' },
+        { key: 'growth', label: 'Growth', value: 'Trap Bar Deadlift from Blocks with Chains +52.5 kg' },
+      ],
+    },
+  },
+});

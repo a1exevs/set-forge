@@ -86,3 +86,18 @@ export const TinyShareMobile = buildMobileStoryObj<typeof meta>({
 export const OverflowMobile = buildMobileStoryObj<typeof meta>({
   args: { details: { tonnage: { kilograms: 2_480_000, zeroWeightReps: 640 } } },
 });
+
+/** Exactly two units: whole icons only, no partial one. */
+export const WholeUnitsMobile = buildMobileStoryObj<typeof meta>({
+  args: { details: { tonnage: { kilograms: 404_000, zeroWeightReps: 0 } } },
+});
+
+/** Exactly as many units as icons: no overflow yet. */
+export const FullRowMobile = buildMobileStoryObj<typeof meta>({
+  args: { details: { tonnage: { kilograms: 2_020_000, zeroWeightReps: 0 } } },
+});
+
+/** The upper edge: a five-digit tonnage, a five-digit number of bodyweight reps and the overflow. */
+export const HeaviestMobile = buildMobileStoryObj<typeof meta>({
+  args: { details: { tonnage: { kilograms: 12_345_000, zeroWeightReps: 98_765 } } },
+});

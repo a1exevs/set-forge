@@ -84,3 +84,18 @@ export const NightMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** The upper edge: a start in every hour of the day and a long date. */
+export const EveryHourMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      chronotype: {
+        persona: 'morning',
+        peakHour: 7,
+        favouriteWeekday: 2,
+        earliest: { date: '2026-09-30', hour: 5, minute: 0 },
+        startsByHour: [3, 2, 1, 1, 1, 2, 9, 40, 22, 12, 8, 7, 10, 9, 6, 5, 7, 12, 18, 16, 11, 8, 5, 4],
+      },
+    },
+  },
+});

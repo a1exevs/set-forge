@@ -350,6 +350,11 @@
   color: var(--recap-text);
 }
 
+.runnerUpCount {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .ranks {
   display: grid;
   gap: $spacing-sm;

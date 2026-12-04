@@ -90,3 +90,22 @@ export const OneGroupMobile = buildMobileStoryObj<typeof meta>({
     },
   },
 });
+
+/** One group with every set: 100% beside five empty bars. */
+export const AllInOneMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      muscles: {
+        groups: [
+          { group: 'shoulders', sets: 4_321 },
+          { group: 'chest', sets: 0 },
+          { group: 'back', sets: 0 },
+          { group: 'legs', sets: 0 },
+          { group: 'arms', sets: 0 },
+          { group: 'core', sets: 0 },
+        ],
+        coldest: 'chest',
+      },
+    },
+  },
+});
