@@ -61,6 +61,7 @@
     "INVALID_IMPORT_FILE_FORMAT": "Неверный формат файла импорта",
     "MUST_BE_A_NUMBER": "Должно быть числом",
     "MUST_BE_A_STRING": "Должно быть строкой",
+    "MUST_BE_A_TIME_ZONE": "Должно быть часовым поясом IANA",
     "MUST_BE_A_UUID": "Должно быть идентификатором UUID",
     "MUST_BE_AN_ARRAY": "Должно быть списком",
     "MUST_BE_AN_INTEGER_NUMBER": "Должно быть целым числом",
@@ -187,6 +188,170 @@
     "title": "Профиль",
     "toasts": {
       "deleteAccountFailed": "Не удалось удалить аккаунт. Попробуйте ещё раз."
+    }
+  },
+  "recap": {
+    "chronotype": {
+      "earliest": "Самая ранняя тренировка: {{time}}, {{date}}. Мы видели.",
+      "eyebrow": "Твой хронотип",
+      "habit": "Чаще всего ты приходил в {{time}}, а любимый день — {{weekday}}",
+      "persona": {
+        "day": "Дневной кузнец",
+        "evening": "Вечерний кузнец",
+        "morning": "Утренний кузнец",
+        "night": "Ночной кузнец"
+      }
+    },
+    "close": "Закрыть итоги",
+    "cover": {
+      "hint": "Тапни, чтобы продолжить",
+      "subtitle": "Посмотрим, что ты выковал за этот год",
+      "title": "Твой год у горна"
+    },
+    "empty": {
+      "hint": "Заверши тренировку в этом году — и горн разгорится",
+      "title": "Пока нечего подводить"
+    },
+    "error": {
+      "hint": "Попробуй позже",
+      "title": "Не удалось загрузить итоги"
+    },
+    "favourite": {
+      "eyebrow": "Любимый молот",
+      "runnersUpTitle": "Остальной топ",
+      "runnerUp_one": "{{value}} тренировка",
+      "runnerUp_few": "{{value}} тренировки",
+      "runnerUp_many": "{{value}} тренировок",
+      "runnerUp_other": "{{value}} тренировки",
+      "sets_one": "подход за год",
+      "sets_few": "подхода за год",
+      "sets_many": "подходов за год",
+      "sets_other": "подхода за год",
+      "title": "Чаще всего ты ковал",
+      "workouts_one": "тренировка с ним",
+      "workouts_few": "тренировки с ним",
+      "workouts_many": "тренировок с ним",
+      "workouts_other": "тренировки с ним"
+    },
+    "label": "Итоги года",
+    "loading": "Загружаем итоги года",
+    "muscles": {
+      "cold": "Самая холодная зона — {{group}}. Разогреем в {{year}}? ❄",
+      "eyebrow": "Карта нагрева",
+      "title": "Сильнее всего ты раскалил"
+    },
+    "next": "Следующий слайд",
+    "position": "Слайд {{current}} из {{total}}",
+    "previous": "Предыдущий слайд",
+    "progress": {
+      "eyebrow": "Закалка",
+      "growth": "+{{kilograms}} кг (+{{percent}}%) · {{from}} → {{to}}",
+      "title": "Лучший рост года: {{name}}",
+      "unit": "кг"
+    },
+    "rank": {
+      "eyebrow": "Звание года",
+      "from": "от {{value}}",
+      "noRankTitle": "Кузница ждёт твоего первого звания",
+      "title": "Кузница присваивает тебе звание",
+      "toNext_one": "До звания «{{rank}}» осталась {{value}} тренировка",
+      "toNext_few": "До звания «{{rank}}» осталось {{value}} тренировки",
+      "toNext_many": "До звания «{{rank}}» осталось {{value}} тренировок",
+      "toNext_other": "До звания «{{rank}}» осталось {{value}} тренировки",
+      "top": "Ты на вершине кузницы"
+    },
+    "ranks": {
+      "apprentice": "Подмастерье",
+      "forgeLegend": "Легенда горна",
+      "masterArmourer": "Мастер-оружейник",
+      "smith": "Кузнец"
+    },
+    "starter": {
+      "encouragement": "Искры уже летят. Поддерживай огонь — и в следующем году итоги будут полными",
+      "eyebrow": "Разогрев",
+      "title": "Ты разжёг горн",
+      "workouts": {
+        "word_one": "тренировка",
+        "word_few": "тренировки",
+        "word_many": "тренировок",
+        "word_other": "тренировки"
+      }
+    },
+    "streak": {
+      "eyebrow": "Цепь",
+      "period": "подряд, с {{from}} по {{to}}",
+      "title": "Самая длинная серия",
+      "unit_one": "неделя",
+      "unit_few": "недели",
+      "unit_many": "недель",
+      "unit_other": "недели"
+    },
+    "summary": {
+      "eyebrow": "Твоя карточка",
+      "favourite": "Любимое",
+      "growth": "Рост",
+      "growthValue": "{{name}} +{{kilograms}} кг",
+      "heading": "Кузница {{year}}",
+      "hours": "{{value}} ч",
+      "streak": "Серия",
+      "time": "В зале",
+      "toApprentice_one": "{{count}} тренировка до Подмастерья",
+      "toApprentice_few": "{{count}} тренировки до Подмастерья",
+      "toApprentice_many": "{{count}} тренировок до Подмастерья",
+      "toApprentice_other": "{{count}} тренировки до Подмастерья",
+      "tonnage": "Тоннаж",
+      "tonnes": "{{value}} т",
+      "weeks_one": "{{count}} неделя",
+      "weeks_few": "{{count}} недели",
+      "weeks_many": "{{count}} недель",
+      "weeks_other": "{{count}} недели",
+      "workouts": "Тренировок"
+    },
+    "time": {
+      "comparison_one": "Хватило бы, чтобы {{value}} раз посмотреть «Иронию судьбы». Но ты выбрал железо",
+      "comparison_few": "Хватило бы, чтобы {{value}} раза посмотреть «Иронию судьбы». Но ты выбрал железо",
+      "comparison_many": "Хватило бы, чтобы {{value}} раз посмотреть «Иронию судьбы». Но ты выбрал железо",
+      "comparison_other": "Хватило бы, чтобы {{value}} раза посмотреть «Иронию судьбы». Но ты выбрал железо",
+      "comparisonShare": "Это {{percent}}% «Иронии судьбы». Но ты выбрал железо",
+      "eyebrow": "Время у наковальни",
+      "title": "Ты провёл в зале",
+      "unit_one": "час",
+      "unit_few": "часа",
+      "unit_many": "часов",
+      "unit_other": "часа"
+    },
+    "tonnage": {
+      "bodyweight_one": "И ещё {{value}} повторение со своим весом",
+      "bodyweight_few": "И ещё {{value}} повторения со своим весом",
+      "bodyweight_many": "И ещё {{value}} повторений со своим весом",
+      "bodyweight_other": "И ещё {{value}} повторения со своим весом",
+      "comparison_one": "Столько весит {{value}} Царь-колокол (один — около {{weight}} тонн), и всё это поднял ты",
+      "comparison_few": "Столько весят {{value}} Царь-колокола (один — около {{weight}} тонн), и всё это поднял ты",
+      "comparison_many": "Столько весят {{value}} Царь-колоколов (один — около {{weight}} тонн), и всё это поднял ты",
+      "comparison_other": "Столько весят {{value}} Царь-колокола (один — около {{weight}} тонн), и всё это поднял ты",
+      "comparisonShare": "Это {{percent}}% Царь-колокола, а он весит около {{weight}} тонн",
+      "eyebrow": "Тоннаж",
+      "title": "За год ты поднял",
+      "unit_one": "тонна",
+      "unit_few": "тонны",
+      "unit_many": "тонн",
+      "unit_other": "тонны"
+    },
+    "unavailable": {
+      "hint": "Итоги года откроются 15 декабря и будут ждать тебя до 15 января",
+      "title": "Итоги ещё куются"
+    },
+    "workouts": {
+      "eyebrow": "Разогрев",
+      "title": "Ты разжигал горн",
+      "unit_one": "тренировка",
+      "unit_few": "тренировки",
+      "unit_many": "тренировок",
+      "unit_other": "тренировки",
+      "weeks_one": "Огонь горел {{count}} неделю из {{total}}",
+      "weeks_few": "Огонь горел {{count}} недели из {{total}}",
+      "weeks_many": "Огонь горел {{count}} недель из {{total}}",
+      "weeks_other": "Огонь горел {{count}} недели из {{total}}"
     }
   },
   "reconsent": {

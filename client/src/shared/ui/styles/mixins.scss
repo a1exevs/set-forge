@@ -20,6 +20,19 @@
   }
 }
 
+// Out of sight but still read by screen readers and reachable by keyboard
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 // A disabled field — by its own prop or by a disabled fieldset around it — reads as unavailable
 @mixin field-disabled {
   &:disabled,

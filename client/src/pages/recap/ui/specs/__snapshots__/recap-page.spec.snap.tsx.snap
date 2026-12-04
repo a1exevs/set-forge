@@ -1,0 +1,319 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`RecapPage matches snapshot on the cover of the starter version 1`] = `
+<div>
+  <main
+    class="page"
+  >
+    <div
+      class="frame"
+    >
+      <section
+        aria-label="Year recap"
+        aria-roledescription="carousel"
+        class="player"
+      >
+        <div
+          class="top"
+        >
+          <div
+            aria-hidden="true"
+            class="bars"
+          >
+            <span
+              class="bar"
+              data-filled="true"
+            />
+            <span
+              class="bar"
+            />
+          </div>
+          <button
+            aria-label="Close the recap"
+            class="iconButton ghost square md close"
+            data-headlessui-state=""
+            type="button"
+          >
+            <span
+              class="label"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-x"
+                fill="none"
+                height="20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18 6 6 18"
+                />
+                <path
+                  d="m6 6 12 12"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div
+          aria-label="Slide 1 of 2"
+          aria-roledescription="slide"
+          class="slide"
+          role="group"
+        >
+          <div
+            class="slide cover"
+          >
+            <svg
+              aria-hidden="true"
+              class="anvil"
+              viewBox="0 0 200 130"
+            >
+              <path
+                class="anvilBody"
+                d="M20 30 h120 c20 0 34 6 46 18 c-16 -2 -30 0 -42 4 v12 c0 8 -6 12 -14 12 h-6 l10 30 h22 v14 h-122 v-14 h22 l10 -30 h-6 c-10 0 -16 -6 -20 -14 l-20 -20 z"
+              />
+              <path
+                class="anvilEdge"
+                d="M30 30 h110"
+              />
+              <path
+                class="anvilWire"
+                d="M18 24 q60 26 140 2"
+              />
+              <circle
+                class="lightEmber"
+                cx="30"
+                cy="29"
+                r="5"
+              />
+              <circle
+                class="lightFrost"
+                cx="52"
+                cy="34"
+                r="5"
+              />
+              <circle
+                class="lightHeat"
+                cx="76"
+                cy="37"
+                r="5"
+              />
+              <circle
+                class="lightEmber"
+                cx="100"
+                cy="37"
+                r="5"
+              />
+              <circle
+                class="lightFrost"
+                cx="124"
+                cy="34"
+                r="5"
+              />
+              <circle
+                class="lightHeat"
+                cx="146"
+                cy="28"
+                r="5"
+              />
+            </svg>
+            <p
+              class="year"
+            >
+              2026
+            </p>
+            <h1
+              class="title"
+            >
+              Your year at the forge
+            </h1>
+            <p
+              class="sub"
+            >
+              Let's see what you forged this year
+            </p>
+            <p
+              class="hint"
+            >
+              Tap to continue
+            </p>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="tapZones"
+        >
+          <div
+            class="tapPrevious"
+          />
+          <div
+            class="tapNext"
+          />
+        </div>
+        <button
+          aria-label="Previous slide"
+          class="iconButton ghost circle md arrow previous"
+          data-disabled=""
+          data-headlessui-state="disabled"
+          disabled=""
+          type="button"
+        >
+          <span
+            class="label"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-chevron-left"
+              fill="none"
+              height="22"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="22"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m15 18-6-6 6-6"
+              />
+            </svg>
+          </span>
+        </button>
+        <button
+          aria-label="Next slide"
+          class="iconButton ghost circle md arrow next"
+          data-headlessui-state=""
+          type="button"
+        >
+          <span
+            class="label"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-chevron-right"
+              fill="none"
+              height="22"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="22"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m9 18 6-6-6-6"
+              />
+            </svg>
+          </span>
+        </button>
+        <p
+          aria-live="polite"
+          class="position"
+        >
+          Slide 1 of 2
+        </p>
+      </section>
+    </div>
+  </main>
+</div>
+`;
+
+exports[`RecapPage matches snapshot outside the window 1`] = `
+<div>
+  <main
+    class="page"
+  >
+    <div
+      class="frame"
+    >
+      <button
+        aria-label="Close the recap"
+        class="iconButton ghost square md close"
+        data-headlessui-state=""
+        type="button"
+      >
+        <span
+          class="label"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-x"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M18 6 6 18"
+            />
+            <path
+              d="m6 6 12 12"
+            />
+          </svg>
+        </span>
+      </button>
+      <div
+        class="message"
+      >
+        <h1
+          class="messageTitle"
+        >
+          The recap is still in the forge
+        </h1>
+        <p
+          class="messageHint"
+        >
+          Your year recap opens on 15 December and stays until 15 January
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+`;
+
+exports[`RecapPage matches snapshot while loading 1`] = `
+<div>
+  <main
+    class="page"
+  >
+    <div
+      class="frame"
+    >
+      <div
+        aria-label="Loading your year recap"
+        class="skeleton"
+        role="status"
+      >
+        <span
+          aria-hidden="true"
+          class="skeleton text"
+          style="--skeleton-width: 40%; --skeleton-height: 0.75rem;"
+        />
+        <span
+          aria-hidden="true"
+          class="skeleton text"
+          style="--skeleton-width: 70%; --skeleton-height: 1.5rem;"
+        />
+        <span
+          aria-hidden="true"
+          class="skeleton text"
+          style="--skeleton-width: 50%; --skeleton-height: 4rem;"
+        />
+      </div>
+    </div>
+  </main>
+</div>
+`;

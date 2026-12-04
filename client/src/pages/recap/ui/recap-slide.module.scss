@@ -1,0 +1,636 @@
+// The common shape of a recap slide; colours come from the --recap-* tokens of the page.
+.slide {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: 4rem $spacing-lg $spacing-lg;
+}
+
+.cover {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(120% 70% at 50% 100%, var(--recap-glow), transparent 60%);
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--recap-heat);
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.year {
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--recap-text) 10%, var(--recap-heat) 60%, var(--recap-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.big {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--recap-heat), var(--recap-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  color: var(--recap-muted);
+}
+
+.hint {
+  margin-top: $spacing-lg;
+  font-size: $font-size-sm;
+  color: var(--recap-muted);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.note {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--recap-note-bg);
+  border: 1px solid var(--recap-note-border);
+}
+
+.anvil {
+  width: 12rem;
+  max-width: 100%;
+}
+
+.anvilBody {
+  fill: var(--recap-coal);
+  stroke: var(--recap-coal-edge);
+  stroke-width: 2;
+}
+
+.anvilEdge {
+  stroke: var(--recap-heat);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.anvilWire {
+  fill: none;
+  stroke: var(--recap-coal-edge);
+  stroke-width: 1.5;
+}
+
+.lightEmber {
+  fill: var(--recap-ember);
+}
+
+.lightHeat {
+  fill: var(--recap-heat);
+}
+
+.lightFrost {
+  fill: var(--recap-frost);
+}
+
+.card {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-radius: 1.25rem;
+  border: 1px solid var(--recap-coal-edge);
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--recap-note-bg), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, var(--recap-glow), transparent 60%), var(--recap-coal);
+}
+
+.cardHeading {
+  font-weight: 800;
+}
+
+.cardRank {
+  font-size: $font-size-lg;
+  font-weight: 900;
+  color: var(--recap-heat);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm $spacing-md;
+}
+
+.cardLabel {
+  font-size: $font-size-xs;
+  color: var(--recap-muted);
+}
+
+.cardValue {
+  font-size: $font-size-lg;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.figureUnit {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--recap-heat);
+}
+
+// Time runs left to right: four weeks to a column, so a column is about a month and sits over its label
+.weeks {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.week {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--recap-coal);
+}
+
+.weekLit {
+  @extend .week;
+  background: var(--recap-ember);
+  box-shadow: 0 0 8px var(--recap-glow);
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-mono;
+  font-size: 0.625rem;
+  color: var(--recap-muted);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.375rem;
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+}
+
+// The whole unit stays outlined, so even a small share reads as a part of it
+.iconOutline {
+  display: block;
+
+  svg * {
+    fill: none;
+    stroke: var(--recap-muted);
+    stroke-width: 1.5;
+    opacity: 0.6;
+  }
+}
+
+// The fill rises from the bottom to the unit's share
+.iconFill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--recap-share, 1)) * 100%) 0 0 0);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-fill-up 0.9s ease-out both;
+  }
+}
+
+@keyframes recap-fill-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.overflow {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--recap-heat);
+}
+
+.bell,
+.whale {
+  display: block;
+  width: 100%;
+}
+
+.bellBody {
+  fill: var(--recap-heat);
+  stroke: var(--recap-ember);
+  stroke-width: 1.5;
+}
+
+.bellRim {
+  stroke: var(--recap-ember);
+  stroke-width: 2;
+}
+
+.whaleBody {
+  fill: var(--recap-frost);
+}
+
+.whaleEye {
+  fill: var(--recap-surface);
+}
+
+.whaleSpout {
+  fill: none;
+  stroke: var(--recap-frost);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.25rem;
+}
+
+// A film reel lit to its share: a whole screening fills it, the last one only partly
+.reel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  border: 1px solid var(--recap-coal-edge);
+  background: var(--recap-coal);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    left: 18%;
+    width: calc(64% * var(--recap-share, 1));
+    border-radius: 1px;
+    background: var(--recap-frost);
+    opacity: 0.7;
+  }
+}
+
+.favouriteName {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--recap-coal);
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: var(--recap-muted);
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.runnersUp {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.runnerUp {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px dashed var(--recap-coal-edge);
+  font-size: $font-size-sm;
+  color: var(--recap-muted);
+}
+
+.runnerUpName {
+  color: var(--recap-text);
+}
+
+.runnerUpCount {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ranks {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.rank {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  background: var(--recap-coal);
+  color: var(--recap-muted);
+
+  &[data-state='current'] {
+    background: linear-gradient(90deg, var(--recap-glow), transparent);
+    box-shadow: inset 0 0 0 1px var(--recap-ember);
+  }
+}
+
+.rankDot {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  border: 2px solid var(--recap-coal-edge);
+
+  [data-state='passed'] > & {
+    background: var(--recap-coal-edge);
+  }
+
+  [data-state='current'] > & {
+    border-color: var(--recap-heat);
+    background: var(--recap-ember);
+    box-shadow: 0 0 12px var(--recap-ember);
+  }
+}
+
+.rankLabel {
+  font-weight: 700;
+  color: var(--recap-text);
+
+  [data-state='current'] > & {
+    color: var(--recap-heat);
+  }
+}
+
+.rankFrom {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+}
+
+// The charts draw themselves in when their slide opens; reduced motion shows the final frame at once (AC-13 of #173)
+@keyframes recap-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes recap-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes recap-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes recap-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.hottest,
+.persona {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+  color: var(--recap-heat);
+}
+
+.muscleBars {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.muscleRow {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+
+  &[data-cold] {
+    color: var(--recap-frost);
+  }
+}
+
+.muscleLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muscleTrack {
+  height: 0.875rem;
+  border-radius: 0.4375rem;
+  background: var(--recap-coal);
+  overflow: hidden;
+}
+
+// The heat fades from the hottest group down towards the coal of the track
+.muscleFill {
+  display: block;
+  width: calc(var(--recap-bar, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: color-mix(in srgb, var(--recap-ember) 100%, var(--recap-coal-edge));
+
+  &[data-heat='1'] {
+    background: color-mix(in srgb, var(--recap-ember) 85%, var(--recap-coal-edge));
+  }
+
+  &[data-heat='2'] {
+    background: color-mix(in srgb, var(--recap-ember) 70%, var(--recap-coal-edge));
+  }
+
+  &[data-heat='3'] {
+    background: color-mix(in srgb, var(--recap-ember) 55%, var(--recap-coal-edge));
+  }
+
+  &[data-heat='4'],
+  &[data-heat='5'] {
+    background: color-mix(in srgb, var(--recap-ember) 40%, var(--recap-coal-edge));
+  }
+
+  [data-cold] & {
+    background: var(--recap-frost);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-grow-x 0.7s ease-out both;
+  }
+}
+
+.musclePercent {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--recap-muted);
+}
+
+.progressFigure {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressFrom {
+  font-size: 1.625rem;
+  color: var(--recap-muted);
+
+  &::after {
+    content: ' →';
+  }
+}
+
+.progressTo {
+  font-size: 2.75rem;
+  color: var(--recap-heat);
+}
+
+.progressChart {
+  display: block;
+  width: 100%;
+}
+
+.progressLine {
+  fill: none;
+  stroke: var(--recap-heat);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-draw 1s ease-out both;
+  }
+}
+
+.progressPoint {
+  fill: var(--recap-heat);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.3s ease-out 0.9s both;
+  }
+}
+
+.progressLast {
+  fill: var(--recap-ember);
+  stroke: var(--recap-text);
+  stroke-width: 2;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.3s ease-out 1s both;
+  }
+}
+
+.progressMonth {
+  font-family: $font-family-mono;
+  font-size: 10px;
+  fill: var(--recap-muted);
+}
+
+.hours {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 7.5rem;
+}
+
+.hour {
+  flex: 1;
+  height: calc(var(--recap-bar, 0) * 100%);
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  background: var(--recap-coal-edge);
+
+  &[data-peak] {
+    background: var(--recap-ember);
+    box-shadow: 0 0 10px var(--recap-glow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-grow-y 0.7s ease-out both;
+  }
+}
+
+.hourTicks {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-mono;
+  font-size: 0.625rem;
+  color: var(--recap-muted);
+}
+
+.chain {
+  display: block;
+  width: 100%;
+}
+
+.chainLink,
+.chainLinkCross {
+  fill: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.25s ease-out both;
+    animation-delay: calc(var(--recap-index, 0) * 60ms);
+  }
+}
+
+.chainLink {
+  stroke: var(--recap-ember);
+  stroke-width: 4;
+}
+
+.chainLinkCross {
+  stroke: var(--recap-heat);
+  stroke-width: 3.5;
+}
