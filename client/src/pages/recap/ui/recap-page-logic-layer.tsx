@@ -5,6 +5,7 @@ import type { YearRecap } from '@entities/workout-session';
 import { useLoadingPhase, useT } from '@shared/lib';
 
 import RecapPage from './recap-page';
+import { buildRecapNumberSlides } from '../lib/recap-number-slides';
 import { buildRecapSummary } from '../lib/recap-summary';
 import { buildRecapSlides } from '../model/recap-slides';
 
@@ -21,6 +22,7 @@ const RecapPageLogicLayer: FC<Props> = ({ year, recap, isLoading, isError }) => 
   const loadingPhase = useLoadingPhase(isLoading);
   const slides = recap ? buildRecapSlides(recap) : [];
   const summary = recap?.details ? buildRecapSummary(recap, recap.details, t, language) : null;
+  const numbers = recap?.details ? buildRecapNumberSlides(recap, recap.details, t, language) : null;
 
   // The recap opens from Home or Profile; a direct load or a new tab has no history to step back through.
   const handleClose = useCallback((): void => {
@@ -61,6 +63,7 @@ const RecapPageLogicLayer: FC<Props> = ({ year, recap, isLoading, isError }) => 
       recap={recap}
       slides={slides}
       summary={summary}
+      numbers={numbers}
       positionLabel={positionLabel}
       onClose={handleClose}
     />

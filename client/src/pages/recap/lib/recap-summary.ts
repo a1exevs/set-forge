@@ -1,8 +1,9 @@
 import type { YearRecap } from '@entities/workout-session';
 import { formatNumber, type Language, type Translate } from '@shared/lib';
 
+import { hoursOf, recapRankLabel, roundForDisplay, tonnesOf } from './recap-format';
+
 type RecapDetails = NonNullable<YearRecap['details']>;
-type RecapRank = NonNullable<RecapDetails['rank']['current']>;
 
 export type RecapSummaryItem = { key: string; label: string; value: string };
 
@@ -12,29 +13,6 @@ export type RecapSummary = {
   rank: string;
   /** A figure without data is left out. */
   items: RecapSummaryItem[];
-};
-
-const KILOGRAMS_PER_TONNE = 1000;
-const MINUTES_PER_HOUR = 60;
-// Below ten a decimal still says something; above it the whole number reads better
-const ONE_DECIMAL_BELOW = 10;
-
-const roundForDisplay = (value: number): number =>
-  value < ONE_DECIMAL_BELOW ? Math.round(value * 10) / 10 : Math.round(value);
-
-const recapRankLabel = (rank: RecapRank, t: Translate): string => {
-  switch (rank) {
-    case 'apprentice':
-      return t('recap.ranks.apprentice');
-    case 'smith':
-      return t('recap.ranks.smith');
-    case 'master-armourer':
-      return t('recap.ranks.masterArmourer');
-    case 'forge-legend':
-      return t('recap.ranks.forgeLegend');
-    default:
-      return rank;
-  }
 };
 
 /** The figures of the summary card, ready to show, from the full version of a recap. */
@@ -50,7 +28,7 @@ export function buildRecapSummary(
   ];
 
   if (details.tonnage && details.tonnage.kilograms > 0) {
-    const tonnes = roundForDisplay(details.tonnage.kilograms / KILOGRAMS_PER_TONNE);
+    const tonnes = roundForDisplay(tonnesOf(details.tonnage.kilograms));
     items.push({
       key: 'tonnage',
       label: t('recap.summary.tonnage'),
@@ -58,7 +36,7 @@ export function buildRecapSummary(
     });
   }
   if (details.minutes > 0) {
-    const hours = roundForDisplay(details.minutes / MINUTES_PER_HOUR);
+    const hours = roundForDisplay(hoursOf(details.minutes));
     items.push({
       key: 'time',
       label: t('recap.summary.time'),

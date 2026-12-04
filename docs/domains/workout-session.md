@@ -62,8 +62,8 @@ an error.
 3. Outside the window the page says the recap is not available and asks for nothing; a year without workout
    sessions shows that there is nothing to sum up yet.
 4. The user pages the slides themselves — tap right or left, the arrow keys — and leaves by the close button or
-   Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks and
-   the transitions.
+   Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks, the
+   count-ups and the transitions. The playful comparisons follow the interface language.
 5. Finishing a workout session refreshes the recap together with the history.
 
 ## Map

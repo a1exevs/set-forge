@@ -19,6 +19,7 @@ export {
 export type { Progress } from './progress/progress';
 export { type LoadingPhase, useLoadingPhase } from './progress/use-loading-phase';
 export { useProgress } from './progress/use-progress';
+export { useCountUp } from './motion/use-count-up';
 export { usePrefersReducedMotion } from './motion/use-prefers-reduced-motion';
 export { createSingleFlight } from './single-flight';
 export type { TabRoute } from './swipe/get-adjacent-tab-route';

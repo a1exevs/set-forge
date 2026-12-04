@@ -1,8 +1,12 @@
 import type { YearRecap } from '@entities/workout-session';
 
-export type RecapSlide = { kind: 'cover' } | { kind: 'starter' } | { kind: 'summary' };
+import { recapHasFavourite, recapHasTime, recapHasTonnage } from '../lib/recap-number-slides';
 
-/** The slides of a recap in the order they are shown; a version with nothing to sum up has none. */
+export type RecapSlide = {
+  kind: 'cover' | 'starter' | 'workouts' | 'tonnage' | 'time' | 'favourite' | 'rank' | 'summary';
+};
+
+/** The slides of a recap in the order of AC-1 of #173; a slide without data is left out (AC-9). */
 export function buildRecapSlides(recap: YearRecap): RecapSlide[] {
   if (recap.version === 'none') {
     return [];
@@ -10,5 +14,20 @@ export function buildRecapSlides(recap: YearRecap): RecapSlide[] {
   if (recap.version === 'starter') {
     return [{ kind: 'cover' }, { kind: 'starter' }];
   }
-  return [{ kind: 'cover' }, { kind: 'summary' }];
+  const { details } = recap;
+  if (!details) {
+    return [{ kind: 'cover' }, { kind: 'summary' }];
+  }
+  const slides: RecapSlide[] = [{ kind: 'cover' }, { kind: 'workouts' }];
+  if (recapHasTonnage(details)) {
+    slides.push({ kind: 'tonnage' });
+  }
+  if (recapHasTime(details)) {
+    slides.push({ kind: 'time' });
+  }
+  if (recapHasFavourite(details)) {
+    slides.push({ kind: 'favourite' });
+  }
+  slides.push({ kind: 'rank' }, { kind: 'summary' });
+  return slides;
 }

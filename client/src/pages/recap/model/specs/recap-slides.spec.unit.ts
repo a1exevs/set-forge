@@ -9,6 +9,28 @@ const recapOf = (version: YearRecap['version'], workouts: number): YearRecap => 
   details: null,
 });
 
+type Details = NonNullable<YearRecap['details']>;
+
+const DETAILS: Details = {
+  weeks: { active: 2, total: 52, activeWeekIndexes: [0, 1] },
+  tonnage: { kilograms: 12_000, zeroWeightReps: 0 },
+  minutes: 300,
+  favourite: { name: 'Bench Press', workouts: 3, sets: 9, runnersUp: [] },
+  muscles: null,
+  progress: null,
+  chronotype: {
+    persona: 'evening',
+    peakHour: 19,
+    favouriteWeekday: 3,
+    earliest: { date: '2026-03-14', hour: 5, minute: 42 },
+    startsByHour: [],
+  },
+  streak: { weeks: 2, from: '2026-01-05', to: '2026-01-18' },
+  rank: { current: null, next: 'apprentice', workoutsToNext: 7 },
+};
+
+const fullRecap = (details: Details = DETAILS): YearRecap => ({ year: 2026, version: 'full', workouts: 3, details });
+
 describe('buildRecapSlides', () => {
   it('has no slides when there is nothing to sum up', () => {
     expect(buildRecapSlides(recapOf('none', 0))).toEqual([]);
@@ -22,5 +44,30 @@ describe('buildRecapSlides', () => {
     const slides = buildRecapSlides(recapOf('full', 25));
     expect(slides[0]).toEqual({ kind: 'cover' });
     expect(slides.at(-1)).toEqual({ kind: 'summary' });
+  });
+
+  it('plays the number slides of a full year in the order of AC-1', () => {
+    expect(buildRecapSlides(fullRecap()).map(slide => slide.kind)).toEqual([
+      'cover',
+      'workouts',
+      'tonnage',
+      'time',
+      'favourite',
+      'rank',
+      'summary',
+    ]);
+  });
+
+  it('skips the tonnage, the time and the favourite when they have no data', () => {
+    const bare = fullRecap({
+      ...DETAILS,
+      tonnage: { kilograms: 0, zeroWeightReps: 120 },
+      minutes: 0,
+      favourite: null,
+    });
+    expect(buildRecapSlides(bare).map(slide => slide.kind)).toEqual(['cover', 'workouts', 'rank', 'summary']);
+    expect(buildRecapSlides(fullRecap({ ...DETAILS, tonnage: null })).map(slide => slide.kind)).not.toContain(
+      'tonnage',
+    );
   });
 });

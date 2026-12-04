@@ -25,6 +25,7 @@ const renderPage = (
       recap={recap}
       slides={recap ? buildRecapSlides(recap) : []}
       summary={null}
+      numbers={null}
       positionLabel={(current: number, total: number): string => `Slide ${current} of ${total}`}
       onClose={(): void => undefined}
     />,
