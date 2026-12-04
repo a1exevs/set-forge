@@ -16,7 +16,7 @@ type RecapDetails = NonNullable<YearRecap['details']>;
 type RecapRank = (typeof RECAP_RANKS)[number];
 
 /** A big number of a slide: counted up from zero, drawn through `format`, with its unit beside it. */
-type RecapFigure = { value: number; format: (value: number) => string; unit: string };
+export type RecapFigure = { value: number; format: (value: number) => string; unit: string };
 
 export type RecapWorkoutsView = {
   workouts: RecapFigure;

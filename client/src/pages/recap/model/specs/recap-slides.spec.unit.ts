@@ -53,6 +53,8 @@ describe('buildRecapSlides', () => {
       'tonnage',
       'time',
       'favourite',
+      'chronotype',
+      'streak',
       'rank',
       'summary',
     ]);
@@ -65,9 +67,44 @@ describe('buildRecapSlides', () => {
       minutes: 0,
       favourite: null,
     });
-    expect(buildRecapSlides(bare).map(slide => slide.kind)).toEqual(['cover', 'workouts', 'rank', 'summary']);
+    expect(buildRecapSlides(bare).map(slide => slide.kind)).toEqual([
+      'cover',
+      'workouts',
+      'chronotype',
+      'streak',
+      'rank',
+      'summary',
+    ]);
     expect(buildRecapSlides(fullRecap({ ...DETAILS, tonnage: null })).map(slide => slide.kind)).not.toContain(
       'tonnage',
     );
+  });
+
+  it('puts the muscle map and the progress between the favourite and the chronotype when they have data', () => {
+    const charted = fullRecap({
+      ...DETAILS,
+      muscles: { groups: [{ group: 'chest', sets: 9 }], coldest: 'legs' },
+      progress: {
+        name: 'Bench Press',
+        fromKilograms: 60,
+        toKilograms: 70,
+        fromMonth: 1,
+        toMonth: 3,
+        monthlyMaxKilograms: [60, null, 70, null, null, null, null, null, null, null, null, null],
+      },
+    });
+    expect(buildRecapSlides(charted).map(slide => slide.kind)).toEqual([
+      'cover',
+      'workouts',
+      'tonnage',
+      'time',
+      'favourite',
+      'muscles',
+      'progress',
+      'chronotype',
+      'streak',
+      'rank',
+      'summary',
+    ]);
   });
 });

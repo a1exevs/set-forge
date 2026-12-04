@@ -183,6 +183,17 @@
     }
   },
   "recap": {
+    "chronotype": {
+      "earliest": "Your earliest workout: {{time}} on {{date}}. We saw it.",
+      "eyebrow": "Your chronotype",
+      "habit": "Most often you came at {{time}}, and your favourite day is {{weekday}}",
+      "persona": {
+        "day": "Day smith",
+        "evening": "Evening smith",
+        "morning": "Morning smith",
+        "night": "Night smith"
+      }
+    },
     "close": "Close the recap",
     "cover": {
       "hint": "Tap to continue",
@@ -210,9 +221,20 @@
     },
     "label": "Year recap",
     "loading": "Loading your year recap",
+    "muscles": {
+      "cold": "The coldest zone: {{group}}. Warm it up in {{year}}? ❄",
+      "eyebrow": "Heat map",
+      "title": "You heated up the most"
+    },
     "next": "Next slide",
     "position": "Slide {{current}} of {{total}}",
     "previous": "Previous slide",
+    "progress": {
+      "eyebrow": "Tempering",
+      "growth": "+{{kilograms}} kg (+{{percent}}%) · {{from}} → {{to}}",
+      "title": "Best growth of the year: {{name}}",
+      "unit": "kg"
+    },
     "rank": {
       "eyebrow": "Rank of the year",
       "from": "from {{value}}",
@@ -236,6 +258,13 @@
         "word_one": "workout",
         "word_other": "workouts"
       }
+    },
+    "streak": {
+      "eyebrow": "The chain",
+      "period": "in a row, from {{from}} to {{to}}",
+      "title": "Longest streak",
+      "unit_one": "week",
+      "unit_other": "weeks"
     },
     "summary": {
       "eyebrow": "Your card",
