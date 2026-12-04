@@ -21,7 +21,11 @@ jest.mock('@shared/lib', () => ({
 }));
 
 jest.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a>,
+  Link: ({ children, to, ...rest }: { children: React.ReactNode; to: string; 'aria-label'?: string }) => (
+    <a href={to} aria-label={rest['aria-label']}>
+      {children}
+    </a>
+  ),
   useRouterState: ({ select }: { select: (state: { location: { pathname: string } }) => string }): string =>
     select({ location: { pathname: '/' } }),
   useNavigate: () => jest.fn(),
@@ -80,6 +84,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -109,6 +117,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -136,6 +148,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -165,6 +181,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -192,6 +212,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -215,6 +239,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -242,6 +270,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -267,6 +299,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={importWorkoutLists}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -309,6 +345,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={jest.fn()}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -339,6 +379,10 @@ describe('HomePageLogicLayer', () => {
         importWorkoutLists={importWorkoutLists}
         onEdit={jest.fn()}
         formatDate={(iso: string): string => iso}
+        recapYear={null}
+        recapAvailable={false}
+        dismissedRecapYear={null}
+        dismissRecap={jest.fn()}
       />,
     );
 
@@ -350,5 +394,84 @@ describe('HomePageLogicLayer', () => {
 
     await waitFor((): void => expect(toastErrorMock).toHaveBeenCalledWith('Failed to import workout lists'));
     expect(toastSuccessMock).not.toHaveBeenCalled();
+  });
+
+  describe('recap banner', () => {
+    type RecapProps = {
+      isLoading?: boolean;
+      recapYear?: number | null;
+      recapAvailable?: boolean;
+      dismissedRecapYear?: number | null;
+      dismissRecap?: (year: number) => void;
+    };
+
+    const homeWith = ({
+      isLoading = false,
+      recapYear = 2026,
+      recapAvailable = true,
+      dismissedRecapYear = null,
+      dismissRecap = jest.fn(),
+    }: RecapProps): JSX.Element => (
+      <HomePageLogicLayer
+        workoutLists={[WORKOUT_LIST]}
+        isLoading={isLoading}
+        deleteWorkoutList={deleteWorkoutList}
+        clearWorkoutSessionCachesForDeletedList={clearWorkoutSessionCachesForDeletedList}
+        exportAllWorkoutLists={jest.fn()}
+        importWorkoutLists={jest.fn()}
+        onEdit={jest.fn()}
+        formatDate={(iso: string): string => iso}
+        recapYear={recapYear}
+        recapAvailable={recapAvailable}
+        dismissedRecapYear={dismissedRecapYear}
+        dismissRecap={dismissRecap}
+      />
+    );
+
+    it('shows the ready recap above the lists, opening the recap', () => {
+      render(homeWith({}));
+
+      expect(screen.getByText('Your 2026 recap is ready')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Open the 2026 recap' })).toHaveAttribute('href', '/recap');
+    });
+
+    it.each([
+      ['outside the window', { recapYear: null }],
+      ['without a completed workout this year', { recapAvailable: false }],
+      ['closed for this year on this device', { dismissedRecapYear: 2026 }],
+    ])('shows no banner %s', (_case: string, props: RecapProps) => {
+      render(homeWith(props));
+      expect(screen.queryByText('Your 2026 recap is ready')).not.toBeInTheDocument();
+    });
+
+    it('shows the banner again in the next window after it was closed in the last one', () => {
+      render(homeWith({ recapYear: 2027, dismissedRecapYear: 2026 }));
+      expect(screen.getByText('Your 2027 recap is ready')).toBeInTheDocument();
+    });
+
+    it('remembers the cross for the year of the recap', async () => {
+      const dismissRecap = jest.fn();
+      render(homeWith({ dismissRecap }));
+
+      await userEvent.click(screen.getByRole('button', { name: 'Hide the recap banner' }));
+      expect(dismissRecap).toHaveBeenCalledWith(2026);
+    });
+
+    it('waits for the lists: no banner over the skeleton, a reveal when it comes after them', async () => {
+      const { rerender, container } = render(homeWith({ isLoading: true }));
+      expect(screen.queryByText('Your 2026 recap is ready')).not.toBeInTheDocument();
+
+      rerender(homeWith({ recapAvailable: false }));
+      await screen.findByText(WORKOUT_LIST.name);
+      rerender(homeWith({}));
+
+      expect(screen.getByText('Your 2026 recap is ready')).toBeInTheDocument();
+      expect(container.querySelector('[data-animate]')).not.toBeNull();
+    });
+
+    it('shows the banner without a reveal when it is ready together with the lists', () => {
+      const { container } = render(homeWith({}));
+      expect(container.querySelector('[data-animate]')).toBeNull();
+    });
   });
 });

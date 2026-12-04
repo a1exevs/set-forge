@@ -1,0 +1,37 @@
+// Carries the forge palette itself, so it is drawn alike inside the forge and on any other surface
+.anvil {
+  @include forge-palette;
+
+  display: block;
+}
+
+.body {
+  fill: var(--forge-coal);
+  stroke: var(--forge-coal-edge);
+  stroke-width: 2;
+}
+
+.edge {
+  stroke: var(--forge-heat);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--forge-coal-edge);
+  stroke-width: 1.5;
+}
+
+.ember {
+  fill: var(--forge-ember);
+}
+
+.heat {
+  fill: var(--forge-heat);
+}
+
+.frost {
+  fill: var(--forge-frost);
+}

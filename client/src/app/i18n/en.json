@@ -135,6 +135,13 @@
     "listActions": "Workout list actions",
     "loading": "Loading workout lists",
     "openList": "Open {{name}}",
+    "recap": {
+      "close": "Hide the recap banner",
+      "eyebrow": "Year recap",
+      "open": "Open",
+      "openName": "Open the {{year}} recap",
+      "title": "Your {{year}} recap is ready"
+    },
     "title": "Workout lists",
     "toasts": {
       "invalidFile": "The selected file is not valid JSON.",
@@ -177,6 +184,7 @@
     },
     "deleteAccountHint": "Deleting your account permanently removes all your data. This cannot be undone.",
     "openSettings": "Settings",
+    "recap": "{{year}} recap",
     "title": "Profile",
     "toasts": {
       "deleteAccountFailed": "Failed to delete account. Please try again."

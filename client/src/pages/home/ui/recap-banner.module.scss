@@ -1,0 +1,90 @@
+// Unfolds its height and fades in when it comes after the lists, so they slide down instead of jumping
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-bottom: $spacing-md;
+
+  > * {
+    min-height: 0;
+  }
+
+  &[data-animate] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: recap-banner-reveal 0.25s ease-out both;
+    }
+  }
+}
+
+@keyframes recap-banner-reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-bottom: 0;
+  }
+}
+
+.banner {
+  @include forge-palette;
+
+  position: relative;
+  overflow: hidden;
+  padding: $spacing-md;
+  border: 1px solid var(--forge-ember);
+  border-radius: $radius-xl;
+  background: radial-gradient(100% 120% at 0% 100%, var(--forge-glow), transparent 60%), var(--forge-surface);
+  color: var(--forge-text);
+}
+
+.close {
+  position: absolute;
+  top: $spacing-xs;
+  right: $spacing-xs;
+  color: var(--forge-muted);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding-right: 2rem;
+}
+
+.anvil {
+  flex-shrink: 0;
+  width: 4.5rem;
+}
+
+.text {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forge-heat);
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.open {
+  display: block;
+  margin-top: $spacing-md;
+  padding: $spacing-sm;
+  border-radius: $radius-lg;
+  background: var(--forge-ember);
+  color: var(--forge-bg);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--forge-heat);
+    outline-offset: 2px;
+  }
+}

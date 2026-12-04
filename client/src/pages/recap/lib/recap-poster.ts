@@ -149,7 +149,7 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
   };
 }
 
-/** The colours of the poster: the `--recap-*` tokens of the theme the user sees. */
+/** The colours of the poster: the `--forge-*` tokens of the theme the user sees. */
 export type PosterPalette = {
   bg: string;
   text: string;
@@ -214,15 +214,15 @@ const token = (style: CSSStyleDeclaration, name: string, fallback: string): stri
 function readPosterPalette(element: Element): PosterPalette {
   const style = getComputedStyle(element);
   return {
-    bg: token(style, '--recap-surface', '#1d1619'),
-    text: token(style, '--recap-text', '#f4efe8'),
-    muted: token(style, '--recap-muted', '#a89ca3'),
-    heat: token(style, '--recap-heat', '#ffc06b'),
-    ember: token(style, '--recap-ember', '#ff7a1a'),
-    coal: token(style, '--recap-coal', '#3b3036'),
-    coalEdge: token(style, '--recap-coal-edge', '#5a4850'),
-    glow: token(style, '--recap-glow', 'rgb(255 122 26 / 38%)'),
-    frostGlow: token(style, '--recap-note-bg', 'rgb(124 196 255 / 8%)'),
+    bg: token(style, '--forge-surface', '#1d1619'),
+    text: token(style, '--forge-text', '#f4efe8'),
+    muted: token(style, '--forge-muted', '#a89ca3'),
+    heat: token(style, '--forge-heat', '#ffc06b'),
+    ember: token(style, '--forge-ember', '#ff7a1a'),
+    coal: token(style, '--forge-coal', '#3b3036'),
+    coalEdge: token(style, '--forge-coal-edge', '#5a4850'),
+    glow: token(style, '--forge-glow', 'rgb(255 122 26 / 38%)'),
+    frostGlow: token(style, '--forge-note-bg', 'rgb(124 196 255 / 8%)'),
     fontFamily: style.fontFamily || 'sans-serif',
   };
 }

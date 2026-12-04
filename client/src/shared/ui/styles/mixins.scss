@@ -95,3 +95,34 @@
     }
   }
 }
+
+// The forge look in both app themes: night by default, day under the light theme. Used where the forge is drawn
+@mixin forge-palette {
+  --forge-bg: #120e12;
+  --forge-surface: #1d1619;
+  --forge-text: #f4efe8;
+  --forge-muted: #a89ca3;
+  --forge-ember: #ff7a1a;
+  --forge-heat: #ffc06b;
+  --forge-frost: #7cc4ff;
+  --forge-coal: #3b3036;
+  --forge-coal-edge: #5a4850;
+  --forge-glow: rgb(255 122 26 / 38%);
+  --forge-note-bg: rgb(124 196 255 / 8%);
+  --forge-note-border: rgb(124 196 255 / 22%);
+
+  :global(:root[data-theme='light']) & {
+    --forge-bg: #f7f1e8;
+    --forge-surface: #fffaf3;
+    --forge-text: #2a1d17;
+    --forge-muted: #6f5f58;
+    --forge-ember: #c2500a;
+    --forge-heat: #965400;
+    --forge-frost: #2f7fc0;
+    --forge-coal: #f1e8de;
+    --forge-coal-edge: #d4c6b8;
+    --forge-glow: rgb(255 140 60 / 30%);
+    --forge-note-bg: rgb(47 127 192 / 8%);
+    --forge-note-border: rgb(47 127 192 / 28%);
+  }
+}
