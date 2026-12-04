@@ -1,5 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
-import { FC, useCallback, useEffect } from 'react';
+import { FC, useCallback, useEffect, useMemo } from 'react';
 
 import type { YearRecap } from '@entities/workout-session';
 import { useLoadingPhase, useT } from '@shared/lib';
@@ -22,7 +22,11 @@ const RecapPageLogicLayer: FC<Props> = ({ year, recap, isLoading, isError }) => 
   const router = useRouter();
   const loadingPhase = useLoadingPhase(isLoading);
   const slides = recap ? buildRecapSlides(recap) : [];
-  const summary = recap?.details ? buildRecapSummary(recap, recap.details, t, language) : null;
+  // Kept between renders: the card draws its image again only when its figures change
+  const summary = useMemo(
+    () => (recap?.details ? buildRecapSummary(recap, recap.details, t, language) : null),
+    [recap, t, language],
+  );
   const numbers = recap?.details ? buildRecapNumberSlides(recap, recap.details, t, language) : null;
   const charts = recap?.details ? buildRecapChartSlides(recap, recap.details, t, language) : null;
 

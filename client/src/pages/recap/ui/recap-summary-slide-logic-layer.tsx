@@ -16,20 +16,35 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [canShare] = useState<boolean>(canShareFiles);
   const { run, progressOf } = useProgress<'save' | 'share'>();
+  const [poster, setPoster] = useState<Blob | null>(null);
+  const [posterFailed, setPosterFailed] = useState<boolean>(false);
 
-  // Drawn once the card is on screen, in its palette: Safari opens the share menu only right after the tap
-  const posterRef = useRef<Promise<Blob> | null>(null);
+  // Drawn as the card opens, in its palette: Safari opens the share menu only right after the tap, so the buttons
+  // wait for the image instead of drawing it between the tap and the menu
   useEffect(() => {
+    let current = true;
+    setPoster(null);
+    setPosterFailed(false);
     if (cardRef.current) {
-      posterRef.current = renderRecapPoster(summary, RECAP_POSTER_TEXTS, cardRef.current);
-      posterRef.current.catch((): void => undefined);
+      renderRecapPoster(summary, RECAP_POSTER_TEXTS, cardRef.current)
+        .then((blob: Blob): void => {
+          if (current) {
+            setPoster(blob);
+          }
+        })
+        .catch((): void => {
+          if (current) {
+            setPosterFailed(true);
+          }
+        });
     }
+    return (): void => {
+      current = false;
+    };
   }, [summary]);
 
-  const renderPoster = (): Promise<Blob> => {
-    if (posterRef.current) {
-      return posterRef.current;
-    }
+  // A failed first drawing is tried again on the tap, so the buttons never stay locked
+  const drawAgain = (): Promise<Blob> => {
     if (!cardRef.current) {
       return Promise.reject(new Error('The summary card is not on screen'));
     }
@@ -39,7 +54,7 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
   const handleSave = async (): Promise<void> => {
     try {
       const done = await run('save', async (): Promise<void> => {
-        saveFile(await renderPoster(), recapPosterFileName(year));
+        saveFile(poster ?? (await drawAgain()), recapPosterFileName(year));
       });
       if (done) {
         toastSuccess(t('recap.share.saved'));
@@ -50,15 +65,20 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
   };
 
   const handleShare = async (): Promise<void> => {
+    let drawn = poster !== null;
     try {
       await run('share', async (): Promise<void> => {
-        const file = new File([await renderPoster()], recapPosterFileName(year), { type: 'image/png' });
+        const blob = poster ?? (await drawAgain());
+        drawn = true;
+        const file = new File([blob], recapPosterFileName(year), { type: 'image/png' });
         await shareFile({ file, title: t('recap.share.title', { year }), text: t('recap.share.text', { year }) });
       });
     } catch {
-      toastError(t('recap.share.failed'));
+      toastError(drawn ? t('recap.share.shareFailed') : t('recap.share.failed'));
     }
   };
+
+  const preparing = poster === null && !posterFailed;
 
   return (
     <RecapSummarySlideView
@@ -67,8 +87,8 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
       cardRef={cardRef}
       saveLabel={t('recap.share.save')}
       shareLabel={canShare ? t('recap.share.share') : null}
-      saveProgress={progressOf('save')}
-      shareProgress={progressOf('share')}
+      saveProgress={preparing ? 'locked' : progressOf('save')}
+      shareProgress={preparing ? 'locked' : progressOf('share')}
       onSave={handleSave}
       onShare={handleShare}
     />

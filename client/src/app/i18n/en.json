@@ -255,6 +255,7 @@
       "save": "Save",
       "saved": "Card saved",
       "share": "Share",
+      "shareFailed": "Could not open the share menu",
       "text": "My {{year}} at the forge · Set Forge",
       "title": "Set Forge — {{year}} recap"
     },
