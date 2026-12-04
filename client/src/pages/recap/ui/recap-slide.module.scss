@@ -1,0 +1,150 @@
+// The common shape of a recap slide; colours come from the --recap-* tokens of the page.
+.slide {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: 4rem $spacing-lg $spacing-lg;
+}
+
+.cover {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(120% 70% at 50% 100%, var(--recap-glow), transparent 60%);
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--recap-heat);
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.year {
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--recap-text) 10%, var(--recap-heat) 60%, var(--recap-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.big {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--recap-heat), var(--recap-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  color: var(--recap-muted);
+}
+
+.hint {
+  margin-top: $spacing-lg;
+  font-size: $font-size-sm;
+  color: var(--recap-muted);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.note {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--recap-note-bg);
+  border: 1px solid var(--recap-note-border);
+}
+
+.anvil {
+  width: 12rem;
+  max-width: 100%;
+}
+
+.anvilBody {
+  fill: var(--recap-coal);
+  stroke: var(--recap-coal-edge);
+  stroke-width: 2;
+}
+
+.anvilEdge {
+  stroke: var(--recap-heat);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.anvilWire {
+  fill: none;
+  stroke: var(--recap-coal-edge);
+  stroke-width: 1.5;
+}
+
+.lightEmber {
+  fill: var(--recap-ember);
+}
+
+.lightHeat {
+  fill: var(--recap-heat);
+}
+
+.lightFrost {
+  fill: var(--recap-frost);
+}
+
+.card {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-radius: 1.25rem;
+  border: 1px solid var(--recap-coal-edge);
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--recap-note-bg), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, var(--recap-glow), transparent 60%), var(--recap-coal);
+}
+
+.cardHeading {
+  font-weight: 800;
+}
+
+.cardRank {
+  font-size: $font-size-lg;
+  font-weight: 900;
+  color: var(--recap-heat);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm $spacing-md;
+}
+
+.cardLabel {
+  font-size: $font-size-xs;
+  color: var(--recap-muted);
+}
+
+.cardValue {
+  font-size: $font-size-lg;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

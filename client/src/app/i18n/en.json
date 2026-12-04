@@ -182,6 +182,63 @@
       "deleteAccountFailed": "Failed to delete account. Please try again."
     }
   },
+  "recap": {
+    "close": "Close the recap",
+    "cover": {
+      "hint": "Tap to continue",
+      "subtitle": "Let's see what you forged this year",
+      "title": "Your year at the forge"
+    },
+    "empty": {
+      "hint": "Finish a workout this year and the forge will light up",
+      "title": "Nothing to sum up yet"
+    },
+    "error": {
+      "hint": "Please try again later",
+      "title": "Could not load your recap"
+    },
+    "label": "Year recap",
+    "loading": "Loading your year recap",
+    "next": "Next slide",
+    "position": "Slide {{current}} of {{total}}",
+    "previous": "Previous slide",
+    "ranks": {
+      "apprentice": "Apprentice",
+      "forgeLegend": "Forge legend",
+      "masterArmourer": "Master armourer",
+      "smith": "Smith"
+    },
+    "starter": {
+      "encouragement": "The first sparks are flying. Keep the fire going and next year's recap will be full",
+      "eyebrow": "Warm-up",
+      "title": "You lit the forge",
+      "workouts": {
+        "word_one": "workout",
+        "word_other": "workouts"
+      }
+    },
+    "summary": {
+      "eyebrow": "Your card",
+      "favourite": "Favourite",
+      "growth": "Growth",
+      "growthValue": "{{name}} +{{kilograms}} kg",
+      "heading": "Forge {{year}}",
+      "hours": "{{value}} h",
+      "streak": "Streak",
+      "time": "In the gym",
+      "toApprentice_one": "{{count}} workout to Apprentice",
+      "toApprentice_other": "{{count}} workouts to Apprentice",
+      "tonnage": "Tonnage",
+      "tonnes": "{{value}} t",
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weeks",
+      "workouts": "Workouts"
+    },
+    "unavailable": {
+      "hint": "Your year recap opens on 15 December and stays until 15 January",
+      "title": "The recap is still in the forge"
+    }
+  },
   "reconsent": {
     "accept": "Accept",
     "acceptFailed": "Something went wrong. Please try again.",

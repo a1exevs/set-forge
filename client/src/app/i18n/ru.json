@@ -190,6 +190,69 @@
       "deleteAccountFailed": "Не удалось удалить аккаунт. Попробуйте ещё раз."
     }
   },
+  "recap": {
+    "close": "Закрыть итоги",
+    "cover": {
+      "hint": "Тапни, чтобы продолжить",
+      "subtitle": "Посмотрим, что ты выковал за этот год",
+      "title": "Твой год у горна"
+    },
+    "empty": {
+      "hint": "Заверши тренировку в этом году — и горн разгорится",
+      "title": "Пока нечего подводить"
+    },
+    "error": {
+      "hint": "Попробуй позже",
+      "title": "Не удалось загрузить итоги"
+    },
+    "label": "Итоги года",
+    "loading": "Загружаем итоги года",
+    "next": "Следующий слайд",
+    "position": "Слайд {{current}} из {{total}}",
+    "previous": "Предыдущий слайд",
+    "ranks": {
+      "apprentice": "Подмастерье",
+      "forgeLegend": "Легенда горна",
+      "masterArmourer": "Мастер-оружейник",
+      "smith": "Кузнец"
+    },
+    "starter": {
+      "encouragement": "Искры уже летят. Поддерживай огонь — и в следующем году итоги будут полными",
+      "eyebrow": "Разогрев",
+      "title": "Ты разжёг горн",
+      "workouts": {
+        "word_one": "тренировка",
+        "word_few": "тренировки",
+        "word_many": "тренировок",
+        "word_other": "тренировки"
+      }
+    },
+    "summary": {
+      "eyebrow": "Твоя карточка",
+      "favourite": "Любимое",
+      "growth": "Рост",
+      "growthValue": "{{name}} +{{kilograms}} кг",
+      "heading": "Кузница {{year}}",
+      "hours": "{{value}} ч",
+      "streak": "Серия",
+      "time": "В зале",
+      "toApprentice_one": "{{count}} тренировка до Подмастерья",
+      "toApprentice_few": "{{count}} тренировки до Подмастерья",
+      "toApprentice_many": "{{count}} тренировок до Подмастерья",
+      "toApprentice_other": "{{count}} тренировки до Подмастерья",
+      "tonnage": "Тоннаж",
+      "tonnes": "{{value}} т",
+      "weeks_one": "{{count}} неделя",
+      "weeks_few": "{{count}} недели",
+      "weeks_many": "{{count}} недель",
+      "weeks_other": "{{count}} недели",
+      "workouts": "Тренировок"
+    },
+    "unavailable": {
+      "hint": "Итоги года откроются 15 декабря и будут ждать тебя до 15 января",
+      "title": "Итоги ещё куются"
+    }
+  },
   "reconsent": {
     "accept": "Принять",
     "acceptFailed": "Что-то пошло не так. Попробуйте ещё раз.",
