@@ -250,6 +250,14 @@
       "masterArmourer": "Master armourer",
       "smith": "Smith"
     },
+    "share": {
+      "failed": "Could not make the card image",
+      "save": "Save",
+      "saved": "Card saved",
+      "share": "Share",
+      "text": "My {{year}} at the forge · Set Forge",
+      "title": "Set Forge — {{year}} recap"
+    },
     "starter": {
       "encouragement": "The first sparks are flying. Keep the fire going and next year's recap will be full",
       "eyebrow": "Warm-up",

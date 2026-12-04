@@ -634,3 +634,25 @@
   stroke: var(--recap-heat);
   stroke-width: 3.5;
 }
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+
+  > * {
+    flex: 1;
+  }
+
+  // The forge's own colours over the app's button look: two classes so they win the cascade
+  .saveButton {
+    border-color: var(--recap-coal-edge);
+    background: transparent;
+    color: var(--recap-text);
+  }
+
+  .shareButton {
+    border-color: var(--recap-ember);
+    background: var(--recap-ember);
+    color: var(--recap-bg);
+  }
+}
