@@ -1,5 +1,7 @@
 import type { Language } from '@shared/lib';
 
+import { roundForDisplay } from './recap-format';
+
 /** The weight that the tonnage is measured in, by the interface language (D-1 of #173). */
 export const RECAP_TONNAGE_UNIT_KILOGRAMS: Record<Language, number> = { ru: 202_000, en: 150_000 };
 
@@ -17,7 +19,7 @@ export type RecapComparison = {
   ratio: number;
   /** The fill of each icon drawn: 1 for a whole one, a share for the last one. */
   icons: number[];
-  /** Whole units left over when they do not fit into the icons. */
+  /** Units left over past the icons, rounded as the figure in the text is, so the two never disagree. */
   overflow: number;
 };
 
@@ -26,7 +28,7 @@ export function compareWith(value: number, unit: number, maxIcons: number): Reca
   const ratio = unit > 0 ? Math.max(0, value) / unit : 0;
   const whole = Math.floor(ratio);
   if (whole >= maxIcons) {
-    return { ratio, icons: Array.from({ length: maxIcons }, () => 1), overflow: whole - maxIcons };
+    return { ratio, icons: Array.from({ length: maxIcons }, () => 1), overflow: roundForDisplay(ratio) - maxIcons };
   }
   const share = ratio - whole;
   const icons = Array.from({ length: whole }, () => 1);
