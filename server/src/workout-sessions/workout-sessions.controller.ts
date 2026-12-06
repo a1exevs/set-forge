@@ -114,6 +114,9 @@ export class WorkoutSessionsController {
       yearTooSmall: [
         { code: 'NUMERIC_MUST_NOT_BE_LESS_THAN_N', params: { min: GetYearRecapQuery.MIN_YEAR }, field: 'year' },
       ],
+      yearTooLate: [
+        { code: 'NUMERIC_MUST_NOT_BE_GREATER_THAN_N', params: { max: GetYearRecapQuery.latestYear() }, field: 'year' },
+      ],
       unknownTimeZone: [{ code: 'MUST_BE_A_TIME_ZONE', field: 'timeZone' }],
     },
   })
