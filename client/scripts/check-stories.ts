@@ -5,7 +5,7 @@
 //   2. the meta `title` is the literal `'<Layer>/<ComponentName>'`: the FSD layer in PascalCase (Pages, Widgets,
 //      Features, Entities, Shared) and the component base name in PascalCase — no variable, no other group;
 //   3. page stories cover every viewport: one export ending in `Desktop4k`, `Desktop`, `Tablet` and `Mobile` each;
-//   4. every story has a JSDoc right above it, except one built by a `build<Viewport>StoryObj` helper.
+//   4. every story has a `/** */` JSDoc right above it, except one built by a `build<Viewport>StoryObj` helper.
 // Exit code 1 lists every violation.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ const EXPORT = /^export\b/m;
 const TITLE = /\btitle:\s*('[^']*'|[^,\s}]+)/;
 const STORY_EXPORT = /^export const (\w+)/gm;
 const PAGE_VIEWPORTS = ['Desktop4k', 'Desktop', 'Tablet', 'Mobile'];
-const STORY_DECLARATION = /^export const (\w+)[^=]*=\s*(.*)$/;
+const STORY_DECLARATION = /^export const (\w+)[^=]*=\s*(.*?)\s*$/;
 const VIEWPORT_HELPER = /^build(Desktop4K|Desktop|Tablet|Mobile)StoryObj\b/;
 const SKIP_DIRS = new Set(['specs', '__snapshots__', '__mocks__']);
 
@@ -128,14 +128,18 @@ function checkJsDoc(path: string, text: string): void {
   const lines = text.split(/\r?\n/);
   lines.forEach((line, index) => {
     const declaration = STORY_DECLARATION.exec(line);
-    if (!declaration || VIEWPORT_HELPER.test(declaration[2] ?? '')) {
+    if (!declaration) {
       return;
     }
-    const above = lines
-      .slice(0, index)
-      .reverse()
-      .find(previous => previous.trim() !== '');
-    if (!above?.trim().endsWith('*/')) {
+    // A long annotation wraps the helper call onto the next line.
+    const value = declaration[2] || (lines.slice(index + 1).find(next => next.trim() !== '') ?? '').trim();
+    if (VIEWPORT_HELPER.test(value)) {
+      return;
+    }
+    const end = lines.slice(0, index).findLastIndex(previous => previous.trim() !== '');
+    const start = lines.slice(0, end + 1).findLastIndex(previous => previous.includes('/*'));
+    const isJsDoc = end >= 0 && lines[end]?.trim().endsWith('*/') && lines[start]?.trim().startsWith('/**');
+    if (!isJsDoc) {
       problems.push(`${rel(path)}:${index + 1}: story \`${declaration[1]}\` has no JSDoc — autodocs shows it`);
     }
   });
