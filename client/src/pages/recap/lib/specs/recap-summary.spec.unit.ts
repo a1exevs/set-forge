@@ -72,6 +72,13 @@ describe('buildRecapSummary', () => {
     ]);
   });
 
+  it('tells the growth to the hundredth, as the progress slide does', () => {
+    const progress = { ...DETAILS.progress, fromKilograms: 61.25, toKilograms: 63.5 } as Details['progress'];
+    expect(valuesOf(buildRecapSummary(recapOf(25), { ...DETAILS, progress }, t, 'en')).growth).toBe(
+      'Barbell Squat +2.25 kg',
+    );
+  });
+
   it('leaves out the tonnage and the time while their rounded figure is 0, as the slides do', () => {
     const keys = (kilograms: number, minutes: number): string[] =>
       Object.keys(

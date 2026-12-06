@@ -89,6 +89,22 @@ describe('buildRecapChartSlides', () => {
     expect(buildRecapChartSlides(RECAP, DETAILS, tRu, 'ru').progress?.growth).toBe('+25 кг (+31%) · январь → декабрь');
   });
 
+  it('keeps the weights to the hundredth, as entered', () => {
+    const quarter = withDetails({
+      progress: {
+        name: 'Barbell Squat',
+        fromKilograms: 61.25,
+        toKilograms: 63.5,
+        fromMonth: 1,
+        toMonth: 12,
+        monthlyMaxKilograms: [61.25, null, null, null, null, null, null, null, null, null, null, 63.5],
+      },
+    });
+    const progress = buildRecapChartSlides(RECAP, quarter, t, 'en').progress;
+    expect(progress?.from).toBe('61.25');
+    expect(progress?.growth.startsWith('+2.25 kg')).toBe(true);
+  });
+
   it('names the habit and the earliest workout in the format of the language', () => {
     const english = buildRecapChartSlides(RECAP, DETAILS, t, 'en').chronotype;
     const russian = buildRecapChartSlides(RECAP, DETAILS, tRu, 'ru').chronotype;

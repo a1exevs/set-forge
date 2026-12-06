@@ -12,6 +12,9 @@ const ONE_DECIMAL_BELOW = 10;
 export const roundForDisplay = (value: number): number =>
   value < ONE_DECIMAL_BELOW ? Math.round(value * 10) / 10 : Math.round(value);
 
+/** A weight of the recap as the user enters it — to the hundredth (61.25) — the same on the slides and on the card. */
+export const roundWeight = (kilograms: number): number => Math.round(kilograms * 100) / 100;
+
 export const tonnesOf = (kilograms: number): number => kilograms / KILOGRAMS_PER_TONNE;
 
 export const hoursOf = (minutes: number): number => minutes / MINUTES_PER_HOUR;

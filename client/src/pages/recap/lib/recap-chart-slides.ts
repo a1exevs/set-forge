@@ -2,6 +2,7 @@ import { type MuscleGroup, muscleGroupLabel } from '@entities/workout-exercise';
 import type { YearRecap } from '@entities/workout-session';
 import { formatDate, formatNumber, type Language, type Translate } from '@shared/lib';
 
+import { roundWeight } from './recap-format';
 import type { RecapFigure } from './recap-number-slides';
 
 type RecapDetails = NonNullable<YearRecap['details']>;
@@ -177,7 +178,7 @@ const progressView = (
       : chart.bottom - ((kilograms - low) / (high - low)) * (chart.bottom - chart.top);
   const points = done.map(entry => ({ x: xOf(entry.month), y: yOf(entry.kilograms) }));
   const growth = progress.toKilograms - progress.fromKilograms;
-  const weight = (value: number): string => formatNumber(Math.round(value * 10) / 10, language);
+  const weight = (value: number): string => formatNumber(roundWeight(value), language);
   return {
     title: t('recap.progress.title', { name: progress.name }),
     from: weight(progress.fromKilograms),

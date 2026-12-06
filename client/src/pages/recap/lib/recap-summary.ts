@@ -1,7 +1,7 @@
 import type { YearRecap } from '@entities/workout-session';
 import { formatNumber, type Language, type Translate } from '@shared/lib';
 
-import { hoursOf, recapRankLabel, roundForDisplay, tonnesOf } from './recap-format';
+import { hoursOf, recapRankLabel, roundForDisplay, roundWeight, tonnesOf } from './recap-format';
 import { recapHasTime, recapHasTonnage } from './recap-number-slides';
 
 type RecapDetails = NonNullable<YearRecap['details']>;
@@ -60,7 +60,7 @@ export function buildRecapSummary(
       label: t('recap.summary.growth'),
       value: t('recap.summary.growthValue', {
         name: details.progress.name,
-        kilograms: number(details.progress.toKilograms - details.progress.fromKilograms),
+        kilograms: number(roundWeight(details.progress.toKilograms - details.progress.fromKilograms)),
       }),
     });
   }
