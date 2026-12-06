@@ -5,7 +5,7 @@ export type ShareFileOutcome = 'shared' | 'cancelled';
 // The smallest file the share check accepts: a device either shares images or it does not
 const PROBE = (): File => new File([], 'probe.png', { type: 'image/png' });
 
-/** Whether the device's share menu takes files; without it a caller offers saving only. */
+/** Whether the device's share menu takes files. */
 export function canShareFiles(): boolean {
   if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
     return false;
