@@ -1,4 +1,4 @@
-import { Children, FC, ReactNode, useCallback, useEffect, useState } from 'react';
+import { Children, FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import StoryPlayer from './story-player';
 
@@ -28,6 +28,8 @@ const StoryPlayerLogicLayer: FC<Props> = ({
   const total = slides.length;
   const [index, setIndex] = useState<number>(0);
   const current = Math.min(index, Math.max(total - 1, 0));
+  const playerRef = useRef<HTMLElement>(null);
+  const slideRef = useRef<HTMLDivElement>(null);
 
   const goTo = useCallback(
     (next: number): void => {
@@ -44,20 +46,30 @@ const StoryPlayerLogicLayer: FC<Props> = ({
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
         return;
       }
-      if (event.key === 'ArrowRight') {
-        goNext();
-      } else if (event.key === 'ArrowLeft') {
-        goPrevious();
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        const side = event.key === 'ArrowRight' ? 'next' : 'previous';
+        const turns = side === 'next' ? current < total - 1 : current > 0;
+        // The slide left behind unmounts: focus inside it goes to the arrow of the key, never to the body
+        if (turns && slideRef.current?.contains(document.activeElement)) {
+          playerRef.current?.querySelector<HTMLElement>(`[data-arrow='${side}']`)?.focus();
+        }
+        if (side === 'next') {
+          goNext();
+        } else {
+          goPrevious();
+        }
       } else if (event.key === 'Escape') {
         onClose();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return (): void => document.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrevious, onClose]);
+  }, [goNext, goPrevious, onClose, current, total]);
 
   return (
     <StoryPlayer
+      playerRef={playerRef}
+      slideRef={slideRef}
       slide={slides[current] ?? null}
       current={current}
       total={total}

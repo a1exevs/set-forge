@@ -79,6 +79,7 @@ exports[`StoryPlayer matches snapshot on the first of two slides 1`] = `
       aria-disabled="true"
       aria-label="Previous"
       class="iconButton ghost circle md arrow previous"
+      data-arrow="previous"
       data-headlessui-state=""
       type="button"
     >
@@ -107,6 +108,7 @@ exports[`StoryPlayer matches snapshot on the first of two slides 1`] = `
     <button
       aria-label="Next"
       class="iconButton ghost circle md arrow next"
+      data-arrow="next"
       data-headlessui-state=""
       type="button"
     >

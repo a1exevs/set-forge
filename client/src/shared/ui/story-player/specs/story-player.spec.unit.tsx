@@ -82,6 +82,34 @@ describe('StoryPlayer', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('moves focus from inside the slide it leaves to the arrow of the key', async () => {
+    render(
+      <StoryPlayer
+        label="Year recap"
+        closeLabel="Close"
+        previousLabel="Previous"
+        nextLabel="Next"
+        positionLabel={(current: number, total: number): string => `${current}/${total}`}
+        onClose={jest.fn()}
+      >
+        <button type="button">Share first</button>
+        <button type="button">Share second</button>
+      </StoryPlayer>,
+    );
+    screen.getByRole('button', { name: 'Share first' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('button', { name: 'Share second' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+
+    screen.getByRole('button', { name: 'Share second' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('button', { name: 'Share second' })).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('button', { name: 'Share first' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveFocus();
+  });
+
   it('ignores arrows held with a modifier', () => {
     renderPlayer();
     fireEvent.keyDown(document, { key: 'ArrowRight', ctrlKey: true });

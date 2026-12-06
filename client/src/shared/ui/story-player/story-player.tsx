@@ -1,10 +1,12 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, RefObject } from 'react';
 
 import classes from './story-player.module.scss';
 import IconButton from '../icon-button/icon-button';
 
 type Props = {
+  playerRef: RefObject<HTMLElement>;
+  slideRef: RefObject<HTMLDivElement>;
   slide: ReactNode;
   current: number;
   total: number;
@@ -19,6 +21,8 @@ type Props = {
 };
 
 const StoryPlayer: FC<Props> = ({
+  playerRef,
+  slideRef,
   slide,
   current,
   total,
@@ -35,7 +39,7 @@ const StoryPlayer: FC<Props> = ({
   const isLast = current >= total - 1;
 
   return (
-    <section className={classes.player} aria-label={label} aria-roledescription="carousel">
+    <section ref={playerRef} className={classes.player} aria-label={label} aria-roledescription="carousel">
       <div className={classes.top}>
         <div className={classes.bars} aria-hidden="true">
           {Array.from({ length: total }, (_: unknown, bar: number) => (
@@ -47,7 +51,14 @@ const StoryPlayer: FC<Props> = ({
         </IconButton>
       </div>
 
-      <div key={current} className={classes.slide} role="group" aria-roledescription="slide" aria-label={position}>
+      <div
+        key={current}
+        ref={slideRef}
+        className={classes.slide}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={position}
+      >
         {slide}
       </div>
 
@@ -60,6 +71,7 @@ const StoryPlayer: FC<Props> = ({
         className={`${classes.arrow} ${classes.previous}`}
         shape="circle"
         aria-label={previousLabel}
+        data-arrow="previous"
         aria-disabled={isFirst || undefined}
         onClick={onPrevious}
       >
@@ -69,6 +81,7 @@ const StoryPlayer: FC<Props> = ({
         className={`${classes.arrow} ${classes.next}`}
         shape="circle"
         aria-label={nextLabel}
+        data-arrow="next"
         aria-disabled={isLast || undefined}
         onClick={onNext}
       >

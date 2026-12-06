@@ -160,6 +160,7 @@ exports[`RecapPage matches snapshot on the cover of the starter version 1`] = `
           aria-disabled="true"
           aria-label="Previous slide"
           class="iconButton ghost circle md arrow previous"
+          data-arrow="previous"
           data-headlessui-state=""
           type="button"
         >
@@ -188,6 +189,7 @@ exports[`RecapPage matches snapshot on the cover of the starter version 1`] = `
         <button
           aria-label="Next slide"
           class="iconButton ghost circle md arrow next"
+          data-arrow="next"
           data-headlessui-state=""
           type="button"
         >
