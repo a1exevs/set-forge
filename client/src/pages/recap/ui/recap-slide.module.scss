@@ -112,7 +112,8 @@
 
 .cardLabel {
   font-size: $font-size-xs;
-  color: var(--forge-muted);
+  // Not the muted tone: the glow under the lower cells drops it below AA; size and weight keep it under the value
+  color: var(--forge-text);
 }
 
 .cardValue {
