@@ -19,7 +19,7 @@ type Props = {
   onToggleVisible: () => void;
 };
 
-const PasswordFieldView: FC<Props> = ({
+const PasswordField: FC<Props> = ({
   id,
   name,
   value,
@@ -65,4 +65,4 @@ const PasswordFieldView: FC<Props> = ({
   </div>
 );
 
-export default PasswordFieldView;
+export default PasswordField;

@@ -1,6 +1,6 @@
 import { Children, FC, ReactNode, useCallback, useEffect, useState } from 'react';
 
-import StoryPlayerView from './story-player';
+import StoryPlayer from './story-player';
 
 type Props = {
   /** Every child is one slide, in order. */
@@ -15,7 +15,15 @@ type Props = {
   onClose: () => void;
 };
 
-const StoryPlayer: FC<Props> = ({ children, label, closeLabel, previousLabel, nextLabel, positionLabel, onClose }) => {
+const StoryPlayerLogicLayer: FC<Props> = ({
+  children,
+  label,
+  closeLabel,
+  previousLabel,
+  nextLabel,
+  positionLabel,
+  onClose,
+}) => {
   const slides = Children.toArray(children);
   const total = slides.length;
   const [index, setIndex] = useState<number>(0);
@@ -49,7 +57,7 @@ const StoryPlayer: FC<Props> = ({ children, label, closeLabel, previousLabel, ne
   }, [goNext, goPrevious, onClose]);
 
   return (
-    <StoryPlayerView
+    <StoryPlayer
       slide={slides[current] ?? null}
       current={current}
       total={total}
@@ -65,4 +73,4 @@ const StoryPlayer: FC<Props> = ({ children, label, closeLabel, previousLabel, ne
   );
 };
 
-export default StoryPlayer;
+export default StoryPlayerLogicLayer;

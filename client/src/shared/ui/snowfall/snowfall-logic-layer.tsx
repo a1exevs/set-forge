@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 
 import { createSnowflakes, SNOWFALL_DEFAULT_COUNT } from '@shared/lib';
 
-import SnowfallView from './snowfall';
+import Snowfall from './snowfall';
 
 type Props = {
   /** How many flakes fall at once. */
@@ -10,9 +10,9 @@ type Props = {
 };
 
 // Drawn once per mount: the flakes keep their places while the page re-renders
-const Snowfall: FC<Props> = ({ count = SNOWFALL_DEFAULT_COUNT }) => {
+const SnowfallLogicLayer: FC<Props> = ({ count = SNOWFALL_DEFAULT_COUNT }) => {
   const [flakes] = useState(() => createSnowflakes(count));
-  return <SnowfallView flakes={flakes} />;
+  return <Snowfall flakes={flakes} />;
 };
 
-export default Snowfall;
+export default SnowfallLogicLayer;

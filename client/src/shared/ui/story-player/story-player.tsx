@@ -18,7 +18,7 @@ type Props = {
   onClose: () => void;
 };
 
-const StoryPlayerView: FC<Props> = ({
+const StoryPlayer: FC<Props> = ({
   slide,
   current,
   total,
@@ -82,4 +82,4 @@ const StoryPlayerView: FC<Props> = ({
   );
 };
 
-export default StoryPlayerView;
+export default StoryPlayer;

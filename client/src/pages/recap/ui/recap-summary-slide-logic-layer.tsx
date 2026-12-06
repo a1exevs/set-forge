@@ -2,7 +2,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 
 import { canShareFiles, saveFile, shareFile, toastError, toastSuccess, useProgress, useT } from '@shared/lib';
 
-import RecapSummarySlideView from './recap-summary-slide';
+import RecapSummarySlide from './recap-summary-slide';
 import { RECAP_POSTER_TEXTS, recapPosterFileName, renderRecapPoster } from '../lib/recap-poster';
 import type { RecapSummary } from '../lib/recap-summary';
 
@@ -11,7 +11,7 @@ type Props = {
   year: number;
 };
 
-const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
+const RecapSummarySlideLogicLayer: FC<Props> = ({ summary, year }) => {
   const { t } = useT();
   const cardRef = useRef<HTMLDivElement>(null);
   const [canShare] = useState<boolean>(canShareFiles);
@@ -81,7 +81,7 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
   const preparing = poster === null && !posterFailed;
 
   return (
-    <RecapSummarySlideView
+    <RecapSummarySlide
       eyebrow={t('recap.summary.eyebrow')}
       summary={summary}
       cardRef={cardRef}
@@ -95,4 +95,4 @@ const RecapSummarySlide: FC<Props> = ({ summary, year }) => {
   );
 };
 
-export default RecapSummarySlide;
+export default RecapSummarySlideLogicLayer;

@@ -2,7 +2,7 @@ import { FC, useEffect, useRef } from 'react';
 
 import { usePrefersReducedMotion } from '@shared/lib';
 
-import RecapSparksView from './recap-sparks';
+import RecapSparks from './recap-sparks';
 import {
   parseHexColor,
   type Rgb,
@@ -15,7 +15,7 @@ import {
   stepSpark,
 } from '../lib/recap-sparks';
 
-const RecapSparks: FC = () => {
+const RecapSparksLogicLayer: FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -86,7 +86,7 @@ const RecapSparks: FC = () => {
     };
   }, [reducedMotion]);
 
-  return <RecapSparksView canvasRef={canvasRef} />;
+  return <RecapSparks canvasRef={canvasRef} />;
 };
 
-export default RecapSparks;
+export default RecapSparksLogicLayer;

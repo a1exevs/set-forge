@@ -13,11 +13,11 @@ type Props = {
   now: Date;
 };
 
-const HolidaySnow: FC<Props> = ({ signedIn, now }) => {
+const HolidaySnowLogicLayer: FC<Props> = ({ signedIn, now }) => {
   const pathname = useRouterState({ select: state => state.location.pathname });
   const reducedMotion = usePrefersReducedMotion();
   const snows = signedIn && !reducedMotion && resolveRecapYear(now) !== null && !SNOW_FREE_PATHS.includes(pathname);
   return snows ? <Snowfall /> : null;
 };
 
-export default HolidaySnow;
+export default HolidaySnowLogicLayer;
