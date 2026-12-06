@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 
-import HolidaySnow from '../holiday-snow-logic-layer';
+import HolidaySnowLogicLayer from '../holiday-snow-logic-layer';
 
 let mockPathname = '/';
 
@@ -22,7 +22,8 @@ const mockReducedMotion = (matches: boolean): void => {
 };
 
 const snows = (signedIn: boolean, now: Date): boolean =>
-  render(<HolidaySnow signedIn={signedIn} now={now} />).container.querySelector('[aria-hidden="true"]') !== null;
+  render(<HolidaySnowLogicLayer signedIn={signedIn} now={now} />).container.querySelector('[aria-hidden="true"]') !==
+  null;
 
 describe('HolidaySnow', () => {
   const originalMatchMedia = window.matchMedia;
@@ -54,5 +55,18 @@ describe('HolidaySnow', () => {
     expect(snows(false, IN_WINDOW)).toBe(false);
     mockReducedMotion(true);
     expect(snows(true, IN_WINDOW)).toBe(false);
+  });
+
+  it('reads the date anew on a route change, so an open tab stops snowing past the window', () => {
+    jest.useFakeTimers({ now: new Date(2027, 0, 15, 23, 59) });
+    const flakes = (container: HTMLElement): boolean => container.querySelector('[aria-hidden="true"]') !== null;
+    const { container, rerender } = render(<HolidaySnowLogicLayer signedIn />);
+    expect(flakes(container)).toBe(true);
+
+    jest.setSystemTime(new Date(2027, 0, 16, 0, 1));
+    mockPathname = '/history';
+    rerender(<HolidaySnowLogicLayer signedIn />);
+    expect(flakes(container)).toBe(false);
+    jest.useRealTimers();
   });
 });
