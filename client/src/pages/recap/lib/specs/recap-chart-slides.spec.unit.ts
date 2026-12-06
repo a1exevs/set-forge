@@ -164,7 +164,7 @@ describe('buildRecapChartSlides', () => {
 
     expect(english.persona).toBe('Evening smith');
     expect(english.habit).toBe('Most often you came at 7:00 PM, and your favourite day is Thursday');
-    expect(russian.habit).toBe('Чаще всего ты приходил в 19:00, а любимый день — четверг');
+    expect(russian.habit).toBe('Твоё время — 19:00, а любимый день — четверг');
     expect(russian.earliest).toBe('Самая ранняя тренировка: 5:42, 14 марта. Мы видели.');
   });
 

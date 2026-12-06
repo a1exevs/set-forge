@@ -89,7 +89,9 @@ describe('buildRecapNumberSlides', () => {
     expect(english?.comparison.text).toBe('Enough to watch Home Alone 76 times. But you chose iron');
     expect(english?.comparison.icons).toHaveLength(60);
     expect(english?.comparison.overflow).toBe('+16');
-    expect(russian?.comparison.text).toBe('Хватило бы, чтобы 43 раза посмотреть «Иронию судьбы». Но ты выбрал железо');
+    expect(russian?.comparison.text).toBe(
+      'Хватило бы, чтобы 43 раза посмотреть «Иронию судьбы». Но выбор пал на железо',
+    );
     expect(buildRecapNumberSlides(RECAP, withDetails({ minutes: 0 }), t, 'en').time).toBeNull();
   });
 
