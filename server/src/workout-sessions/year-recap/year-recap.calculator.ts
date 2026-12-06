@@ -1,6 +1,7 @@
 import { MuscleGroup } from '@workout-lists/constants/muscle-groups';
 import { SESSION_STATUS } from '@workout-sessions/constants/session-status';
 import {
+  canonicalTimeZone,
   dayNumberOf,
   isoDateOf,
   LocalDateTime,
@@ -336,7 +337,9 @@ const rankOf = (workouts: number): RecapRankProgress => {
 };
 
 /** Every figure of the recap of `options.year`; sessions of other years and statuses are ignored. */
-export const calculateYearRecap = (sessions: readonly RecapSession[], options: RecapOptions): YearRecap => {
+export const calculateYearRecap = (sessions: readonly RecapSession[], requested: RecapOptions): YearRecap => {
+  // Resolved once: a zone the runtime names otherwise would miss the formatter cache on every session
+  const options: RecapOptions = { ...requested, timeZone: canonicalTimeZone(requested.timeZone) };
   const workouts = countedWorkoutsOf(sessions, options);
   const version = versionOf(workouts.length);
   if (version !== 'full') {

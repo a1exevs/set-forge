@@ -54,6 +54,22 @@ const baseline = (): RecapSession[] => [
 ];
 
 describe('calculateYearRecap', () => {
+  it('should build one formatter per request for a zone the runtime names otherwise', () => {
+    const sessions = Array.from({ length: 30 }, (_, index: number) =>
+      workout(`2026-03-${String(index + 1).padStart(2, '0')}T18:00:00.000Z`),
+    );
+    const constructed = jest.spyOn(Intl, 'DateTimeFormat');
+    try {
+      const recap = calculateYearRecap(sessions, options({ timeZone: 'Asia/Kolkata' }));
+
+      expect(recap.workouts).toBe(30);
+      expect(constructed).toHaveBeenCalledTimes(1);
+      expect(recap).toEqual(calculateYearRecap(sessions, options({ timeZone: 'Asia/Calcutta' })));
+    } finally {
+      constructed.mockRestore();
+    }
+  });
+
   describe('counted workouts', () => {
     // @invariant workout-session/recap-completed-only
     it('should count only completed workouts that started in the covered year', () => {

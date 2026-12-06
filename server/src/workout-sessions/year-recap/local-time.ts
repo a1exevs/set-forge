@@ -50,6 +50,9 @@ const formatterFor = (timeZone: string): Intl.DateTimeFormat => {
   return formatter;
 };
 
+/** The canonical name of a valid zone (`asia/kolkata`, `Asia/Kolkata` → the runtime's own name for it). */
+export const canonicalTimeZone = (timeZone: string): string => formatterFor(timeZone).resolvedOptions().timeZone;
+
 export const dayNumberOf = (year: number, month: number, day: number): number =>
   Math.floor(Date.UTC(year, month - 1, day) / MS_PER_DAY);
 
