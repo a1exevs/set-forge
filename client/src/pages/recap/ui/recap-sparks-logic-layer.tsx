@@ -60,12 +60,19 @@ const RecapSparksLogicLayer: FC = () => {
       });
     };
 
-    window.addEventListener('resize', resize);
-    // Reduced motion keeps one still frame of the sparks (AC-13 of #173)
+    // Reduced motion keeps one still frame of the sparks (AC-13 of #173); a resize clears the canvas, so it redraws
     if (reducedMotion) {
+      const redraw = (): void => {
+        resize();
+        readColours();
+        draw();
+      };
       draw();
-      return (): void => window.removeEventListener('resize', resize);
+      window.addEventListener('resize', redraw);
+      return (): void => window.removeEventListener('resize', redraw);
     }
+
+    window.addEventListener('resize', resize);
 
     let frame = 0;
     let request = 0;

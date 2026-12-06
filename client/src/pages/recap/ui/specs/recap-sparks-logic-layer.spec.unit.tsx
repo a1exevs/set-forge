@@ -1,6 +1,6 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 
-import RecapSparks from '../recap-sparks-logic-layer';
+import RecapSparksLogicLayer from '../recap-sparks-logic-layer';
 
 const mockReducedMotion = { value: false };
 
@@ -34,7 +34,7 @@ describe('RecapSparks', () => {
 
   it('animates the sparks and stops on unmount', () => {
     mockReducedMotion.value = false;
-    const { unmount } = render(<RecapSparks />);
+    const { unmount } = render(<RecapSparksLogicLayer />);
     expect(window.requestAnimationFrame).toHaveBeenCalledTimes(1);
 
     unmount();
@@ -43,8 +43,16 @@ describe('RecapSparks', () => {
 
   it('draws one still frame under reduced motion', () => {
     mockReducedMotion.value = true;
-    render(<RecapSparks />);
+    render(<RecapSparksLogicLayer />);
     expect(window.requestAnimationFrame).not.toHaveBeenCalled();
     expect(context.clearRect).toHaveBeenCalledTimes(1);
+  });
+
+  it('redraws the still frame after a resize, which clears the canvas', () => {
+    mockReducedMotion.value = true;
+    render(<RecapSparksLogicLayer />);
+    fireEvent(window, new Event('resize'));
+    expect(context.clearRect).toHaveBeenCalledTimes(2);
+    expect(window.requestAnimationFrame).not.toHaveBeenCalled();
   });
 });
