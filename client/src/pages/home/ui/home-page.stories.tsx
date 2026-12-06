@@ -79,6 +79,7 @@ const renderHomePageLoading = (): ReturnType<typeof renderWithPageRouter> =>
         onImportClick={fn()}
         onImportFile={fn()}
         importInputRef={createRef<HTMLInputElement>()}
+        mainRef={createRef<HTMLElement>()}
         formatDate={(iso: string): string => formatDate(iso, 'en')}
         recapBanner={null}
         onDismissRecap={fn()}

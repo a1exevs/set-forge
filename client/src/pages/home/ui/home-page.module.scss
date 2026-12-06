@@ -31,6 +31,11 @@
 .main {
   max-width: 800px;
   margin: 0 auto;
+
+  // Focused only from code, after the banner leaves: no ring around the whole content
+  &:focus {
+    outline: none;
+  }
 }
 
 .createFab {

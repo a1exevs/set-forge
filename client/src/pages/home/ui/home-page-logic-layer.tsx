@@ -52,6 +52,7 @@ const HomePageLogicLayer: FC<Props> = ({
   const swipeRef = useMainTabSwipe();
   const confirmDialog = useConfirm();
   const importInputRef = useRef<HTMLInputElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const { run, progressOf } = useProgress<'export'>();
   const { t, language } = useT();
   const loadingPhase = useLoadingPhase(isLoading);
@@ -162,11 +163,14 @@ const HomePageLogicLayer: FC<Props> = ({
       onImportClick={handleImportClick}
       onImportFile={handleImportFile}
       importInputRef={importInputRef}
+      mainRef={mainRef}
       formatDate={(iso: string): string => formatDate(iso, language)}
       recapBanner={showsRecap && recapYear !== null ? { year: recapYear, animate: listsShownAloneRef.current } : null}
       onDismissRecap={(): void => {
         if (recapYear !== null) {
           dismissRecap(recapYear);
+          // The banner takes its focused cross with it: the next Tab goes on from the lists, not from the top
+          mainRef.current?.focus();
         }
       }}
     />

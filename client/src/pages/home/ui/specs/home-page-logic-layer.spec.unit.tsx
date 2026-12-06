@@ -457,6 +457,16 @@ describe('HomePageLogicLayer', () => {
       expect(dismissRecap).toHaveBeenCalledWith(2026);
     });
 
+    it('keeps the keyboard focus on the page content when the cross takes the banner away', async () => {
+      const { rerender } = render(homeWith({}));
+      screen.getByRole('button', { name: 'Hide the recap banner' }).focus();
+      await userEvent.keyboard('{Enter}');
+      rerender(homeWith({ dismissedRecapYear: 2026 }));
+
+      expect(screen.queryByText('Your 2026 recap is ready')).not.toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveFocus();
+    });
+
     it('waits for the lists: no banner over the skeleton, a reveal when it comes after them', async () => {
       const { rerender, container } = render(homeWith({ isLoading: true }));
       expect(screen.queryByText('Your 2026 recap is ready')).not.toBeInTheDocument();

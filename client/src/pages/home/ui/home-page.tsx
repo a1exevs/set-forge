@@ -23,6 +23,7 @@ type Props = {
   onImportClick: () => void;
   onImportFile: (event: ChangeEvent<HTMLInputElement>) => void | Promise<void>;
   importInputRef: RefObject<HTMLInputElement>;
+  mainRef: RefObject<HTMLElement>;
   formatDate: (iso: string) => string;
   /** The ready recap's banner: its year and whether it unfolds; `null` when there is none to show. */
   recapBanner: { year: number; animate: boolean } | null;
@@ -41,6 +42,7 @@ const HomePage: FC<Props> = ({
   onImportClick,
   onImportFile,
   importInputRef,
+  mainRef,
   formatDate,
   recapBanner,
   onDismissRecap,
@@ -138,7 +140,7 @@ const HomePage: FC<Props> = ({
         </div>
       </header>
 
-      <main className={classes.main} aria-busy={loadingPhase !== 'content'}>
+      <main ref={mainRef} className={classes.main} tabIndex={-1} aria-busy={loadingPhase !== 'content'}>
         {recapBanner && (
           <RecapBanner
             eyebrow={t('home.recap.eyebrow')}
