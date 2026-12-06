@@ -12,9 +12,9 @@ type Props = {
   view: RecapTonnageView;
 };
 
-type IconProps = { kind: RecapTonnageView['icon'] };
+type TonnageIconProps = { kind: RecapTonnageView['icon'] };
 
-const TonnageIcon: FC<IconProps> = ({ kind }) =>
+const TonnageIcon: FC<TonnageIconProps> = ({ kind }) =>
   kind === 'bell' ? (
     <svg className={classes.bell} viewBox="0 0 60 52">
       <path className={classes.bellBody} d="M30 6 c-13 0 -19 11 -19 27 l-7 12 h52 l-7 -12 c0 -16 -6 -27 -19 -27z" />

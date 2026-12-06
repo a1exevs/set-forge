@@ -8,7 +8,7 @@ type Props = {
   flakes: Snowflake[];
 };
 
-/** Snow behind the page: a fixed layer under the content that takes no presses; still under reduced motion. */
+/** Snow behind the page: a fixed layer under the content that takes no presses; none under reduced motion. */
 const Snowfall: FC<Props> = ({ flakes }) => (
   <div className={classes.snowfall} aria-hidden="true">
     {flakes.map((flake: Snowflake, index: number) => (
