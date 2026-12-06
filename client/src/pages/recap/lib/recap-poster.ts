@@ -115,7 +115,7 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
     const row = summary.items.slice(index, index + 2);
     const heights = row.map((item: RecapSummaryItem, column: number) => {
       const x = PAD + PANEL.padding + column * (columnWidth + PANEL.gap);
-      lines.push({ text: item.label, x, y: rowTop, font: LABEL, colour: 'muted', align: 'left' });
+      lines.push({ text: item.label, x, y: rowTop, font: LABEL, colour: 'text', align: 'left' });
       let valueY = rowTop + 24 + VALUE.size;
       const values = wrapText(item.value, VALUE, columnWidth, MAX_VALUE_LINES, measure);
       for (const text of values) {

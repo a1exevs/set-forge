@@ -45,9 +45,19 @@ describe('layoutRecapPoster', () => {
 
   it('draws only the items the summary has: a short year leaves the rest out', () => {
     const short: RecapSummary = { ...SUMMARY, items: SUMMARY.items.slice(0, 1) };
-    const labels = layoutRecapPoster(short, TEXTS, measure).lines.filter(line => line.colour === 'muted');
+    const { lines } = layoutRecapPoster(short, TEXTS, measure);
+    const labels = lines.filter(line => line.font.weight === 400 && line.text !== TEXTS.footer);
 
-    expect(textsOf(labels)).toEqual(['Workouts', 'set-forge']);
+    expect(textsOf(labels)).toEqual(['Workouts']);
+  });
+
+  it('draws the item labels in the text colour: the muted tone falls below AA over the glow', () => {
+    const labels = layoutRecapPoster(SUMMARY, TEXTS, measure).lines.filter(
+      line => line.font.weight === 400 && line.text !== TEXTS.footer,
+    );
+
+    expect(textsOf(labels)).toEqual(SUMMARY.items.map(item => item.label));
+    labels.forEach(line => expect(line.colour).toBe('text'));
   });
 
   it('keeps every line inside the 1080 × 1920 image and the items inside their panel', () => {
