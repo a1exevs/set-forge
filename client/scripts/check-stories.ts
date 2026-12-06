@@ -128,7 +128,7 @@ function checkJsDoc(path: string, text: string): void {
   const lines = text.split(/\r?\n/);
   lines.forEach((line, index) => {
     const declaration = STORY_DECLARATION.exec(line);
-    if (!declaration) {
+    if (!declaration || declaration[1] === 'meta') {
       return;
     }
     // A long annotation wraps the helper call onto the next line.
@@ -136,8 +136,9 @@ function checkJsDoc(path: string, text: string): void {
     if (VIEWPORT_HELPER.test(value)) {
       return;
     }
-    const end = lines.slice(0, index).findLastIndex(previous => previous.trim() !== '');
-    const start = lines.slice(0, end + 1).findLastIndex(previous => previous.includes('/*'));
+    // A directive line (`eslint-disable-next-line`) may sit between the JSDoc and the story.
+    const end = lines.slice(0, index).findLastIndex(previous => !/^\s*(\/\/.*)?$/.test(previous));
+    const start = lines.slice(0, end + 1).findLastIndex(previous => previous.trim().startsWith('/*'));
     const isJsDoc = end >= 0 && lines[end]?.trim().endsWith('*/') && lines[start]?.trim().startsWith('/**');
     if (!isJsDoc) {
       problems.push(`${rel(path)}:${index + 1}: story \`${declaration[1]}\` has no JSDoc — autodocs shows it`);
