@@ -37,11 +37,15 @@
   color: var(--forge-text);
 }
 
-.close {
+// Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in
+.banner .close {
   position: absolute;
   top: $spacing-xs;
   right: $spacing-xs;
-  color: var(--forge-muted);
+
+  &.close {
+    color: var(--forge-muted);
+  }
 }
 
 .body {

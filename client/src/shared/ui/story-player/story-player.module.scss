@@ -36,7 +36,8 @@
   }
 }
 
-.close {
+// Over IconButton by specificity, never by stylesheet order: its ghost colour has two classes, this has three
+.player .close.close {
   color: inherit;
 }
 
@@ -82,12 +83,16 @@
   cursor: pointer;
 }
 
-.arrow {
+// Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in
+.player .arrow {
   position: absolute;
   top: 50%;
   z-index: 3;
-  color: inherit;
   transform: translateY(-50%);
+
+  &.arrow {
+    color: inherit;
+  }
 
   // At an end the arrow stays focusable, so the keyboard focus never falls to the page; a press there does nothing
   &[aria-disabled='true'] {
