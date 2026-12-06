@@ -39,7 +39,7 @@ const meta = {
   parameters: { docs: { description: { component: 'One or two sentences: what it is, what the props mean.' } } },
 } satisfies Meta<typeof Button>;
 
-/** Primary, medium: the everyday form. */       // JSDoc on every story — autodocs shows it (viewport stories: § Pages)
+/** Primary, medium: the everyday form. */       // JSDoc on every story — autodocs shows it (viewport stories: § Pages, widgets, entities)
 export const Default: Story = {};
 
 /** `primary` confirms, `secondary` steps aside, `danger` destroys. */

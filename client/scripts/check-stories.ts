@@ -30,6 +30,7 @@ const STORY_EXPORT = /^export const (\w+)/gm;
 const PAGE_VIEWPORTS = ['Desktop4k', 'Desktop', 'Tablet', 'Mobile'];
 const STORY_DECLARATION = /^export const (\w+)[^=]*=\s*(.*?)\s*$/;
 const VIEWPORT_HELPER = /^build(Desktop4K|Desktop|Tablet|Mobile)StoryObj\b/;
+const DIRECTIVE_OR_BLANK = /^\s*(\/\/.*|\/\*(?!\*).*\*\/)?\s*$/;
 const SKIP_DIRS = new Set(['specs', '__snapshots__', '__mocks__']);
 
 const problems: string[] = [];
@@ -137,7 +138,7 @@ function checkJsDoc(path: string, text: string): void {
       return;
     }
     // A directive line (`eslint-disable-next-line`) may sit between the JSDoc and the story.
-    const end = lines.slice(0, index).findLastIndex(previous => !/^\s*(\/\/.*)?$/.test(previous));
+    const end = lines.slice(0, index).findLastIndex(previous => !DIRECTIVE_OR_BLANK.test(previous));
     const start = lines.slice(0, end + 1).findLastIndex(previous => previous.trim().startsWith('/*'));
     const isJsDoc = end >= 0 && lines[end]?.trim().endsWith('*/') && lines[start]?.trim().startsWith('/**');
     if (!isJsDoc) {
@@ -157,5 +158,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 process.stdout.write(
-  'Stories OK: a stories file next to every component, titles by FSD layer, pages in every viewport, JSDoc on stories.\n',
+  'Stories OK: a stories file next to every component, titles by FSD layer, pages in every viewport, JSDoc.\n',
 );
