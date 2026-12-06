@@ -326,7 +326,7 @@
     },
     "workouts": {
       "eyebrow": "Warm-up",
-      "title": "You kept the forge burning",
+      "title": "In the forge this year",
       "unit_one": "workout",
       "unit_other": "workouts",
       "weeks_one": "The fire burned {{count}} week out of {{total}}",

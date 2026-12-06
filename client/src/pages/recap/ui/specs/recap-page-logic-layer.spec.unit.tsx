@@ -77,7 +77,7 @@ describe('RecapPageLogicLayer', () => {
     expect(screen.getByText('Slide 1 of 7', { selector: 'p' })).toBeInTheDocument();
 
     await userEvent.keyboard('{ArrowRight}');
-    expect(screen.getByText('You kept the forge burning')).toBeInTheDocument();
+    expect(screen.getByText('In the forge this year')).toBeInTheDocument();
     expect(screen.getByText('The fire burned 2 weeks out of 49')).toBeInTheDocument();
 
     await userEvent.keyboard('{ArrowRight}');
