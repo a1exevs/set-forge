@@ -24,6 +24,25 @@ describe('local-time', () => {
       expect(local).toMatchObject({ year: 2026, month: 6, day: 2, hour: 20, minute: 30, weekday: 1 });
     });
 
+    it('should cache a zone under its canonical name, whatever casing the request used', () => {
+      const instant = new Date('2026-03-14T02:42:00.000Z');
+      const constructed = jest.spyOn(Intl, 'DateTimeFormat');
+      try {
+        expect(toLocalDateTime(instant, 'aUsTrAlIa/pErTh')).toMatchObject({ day: 14, hour: 10, minute: 42 });
+        expect(constructed).toHaveBeenCalledTimes(1);
+
+        // The canonical name finds the formatter the odd casing made; a casing is never a key of its own
+        toLocalDateTime(instant, 'Australia/Perth');
+        expect(constructed).toHaveBeenCalledTimes(1);
+        expect(toLocalDateTime(instant, 'aUsTrAlIa/pErTh')).toMatchObject({ day: 14, hour: 10 });
+        expect(constructed).toHaveBeenCalledTimes(2);
+        toLocalDateTime(instant, 'Australia/Perth');
+        expect(constructed).toHaveBeenCalledTimes(2);
+      } finally {
+        constructed.mockRestore();
+      }
+    });
+
     it('should cross the new year by the local date', () => {
       const local = toLocalDateTime(new Date('2026-12-31T22:30:00.000Z'), 'Asia/Tokyo');
 

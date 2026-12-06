@@ -24,22 +24,29 @@ export type LocalDate = {
   readonly day: number;
 };
 
+// Keyed by the canonical name only: a zone is valid in any casing, so raw keys would grow the cache unbounded
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 const formatterFor = (timeZone: string): Intl.DateTimeFormat => {
-  let formatter = formatters.get(timeZone);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      hourCycle: 'h23',
-    });
-    formatters.set(timeZone, formatter);
+  const cached = formatters.get(timeZone);
+  if (cached) {
+    return cached;
   }
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  });
+  const canonical = formatter.resolvedOptions().timeZone;
+  const known = formatters.get(canonical);
+  if (known) {
+    return known;
+  }
+  formatters.set(canonical, formatter);
   return formatter;
 };
 
