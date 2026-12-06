@@ -617,14 +617,14 @@
     flex: 1;
   }
 
-  // The forge's own colours over the app's button look: two classes so they win the cascade
-  .saveButton {
+  // The forge's own colours over Button's: three classes beat its two (`.button.primary`), whatever the load order
+  .saveButton.saveButton {
     border-color: var(--forge-coal-edge);
     background: transparent;
     color: var(--forge-text);
   }
 
-  .shareButton {
+  .shareButton.shareButton {
     border-color: var(--forge-ember);
     background: var(--forge-ember);
     color: var(--forge-bg);
