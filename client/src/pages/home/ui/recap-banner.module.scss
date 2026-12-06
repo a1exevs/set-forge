@@ -29,9 +29,11 @@
   position: relative;
   overflow: hidden;
   padding: $spacing-md;
-  border: 1px solid var(--forge-ember);
+  border: 1px solid color-mix(in srgb, var(--forge-frost) 60%, transparent);
   border-radius: $radius-xl;
-  background: radial-gradient(100% 120% at 0% 100%, var(--forge-glow), transparent 60%), var(--forge-surface);
+  background:
+    radial-gradient(100% 120% at 0% 100%, color-mix(in srgb, var(--forge-frost) 30%, transparent), transparent 60%),
+    var(--forge-surface);
   color: var(--forge-text);
 }
 
@@ -76,15 +78,20 @@
   display: block;
   margin-top: $spacing-md;
   padding: $spacing-sm;
+  border: 1.5px solid var(--forge-frost-text);
   border-radius: $radius-lg;
-  background: var(--forge-ember);
-  color: var(--forge-bg);
+  color: var(--forge-frost-text);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--forge-frost) 12%, transparent);
+  }
 
   &:focus-visible {
-    outline: 2px solid var(--forge-heat);
+    outline: 2px solid var(--forge-frost-text);
     outline-offset: 2px;
   }
 }
