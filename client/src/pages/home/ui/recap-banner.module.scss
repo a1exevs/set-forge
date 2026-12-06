@@ -87,7 +87,7 @@
   transition: background-color 0.2s ease-in-out;
 
   &:hover {
-    background-color: color-mix(in srgb, var(--forge-frost) 12%, transparent);
+    background-color: var(--forge-note-bg);
   }
 
   &:focus-visible {
