@@ -93,6 +93,16 @@ describe('buildRecapNumberSlides', () => {
     expect(buildRecapNumberSlides(RECAP, withDetails({ minutes: 0 }), t, 'en').time).toBeNull();
   });
 
+  it('skips the tonnage and the time while their rounded figure is 0', () => {
+    const slides = (kilograms: number, minutes: number): ReturnType<typeof buildRecapNumberSlides> =>
+      buildRecapNumberSlides(RECAP, withDetails({ tonnage: { kilograms, zeroWeightReps: 0 }, minutes }), t, 'en');
+
+    expect(slides(49, 2).tonnage).toBeNull();
+    expect(slides(49, 2).time).toBeNull();
+    expect(slides(50, 3).tonnage?.tonnes.format(50 / 1000)).toBe('0.1');
+    expect(slides(50, 3).time?.hours.format(3 / 60)).toBe('0.1');
+  });
+
   it('names the favourite with its stats and the runners-up', () => {
     expect(buildRecapNumberSlides(RECAP, DETAILS, t, 'en').favourite).toEqual({
       name: 'Bench Press',

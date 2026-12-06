@@ -62,11 +62,12 @@ const PERCENT = 100;
 // A share stays a share: never 0% of a unit that is there, never 100% of one that is not whole
 const SHARE_PERCENT_RANGE = { min: 1, max: 99 };
 
-/** Whether the tonnage slide has anything to show: a weighted exercise (AC-9 of #173). */
+/** Whether the tonnage shows a figure above zero once rounded: a smaller one is no data (AC-9 of #173). */
 export const recapHasTonnage = (details: RecapDetails): boolean =>
-  details.tonnage !== null && details.tonnage.kilograms > 0;
+  details.tonnage !== null && roundForDisplay(tonnesOf(details.tonnage.kilograms)) > 0;
 
-export const recapHasTime = (details: RecapDetails): boolean => details.minutes > 0;
+/** Whether the time in the gym shows a figure above zero once rounded (AC-9 of #173). */
+export const recapHasTime = (details: RecapDetails): boolean => roundForDisplay(hoursOf(details.minutes)) > 0;
 
 export const recapHasFavourite = (details: RecapDetails): boolean => details.favourite !== null;
 

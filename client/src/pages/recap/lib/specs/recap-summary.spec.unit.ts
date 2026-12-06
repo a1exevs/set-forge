@@ -72,6 +72,19 @@ describe('buildRecapSummary', () => {
     ]);
   });
 
+  it('leaves out the tonnage and the time while their rounded figure is 0, as the slides do', () => {
+    const keys = (kilograms: number, minutes: number): string[] =>
+      Object.keys(
+        valuesOf(
+          buildRecapSummary(recapOf(25), { ...DETAILS, tonnage: { kilograms, zeroWeightReps: 0 }, minutes }, t, 'en'),
+        ),
+      );
+
+    expect(keys(49, 2)).not.toEqual(expect.arrayContaining(['tonnage']));
+    expect(keys(49, 2)).not.toEqual(expect.arrayContaining(['time']));
+    expect(keys(50, 3)).toEqual(expect.arrayContaining(['tonnage', 'time']));
+  });
+
   it('counts the workouts left to Apprentice below the first rank', () => {
     const details: Details = { ...DETAILS, rank: { current: null, next: 'apprentice', workoutsToNext: 6 } };
     expect(buildRecapSummary(recapOf(4), details, t, 'en').rank).toBe('6 workouts to Apprentice');

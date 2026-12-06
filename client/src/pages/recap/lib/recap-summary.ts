@@ -2,6 +2,7 @@ import type { YearRecap } from '@entities/workout-session';
 import { formatNumber, type Language, type Translate } from '@shared/lib';
 
 import { hoursOf, recapRankLabel, roundForDisplay, tonnesOf } from './recap-format';
+import { recapHasTime, recapHasTonnage } from './recap-number-slides';
 
 type RecapDetails = NonNullable<YearRecap['details']>;
 
@@ -27,7 +28,7 @@ export function buildRecapSummary(
     { key: 'workouts', label: t('recap.summary.workouts'), value: number(recap.workouts) },
   ];
 
-  if (details.tonnage && details.tonnage.kilograms > 0) {
+  if (details.tonnage && recapHasTonnage(details)) {
     const tonnes = roundForDisplay(tonnesOf(details.tonnage.kilograms));
     items.push({
       key: 'tonnage',
@@ -35,7 +36,7 @@ export function buildRecapSummary(
       value: t('recap.summary.tonnes', { value: number(tonnes) }),
     });
   }
-  if (details.minutes > 0) {
+  if (recapHasTime(details)) {
     const hours = roundForDisplay(hoursOf(details.minutes));
     items.push({
       key: 'time',
