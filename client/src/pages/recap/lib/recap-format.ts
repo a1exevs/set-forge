@@ -5,6 +5,7 @@ type RecapRank = NonNullable<NonNullable<YearRecap['details']>['rank']['current'
 
 const KILOGRAMS_PER_TONNE = 1000;
 const MINUTES_PER_HOUR = 60;
+const PERCENT = 100;
 // Below ten a decimal still says something; above it the whole number reads better
 const ONE_DECIMAL_BELOW = 10;
 
@@ -14,6 +15,17 @@ export const roundForDisplay = (value: number): number =>
 
 /** A weight of the recap as the user enters it — to the hundredth (61.25) — the same on the slides and on the card. */
 export const roundWeight = (kilograms: number): number => Math.round(kilograms * 100) / 100;
+
+/** A part of a whole in whole percent: 0 only for none and 100 only for all, so a part that is there never reads 0%. */
+export const sharePercent = (fraction: number): number => {
+  if (fraction <= 0) {
+    return 0;
+  }
+  if (fraction >= 1) {
+    return PERCENT;
+  }
+  return Math.min(PERCENT - 1, Math.max(1, Math.round(fraction * PERCENT)));
+};
 
 export const tonnesOf = (kilograms: number): number => kilograms / KILOGRAMS_PER_TONNE;
 

@@ -105,6 +105,59 @@ describe('buildRecapChartSlides', () => {
     expect(progress?.growth.startsWith('+2.25 kg')).toBe(true);
   });
 
+  it('never shows 0% for a muscle group with sets, nor 100% for one short of all', () => {
+    const groups = (sets: number[]): Details['muscles'] => ({
+      groups: (['chest', 'back', 'legs', 'shoulders', 'arms', 'core'] as const).map((group, index: number) => ({
+        group,
+        sets: sets[index] ?? 0,
+      })),
+      coldest: 'core',
+    });
+    const percents = (sets: number[]): string[] | undefined =>
+      buildRecapChartSlides(RECAP, withDetails({ muscles: groups(sets) }), t, 'en').muscles?.bars.map(
+        bar => bar.percent,
+      );
+
+    expect(percents([150, 120, 90, 1, 0, 0])).toEqual(['42%', '33%', '25%', '1%', '0%', '0%']);
+    expect(percents([400, 1, 0, 0, 0, 0])).toEqual(['99%', '1%', '0%', '0%', '0%', '0%']);
+    expect(percents([40, 0, 0, 0, 0, 0])).toEqual(['100%', '0%', '0%', '0%', '0%', '0%']);
+  });
+
+  it('never shows +0% for a growth, and lets it pass 100%', () => {
+    const growthOf = (fromKilograms: number, toKilograms: number): string | undefined =>
+      buildRecapChartSlides(
+        RECAP,
+        withDetails({
+          progress: {
+            name: 'Barbell Squat',
+            fromKilograms,
+            toKilograms,
+            fromMonth: 1,
+            toMonth: 12,
+            monthlyMaxKilograms: [
+              fromKilograms,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              toKilograms,
+            ],
+          },
+        }),
+        t,
+        'en',
+      ).progress?.growth;
+
+    expect(growthOf(200, 200.5)).toBe('+0.5 kg (+1%) · January → December');
+    expect(growthOf(20, 50)).toBe('+30 kg (+150%) · January → December');
+  });
+
   it('names the habit and the earliest workout in the format of the language', () => {
     const english = buildRecapChartSlides(RECAP, DETAILS, t, 'en').chronotype;
     const russian = buildRecapChartSlides(RECAP, DETAILS, tRu, 'ru').chronotype;

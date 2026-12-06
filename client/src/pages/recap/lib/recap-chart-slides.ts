@@ -2,7 +2,7 @@ import { type MuscleGroup, muscleGroupLabel } from '@entities/workout-exercise';
 import type { YearRecap } from '@entities/workout-session';
 import { formatDate, formatNumber, type Language, type Translate } from '@shared/lib';
 
-import { roundWeight } from './recap-format';
+import { roundWeight, sharePercent } from './recap-format';
 import type { RecapFigure } from './recap-number-slides';
 
 type RecapDetails = NonNullable<YearRecap['details']>;
@@ -138,7 +138,7 @@ const musclesView = (
     (entry, index: number): RecapMuscleBar => ({
       group: entry.group,
       label: muscleGroupLabel(entry.group, t),
-      percent: `${formatNumber(total > 0 ? Math.round((entry.sets / total) * PERCENT) : 0, language)}%`,
+      percent: `${formatNumber(total > 0 ? sharePercent(entry.sets / total) : 0, language)}%`,
       scale: biggest > 0 ? entry.sets / biggest : 0,
       heat: index,
       cold: entry.group === muscles.coldest,
@@ -185,7 +185,8 @@ const progressView = (
     to: { value: progress.toKilograms, format: weight, unit: t('recap.progress.unit') },
     growth: t('recap.progress.growth', {
       kilograms: weight(growth),
-      percent: formatNumber(Math.round((growth / progress.fromKilograms) * PERCENT), language),
+      // A growth that is there never reads +0%; it may pass 100%, so only the floor is set
+      percent: formatNumber(Math.max(1, Math.round((growth / progress.fromKilograms) * PERCENT)), language),
       from: monthNameOf(progress.fromMonth - 1, recap.year, language),
       to: monthNameOf(progress.toMonth - 1, recap.year, language),
     }),

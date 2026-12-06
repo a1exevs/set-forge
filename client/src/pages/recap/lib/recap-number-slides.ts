@@ -10,7 +10,15 @@ import {
   RECAP_TONNAGE_UNIT_KILOGRAMS,
   type RecapComparison,
 } from './recap-comparisons';
-import { hoursOf, RECAP_RANK_THRESHOLDS, RECAP_RANKS, recapRankLabel, roundForDisplay, tonnesOf } from './recap-format';
+import {
+  hoursOf,
+  RECAP_RANK_THRESHOLDS,
+  RECAP_RANKS,
+  recapRankLabel,
+  roundForDisplay,
+  sharePercent,
+  tonnesOf,
+} from './recap-format';
 
 type RecapDetails = NonNullable<YearRecap['details']>;
 type RecapRank = (typeof RECAP_RANKS)[number];
@@ -58,9 +66,6 @@ export type RecapNumberSlides = {
 
 // The months under the weeks grid: the edges and the quarters of the year
 const GRID_MONTHS = [0, 3, 6, 9, 11];
-const PERCENT = 100;
-// A share stays a share: never 0% of a unit that is there, never 100% of one that is not whole
-const SHARE_PERCENT_RANGE = { min: 1, max: 99 };
 
 /** Whether the tonnage shows a figure above zero once rounded: a smaller one is no data (AC-9 of #173). */
 export const recapHasTonnage = (details: RecapDetails): boolean =>
@@ -83,12 +88,7 @@ const comparisonView = (
   language: Language,
 ): RecapComparisonView => ({
   // Below one unit a share reads better than "0.2 whales"
-  text:
-    comparison.ratio < 1
-      ? share(
-          Math.min(SHARE_PERCENT_RANGE.max, Math.max(SHARE_PERCENT_RANGE.min, Math.round(comparison.ratio * PERCENT))),
-        )
-      : text(comparison.ratio),
+  text: comparison.ratio < 1 ? share(sharePercent(comparison.ratio)) : text(comparison.ratio),
   icons: comparison.icons,
   overflow: comparison.overflow > 0 ? `+${formatNumber(comparison.overflow, language)}` : null,
 });
