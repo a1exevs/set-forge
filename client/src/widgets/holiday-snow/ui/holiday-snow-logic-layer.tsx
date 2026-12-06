@@ -7,7 +7,6 @@ import { usePrefersReducedMotion } from '@shared/lib';
 import HolidaySnow from './holiday-snow';
 import { SNOW_FREE_PATHS } from '../config/snow-free-paths';
 
-
 type Props = {
   signedIn: boolean;
   /**
