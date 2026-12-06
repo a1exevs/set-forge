@@ -9,7 +9,7 @@ import type { RecapSummary, RecapSummaryItem } from '../lib/recap-summary';
 type Props = {
   eyebrow: string;
   summary: RecapSummary;
-  /** The card element: the poster reads the palette of the theme from it. */
+  /** The card element, for the caller to read from. */
   cardRef: RefObject<HTMLDivElement>;
   saveLabel: string;
   /** `null` where the device cannot share files: Share is hidden and Save stays (AC-3 of #174). */
