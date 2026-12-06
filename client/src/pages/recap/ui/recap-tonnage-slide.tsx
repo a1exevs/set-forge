@@ -46,7 +46,7 @@ const RecapTonnageSlide: FC<Props> = ({ eyebrow, title, view }) => (
     <div className={classes.spacer} />
     <div className={classes.icons} aria-hidden="true">
       {view.comparison.icons.map((share: number, index: number) => (
-        <span key={index} className={classes.icon} style={cssVars({ '--forge-share': String(share) })}>
+        <span key={index} className={classes.icon} style={cssVars({ '--recap-share': String(share) })}>
           <span className={classes.iconOutline}>
             <TonnageIcon kind={view.icon} />
           </span>

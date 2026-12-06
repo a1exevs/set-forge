@@ -26,7 +26,7 @@ const RecapMusclesSlide: FC<Props> = ({ eyebrow, title, view }) => (
             <span
               className={classes.muscleFill}
               data-heat={bar.heat}
-              style={cssVars({ '--forge-bar': String(bar.scale) })}
+              style={cssVars({ '--recap-bar': String(bar.scale) })}
             />
           </span>
           <span className={classes.musclePercent}>{bar.percent}</span>

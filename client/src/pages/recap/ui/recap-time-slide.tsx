@@ -24,7 +24,7 @@ const RecapTimeSlide: FC<Props> = ({ eyebrow, title, view }) => (
     <div className={classes.spacer} />
     <div className={classes.reels} aria-hidden="true">
       {view.comparison.icons.map((share: number, index: number) => (
-        <span key={index} className={classes.reel} style={cssVars({ '--forge-share': String(share) })} />
+        <span key={index} className={classes.reel} style={cssVars({ '--recap-share': String(share) })} />
       ))}
     </div>
     {view.comparison.overflow && (

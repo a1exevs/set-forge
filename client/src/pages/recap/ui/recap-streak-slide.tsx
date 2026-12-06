@@ -29,7 +29,7 @@ const RecapStreakSlide: FC<Props> = ({ eyebrow, title, view }) => (
           <rect
             key={link}
             className={classes.chainLink}
-            style={cssVars({ '--forge-index': String(link) })}
+            style={cssVars({ '--recap-index': String(link) })}
             x={view.firstX + link * RECAP_CHAIN.step - 16}
             y={RECAP_CHAIN.height / 2 - 9}
             width={32}
@@ -40,7 +40,7 @@ const RecapStreakSlide: FC<Props> = ({ eyebrow, title, view }) => (
           <rect
             key={link}
             className={classes.chainLinkCross}
-            style={cssVars({ '--forge-index': String(link) })}
+            style={cssVars({ '--recap-index': String(link) })}
             x={view.firstX + link * RECAP_CHAIN.step - 5}
             y={RECAP_CHAIN.height / 2 - 16}
             width={10}
