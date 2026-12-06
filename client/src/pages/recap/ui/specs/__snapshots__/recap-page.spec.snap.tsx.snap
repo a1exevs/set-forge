@@ -71,53 +71,53 @@ exports[`RecapPage matches snapshot on the cover of the starter version 1`] = `
           >
             <svg
               aria-hidden="true"
-              class="anvil"
+              class="anvil anvil"
               viewBox="0 0 200 130"
             >
               <path
-                class="anvilBody"
+                class="body"
                 d="M20 30 h120 c20 0 34 6 46 18 c-16 -2 -30 0 -42 4 v12 c0 8 -6 12 -14 12 h-6 l10 30 h22 v14 h-122 v-14 h22 l10 -30 h-6 c-10 0 -16 -6 -20 -14 l-20 -20 z"
               />
               <path
-                class="anvilEdge"
+                class="edge"
                 d="M30 30 h110"
               />
               <path
-                class="anvilWire"
+                class="wire"
                 d="M18 24 q60 26 140 2"
               />
               <circle
-                class="lightEmber"
+                class="ember"
                 cx="30"
                 cy="29"
                 r="5"
               />
               <circle
-                class="lightFrost"
+                class="frost"
                 cx="52"
                 cy="34"
                 r="5"
               />
               <circle
-                class="lightHeat"
+                class="heat"
                 cx="76"
                 cy="37"
                 r="5"
               />
               <circle
-                class="lightEmber"
+                class="ember"
                 cx="100"
                 cy="37"
                 r="5"
               />
               <circle
-                class="lightFrost"
+                class="frost"
                 cx="124"
                 cy="34"
                 r="5"
               />
               <circle
-                class="lightHeat"
+                class="heat"
                 cx="146"
                 cy="28"
                 r="5"

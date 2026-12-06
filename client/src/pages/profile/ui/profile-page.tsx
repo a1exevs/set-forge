@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router';
-import { Settings } from 'lucide-react';
+import { ChevronRight, Settings } from 'lucide-react';
 import { FC, RefObject } from 'react';
 
 import type { Progress, Translate } from '@shared/lib';
-import { BrandWordmark, Button, IconButton, UserAvatar } from '@shared/ui';
+import { BrandWordmark, Button, ForgeAnvil, IconButton, UserAvatar } from '@shared/ui';
 import { LegalFooter } from '@widgets/legal-footer';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
@@ -18,6 +18,8 @@ type Props = {
   deleteAccountProgress: Progress;
   onLogout: () => void | Promise<void>;
   onDeleteAccount: () => void | Promise<void>;
+  /** The ready recap's row: its year and whether it unfolds; `null` when there is none to show. */
+  recapRow: { year: number; animate: boolean } | null;
 };
 
 const ProfilePage: FC<Props> = ({
@@ -29,6 +31,7 @@ const ProfilePage: FC<Props> = ({
   deleteAccountProgress,
   onLogout,
   onDeleteAccount,
+  recapRow,
 }) => {
   return (
     <div ref={swipeRef} className={classes.container}>
@@ -42,6 +45,15 @@ const ProfilePage: FC<Props> = ({
       </header>
 
       <main className={classes.main}>
+        {recapRow && (
+          <div className={classes.recapReveal} data-animate={recapRow.animate || undefined}>
+            <Link to="/recap" className={classes.recapRow}>
+              <ForgeAnvil className={classes.recapAnvil} />
+              <span className={classes.recapLabel}>{t('profile.recap', { year: recapRow.year })}</span>
+              <ChevronRight size={18} strokeWidth={1.75} aria-hidden />
+            </Link>
+          </div>
+        )}
         <div className={classes.account}>
           <UserAvatar letter={avatarLetter} />
           <p className={classes.email}>{email}</p>

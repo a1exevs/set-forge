@@ -66,7 +66,10 @@ an error.
    count-ups, the charts and the transitions. The playful comparisons follow the interface language.
 5. The last slide's card is saved on the device or handed to the device's share menu as an image in the theme on
    screen, without any identifier of the account; making and saving the image never reaches the server.
-6. Finishing a workout session refreshes the recap together with the history.
+6. During the window a recap with something to show is offered on Home by a banner, which the user can close on the
+   device until the next window, and at the top of Profile; snow falls behind the signed-in screens, not on the recap,
+   the sign-in forms or the legal pages, and not under reduced motion.
+7. Finishing a workout session refreshes the recap together with the history.
 
 ## Map
 
@@ -74,6 +77,7 @@ an error.
 |---|---|
 | Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` |
 | Screens | `client/src/pages/workout-mode` · `client/src/pages/history` · `client/src/pages/recap` |
+| Widgets | `client/src/widgets/holiday-snow` |
 | Server module (endpoints, rules) | `server/src/workout-sessions` |
 | Server rules | `server/src/workout-sessions/workout-sessions.service.ts` · `server/src/workout-sessions/year-recap` |
 | Models | `server/src/workout-sessions/workout-session.model.ts` · `server/src/workout-sessions/workout-session-exercise.model.ts` |

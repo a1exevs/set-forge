@@ -2,7 +2,7 @@ import { FC, useEffect, useRef } from 'react';
 
 import { usePrefersReducedMotion } from '@shared/lib';
 
-import RecapSparksView from './recap-sparks';
+import RecapSparks from './recap-sparks';
 import {
   parseHexColor,
   type Rgb,
@@ -15,7 +15,7 @@ import {
   stepSpark,
 } from '../lib/recap-sparks';
 
-const RecapSparks: FC = () => {
+const RecapSparksLogicLayer: FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -43,8 +43,8 @@ const RecapSparks: FC = () => {
     let cool: Rgb = [255, 255, 255];
     const readColours = (): void => {
       const style = getComputedStyle(canvas);
-      hot = parseHexColor(style.getPropertyValue('--recap-ember')) ?? hot;
-      cool = parseHexColor(style.getPropertyValue('--recap-frost')) ?? cool;
+      hot = parseHexColor(style.getPropertyValue('--forge-ember')) ?? hot;
+      cool = parseHexColor(style.getPropertyValue('--forge-frost')) ?? cool;
     };
     readColours();
 
@@ -86,7 +86,7 @@ const RecapSparks: FC = () => {
     };
   }, [reducedMotion]);
 
-  return <RecapSparksView canvasRef={canvasRef} />;
+  return <RecapSparks canvasRef={canvasRef} />;
 };
 
-export default RecapSparks;
+export default RecapSparksLogicLayer;

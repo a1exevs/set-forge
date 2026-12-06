@@ -44,6 +44,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="idle"
         deleteAccountProgress="idle"
+        recapRow={null}
         onLogout={noop}
         onDeleteAccount={asyncNoop}
       />,
@@ -66,6 +67,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="idle"
         deleteAccountProgress="idle"
+        recapRow={null}
         onLogout={noop}
         onDeleteAccount={asyncNoop}
       />,
@@ -86,6 +88,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="idle"
         deleteAccountProgress="idle"
+        recapRow={null}
         onLogout={onLogout}
         onDeleteAccount={asyncNoop}
       />,
@@ -108,6 +111,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="idle"
         deleteAccountProgress="idle"
+        recapRow={null}
         onLogout={noop}
         onDeleteAccount={onDeleteAccount}
       />,
@@ -127,6 +131,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="shown"
         deleteAccountProgress="locked"
+        recapRow={null}
         onLogout={noop}
         onDeleteAccount={asyncNoop}
       />,

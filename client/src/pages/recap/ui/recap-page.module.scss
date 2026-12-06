@@ -1,40 +1,14 @@
 // The recap draws its own forge world in both themes: dark by night, light by day (P2-2 of the task).
 .page {
-  --recap-bg: #120e12;
-  --recap-surface: #1d1619;
-  --recap-text: #f4efe8;
-  --recap-muted: #a89ca3;
-  --recap-ember: #ff7a1a;
-  --recap-heat: #ffc06b;
-  --recap-frost: #7cc4ff;
-  --recap-coal: #3b3036;
-  --recap-coal-edge: #5a4850;
-  --recap-glow: rgb(255 122 26 / 38%);
-  --recap-note-bg: rgb(124 196 255 / 8%);
-  --recap-note-border: rgb(124 196 255 / 22%);
+  @include forge-palette;
 
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
   justify-content: center;
   align-items: center;
-  background: var(--recap-bg);
-  color: var(--recap-text);
-
-  :global(:root[data-theme='light']) & {
-    --recap-bg: #f7f1e8;
-    --recap-surface: #fffaf3;
-    --recap-text: #2a1d17;
-    --recap-muted: #6f5f58;
-    --recap-ember: #c2500a;
-    --recap-heat: #965400;
-    --recap-frost: #2f7fc0;
-    --recap-coal: #f1e8de;
-    --recap-coal-edge: #d4c6b8;
-    --recap-glow: rgb(255 140 60 / 30%);
-    --recap-note-bg: rgb(47 127 192 / 8%);
-    --recap-note-border: rgb(47 127 192 / 28%);
-  }
+  background: var(--forge-bg);
+  color: var(--forge-text);
 }
 
 // A phone-sized frame on wide screens, the whole screen on a phone
@@ -44,7 +18,7 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--recap-surface);
+  background: var(--forge-surface);
 
   @media (min-width: 768px) {
     width: min(26rem, 100%);
@@ -53,8 +27,8 @@
     max-height: 90vh;
     border-radius: 1.75rem;
     box-shadow:
-      0 0 0 1px var(--recap-coal),
-      0 30px 80px -30px var(--recap-glow);
+      0 0 0 1px var(--forge-coal),
+      0 30px 80px -30px var(--forge-glow);
   }
 }
 
@@ -76,7 +50,7 @@
 }
 
 .messageHint {
-  color: var(--recap-muted);
+  color: var(--forge-muted);
   text-wrap: balance;
 }
 

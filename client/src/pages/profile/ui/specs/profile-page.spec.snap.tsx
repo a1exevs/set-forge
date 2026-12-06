@@ -40,6 +40,7 @@ describe('ProfilePage', () => {
         avatarLetter="J"
         logoutProgress="idle"
         deleteAccountProgress="idle"
+        recapRow={null}
         onLogout={(): void => undefined}
         onDeleteAccount={(): Promise<void> => Promise.resolve()}
       />,
