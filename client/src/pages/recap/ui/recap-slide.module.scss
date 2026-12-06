@@ -248,7 +248,7 @@
 .reels {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 0.25rem;
+  gap: $spacing-xs;
 }
 
 // A film reel lit to its share: a whole screening fills it, the last one only partly
@@ -417,7 +417,7 @@
 
 .muscleBars {
   display: grid;
-  gap: 0.5rem;
+  gap: $spacing-sm;
 }
 
 .muscleRow {
