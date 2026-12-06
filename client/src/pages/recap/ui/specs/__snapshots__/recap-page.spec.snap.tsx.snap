@@ -157,11 +157,10 @@ exports[`RecapPage matches snapshot on the cover of the starter version 1`] = `
           />
         </div>
         <button
+          aria-disabled="true"
           aria-label="Previous slide"
           class="iconButton ghost circle md arrow previous"
-          data-disabled=""
-          data-headlessui-state="disabled"
-          disabled=""
+          data-headlessui-state=""
           type="button"
         >
           <span

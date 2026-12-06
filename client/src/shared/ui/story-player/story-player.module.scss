@@ -89,9 +89,17 @@
   color: inherit;
   transform: translateY(-50%);
 
-  // Touch screens page by the tap zones; the buttons stay for keyboards and screen readers only
+  // At an end the arrow stays focusable, so the keyboard focus never falls to the page; a press there does nothing
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Touch screens page by the tap zones; the buttons stay for keyboards and screen readers, shown while focused
   @media (hover: none), (pointer: coarse) {
-    @include visually-hidden;
+    &:not(:focus-visible) {
+      @include visually-hidden;
+    }
   }
 }
 

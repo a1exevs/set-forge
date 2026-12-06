@@ -76,11 +76,10 @@ exports[`StoryPlayer matches snapshot on the first of two slides 1`] = `
       />
     </div>
     <button
+      aria-disabled="true"
       aria-label="Previous"
       class="iconButton ghost circle md arrow previous"
-      data-disabled=""
-      data-headlessui-state="disabled"
-      disabled=""
+      data-headlessui-state=""
       type="button"
     >
       <span

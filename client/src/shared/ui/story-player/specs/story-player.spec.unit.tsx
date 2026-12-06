@@ -41,12 +41,18 @@ describe('StoryPlayer', () => {
 
   it('pages with the buttons and stops at both ends', async () => {
     renderPlayer();
-    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute('aria-disabled', 'true');
 
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByText('Third')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'true');
+
+    // The end arrow keeps the keyboard focus and a press on it stays on the last slide
+    screen.getByRole('button', { name: 'Next' }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText('Third')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
 
     await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
     expect(screen.getByText('Second')).toBeInTheDocument();

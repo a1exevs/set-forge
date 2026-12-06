@@ -60,7 +60,7 @@ const StoryPlayer: FC<Props> = ({
         className={`${classes.arrow} ${classes.previous}`}
         shape="circle"
         aria-label={previousLabel}
-        disabled={isFirst}
+        aria-disabled={isFirst || undefined}
         onClick={onPrevious}
       >
         <ChevronLeft size={22} aria-hidden="true" />
@@ -69,7 +69,7 @@ const StoryPlayer: FC<Props> = ({
         className={`${classes.arrow} ${classes.next}`}
         shape="circle"
         aria-label={nextLabel}
-        disabled={isLast}
+        aria-disabled={isLast || undefined}
         onClick={onNext}
       >
         <ChevronRight size={22} aria-hidden="true" />
