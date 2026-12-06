@@ -140,7 +140,10 @@ function checkJsDoc(path: string, text: string): void {
     // A directive line (`eslint-disable-next-line`) may sit between the JSDoc and the story.
     const end = lines.slice(0, index).findLastIndex(previous => !DIRECTIVE_OR_BLANK.test(previous));
     const start = lines.slice(0, end + 1).findLastIndex(previous => previous.trim().startsWith('/*'));
-    const isJsDoc = end >= 0 && lines[end]?.trim().endsWith('*/') && lines[start]?.trim().startsWith('/**');
+    const last = lines[end]?.trim() ?? '';
+    // A trailing comment after code would send the opener search up to an earlier story's JSDoc.
+    const isComment = /^\/?\*/.test(last) && last.endsWith('*/');
+    const isJsDoc = isComment && lines[start]?.trim().startsWith('/**');
     if (!isJsDoc) {
       problems.push(`${rel(path)}:${index + 1}: story \`${declaration[1]}\` has no JSDoc — autodocs shows it`);
     }

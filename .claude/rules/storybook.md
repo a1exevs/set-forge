@@ -66,9 +66,9 @@ export const Variant: Story = {
   `buildTabletStoryObj` / `buildMobileStoryObj` from `storybook-dir/helpers`, named `<State><Viewport>` (`Desktop`,
   `PreviewMobile`). A page with several states shows the main one in all four viewports and the others where they
   matter.
-- A story built by a `build*StoryObj` helper needs no JSDoc: its `<State><Viewport>` name is the description, and
-  the four viewports of one state would repeat one sentence. Add one where the state needs more than its name
-  (`RegisterMismatchMobile`). Every other story keeps its JSDoc.
+- A story built by a `build<Viewport>StoryObj` helper needs no JSDoc: its `<State><Viewport>` name is the
+  description, and the four viewports of one state would repeat one sentence. Add one where the state needs more
+  than its name (`RegisterMismatchMobile`). Every other story keeps its JSDoc.
 - Widgets pick their viewports by what the widget is: a bottom bar is mobile-first, a footer is shown in all four.
 - Pages render through `.storybook/render-with-page-router.tsx` (`renderWithPageRouter`, `renderWithAuthRouter` for
   the auth forms) with fixtures from `.storybook/fixtures/` and `fn()` callbacks. Pages and widgets never render a
@@ -88,7 +88,7 @@ export const Variant: Story = {
 | A `<component>.stories.tsx` next to every component of a `ui` segment (layers count as the component); no orphan story | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | `title` is the literal `'<Layer>/<ComponentName>'` | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Page stories cover `Desktop4k`, `Desktop`, `Tablet` and `Mobile` | `npm run client:lint` · `client/scripts/check-stories.ts` |
-| JSDoc on every story not built by a `build*StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
+| JSDoc on every story not built by a `build<Viewport>StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Stories compile and render | `npm run client:build-storybook` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
