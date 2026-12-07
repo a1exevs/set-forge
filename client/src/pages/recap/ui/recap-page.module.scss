@@ -54,11 +54,15 @@
   text-wrap: balance;
 }
 
-.close {
+// Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in
+.frame .close {
   position: absolute;
   top: $spacing-sm;
   right: $spacing-sm;
-  color: inherit;
+
+  &.close {
+    color: inherit;
+  }
 }
 
 .skeleton {
