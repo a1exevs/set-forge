@@ -121,7 +121,6 @@ describe('buildRecapNumberSlides', () => {
   it('marks the passed, the current and the next ranks with the workouts left', () => {
     const { rank } = buildRecapNumberSlides(RECAP, DETAILS, t, 'en');
 
-    expect(rank.current).toBe('Master armourer');
     expect(rank.ladder.map(step => step.state)).toEqual(['passed', 'passed', 'current', 'ahead']);
     expect(rank.ladder.map(step => step.from)).toEqual(['from 10', 'from 50', 'from 120', 'from 200']);
     expect(rank.next).toBe('52 workouts left to Forge legend');
@@ -131,7 +130,6 @@ describe('buildRecapNumberSlides', () => {
     const below = withDetails({ rank: { current: null, next: 'apprentice', workoutsToNext: 7 } });
     const { rank } = buildRecapNumberSlides(RECAP, below, tRu, 'ru');
 
-    expect(rank.current).toBeNull();
     expect(rank.ladder.every(step => step.state === 'ahead')).toBe(true);
     expect(rank.next).toBe('До звания «Подмастерье» осталось 7 тренировок');
   });

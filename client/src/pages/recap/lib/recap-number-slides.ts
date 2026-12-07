@@ -53,7 +53,7 @@ export type RecapFavouriteView = { name: string; stats: RecapStat[]; runnersUp: 
 
 export type RecapRankStep = { rank: RecapRank; label: string; from: string; state: 'passed' | 'current' | 'ahead' };
 
-export type RecapRankView = { title: string; current: string | null; ladder: RecapRankStep[]; next: string };
+export type RecapRankView = { title: string; ladder: RecapRankStep[]; next: string };
 
 export type RecapNumberSlides = {
   workouts: RecapWorkoutsView;
@@ -216,7 +216,6 @@ const rankView = (details: RecapDetails, t: Translate, language: Language): Reca
   const left = workoutsToNext ?? 0;
   return {
     title: current ? t('recap.rank.title') : t('recap.rank.noRankTitle'),
-    current: current ? recapRankLabel(current, t) : null,
     ladder,
     next: next
       ? t('recap.rank.toNext', { count: left, value: formatNumber(left, language), rank: recapRankLabel(next, t) })
