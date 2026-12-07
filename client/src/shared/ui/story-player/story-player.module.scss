@@ -88,7 +88,8 @@
   position: absolute;
   top: 50%;
   z-index: 3;
-  transform: translateY(-50%);
+  // Not `transform`: IconButton's press sets it and would drop the centring; `translate` adds to its `scale`
+  translate: 0 -50%;
 
   &.arrow {
     color: inherit;
