@@ -1,3 +1,5 @@
+import { isTimeZone } from 'class-validator';
+
 import {
   dayNumberOf,
   isoDateOf,
@@ -99,11 +101,24 @@ describe('local-time', () => {
   });
 
   describe('utcSearchRangeOf', () => {
-    it('should widen the UTC year by the largest zone offsets', () => {
+    it('should widen the UTC year by a whole day', () => {
       expect(utcSearchRangeOf(2026)).toEqual({
-        from: new Date('2025-12-31T10:00:00.000Z'),
-        to: new Date('2027-01-01T14:00:00.000Z'),
+        from: new Date('2025-12-31T00:00:00.000Z'),
+        to: new Date('2027-01-02T00:00:00.000Z'),
       });
+    });
+
+    it('should hold the whole local year of every fixed offset the zone check takes', () => {
+      const { from, to } = utcSearchRangeOf(2026);
+      // Local 2026-01-01 00:00 at +23:59 and local 2026-12-31 23:59 at -23:59
+      const firstMoment = new Date('2025-12-31T00:01:00.000Z');
+      const lastMoment = new Date('2027-01-01T23:58:00.000Z');
+
+      expect([isTimeZone('+23:59'), isTimeZone('-23:59')]).toEqual([true, true]);
+      expect(toLocalDateTime(firstMoment, '+23:59')).toMatchObject({ year: 2026, month: 1, day: 1 });
+      expect(toLocalDateTime(lastMoment, '-23:59')).toMatchObject({ year: 2026, month: 12, day: 31 });
+      expect(firstMoment.getTime()).toBeGreaterThanOrEqual(from.getTime());
+      expect(lastMoment.getTime()).toBeLessThan(to.getTime());
     });
   });
 });

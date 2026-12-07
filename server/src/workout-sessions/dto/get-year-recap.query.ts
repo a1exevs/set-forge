@@ -32,7 +32,8 @@ export namespace GetYearRecapQuery {
 
     @ApiProperty({
       example: 'Europe/Moscow',
-      description: "IANA time zone of the user's device: dates, hours and weeks are counted in it",
+      description:
+        "IANA time zone of the user's device (a fixed offset such as +03:00 is taken too): dates, hours and weeks are counted in it",
     })
     @IsString(validationError('MUST_BE_A_STRING'))
     @IsTimeZone(validationError('MUST_BE_A_TIME_ZONE'))

@@ -554,8 +554,8 @@ describe('WorkoutSessionsService', () => {
             userId,
             status: SESSION_STATUS.COMPLETED,
             startedAt: {
-              [Op.gte]: new Date('2025-12-31T10:00:00.000Z'),
-              [Op.lt]: new Date('2027-01-01T14:00:00.000Z'),
+              [Op.gte]: new Date('2025-12-31T00:00:00.000Z'),
+              [Op.lt]: new Date('2027-01-02T00:00:00.000Z'),
             },
           },
           include: [WorkoutSessionExercise],

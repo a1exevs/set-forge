@@ -116,11 +116,11 @@ export const weekBounds = (weekIndex: number, year: number): { first: number; la
   };
 };
 
-/** The UTC instants that surely hold every local moment of `year` in any time zone (offsets stay within ±14 h). */
-export const utcSearchRangeOf = (year: number): { from: Date; to: Date } => {
-  const margin = 14 * 60 * 60 * 1000;
-  return {
-    from: new Date(Date.UTC(year, 0, 1) - margin),
-    to: new Date(Date.UTC(year + 1, 0, 1) + margin),
-  };
-};
+/**
+ * The UTC instants that surely hold every local moment of `year` in any accepted zone: a day each way, as a fixed
+ * offset may reach ±23:59, past the ±14 h of the named zones.
+ */
+export const utcSearchRangeOf = (year: number): { from: Date; to: Date } => ({
+  from: new Date(Date.UTC(year, 0, 1) - MS_PER_DAY),
+  to: new Date(Date.UTC(year + 1, 0, 1) + MS_PER_DAY),
+});
