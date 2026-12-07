@@ -628,5 +628,10 @@
     border-color: var(--forge-ember);
     background: var(--forge-ember);
     color: var(--forge-bg);
+
+    // Button's hover fades it to 0.9, below AA on the light ember; the same conditions plus one class keep it whole
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      opacity: 1;
+    }
   }
 }
