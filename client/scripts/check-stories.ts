@@ -4,7 +4,8 @@
 //      gone is an orphan;
 //   2. the meta `title` is the literal `'<Layer>/<ComponentName>'`: the FSD layer in PascalCase (Pages, Widgets,
 //      Features, Entities, Shared) and the component base name in PascalCase — no variable, no other group;
-//   3. page stories cover every viewport: one export ending in `Desktop4k`, `Desktop`, `Tablet` and `Mobile` each.
+//   3. page stories cover every viewport: one export ending in `Desktop4k`, `Desktop`, `Tablet` and `Mobile` each;
+//   4. every story has a `/** */` JSDoc right above it, except one built by a `build<Viewport>StoryObj` helper.
 // Exit code 1 lists every violation.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -27,6 +28,9 @@ const EXPORT = /^export\b/m;
 const TITLE = /\btitle:\s*('[^']*'|[^,\s}]+)/;
 const STORY_EXPORT = /^export const (\w+)/gm;
 const PAGE_VIEWPORTS = ['Desktop4k', 'Desktop', 'Tablet', 'Mobile'];
+const STORY_DECLARATION = /^export const (\w+)[^=]*=\s*(.*?)\s*$/;
+const VIEWPORT_HELPER = /^build(Desktop4K|Desktop|Tablet|Mobile)StoryObj\b/;
+const DIRECTIVE_OR_BLANK = /^\s*(\/\/.*|\/\*(?!\*).*\*\/)?\s*$/;
 const SKIP_DIRS = new Set(['specs', '__snapshots__', '__mocks__']);
 
 const problems: string[] = [];
@@ -109,6 +113,8 @@ function checkStory(layer: string, path: string, component: string): void {
     problems.push(`${rel(path)}: \`title: ${title}\` — expected the literal \`'${expected}'\``);
   }
 
+  checkJsDoc(path, text);
+
   if (layer === 'pages') {
     const exports = [...text.matchAll(STORY_EXPORT)].map(match => match[1] ?? '');
     for (const viewport of PAGE_VIEWPORTS) {
@@ -117,6 +123,31 @@ function checkStory(layer: string, path: string, component: string): void {
       }
     }
   }
+}
+
+function checkJsDoc(path: string, text: string): void {
+  const lines = text.split(/\r?\n/);
+  lines.forEach((line, index) => {
+    const declaration = STORY_DECLARATION.exec(line);
+    if (!declaration || declaration[1] === 'meta') {
+      return;
+    }
+    // A long annotation wraps the helper call onto the next line.
+    const value = declaration[2] || (lines.slice(index + 1).find(next => next.trim() !== '') ?? '').trim();
+    if (VIEWPORT_HELPER.test(value)) {
+      return;
+    }
+    // A directive line (`eslint-disable-next-line`) may sit between the JSDoc and the story.
+    const end = lines.slice(0, index).findLastIndex(previous => !DIRECTIVE_OR_BLANK.test(previous));
+    const start = lines.slice(0, end + 1).findLastIndex(previous => previous.trim().startsWith('/*'));
+    const last = lines[end]?.trim() ?? '';
+    // A trailing comment after code would send the opener search up to an earlier story's JSDoc.
+    const isComment = /^\/?\*/.test(last) && last.endsWith('*/');
+    const isJsDoc = isComment && lines[start]?.trim().startsWith('/**');
+    if (!isJsDoc) {
+      problems.push(`${rel(path)}:${index + 1}: story \`${declaration[1]}\` has no JSDoc — autodocs shows it`);
+    }
+  });
 }
 
 for (const { layer, dir } of uiSegments()) {
@@ -130,5 +161,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 process.stdout.write(
-  'Stories OK: a stories file next to every component, titles by FSD layer, pages in every viewport.\n',
+  'Stories OK: a stories file next to every component, titles by FSD layer, pages in every viewport, JSDoc.\n',
 );
