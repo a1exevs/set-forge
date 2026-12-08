@@ -60,8 +60,13 @@ export namespace YearRecapResponse {
     @ApiProperty({ type: [MuscleSetsDto], description: 'Every muscle group but cardio, most sets first' })
     readonly groups: MuscleSetsDto[];
 
-    @ApiProperty({ enum: RECAP_MUSCLE_GROUPS, example: 'legs', description: 'The group with the fewest sets' })
-    readonly coldest: MuscleGroup;
+    @ApiProperty({
+      enum: RECAP_MUSCLE_GROUPS,
+      isArray: true,
+      example: ['legs', 'core'],
+      description: 'Every group with the fewest sets, in the order of the groups; empty when all of them tie',
+    })
+    readonly coldest: MuscleGroup[];
   }
 
   export class ProgressDto {

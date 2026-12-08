@@ -208,7 +208,8 @@ describe('calculateYearRecap', () => {
   });
 
   describe('muscle map', () => {
-    it('should share sets among the muscle groups without cardio, the coldest one may be zero', () => {
+    // @invariant workout-session/recap-coldest-zone
+    it('should share sets among the muscle groups without cardio, every group tied at the fewest is the coldest', () => {
       const muscles = details([
         workout('2026-02-01T10:00:00.000Z', [
           exercise({ muscleGroup: 'chest', completedSets: 4 }),
@@ -227,8 +228,41 @@ describe('calculateYearRecap', () => {
           { group: 'shoulders', sets: 0 },
           { group: 'core', sets: 0 },
         ],
-        coldest: 'legs',
+        coldest: ['legs', 'shoulders', 'core'],
       });
+    });
+
+    // @invariant workout-session/recap-coldest-zone
+    it('should name the one coldest group when no other has as few sets', () => {
+      const exercises = [
+        exercise({ muscleGroup: 'chest' }),
+        exercise({ name: 'Row', muscleGroup: 'back' }),
+        exercise({ name: 'Squat', muscleGroup: 'legs' }),
+        exercise({ name: 'Press', muscleGroup: 'shoulders', completedSets: 1 }),
+        exercise({ name: 'Curl', muscleGroup: 'arms' }),
+        exercise({ name: 'Plank', muscleGroup: 'core', completedSets: 2 }),
+      ];
+      const sessions = baseline().map(session => ({ ...session, exercises }));
+
+      expect(details(sessions).muscles?.coldest).toEqual(['shoulders']);
+    });
+
+    // @invariant workout-session/recap-coldest-zone
+    it('should name every untrained group as the coldest when only one was trained', () => {
+      const curls = [exercise({ name: 'Curl', muscleGroup: 'arms' })];
+      const sessions = baseline().map(session => ({ ...session, exercises: curls }));
+
+      expect(details(sessions).muscles?.coldest).toEqual(['chest', 'back', 'legs', 'shoulders', 'core']);
+    });
+
+    // @invariant workout-session/recap-coldest-zone
+    it('should name no coldest group when every group has as many sets', () => {
+      const groups = ['chest', 'back', 'legs', 'shoulders', 'arms', 'core'] as const;
+      const exercises = groups.map(muscleGroup => exercise({ name: muscleGroup, muscleGroup }));
+      const muscles = details(baseline().map(session => ({ ...session, exercises }))).muscles;
+
+      expect(muscles?.groups).toHaveLength(groups.length);
+      expect(muscles?.coldest).toEqual([]);
     });
 
     it('should skip the muscle map when only cardio was done', () => {

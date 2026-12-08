@@ -230,7 +230,8 @@
     "label": "Year recap",
     "loading": "Loading your year recap",
     "muscles": {
-      "cold": "The coldest zone: {{group}}. Warm it up in {{year}}? ❄",
+      "cold_one": "The coldest zone: {{groups}}. Warm it up in {{year}}? ❄",
+      "cold_other": "The coldest zones: {{groups}}. Warm them up in {{year}}? ❄",
       "eyebrow": "Heat map",
       "title": "You heated up the most"
     },

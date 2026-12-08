@@ -22,7 +22,7 @@ const DETAILS: Details = {
       { group: 'arms', sets: 0 },
       { group: 'core', sets: 0 },
     ],
-    coldest: 'shoulders',
+    coldest: ['shoulders', 'arms', 'core'],
   },
   progress: {
     name: 'Barbell Squat',
@@ -48,7 +48,7 @@ const RECAP: YearRecap = { year: 2026, version: 'full', workouts: 60, details: D
 const withDetails = (changes: Partial<Details>): Details => ({ ...DETAILS, ...changes });
 
 describe('buildRecapChartSlides', () => {
-  it('heats the groups by their share of the sets and names the coldest one', () => {
+  it('heats the groups by their share of the sets and names every coldest one', () => {
     const muscles = buildRecapChartSlides(RECAP, DETAILS, t, 'en').muscles;
 
     expect(muscles?.hottest).toBe('Chest');
@@ -60,11 +60,31 @@ describe('buildRecapChartSlides', () => {
       ['0%', 0],
       ['0%', 0],
     ]);
-    expect(muscles?.bars.filter(bar => bar.cold).map(bar => bar.group)).toEqual(['shoulders']);
-    expect(muscles?.note).toBe('The coldest zone: shoulders. Warm it up in 2027? ❄');
+    expect(muscles?.bars.filter(bar => bar.cold).map(bar => bar.group)).toEqual(['shoulders', 'arms', 'core']);
+    expect(muscles?.note).toBe('The coldest zones: shoulders, arms, and core. Warm them up in 2027? ❄');
     expect(buildRecapChartSlides(RECAP, DETAILS, tRu, 'ru').muscles?.note).toBe(
-      'Самая холодная зона — плечи. Разогреем в 2027? ❄',
+      'Самые холодные зоны — плечи, руки и кор. Разогреем в 2027? ❄',
     );
+  });
+
+  it('names the one coldest group alone', () => {
+    const muscles = { groups: DETAILS.muscles?.groups ?? [], coldest: ['shoulders' as const] };
+    const view = (language: 'en' | 'ru'): string | null | undefined =>
+      buildRecapChartSlides(RECAP, withDetails({ muscles }), language === 'en' ? t : tRu, language).muscles?.note;
+
+    expect(view('en')).toBe('The coldest zone: shoulders. Warm it up in 2027? ❄');
+    expect(view('ru')).toBe('Самая холодная зона — плечи. Разогреем в 2027? ❄');
+  });
+
+  it('marks no bar cold and names no zone when every group has as many sets', () => {
+    const muscles = {
+      groups: (['chest', 'back', 'legs', 'shoulders', 'arms', 'core'] as const).map(group => ({ group, sets: 40 })),
+      coldest: [],
+    };
+    const view = buildRecapChartSlides(RECAP, withDetails({ muscles }), t, 'en').muscles;
+
+    expect(view?.bars.some(bar => bar.cold)).toBe(false);
+    expect(view?.note).toBeNull();
   });
 
   it('leaves the muscle map out with only cardio and the progress out without growth', () => {
@@ -111,7 +131,7 @@ describe('buildRecapChartSlides', () => {
         group,
         sets: sets[index] ?? 0,
       })),
-      coldest: 'core',
+      coldest: ['core'],
     });
     const percents = (sets: number[]): string[] | undefined =>
       buildRecapChartSlides(RECAP, withDetails({ muscles: groups(sets) }), t, 'en').muscles?.bars.map(

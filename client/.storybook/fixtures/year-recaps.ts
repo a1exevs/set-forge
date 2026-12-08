@@ -33,7 +33,7 @@ export const mockFullYearRecapDetails: YearRecapDetails = {
       { group: 'core', sets: 180 },
       { group: 'legs', sets: 140 },
     ],
-    coldest: 'legs',
+    coldest: ['legs'],
   },
   progress: {
     name: 'Barbell Squat',

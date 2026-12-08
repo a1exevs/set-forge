@@ -19,7 +19,8 @@ export type RecapMuscleBar = {
   cold: boolean;
 };
 
-export type RecapMusclesView = { hottest: string; bars: RecapMuscleBar[]; note: string };
+/** `note` names the coldest groups; none when no group is colder than the rest. */
+export type RecapMusclesView = { hottest: string; bars: RecapMuscleBar[]; note: string | null };
 
 export type RecapChartPoint = { x: number; y: number };
 
@@ -141,16 +142,22 @@ const musclesView = (
       percent: `${formatNumber(total > 0 ? sharePercent(entry.sets / total) : 0, language)}%`,
       scale: biggest > 0 ? entry.sets / biggest : 0,
       heat: index,
-      cold: entry.group === muscles.coldest,
+      cold: muscles.coldest.includes(entry.group),
     }),
   );
   return {
     hottest: bars[0]?.label ?? '',
     bars,
-    note: t('recap.muscles.cold', {
-      group: muscleGroupLabel(muscles.coldest, t).toLocaleLowerCase(language),
-      year: recap.year + 1,
-    }),
+    note:
+      muscles.coldest.length > 0
+        ? t('recap.muscles.cold', {
+            count: muscles.coldest.length,
+            groups: new Intl.ListFormat(language, { type: 'conjunction' }).format(
+              muscles.coldest.map((group: MuscleGroup) => muscleGroupLabel(group, t).toLocaleLowerCase(language)),
+            ),
+            year: recap.year + 1,
+          })
+        : null,
   };
 };
 

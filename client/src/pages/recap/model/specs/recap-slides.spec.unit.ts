@@ -83,7 +83,7 @@ describe('buildRecapSlides', () => {
   it('puts the muscle map and the progress between the favourite and the chronotype when they have data', () => {
     const charted = fullRecap({
       ...DETAILS,
-      muscles: { groups: [{ group: 'chest', sets: 9 }], coldest: 'legs' },
+      muscles: { groups: [{ group: 'chest', sets: 9 }], coldest: ['legs'] },
       progress: {
         name: 'Bench Press',
         fromKilograms: 60,

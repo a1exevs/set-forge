@@ -12,7 +12,7 @@ interface YearRecapDetails {
   tonnage: { kilograms: number; zeroWeightReps: number } | null;
   minutes: number;
   favourite: (RecapExerciseWorkouts & { sets: number; runnersUp: RecapExerciseWorkouts[] }) | null;
-  muscles: { groups: { group: MuscleGroup; sets: number }[]; coldest: MuscleGroup } | null;
+  muscles: { groups: { group: MuscleGroup; sets: number }[]; coldest: MuscleGroup[] } | null;
   progress: {
     name: string;
     fromKilograms: number;

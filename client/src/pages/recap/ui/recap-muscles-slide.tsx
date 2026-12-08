@@ -33,7 +33,7 @@ const RecapMusclesSlide: FC<Props> = ({ eyebrow, title, view }) => (
         </li>
       ))}
     </ul>
-    <p className={classes.note}>{view.note}</p>
+    {view.note && <p className={classes.note}>{view.note}</p>}
   </div>
 );
 

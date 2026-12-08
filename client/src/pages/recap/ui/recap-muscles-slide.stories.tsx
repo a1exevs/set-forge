@@ -85,7 +85,7 @@ export const OneGroupMobile = buildMobileStoryObj<typeof meta>({
           { group: 'arms', sets: 0 },
           { group: 'core', sets: 0 },
         ],
-        coldest: 'chest',
+        coldest: ['chest', 'back', 'shoulders', 'arms', 'core'],
       },
     },
   },
@@ -104,7 +104,19 @@ export const AllInOneMobile = buildMobileStoryObj<typeof meta>({
           { group: 'arms', sets: 0 },
           { group: 'core', sets: 0 },
         ],
-        coldest: 'chest',
+        coldest: ['chest', 'back', 'legs', 'arms', 'core'],
+      },
+    },
+  },
+});
+
+/** Every group with as many sets: none is the coldest, so no line names one. */
+export const EvenMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      muscles: {
+        groups: (['chest', 'back', 'legs', 'shoulders', 'arms', 'core'] as const).map(group => ({ group, sets: 40 })),
+        coldest: [],
       },
     },
   },

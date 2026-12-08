@@ -51,7 +51,7 @@ export type RecapFavourite = {
   sets: number;
   runnersUp: { name: string; workouts: number }[];
 };
-export type RecapMuscles = { groups: { group: MuscleGroup; sets: number }[]; coldest: MuscleGroup };
+export type RecapMuscles = { groups: { group: MuscleGroup; sets: number }[]; coldest: MuscleGroup[] };
 export type RecapProgress = {
   name: string;
   fromKilograms: number;
@@ -233,8 +233,12 @@ const musclesOf = (workouts: readonly CountedWorkout[]): RecapMuscles | null => 
   if (groups.every(entry => entry.sets === 0)) {
     return null;
   }
-  const coldest = groups.reduce((best, entry) => (entry.sets < best.sets ? entry : best));
-  return { groups: [...groups].sort((left, right) => right.sets - left.sets), coldest: coldest.group };
+  // workout-session/recap-coldest-zone
+  const fewest = Math.min(...groups.map(entry => entry.sets));
+  const coldest = groups.every(entry => entry.sets === fewest)
+    ? []
+    : groups.filter(entry => entry.sets === fewest).map(entry => entry.group);
+  return { groups: [...groups].sort((left, right) => right.sets - left.sets), coldest };
 };
 
 const progressOf = (workouts: readonly CountedWorkout[], names: Map<ExerciseKey, string>): RecapProgress | null => {
