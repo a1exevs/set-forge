@@ -7,7 +7,7 @@ const DEFAULT_DURATION_MS = 900;
 // Fast at first, slow at the end: the number settles instead of stopping dead
 const easeOutCubic = (progress: number): number => 1 - (1 - progress) ** 3;
 
-/** A number growing from 0 to `target` once on mount; under reduced motion it is the target at once. */
+/** A number growing from 0 to `target`, again from 0 whenever the target changes; under reduced motion it is the target at once. */
 export function useCountUp(target: number, durationMs: number = DEFAULT_DURATION_MS): number {
   const reducedMotion = usePrefersReducedMotion();
   const [value, setValue] = useState<number>(reducedMotion ? target : 0);
