@@ -71,6 +71,7 @@ export const Mobile = buildMobileStoryObj<typeof meta>({ render: renderRecapPage
 
 /** The same cover in the light theme: the forge by day. */
 export const LightDesktop = { ...buildDesktopStoryObj<typeof meta>({ render: renderRecapPage() }), ...LIGHT };
+/** The light cover on a phone. */
 export const LightMobile = { ...buildMobileStoryObj<typeof meta>({ render: renderRecapPage() }), ...LIGHT };
 
 /** One or two workouts: the cover and the starter slide. */
