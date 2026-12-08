@@ -232,6 +232,7 @@
     "muscles": {
       "cold_one": "The coldest zone: {{groups}}. Warm it up in {{year}}? ❄",
       "cold_other": "The coldest zones: {{groups}}. Warm them up in {{year}}? ❄",
+      "even": "Everywhere evenly",
       "eyebrow": "Heat map",
       "title": "You heated up the most"
     },

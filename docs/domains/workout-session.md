@@ -33,6 +33,7 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 | finish-on-entry-if-complete | Entering an already complete active workout session (after resync) finishes it once |
 | recap-completed-only | A year recap counts only completed workout sessions that started in the covered year, by the device's local time; active and discarded ones never count |
 | recap-coldest-zone | The coldest zone of a year recap is every strength group with the fewest sets, not one of them picked by order; when every group has as many sets, none is the coldest |
+| recap-hottest-zone | The hottest zone of a year recap is every strength group with the most sets, and groups with as many sets are heated alike; when every group has as many sets, the recap says the load was even |
 | recap-window | The year recap is open from 15 December to 15 January by the device's date; in December it covers the running year, in January the whole previous one |
 | optimistic-no-rewind | A slow progress response never rewinds optimistic progress — ❌ review (the merge keeps the higher `completedSets`, no test) |
 

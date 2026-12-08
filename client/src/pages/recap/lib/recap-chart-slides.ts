@@ -14,7 +14,7 @@ export type RecapMuscleBar = {
   percent: string;
   /** The bar's length against the biggest group, 0–1. */
   scale: number;
-  /** 0 for the hottest group, rising for the cooler ones. */
+  /** 0 for the most sets, one step up for each fewer count; groups with as many sets share it. */
   heat: number;
   cold: boolean;
 };
@@ -135,26 +135,34 @@ const musclesView = (
   }
   const total = muscles.groups.reduce((sum: number, entry) => sum + entry.sets, 0);
   const biggest = muscles.groups[0]?.sets ?? 0;
+  const counts = [...new Set(muscles.groups.map(entry => entry.sets))];
+  // The groups come most sets first, so do the distinct counts; a label keeps its capital only to open a line
+  const labels = (groups: MuscleGroup[], atStart = false): string =>
+    new Intl.ListFormat(language, { type: 'conjunction' }).format(
+      groups.map((group: MuscleGroup, index: number) =>
+        atStart && index === 0 ? muscleGroupLabel(group, t) : muscleGroupLabel(group, t).toLocaleLowerCase(language),
+      ),
+    );
+  const hottest = muscles.groups.filter(entry => entry.sets === counts[0]).map(entry => entry.group);
   const bars = muscles.groups.map(
-    (entry, index: number): RecapMuscleBar => ({
+    (entry): RecapMuscleBar => ({
       group: entry.group,
       label: muscleGroupLabel(entry.group, t),
       percent: `${formatNumber(total > 0 ? sharePercent(entry.sets / total) : 0, language)}%`,
       scale: biggest > 0 ? entry.sets / biggest : 0,
-      heat: index,
+      heat: counts.indexOf(entry.sets),
       cold: muscles.coldest.includes(entry.group),
     }),
   );
   return {
-    hottest: bars[0]?.label ?? '',
+    // workout-session/recap-hottest-zone
+    hottest: counts.length > 1 ? labels(hottest, true) : t('recap.muscles.even'),
     bars,
     note:
       muscles.coldest.length > 0
         ? t('recap.muscles.cold', {
             count: muscles.coldest.length,
-            groups: new Intl.ListFormat(language, { type: 'conjunction' }).format(
-              muscles.coldest.map((group: MuscleGroup) => muscleGroupLabel(group, t).toLocaleLowerCase(language)),
-            ),
+            groups: labels(muscles.coldest),
             year: recap.year + 1,
           })
         : null,

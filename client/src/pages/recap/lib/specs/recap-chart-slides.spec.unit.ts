@@ -76,15 +76,39 @@ describe('buildRecapChartSlides', () => {
     expect(view('ru')).toBe('Самая холодная зона — плечи. Разогреем в 2027? ❄');
   });
 
-  it('marks no bar cold and names no zone when every group has as many sets', () => {
+  // @invariant workout-session/recap-hottest-zone
+  it('says the load was even, heats every bar alike and names no cold zone when every group has as many sets', () => {
     const muscles = {
       groups: (['chest', 'back', 'legs', 'shoulders', 'arms', 'core'] as const).map(group => ({ group, sets: 40 })),
       coldest: [],
     };
     const view = buildRecapChartSlides(RECAP, withDetails({ muscles }), t, 'en').muscles;
 
+    expect(view?.hottest).toBe('Everywhere evenly');
+    expect(buildRecapChartSlides(RECAP, withDetails({ muscles }), tRu, 'ru').muscles?.hottest).toBe('Везде поровну');
+    expect(view?.bars.map(bar => bar.heat)).toEqual([0, 0, 0, 0, 0, 0]);
     expect(view?.bars.some(bar => bar.cold)).toBe(false);
     expect(view?.note).toBeNull();
+  });
+
+  // @invariant workout-session/recap-hottest-zone
+  it('names every group tied at the most sets as the hottest and heats tied groups alike', () => {
+    const muscles = {
+      groups: [
+        { group: 'chest' as const, sets: 30 },
+        { group: 'legs' as const, sets: 30 },
+        { group: 'back' as const, sets: 12 },
+        { group: 'arms' as const, sets: 12 },
+        { group: 'shoulders' as const, sets: 5 },
+        { group: 'core' as const, sets: 0 },
+      ],
+      coldest: ['core' as const],
+    };
+    const view = buildRecapChartSlides(RECAP, withDetails({ muscles }), t, 'en').muscles;
+
+    expect(view?.hottest).toBe('Chest and legs');
+    expect(buildRecapChartSlides(RECAP, withDetails({ muscles }), tRu, 'ru').muscles?.hottest).toBe('Грудь и ноги');
+    expect(view?.bars.map(bar => bar.heat)).toEqual([0, 0, 1, 1, 2, 3]);
   });
 
   it('leaves the muscle map out with only cardio and the progress out without growth', () => {

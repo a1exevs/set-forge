@@ -110,7 +110,41 @@ export const AllInOneMobile = buildMobileStoryObj<typeof meta>({
   },
 });
 
-/** Every group with as many sets: none is the coldest, so no line names one. */
+/** Ties at every level: two hottest, two alike in the middle, two coldest — each pair one shade, one line. */
+export const TiesMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      muscles: {
+        groups: [
+          { group: 'chest', sets: 30 },
+          { group: 'legs', sets: 30 },
+          { group: 'back', sets: 12 },
+          { group: 'arms', sets: 12 },
+          { group: 'shoulders', sets: 0 },
+          { group: 'core', sets: 0 },
+        ],
+        coldest: ['shoulders', 'core'],
+      },
+    },
+  },
+});
+
+/** Five groups tied at the most sets: all of them the hottest, the longest such line. */
+export const TiedMobile = buildMobileStoryObj<typeof meta>({
+  args: {
+    details: {
+      muscles: {
+        groups: [
+          ...(['chest', 'back', 'legs', 'shoulders', 'arms'] as const).map(group => ({ group, sets: 24 })),
+          { group: 'core', sets: 0 },
+        ],
+        coldest: ['core'],
+      },
+    },
+  },
+});
+
+/** Every group with as many sets: the load was even, the bars burn alike and no zone is the coldest. */
 export const EvenMobile = buildMobileStoryObj<typeof meta>({
   args: {
     details: {
