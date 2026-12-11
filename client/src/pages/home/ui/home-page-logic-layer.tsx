@@ -150,6 +150,15 @@ const HomePageLogicLayer: FC<Props> = ({
     }
   };
 
+  const handleDismissRecap = (): void => {
+    if (recapYear === null) {
+      return;
+    }
+    dismissRecap(recapYear);
+    // The banner takes its focused cross with it: the next Tab goes on from the lists, not from the top
+    mainRef.current?.focus();
+  };
+
   return (
     <HomePage
       t={t}
@@ -166,13 +175,7 @@ const HomePageLogicLayer: FC<Props> = ({
       mainRef={mainRef}
       formatDate={(iso: string): string => formatDate(iso, language)}
       recapBanner={showsRecap && recapYear !== null ? { year: recapYear, animate: listsShownAloneRef.current } : null}
-      onDismissRecap={(): void => {
-        if (recapYear !== null) {
-          dismissRecap(recapYear);
-          // The banner takes its focused cross with it: the next Tab goes on from the lists, not from the top
-          mainRef.current?.focus();
-        }
-      }}
+      onDismissRecap={handleDismissRecap}
     />
   );
 };
