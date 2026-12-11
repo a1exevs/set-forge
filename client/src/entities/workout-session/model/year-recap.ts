@@ -7,7 +7,7 @@ type RecapPersona = 'morning' | 'day' | 'evening' | 'night';
 type RecapExerciseWorkouts = { name: string; workouts: number };
 
 /** Every figure of the full version, as the server counted it in the device time zone. */
-interface YearRecapDetails {
+type YearRecapDetails = {
   weeks: { active: number; total: number; activeWeekIndexes: number[] };
   tonnage: { kilograms: number; zeroWeightReps: number } | null;
   minutes: number;
@@ -31,11 +31,11 @@ interface YearRecapDetails {
   };
   streak: { weeks: number; from: string; to: string };
   rank: { current: RecapRank | null; next: RecapRank | null; workoutsToNext: number | null };
-}
+};
 
-export interface YearRecap {
+export type YearRecap = {
   year: number;
   version: RecapVersion;
   workouts: number;
   details: YearRecapDetails | null;
-}
+};

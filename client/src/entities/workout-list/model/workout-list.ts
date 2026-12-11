@@ -9,34 +9,34 @@ export interface WorkoutList {
   lastUsedAt: string | null;
 }
 
-export interface CreateWorkoutListDto {
+export type CreateWorkoutListDto = {
   name: string;
   description: string;
   exercises: Omit<WorkoutExercise, 'id'>[];
-}
+};
 
-export interface UpdateWorkoutListDto {
+export type UpdateWorkoutListDto = {
   name: string;
   description: string;
   exercises: UpdateExerciseDto[];
-}
+};
 
-interface WorkoutListExportItem {
+type WorkoutListExportItem = {
   name: string;
   description: string;
   exercises: Omit<WorkoutExercise, 'id'>[];
   createdAt?: string;
   lastUsedAt?: string | null;
-}
+};
 
-export interface WorkoutListsExportFile {
+export type WorkoutListsExportFile = {
   formatVersion: 1;
   app: 'set-forge';
   exportedAt: string;
   workoutLists: WorkoutListExportItem[];
-}
+};
 
-export interface ImportWorkoutListsResult {
+export type ImportWorkoutListsResult = {
   importedCount: number;
   lists: WorkoutList[];
-}
+};
