@@ -68,6 +68,9 @@ export const LightMobile = { ...buildMobileStoryObj<typeof meta>(), ...LIGHT };
 /** A short year: a share of one screening. */
 export const ShareMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 95 } } });
 
+/** A few screenings: whole frames and the last one cut to its share. */
+export const PartMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 450 } } });
+
 /** More screenings than reels: the rest as a number. */
 export const OverflowMobile = buildMobileStoryObj<typeof meta>({ args: { details: { minutes: 14_200 } } });
 

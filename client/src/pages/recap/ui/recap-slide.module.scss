@@ -245,30 +245,58 @@
   stroke-linecap: round;
 }
 
+// Each row of frames joins into one strip of film
 .reels {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: $spacing-xs;
+  gap: $spacing-sm 0;
 }
 
-// A film reel lit to its share: a whole screening fills it, the last one only partly
+// A frame of film lit to its share: a whole screening fills it, the last one only partly
 .reel {
+  // A hole shows the slide behind the film
+  $hole: var(--forge-surface);
+  $holes: linear-gradient(90deg, transparent 18%, $hole 18% 38%, transparent 38% 62%, $hole 62% 82%, transparent 82%);
+
   position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: 3px;
-  border: 1px solid var(--forge-coal-edge);
-  background: var(--forge-coal);
+  border-block: 1px solid var(--forge-coal-edge);
+  background:
+    $holes top 7% left 0 / 100% 10% no-repeat,
+    $holes bottom 7% left 0 / 100% 10% no-repeat,
+    var(--forge-coal);
+
+  // Three winter pictures take turns along the strip; a part of a screening cuts its picture, never squeezes it
+  $night: color-mix(in srgb, var(--forge-frost) 30%, black);
+  $snow: color-mix(in srgb, var(--forge-frost) 15%, white);
+  $fir: color-mix(in srgb, $success-color 65%, black);
+  $light: var(--forge-heat);
 
   &::after {
     content: '';
     position: absolute;
-    top: 22%;
-    bottom: 22%;
-    left: 18%;
-    width: calc(64% * var(--recap-share, 1));
-    border-radius: 1px;
-    background: var(--forge-frost);
-    opacity: 0.7;
+    inset: 25% 8%;
+    border-radius: 2px;
+    clip-path: inset(0 calc((1 - var(--recap-share, 1)) * 100%) 0 0);
+    background:
+      radial-gradient(circle at 18% 22%, $snow 0 4%, transparent 6%),
+      radial-gradient(circle at 42% 40%, $snow 0 4%, transparent 6%),
+      radial-gradient(circle at 74% 32%, $snow 0 16%, transparent 18%), linear-gradient($night 0 68%, $snow 68%);
+  }
+
+  &:nth-child(3n + 2)::after {
+    background:
+      radial-gradient(circle at 50% 14%, $light 0 7%, transparent 9%), linear-gradient(transparent 76%, $snow 76%),
+      conic-gradient(from 155deg at 50% 14%, $fir 0 50deg, transparent 50deg), $night;
+  }
+
+  &:nth-child(3n)::after {
+    background:
+      linear-gradient(90deg, transparent 46%, $light 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
+      linear-gradient(transparent 44%, $light 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
+      linear-gradient(var(--forge-ember), var(--forge-ember)) 50% 88% / 44% 52% no-repeat,
+      radial-gradient(circle, $snow 0 0.5px, transparent 1px) 0 0 / 5px 5px,
+      $night;
   }
 }
 
