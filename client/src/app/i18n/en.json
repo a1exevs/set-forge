@@ -61,6 +61,7 @@
     "INVALID_IMPORT_FILE_FORMAT": "Invalid import file format",
     "MUST_BE_A_NUMBER": "Must be a number",
     "MUST_BE_A_STRING": "Must be a string",
+    "MUST_BE_A_TIME_ZONE": "Must be an IANA time zone",
     "MUST_BE_A_UUID": "Must be a UUID",
     "MUST_BE_AN_ARRAY": "Must be an array",
     "MUST_BE_AN_INTEGER_NUMBER": "Must be an integer",
@@ -134,6 +135,13 @@
     "listActions": "Workout list actions",
     "loading": "Loading workout lists",
     "openList": "Open {{name}}",
+    "recap": {
+      "close": "Hide the recap banner",
+      "eyebrow": "Year recap",
+      "open": "Open",
+      "openName": "Open the {{year}} recap",
+      "title": "Your {{year}} recap is ready"
+    },
     "title": "Workout lists",
     "toasts": {
       "invalidFile": "The selected file is not valid JSON.",
@@ -176,9 +184,155 @@
     },
     "deleteAccountHint": "Deleting your account permanently removes all your data. This cannot be undone.",
     "openSettings": "Settings",
+    "recap": "{{year}} recap",
     "title": "Profile",
     "toasts": {
       "deleteAccountFailed": "Failed to delete account. Please try again."
+    }
+  },
+  "recap": {
+    "chronotype": {
+      "earliest": "Your earliest workout: {{time}} on {{date}}. We saw it.",
+      "eyebrow": "Your chronotype",
+      "habit": "Most often you came at {{time}}, and your favourite day is {{weekday}}",
+      "persona": {
+        "day": "Day smith",
+        "evening": "Evening smith",
+        "morning": "Morning smith",
+        "night": "Night smith"
+      }
+    },
+    "close": "Close the recap",
+    "cover": {
+      "hint": "Tap to continue",
+      "subtitle": "Let's see what you forged this year",
+      "title": "Your year at the forge"
+    },
+    "empty": {
+      "hint": "Finish a workout this year and the forge will light up",
+      "title": "Nothing to sum up yet"
+    },
+    "error": {
+      "hint": "Please try again later",
+      "title": "Could not load your recap"
+    },
+    "favourite": {
+      "eyebrow": "Favourite hammer",
+      "runnersUpTitle": "The rest of the top",
+      "runnerUp_one": "{{value}} workout",
+      "runnerUp_other": "{{value}} workouts",
+      "sets_one": "set this year",
+      "sets_other": "sets this year",
+      "title": "Most often you forged",
+      "workouts_one": "workout with it",
+      "workouts_other": "workouts with it"
+    },
+    "label": "Year recap",
+    "loading": "Loading your year recap",
+    "muscles": {
+      "cold_one": "The coldest zone: {{groups}}. Warm it up in {{year}}? ❄",
+      "cold_other": "The coldest zones: {{groups}}. Warm them up in {{year}}? ❄",
+      "even": "Everywhere evenly",
+      "eyebrow": "Heat map",
+      "title": "You heated up the most"
+    },
+    "next": "Next slide",
+    "position": "Slide {{current}} of {{total}}",
+    "previous": "Previous slide",
+    "progress": {
+      "eyebrow": "Tempering",
+      "growth": "+{{kilograms}} kg (+{{percent}}%) · {{from}} → {{to}}",
+      "title": "Best growth of the year: {{name}}",
+      "unit": "kg"
+    },
+    "rank": {
+      "eyebrow": "Rank of the year",
+      "from": "from {{value}}",
+      "noRankTitle": "The forge is waiting for your first rank",
+      "title": "The forge gives you the rank",
+      "toNext_one": "{{value}} workout left to {{rank}}",
+      "toNext_other": "{{value}} workouts left to {{rank}}",
+      "top": "You are at the top of the forge"
+    },
+    "ranks": {
+      "apprentice": "Apprentice",
+      "forgeLegend": "Forge legend",
+      "masterArmourer": "Master armourer",
+      "smith": "Smith"
+    },
+    "share": {
+      "failed": "Could not make the card image",
+      "save": "Save",
+      "saved": "Card saved",
+      "share": "Share",
+      "shareFailed": "Could not open the share menu",
+      "text": "My {{year}} at the forge · Set Forge",
+      "title": "Set Forge — {{year}} recap"
+    },
+    "starter": {
+      "encouragement": "The first sparks are flying. Keep the fire going and next year's recap will be full",
+      "eyebrow": "Warm-up",
+      "title": "You lit the forge",
+      "workouts": {
+        "word_one": "workout",
+        "word_other": "workouts"
+      }
+    },
+    "streak": {
+      "eyebrow": "The chain",
+      "period": "in a row, from {{from}} to {{to}}",
+      "title": "Longest streak",
+      "unit_one": "week",
+      "unit_other": "weeks"
+    },
+    "summary": {
+      "eyebrow": "Your card",
+      "favourite": "Favourite",
+      "growth": "Growth",
+      "growthValue": "{{name}} +{{kilograms}} kg",
+      "heading": "Forge {{year}}",
+      "hours": "{{value}} h",
+      "streak": "Streak",
+      "time": "In the gym",
+      "toApprentice_one": "{{count}} workout to Apprentice",
+      "toApprentice_other": "{{count}} workouts to Apprentice",
+      "tonnage": "Tonnage",
+      "tonnes": "{{value}} t",
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weeks",
+      "workouts": "Workouts"
+    },
+    "time": {
+      "comparison_one": "Enough to watch Home Alone {{value}} time. But you chose iron",
+      "comparison_other": "Enough to watch Home Alone {{value}} times. But you chose iron",
+      "comparisonShare": "That's {{percent}}% of Home Alone. But you chose iron",
+      "eyebrow": "Time at the anvil",
+      "title": "You spent in the gym",
+      "unit_one": "hour",
+      "unit_other": "hours"
+    },
+    "tonnage": {
+      "bodyweight_one": "Plus {{value}} rep with your own weight",
+      "bodyweight_other": "Plus {{value}} reps with your own weight",
+      "comparison_one": "That's {{value}} blue whale. One weighs about {{weight}} tonnes, and you lifted it",
+      "comparison_other": "That's {{value}} blue whales. Each weighs about {{weight}} tonnes, and you lifted them",
+      "comparisonShare": "That's {{percent}}% of a blue whale, which weighs about {{weight}} tonnes",
+      "eyebrow": "Tonnage",
+      "title": "This year you lifted",
+      "unit_one": "tonne",
+      "unit_other": "tonnes"
+    },
+    "unavailable": {
+      "hint": "Your year recap opens on 15 December and stays until 15 January",
+      "title": "The recap is still in the forge"
+    },
+    "workouts": {
+      "eyebrow": "Warm-up",
+      "title": "In the forge this year",
+      "unit_one": "workout",
+      "unit_other": "workouts",
+      "weeks_one": "The fire burned {{count}} week out of {{total}}",
+      "weeks_other": "The fire burned {{count}} weeks out of {{total}}"
     }
   },
   "reconsent": {

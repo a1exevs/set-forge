@@ -1,0 +1,665 @@
+// The common shape of a recap slide; colours come from the --forge-* tokens of the page.
+.slide {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: 4rem $spacing-lg $spacing-lg;
+}
+
+.cover {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(120% 70% at 50% 100%, var(--forge-glow), transparent 60%);
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forge-heat);
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.year {
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--forge-text) 10%, var(--forge-heat) 60%, var(--forge-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.big {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--forge-heat), var(--forge-ember));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  color: var(--forge-muted);
+}
+
+.hint {
+  margin-top: $spacing-lg;
+  font-size: $font-size-sm;
+  color: var(--forge-muted);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.note {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--forge-note-bg);
+  border: 1px solid var(--forge-note-border);
+}
+
+.anvil {
+  width: 12rem;
+  max-width: 100%;
+}
+
+.lightHeat {
+  fill: var(--forge-heat);
+}
+
+.card {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-radius: 1.25rem;
+  border: 1px solid var(--forge-coal-edge);
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--forge-note-bg), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, var(--forge-glow), transparent 60%), var(--forge-coal);
+}
+
+.cardHeading {
+  font-weight: 800;
+}
+
+.cardRank {
+  font-size: $font-size-lg;
+  font-weight: 900;
+  color: var(--forge-heat);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm $spacing-md;
+}
+
+.cardLabel {
+  font-size: $font-size-xs;
+  // Not the muted tone: the glow under the lower cells drops it below AA; size and weight keep it under the value
+  color: var(--forge-text);
+}
+
+.cardValue {
+  font-size: $font-size-lg;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.figureUnit {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--forge-heat);
+}
+
+// Time runs left to right: four weeks to a column, so a column is about a month and sits over its label
+.weeks {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.week {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--forge-coal);
+}
+
+.weekLit {
+  @extend .week;
+  background: var(--forge-ember);
+  box-shadow: 0 0 8px var(--forge-glow);
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-mono;
+  font-size: 0.625rem;
+  color: var(--forge-muted);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.375rem;
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+}
+
+// The whole unit stays outlined, so even a small share reads as a part of it
+.iconOutline {
+  display: block;
+
+  svg * {
+    fill: none;
+    stroke: var(--forge-muted);
+    stroke-width: 1.5;
+    opacity: 0.6;
+  }
+}
+
+// The fill rises from the bottom to the unit's share
+.iconFill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--recap-share, 1)) * 100%) 0 0 0);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-fill-up 0.9s ease-out both;
+  }
+}
+
+@keyframes recap-fill-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.overflow {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--forge-heat);
+}
+
+.bell,
+.whale {
+  display: block;
+  width: 100%;
+}
+
+.bellBody {
+  fill: var(--forge-heat);
+  stroke: var(--forge-ember);
+  stroke-width: 1.5;
+}
+
+.bellRim {
+  stroke: var(--forge-ember);
+  stroke-width: 2;
+}
+
+.whaleBody {
+  fill: var(--forge-frost);
+}
+
+.whaleEye {
+  fill: var(--forge-surface);
+}
+
+.whaleSpout {
+  fill: none;
+  stroke: var(--forge-frost);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+// Each row of frames joins into one strip of film
+.reels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: $spacing-sm 0;
+}
+
+// A frame of film lit to its share: a whole screening fills it, the last one only partly
+.reel {
+  // A hole shows the slide behind the film
+  $hole: var(--forge-surface);
+  $holes: linear-gradient(90deg, transparent 18%, $hole 18% 38%, transparent 38% 62%, $hole 62% 82%, transparent 82%);
+
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-block: 1px solid var(--forge-coal-edge);
+  background:
+    $holes top 7% left 0 / 100% 10% no-repeat,
+    $holes bottom 7% left 0 / 100% 10% no-repeat,
+    var(--forge-coal);
+
+  // Three winter pictures take turns along the strip; a part of a screening cuts its picture, never squeezes it
+  $night: color-mix(in srgb, var(--forge-frost) 30%, black);
+  $snow: color-mix(in srgb, var(--forge-frost) 15%, white);
+  $fir: color-mix(in srgb, $success-color 65%, black);
+  $light: var(--forge-heat);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 25% 8%;
+    border-radius: 2px;
+    clip-path: inset(0 calc((1 - var(--recap-share, 1)) * 100%) 0 0);
+    background:
+      radial-gradient(circle at 18% 22%, $snow 0 4%, transparent 6%),
+      radial-gradient(circle at 42% 40%, $snow 0 4%, transparent 6%),
+      radial-gradient(circle at 74% 32%, $snow 0 16%, transparent 18%), linear-gradient($night 0 68%, $snow 68%);
+  }
+
+  &:nth-child(3n + 2)::after {
+    background:
+      radial-gradient(circle at 50% 14%, $light 0 7%, transparent 9%), linear-gradient(transparent 76%, $snow 76%),
+      conic-gradient(from 155deg at 50% 14%, $fir 0 50deg, transparent 50deg), $night;
+  }
+
+  &:nth-child(3n)::after {
+    background:
+      linear-gradient(90deg, transparent 46%, $light 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
+      linear-gradient(transparent 44%, $light 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
+      linear-gradient(var(--forge-ember), var(--forge-ember)) 50% 88% / 44% 52% no-repeat,
+      radial-gradient(circle, $snow 0 0.5px, transparent 1px) 0 0 / 5px 5px,
+      $night;
+  }
+}
+
+.favouriteName {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-xl;
+  background: var(--forge-coal);
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: var(--forge-muted);
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.runnersUp {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.runnerUp {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px dashed var(--forge-coal-edge);
+  font-size: $font-size-sm;
+  color: var(--forge-muted);
+}
+
+.runnerUpName {
+  color: var(--forge-text);
+}
+
+.runnerUpCount {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ranks {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.rank {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  background: var(--forge-coal);
+  color: var(--forge-muted);
+
+  &[data-state='current'] {
+    background: linear-gradient(90deg, var(--forge-glow), transparent);
+    box-shadow: inset 0 0 0 1px var(--forge-ember);
+  }
+}
+
+.rankDot {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  border: 2px solid var(--forge-coal-edge);
+
+  [data-state='passed'] > & {
+    background: var(--forge-coal-edge);
+  }
+
+  [data-state='current'] > & {
+    border-color: var(--forge-heat);
+    background: var(--forge-ember);
+    box-shadow: 0 0 12px var(--forge-ember);
+  }
+}
+
+.rankLabel {
+  font-weight: 700;
+  color: var(--forge-text);
+
+  [data-state='current'] > & {
+    color: var(--forge-heat);
+  }
+}
+
+.rankFrom {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+}
+
+// The charts draw themselves in when their slide opens; reduced motion shows the final frame at once (AC-13 of #173)
+@keyframes recap-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes recap-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes recap-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes recap-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.hottest,
+.persona {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+  color: var(--forge-heat);
+}
+
+.muscleBars {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.muscleRow {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+
+  &[data-cold] {
+    color: var(--forge-frost-text);
+  }
+}
+
+.muscleLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muscleTrack {
+  height: 0.875rem;
+  border-radius: 0.4375rem;
+  background: var(--forge-coal);
+  overflow: hidden;
+}
+
+// The heat fades from the hottest group down towards the coal of the track
+.muscleFill {
+  display: block;
+  width: calc(var(--recap-bar, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: color-mix(in srgb, var(--forge-ember) 100%, var(--forge-coal-edge));
+
+  &[data-heat='1'] {
+    background: color-mix(in srgb, var(--forge-ember) 85%, var(--forge-coal-edge));
+  }
+
+  &[data-heat='2'] {
+    background: color-mix(in srgb, var(--forge-ember) 70%, var(--forge-coal-edge));
+  }
+
+  &[data-heat='3'] {
+    background: color-mix(in srgb, var(--forge-ember) 55%, var(--forge-coal-edge));
+  }
+
+  &[data-heat='4'],
+  &[data-heat='5'] {
+    background: color-mix(in srgb, var(--forge-ember) 40%, var(--forge-coal-edge));
+  }
+
+  [data-cold] & {
+    background: var(--forge-frost);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-grow-x 0.7s ease-out both;
+  }
+}
+
+.musclePercent {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--forge-muted);
+}
+
+.progressFigure {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressFrom {
+  font-size: 1.625rem;
+  color: var(--forge-muted);
+
+  &::after {
+    content: ' →';
+  }
+}
+
+.progressTo {
+  font-size: 2.75rem;
+  color: var(--forge-heat);
+}
+
+.progressChart {
+  display: block;
+  width: 100%;
+}
+
+.progressLine {
+  fill: none;
+  stroke: var(--forge-heat);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-draw 1s ease-out both;
+  }
+}
+
+.progressPoint {
+  fill: var(--forge-heat);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.3s ease-out 0.9s both;
+  }
+}
+
+.progressLast {
+  fill: var(--forge-ember);
+  stroke: var(--forge-text);
+  stroke-width: 2;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.3s ease-out 1s both;
+  }
+}
+
+.progressMonth {
+  font-family: $font-family-mono;
+  font-size: 10px;
+  fill: var(--forge-muted);
+}
+
+.hours {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 7.5rem;
+}
+
+.hour {
+  flex: 1;
+  height: calc(var(--recap-bar, 0) * 100%);
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  background: var(--forge-coal-edge);
+
+  &[data-peak] {
+    background: var(--forge-ember);
+    box-shadow: 0 0 10px var(--forge-glow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-grow-y 0.7s ease-out both;
+  }
+}
+
+.hourTicks {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-mono;
+  font-size: 0.625rem;
+  color: var(--forge-muted);
+}
+
+.chain {
+  display: block;
+  width: 100%;
+}
+
+.chainLink,
+.chainLinkCross {
+  fill: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: recap-appear 0.25s ease-out both;
+    animation-delay: calc(var(--recap-index, 0) * 60ms);
+  }
+}
+
+.chainLink {
+  stroke: var(--forge-ember);
+  stroke-width: 4;
+}
+
+.chainLinkCross {
+  stroke: var(--forge-heat);
+  stroke-width: 3.5;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+
+  > * {
+    flex: 1;
+  }
+
+  // The forge's own colours over Button's: three classes beat its two (`.button.primary`), whatever the load order
+  .saveButton.saveButton {
+    border-color: var(--forge-coal-edge);
+    background: transparent;
+    color: var(--forge-text);
+  }
+
+  .shareButton.shareButton {
+    border-color: var(--forge-ember);
+    background: var(--forge-ember);
+    color: var(--forge-bg);
+
+    // Button's hover fades it to 0.9, below AA on the light ember; the same conditions plus one class keep it whole
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      opacity: 1;
+    }
+  }
+}

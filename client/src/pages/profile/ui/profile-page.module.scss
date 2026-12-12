@@ -1,6 +1,5 @@
 .container {
   min-height: 100vh;
-  background-color: $bg-primary;
   padding: $spacing-md;
   padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + $spacing-md);
 }
@@ -73,4 +72,54 @@
     padding: $spacing-xl;
     padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + $spacing-xl);
   }
+}
+
+// Unfolds when the recap answers after the profile is on screen, the same way the Home banner does
+.recapReveal {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  > * {
+    min-height: 0;
+  }
+
+  &[data-animate] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: profile-recap-reveal 0.25s ease-out both;
+    }
+  }
+}
+
+@keyframes profile-recap-reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.recapRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  background: $bg-secondary;
+  color: $text-primary;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background: $bg-hover;
+  }
+}
+
+.recapAnvil {
+  flex-shrink: 0;
+  width: 2.25rem;
+}
+
+.recapLabel {
+  flex: 1;
+  font-weight: 600;
 }

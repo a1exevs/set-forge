@@ -9,7 +9,7 @@ import {
 import { FC, ReactNode } from 'react';
 
 import type { SortableHandle } from './sortable-item';
-import SortableListView from './sortable-list';
+import SortableList from './sortable-list';
 
 type Props = {
   /** The ids of the items in their order; each is rendered by `renderItem`. */
@@ -21,7 +21,7 @@ type Props = {
   className?: string;
 };
 
-const SortableList: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false, className }) => {
+const SortableListLogicLayer: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false, className }) => {
   // A few pixels before a drag starts: a tap on the handle stays a tap
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -44,7 +44,7 @@ const SortableList: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false
   };
 
   return (
-    <SortableListView
+    <SortableList
       itemIds={itemIds}
       disabled={disabled}
       className={className}
@@ -57,4 +57,4 @@ const SortableList: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false
   );
 };
 
-export default SortableList;
+export default SortableListLogicLayer;

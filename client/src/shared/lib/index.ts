@@ -1,7 +1,10 @@
 export { ConfirmContext, type ConfirmOptions, type ConfirmResult } from './confirm/confirm-context';
 export { useConfirm } from './confirm/use-confirm';
+export { createSelectors } from './create-selectors';
 export { cssVars } from './css-vars';
-export { downloadJsonFile } from './download-json-file';
+export { downloadJsonFile } from './file/download-json-file';
+export { saveFile } from './file/save-file';
+export { canShareFiles, shareFile } from './file/share-file';
 export { formatBadgeCount } from './format-badge-count';
 export { formatDate, formatNumber } from './i18n/format';
 export { type Dictionaries, initI18n } from './i18n/init-i18n';
@@ -19,6 +22,9 @@ export {
 export type { Progress } from './progress/progress';
 export { type LoadingPhase, useLoadingPhase } from './progress/use-loading-phase';
 export { useProgress } from './progress/use-progress';
+export { useCountUp } from './motion/use-count-up';
+export { usePrefersReducedMotion } from './motion/use-prefers-reduced-motion';
+export { createSnowflakes, type Snowflake, SNOWFALL_DEFAULT_COUNT } from './motion/snowflakes';
 export { createSingleFlight } from './single-flight';
 export type { TabRoute } from './swipe/get-adjacent-tab-route';
 export { useTabSwipeNavigation } from './swipe/use-tab-swipe-navigation';

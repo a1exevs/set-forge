@@ -1,0 +1,82 @@
+// The recap draws its own forge world in both themes: dark by night, light by day (P2-2 of the task).
+.page {
+  @include forge-palette;
+
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: center;
+  background: var(--forge-bg);
+  color: var(--forge-text);
+}
+
+// A phone-sized frame on wide screens, the whole screen on a phone
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--forge-surface);
+
+  @media (min-width: 768px) {
+    width: min(26rem, 100%);
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-height: 90vh;
+    border-radius: 1.75rem;
+    box-shadow:
+      0 0 0 1px var(--forge-coal),
+      0 30px 80px -30px var(--forge-glow);
+  }
+}
+
+.message {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-xl;
+  text-align: center;
+}
+
+.messageTitle {
+  font-size: $font-size-xl;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.messageHint {
+  color: var(--forge-muted);
+  text-wrap: balance;
+}
+
+// Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in
+.frame .close {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+
+  &.close {
+    color: inherit;
+  }
+}
+
+.skeleton {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: 4rem $spacing-lg $spacing-lg;
+}
+
+.sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

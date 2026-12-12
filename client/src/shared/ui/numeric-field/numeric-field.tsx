@@ -15,7 +15,7 @@ type Props = {
   size?: 'md' | 'sm';
 };
 
-const NumericFieldView: FC<Props> = ({
+const NumericField: FC<Props> = ({
   label,
   id,
   disabled = false,
@@ -50,4 +50,4 @@ const NumericFieldView: FC<Props> = ({
   );
 };
 
-export default NumericFieldView;
+export default NumericField;

@@ -12,8 +12,8 @@ export interface WorkoutSession {
   exercises: WorkoutSessionExercise[];
 }
 
-export interface WorkoutHistoryPage {
+export type WorkoutHistoryPage = {
   items: WorkoutSession[];
   total: number;
   hasMore: boolean;
-}
+};

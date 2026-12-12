@@ -22,9 +22,11 @@ import { JwtAuthGuard, RefreshTokenGuard } from '@common/guards';
 import {
   GetActiveWorkoutSessionQuery,
   GetWorkoutHistoryQuery,
+  GetYearRecapQuery,
   StartWorkoutSessionRequest,
   WorkoutHistoryResponse,
   WorkoutSessionResponse,
+  YearRecapResponse,
 } from '@workout-sessions/dto';
 import { WorkoutSessionsService } from '@workout-sessions/workout-sessions.service';
 
@@ -97,6 +99,36 @@ export class WorkoutSessionsController {
   @Get()
   getHistory(@Query() query: GetWorkoutHistoryQuery.Dto, @Req() request): Promise<WorkoutHistoryResponse.Dto> {
     return this.workoutSessionsService.getHistory(request.user.id, query.limit, query.offset);
+  }
+
+  @ApiOperation({ summary: Docs.GET_YEAR_RECAP_ENDPOINT })
+  @ApiResult({
+    status: 200,
+    type: YearRecapResponse.Swagger.YearRecapResponseDto,
+    description: Docs.GET_YEAR_RECAP_SUCCESSFUL_RESULT,
+  })
+  @ApiErrorResult({
+    status: HttpStatus.BAD_REQUEST,
+    description: Docs.GET_YEAR_RECAP_BAD_REQUEST,
+    cases: {
+      yearTooSmall: [
+        { code: 'NUMERIC_MUST_NOT_BE_LESS_THAN_N', params: { min: GetYearRecapQuery.MIN_YEAR }, field: 'year' },
+      ],
+      yearTooLate: [
+        { code: 'NUMERIC_MUST_NOT_BE_GREATER_THAN_N', params: { max: GetYearRecapQuery.latestYear() }, field: 'year' },
+      ],
+      unknownTimeZone: [{ code: 'MUST_BE_A_TIME_ZONE', field: 'timeZone' }],
+    },
+  })
+  @ApiErrorResult({
+    status: HttpStatus.UNAUTHORIZED,
+    description: Docs.GET_YEAR_RECAP_UNAUTHORIZED,
+    cases: ApiErrorCases.UNAUTHORIZED,
+  })
+  @Get('recap')
+  getYearRecap(@Query() query: GetYearRecapQuery.Dto, @Req() request): Promise<YearRecapResponse.Dto> {
+    // ValidationPipe validates a transformed copy but hands over the raw query: `year` arrives as a string
+    return this.workoutSessionsService.getYearRecap(request.user.id, Number(query.year), query.timeZone);
   }
 
   @ApiOperation({ summary: Docs.GET_ACTIVE_WORKOUT_SESSION_ENDPOINT })

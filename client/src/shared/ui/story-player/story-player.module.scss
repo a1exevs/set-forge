@@ -1,0 +1,122 @@
+// The player fills its container and inherits the text colour; the caller paints the background behind it.
+.player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.top {
+  position: absolute;
+  inset: $spacing-sm $spacing-sm auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+
+  &[data-filled] {
+    background: currentColor;
+  }
+}
+
+// Over IconButton by specificity, never by stylesheet order: its ghost colour has two classes, this has three
+.player .close.close {
+  color: inherit;
+}
+
+// Over the tap zones but see-through: a tap on empty space pages, the slide's own controls stay pressable
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: story-slide-in 0.35s ease;
+
+  :is(a, button, input, select, textarea, label, [role='button'], [tabindex]) {
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes story-slide-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tapZones {
+  position: absolute;
+  inset: 3rem 0 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 30% 70%;
+}
+
+.tapPrevious,
+.tapNext {
+  cursor: pointer;
+}
+
+// Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in
+.player .arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  // Not `transform`: IconButton's press sets it and would drop the centring; `translate` adds to its `scale`
+  translate: 0 -50%;
+
+  &.arrow {
+    color: inherit;
+  }
+
+  // At an end the arrow stays focusable, so the keyboard focus never falls to the page; a press there does nothing
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Touch screens page by the tap zones; the buttons stay for keyboards and screen readers, shown while focused
+  @media (hover: none), (pointer: coarse) {
+    &:not(:focus-visible) {
+      @include visually-hidden;
+    }
+  }
+}
+
+.previous {
+  left: $spacing-sm;
+}
+
+.next {
+  right: $spacing-sm;
+}
+
+.position {
+  @include visually-hidden;
+}

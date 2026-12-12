@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useRef } from 'react';
+import { ChangeEvent, FC, useEffect, useRef } from 'react';
 
 import type { WorkoutList, WorkoutListsExportFile } from '@entities/workout-list';
 import { apiErrorText } from '@shared/api';
@@ -26,6 +26,13 @@ type Props = {
   importWorkoutLists: (file: WorkoutListsExportFile) => Promise<void>;
   onEdit: (id: string) => void;
   formatDate: (iso: string, language: Language) => string;
+  /** The year the recap covers today, or `null` outside the window. */
+  recapYear: number | null;
+  /** The recap has something to show: the server answered and the year has a completed workout session. */
+  recapAvailable: boolean;
+  /** The recap year whose banner the user closed on this device. */
+  dismissedRecapYear: number | null;
+  dismissRecap: (year: number) => void;
 };
 
 const HomePageLogicLayer: FC<Props> = ({
@@ -37,13 +44,28 @@ const HomePageLogicLayer: FC<Props> = ({
   importWorkoutLists,
   onEdit,
   formatDate,
+  recapYear,
+  recapAvailable,
+  dismissedRecapYear,
+  dismissRecap,
 }) => {
   const swipeRef = useMainTabSwipe();
   const confirmDialog = useConfirm();
   const importInputRef = useRef<HTMLInputElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const { run, progressOf } = useProgress<'export'>();
   const { t, language } = useT();
   const loadingPhase = useLoadingPhase(isLoading);
+
+  // Never over the skeleton: the banner waits for the lists, and unfolds only if they were on screen before it
+  const showsRecap =
+    loadingPhase === 'content' && recapYear !== null && recapAvailable && dismissedRecapYear !== recapYear;
+  const listsShownAloneRef = useRef<boolean>(false);
+  useEffect(() => {
+    if (loadingPhase === 'content' && !showsRecap) {
+      listsShownAloneRef.current = true;
+    }
+  }, [loadingPhase, showsRecap]);
 
   const handleDelete = async (id: string, name: string): Promise<void> => {
     const ok = await confirmDialog({
@@ -128,6 +150,15 @@ const HomePageLogicLayer: FC<Props> = ({
     }
   };
 
+  const handleDismissRecap = (): void => {
+    if (recapYear === null) {
+      return;
+    }
+    dismissRecap(recapYear);
+    // The banner takes its focused cross with it: the next Tab goes on from the lists, not from the top
+    mainRef.current?.focus();
+  };
+
   return (
     <HomePage
       t={t}
@@ -141,7 +172,10 @@ const HomePageLogicLayer: FC<Props> = ({
       onImportClick={handleImportClick}
       onImportFile={handleImportFile}
       importInputRef={importInputRef}
+      mainRef={mainRef}
       formatDate={(iso: string): string => formatDate(iso, language)}
+      recapBanner={showsRecap && recapYear !== null ? { year: recapYear, animate: listsShownAloneRef.current } : null}
+      onDismissRecap={handleDismissRecap}
     />
   );
 };

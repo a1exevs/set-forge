@@ -9,10 +9,11 @@ import {
   useWorkoutListsQuery,
   type WorkoutListsExportFile,
 } from '@entities/workout-list';
-import { useClearWorkoutSessionCachesForDeletedList } from '@entities/workout-session';
+import { useClearWorkoutSessionCachesForDeletedList, useYearRecapAvailability } from '@entities/workout-session';
 import { formatDate } from '@shared/lib';
 
 import HomePageLogicLayer from './home-page-logic-layer';
+import { useRecapBannerStore } from '../model/recap-banner-store';
 
 const HomePageDataLayer: FC = () => {
   const navigate = useNavigate();
@@ -22,6 +23,9 @@ const HomePageDataLayer: FC = () => {
   const deleteWorkoutListMutation = useDeleteWorkoutListMutation();
   const exportAllWorkoutListsMutation = useExportAllWorkoutListsMutation();
   const importWorkoutListsMutation = useImportWorkoutListsMutation();
+  const recap = useYearRecapAvailability(Boolean(user));
+  const dismissedRecapYear = useRecapBannerStore.use.dismissedYear();
+  const dismissRecap = useRecapBannerStore.use.dismiss();
   return (
     <HomePageLogicLayer
       workoutLists={workoutLists}
@@ -38,6 +42,10 @@ const HomePageDataLayer: FC = () => {
         navigate({ to: '/edit/$id', params: { id } });
       }}
       formatDate={formatDate}
+      recapYear={recap.year}
+      recapAvailable={recap.available}
+      dismissedRecapYear={dismissedRecapYear}
+      dismissRecap={dismissRecap}
     />
   );
 };

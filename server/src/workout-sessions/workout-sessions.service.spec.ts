@@ -1,6 +1,7 @@
 import { BadRequestException, HttpStatus, NotFoundException } from '@nestjs/common';
 import { getConnectionToken, getModelToken } from '@nestjs/sequelize';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Op } from 'sequelize';
 
 import { sendPseudoError } from '@test/unit/helpers';
 import { WorkoutList } from '@workout-lists/workout-list.model';
@@ -85,7 +86,13 @@ const buildListModel = (exercises: Record<string, unknown>[], overrides: Record<
 
 describe('WorkoutSessionsService', () => {
   let service: WorkoutSessionsService;
-  let sessionModel: { findOne: jest.Mock; create: jest.Mock; findAndCountAll: jest.Mock; destroy: jest.Mock };
+  let sessionModel: {
+    findOne: jest.Mock;
+    findAll: jest.Mock;
+    create: jest.Mock;
+    findAndCountAll: jest.Mock;
+    destroy: jest.Mock;
+  };
   let sessionExerciseModel: { bulkCreate: jest.Mock; destroy: jest.Mock };
   let listModel: { findOne: jest.Mock };
   let connection: { transaction: jest.Mock };
@@ -94,7 +101,13 @@ describe('WorkoutSessionsService', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
 
-    sessionModel = { findOne: jest.fn(), create: jest.fn(), findAndCountAll: jest.fn(), destroy: jest.fn() };
+    sessionModel = {
+      findOne: jest.fn(),
+      findAll: jest.fn(),
+      create: jest.fn(),
+      findAndCountAll: jest.fn(),
+      destroy: jest.fn(),
+    };
     sessionExerciseModel = { bulkCreate: jest.fn(), destroy: jest.fn() };
     listModel = { findOne: jest.fn() };
     connection = { transaction: jest.fn(async (cb: (t: unknown) => unknown) => cb({})) };
@@ -526,6 +539,44 @@ describe('WorkoutSessionsService', () => {
       await service.getHistory(userId, 999, -5);
 
       expect(sessionModel.findAndCountAll).toBeCalledWith(expect.objectContaining({ limit: 50, offset: 0 }));
+    });
+  });
+  describe('getYearRecap', () => {
+    // @invariant workout-session/recap-completed-only
+    it('reads only completed sessions of the user around the covered year', async () => {
+      sessionModel.findAll.mockResolvedValue([]);
+
+      await service.getYearRecap(userId, 2026, 'Europe/Moscow');
+
+      expect(sessionModel.findAll).toBeCalledWith(
+        expect.objectContaining({
+          where: {
+            userId,
+            status: SESSION_STATUS.COMPLETED,
+            startedAt: {
+              [Op.gte]: new Date('2025-12-31T00:00:00.000Z'),
+              [Op.lt]: new Date('2027-01-02T00:00:00.000Z'),
+            },
+          },
+          include: [WorkoutSessionExercise],
+        }),
+      );
+    });
+
+    it('sums up the sessions in the time zone of the device', async () => {
+      const startedAt = new Date('2025-12-31T22:00:00.000Z');
+      const session = buildSessionModel([buildSessionExercise({ completedSets: 3 })], {
+        status: SESSION_STATUS.COMPLETED,
+        startedAt,
+        finishedAt: new Date(startedAt.getTime() + 3_600_000),
+      });
+      sessionModel.findAll.mockResolvedValue([session]);
+
+      const inMoscow = await service.getYearRecap(userId, 2026, 'Europe/Moscow');
+      const inUtc = await service.getYearRecap(userId, 2026, 'UTC');
+
+      expect(inMoscow).toEqual({ year: 2026, version: 'starter', workouts: 1, details: null });
+      expect(inUtc).toEqual({ year: 2026, version: 'none', workouts: 0, details: null });
     });
   });
 });

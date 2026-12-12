@@ -1,6 +1,5 @@
 .container {
   min-height: 100vh;
-  background-color: $bg-primary;
   padding: $spacing-md;
   padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + $spacing-md);
 }
@@ -32,6 +31,11 @@
 .main {
   max-width: 800px;
   margin: 0 auto;
+
+  // Focused only from code, after the banner leaves: no ring around the whole content
+  &:focus {
+    outline: none;
+  }
 }
 
 .createFab {

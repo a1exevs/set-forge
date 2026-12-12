@@ -56,12 +56,18 @@ A control that sends a request shows it one way across the app; the logic layer 
 `component-name-data-layer.tsx`, `component-name-logic-layer.tsx`, `component-name.tsx`, `component-name.module.scss`
 (kebab-case: see file-naming).
 
+The component inside is named by its role too: `ComponentNameDataLayer` (a context provider `ComponentNameProvider`),
+`ComponentNameLogicLayer`, and the presentation plain `ComponentName`, imported by that name. The public name is given
+by the index — `export { default as ComponentName } from './component-name-logic-layer'` — so every layer file reads
+the same in a page and in `shared/ui`.
+
 ## Enforcement
 
 | Rule | Checked by |
 |---|---|
 | Presentation files call and import no hooks | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | Logic layers call and import no query/mutation/store hooks and no entity/feature hooks | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
+| Layer components named `XDataLayer` / `XProvider` / `XLogicLayer`; a logic layer imports its presentation as `X`, not `XView` | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | Default export at the end of a component file | ❌ review |
 | A data layer holds no business logic | ❌ review |
 | Requests in flight go through `useProgress` / `useConfirm` actions / `useLoadingPhase`, not an ad-hoc `isPending` | ❌ review |

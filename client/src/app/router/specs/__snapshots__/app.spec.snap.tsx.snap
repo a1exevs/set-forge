@@ -114,6 +114,7 @@ exports[`App Page with route / matches snapshot, route / 1`] = `
     <main
       aria-busy="false"
       class="main"
+      tabindex="-1"
     >
       <div
         class="empty"
