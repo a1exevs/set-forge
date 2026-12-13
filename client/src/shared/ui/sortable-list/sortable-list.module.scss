@@ -1,0 +1,12 @@
+.item {
+  position: relative;
+  transform: var(--sortable-transform, none);
+  transition: var(--sortable-transition, none);
+}
+
+// The dragged item rides above its neighbours
+.dragging {
+  z-index: 1;
+  box-shadow: $shadow-lg;
+  border-radius: $radius-md;
+}

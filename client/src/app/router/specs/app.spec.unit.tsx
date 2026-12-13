@@ -42,5 +42,18 @@ describe('App', () => {
       const notFoundHeading = await screen.findByText('Workout list not found');
       expect(notFoundHeading).toBeInTheDocument();
     });
+
+    it('renders RecapPage at /recap, closed outside its window', async () => {
+      jest.useFakeTimers({ advanceTimers: true, now: new Date('2026-06-01T12:00:00') });
+      try {
+        const queryClient = createTestQueryClient();
+        const testRouter = createTestRouter('/recap', queryClient);
+        renderApp(testRouter, queryClient);
+
+        expect(await screen.findByText('The recap is still in the forge')).toBeInTheDocument();
+      } finally {
+        jest.useRealTimers();
+      }
+    });
   });
 });

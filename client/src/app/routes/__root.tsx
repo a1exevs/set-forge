@@ -4,6 +4,7 @@ import { createRootRouteWithContext, Outlet, redirect } from '@tanstack/react-ro
 import { bootstrapSessionAndPrimeCache, getCachedCurrentUser } from '@entities/session';
 import { createSingleFlight } from '@shared/lib';
 import { DocumentReconsentGate } from '@widgets/document-reconsent';
+import { HolidaySnow } from '@widgets/holiday-snow';
 
 // Guest-only pages: a signed-in user has no reason to see the auth forms, so send them home.
 const GUEST_ONLY_PATHS = new Set(['/login', '/register']);
@@ -66,6 +67,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   },
   component: (): JSX.Element => (
     <>
+      <HolidaySnow />
       <Outlet />
       <DocumentReconsentGate />
     </>

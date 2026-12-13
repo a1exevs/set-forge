@@ -109,6 +109,8 @@ describe('WorkoutListForm', () => {
           onAddExercise={(): void => undefined}
           onRemoveExercise={(): void => undefined}
           onUpdateExercise={(): void => undefined}
+          onMoveExercise={(): void => undefined}
+          onStepExercise={(): void => undefined}
           onSubmit={(): void => undefined}
           onCancel={(): void => undefined}
           submitAttempted={false}

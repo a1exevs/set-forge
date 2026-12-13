@@ -84,6 +84,12 @@ export function renderWithPageRouter({ component, initialEntries }: RenderWithPa
     component,
   });
 
+  const recapRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/recap',
+    component,
+  });
+
   const routeTree = rootRoute.addChildren([
     indexRoute,
     profileRoute,
@@ -94,6 +100,7 @@ export function renderWithPageRouter({ component, initialEntries }: RenderWithPa
     workoutRoute,
     privacyRoute,
     termsRoute,
+    recapRoute,
   ]);
   const router = createRouter({
     routeTree,

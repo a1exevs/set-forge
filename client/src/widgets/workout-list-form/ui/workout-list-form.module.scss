@@ -1,6 +1,5 @@
 .container {
   min-height: 100vh;
-  background-color: $bg-primary;
   padding: $spacing-md;
   padding-bottom: $spacing-2xl;
 }
@@ -146,6 +145,45 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.exerciseHeaderStart,
+.exerciseActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+// Only the handle starts a drag on a touch screen; a swipe anywhere else scrolls the form
+.dragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: $radius-md;
+  background: transparent;
+  color: $text-tertiary;
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  @include field-disabled;
+}
+
+// At the edge of the list: still focusable, the press does nothing
+.moveButton[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+
+  &[data-hover] {
+    background-color: transparent;
+  }
 }
 
 .exerciseNumber {
