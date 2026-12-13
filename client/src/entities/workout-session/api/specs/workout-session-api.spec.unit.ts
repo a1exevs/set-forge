@@ -4,6 +4,7 @@ import {
   discardWorkoutSession,
   fetchActiveWorkoutSession,
   fetchWorkoutHistory,
+  fetchYearRecap,
   finishWorkoutSession,
   incrementSessionProgress,
   resyncWorkoutSession,
@@ -132,5 +133,18 @@ describe('workout-session-api', () => {
     mockedApiRequest.mockResolvedValue({ data: null, messages: ['boom'], fieldsErrors: [], resultCode: 1 });
 
     await expect(startWorkoutSession('list-1')).rejects.toThrow('boom');
+  });
+
+  it('fetchYearRecap asks for the year in the time zone, encoded, and returns the recap', async () => {
+    const recap = { year: 2026, version: 'none' as const, workouts: 0, details: null };
+    mockedApiRequest.mockResolvedValue(okEnvelope(recap));
+
+    const result = await fetchYearRecap(2026, 'America/Los_Angeles');
+
+    expect(mockedApiRequest).toHaveBeenCalledWith('/workout-sessions/recap?year=2026&timeZone=America%2FLos_Angeles', {
+      method: 'GET',
+      auth: true,
+    });
+    expect(result).toEqual(recap);
   });
 });

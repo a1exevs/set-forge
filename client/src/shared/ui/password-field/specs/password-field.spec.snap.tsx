@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
 
-import PasswordFieldView from '../password-field';
-import PasswordField from '../password-field-logic-layer';
+import PasswordField from '../password-field';
+import PasswordFieldLogicLayer from '../password-field-logic-layer';
 
 describe('PasswordField', () => {
   it('matches snapshot for empty field', () => {
     const { container } = render(
-      <PasswordField
+      <PasswordFieldLogicLayer
         showPasswordLabel="Show password"
         hidePasswordLabel="Hide password"
         id="snap-pwd-empty"
@@ -20,7 +20,7 @@ describe('PasswordField', () => {
 
   it('matches snapshot with value', () => {
     const { container } = render(
-      <PasswordField
+      <PasswordFieldLogicLayer
         showPasswordLabel="Show password"
         hidePasswordLabel="Hide password"
         id="snap-pwd"
@@ -35,7 +35,7 @@ describe('PasswordField', () => {
 
   it('matches snapshot when password is visible', () => {
     const { container } = render(
-      <PasswordFieldView
+      <PasswordField
         showPasswordLabel="Show password"
         hidePasswordLabel="Hide password"
         id="snap-pwd-visible"
@@ -51,7 +51,7 @@ describe('PasswordField', () => {
 
   it('matches snapshot when disabled', () => {
     const { container } = render(
-      <PasswordField
+      <PasswordFieldLogicLayer
         showPasswordLabel="Show password"
         hidePasswordLabel="Hide password"
         id="snap-pwd-disabled"
@@ -66,7 +66,7 @@ describe('PasswordField', () => {
 
   it('matches snapshot when not revealable', () => {
     const { container } = render(
-      <PasswordField
+      <PasswordFieldLogicLayer
         showPasswordLabel="Show password"
         hidePasswordLabel="Hide password"
         id="snap-pwd-plain"

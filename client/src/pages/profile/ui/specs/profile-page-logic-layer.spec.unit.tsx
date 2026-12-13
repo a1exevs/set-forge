@@ -39,6 +39,8 @@ const renderProfile = ({ onLogout, onDeleteAccount, onLeave }: Handlers): void =
         onLogout={onLogout}
         onDeleteAccount={onDeleteAccount}
         onLeave={onLeave}
+        recapYear={null}
+        recapAvailable={false}
       />
     </ConfirmDialogProvider>,
   );
@@ -189,5 +191,43 @@ describe('ProfilePageLogicLayer', () => {
 
     expect(handlers.onDeleteAccount).not.toHaveBeenCalled();
     expect(handlers.onLeave).not.toHaveBeenCalled();
+  });
+
+  describe('recap row', () => {
+    const profileWith = (recapYear: number | null, recapAvailable: boolean): JSX.Element => (
+      <ConfirmDialogProvider>
+        <ProfilePageLogicLayer
+          email="jane@example.com"
+          avatarLetter="J"
+          onLogout={jest.fn()}
+          onDeleteAccount={jest.fn()}
+          onLeave={jest.fn()}
+          recapYear={recapYear}
+          recapAvailable={recapAvailable}
+        />
+      </ConfirmDialogProvider>
+    );
+
+    it('opens the ready recap from the top of the profile', () => {
+      render(profileWith(2026, true));
+      expect(screen.getByRole('link', { name: '2026 recap' })).toHaveAttribute('href', '/recap');
+    });
+
+    it.each([
+      ['outside the window', null, false],
+      ['without a completed workout this year', 2026, false],
+    ])('has no recap row %s', (_case: string, year: number | null, available: boolean) => {
+      render(profileWith(year, available));
+      expect(screen.queryByRole('link', { name: /recap/ })).not.toBeInTheDocument();
+    });
+
+    it('unfolds the row only when the recap answers after the profile is on screen', () => {
+      const { container, rerender } = render(profileWith(2026, false));
+      rerender(profileWith(2026, true));
+      expect(container.querySelector('[data-animate]')).not.toBeNull();
+
+      const { container: cached } = render(profileWith(2026, true));
+      expect(cached.querySelector('[data-animate]')).toBeNull();
+    });
   });
 });

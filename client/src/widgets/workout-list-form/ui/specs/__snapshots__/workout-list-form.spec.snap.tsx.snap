@@ -197,165 +197,188 @@ exports[`WorkoutListForm matches snapshot for create mode (with exercises) 1`] =
               class="exerciseList"
             >
               <div
-                class="exerciseCard"
+                class="item "
               >
                 <div
-                  class="exerciseHeader"
+                  class="exerciseCard"
                 >
-                  <span
-                    class="exerciseNumber"
-                  >
-                    1
-                  </span>
-                  <button
-                    aria-label="Remove exercise"
-                    class="removeButton"
-                    type="button"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Name *
-                  </label>
-                  <input
-                    class="input"
-                    placeholder="Bench Press"
-                    required=""
-                    type="text"
-                    value="Bench Press"
-                  />
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Muscle Group
-                  </label>
                   <div
-                    class="listboxWrapper"
-                    data-headlessui-state=""
+                    class="exerciseHeader"
                   >
-                    <button
-                      aria-expanded="false"
-                      aria-haspopup="listbox"
-                      class="listboxButton"
-                      data-headlessui-state=""
-                      id="headlessui-listbox-button-:r2:"
-                      type="button"
+                    <div
+                      class="exerciseHeaderStart"
                     >
                       <span
-                        class="buttonLabel"
+                        class="exerciseNumber"
                       >
-                        Chest
+                        1
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-chevron-down chevron"
-                        fill="none"
-                        height="18"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.75"
-                        viewBox="0 0 24 24"
-                        width="18"
-                        xmlns="http://www.w3.org/2000/svg"
+                    </div>
+                    <div
+                      class="exerciseActions"
+                    >
+                      <button
+                        aria-label="Remove exercise"
+                        class="removeButton"
+                        type="button"
                       >
-                        <path
-                          d="m6 9 6 6 6-6"
-                        />
-                      </svg>
-                    </button>
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <div
-                  class="fieldRow"
-                >
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="weight-temp-1"
-                      id="headlessui-label-:r7:"
                     >
-                      Weight (kg)
+                      Name *
                     </label>
                     <input
-                      aria-labelledby="headlessui-label-:r7:"
-                      class="input inputSm "
-                      data-headlessui-state=""
-                      id="weight-temp-1"
-                      inputmode="decimal"
+                      class="input"
+                      placeholder="Bench Press"
+                      required=""
                       type="text"
-                      value="80"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      value="Bench Press"
                     />
                   </div>
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="reps-temp-1"
-                      id="headlessui-label-:ra:"
                     >
-                      Reps
+                      Muscle Group
                     </label>
-                    <input
-                      aria-labelledby="headlessui-label-:ra:"
-                      class="input inputSm "
+                    <div
+                      class="listboxWrapper"
                       data-headlessui-state=""
-                      id="reps-temp-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="10"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <button
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        class="listboxButton"
+                        data-headlessui-state=""
+                        id="headlessui-listbox-button-:r2:"
+                        type="button"
+                      >
+                        <span
+                          class="buttonLabel"
+                        >
+                          Chest
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-chevron-down chevron"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.75"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="m6 9 6 6 6-6"
+                          />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <div
-                    class="field"
-                    data-headlessui-state=""
+                    class="fieldRow"
                   >
-                    <label
-                      class="label"
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      for="sets-temp-1"
-                      id="headlessui-label-:rd:"
                     >
-                      Sets
-                    </label>
-                    <input
-                      aria-labelledby="headlessui-label-:rd:"
-                      class="input inputSm "
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="weight-temp-1"
+                        id="headlessui-label-:r7:"
+                      >
+                        Weight (kg)
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r7:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="weight-temp-1"
+                        inputmode="decimal"
+                        type="text"
+                        value="80"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      id="sets-temp-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="3"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="reps-temp-1"
+                        id="headlessui-label-:ra:"
+                      >
+                        Reps
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:ra:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="reps-temp-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="10"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
+                      data-headlessui-state=""
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="sets-temp-1"
+                        id="headlessui-label-:rd:"
+                      >
+                        Sets
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:rd:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="sets-temp-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="3"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+            <div
+              id="DndDescribedBy-0"
+              style="display: none;"
+            />
+            <div
+              aria-atomic="true"
+              aria-live="assertive"
+              id="DndLiveRegion-0"
+              role="status"
+              style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+            />
           </div>
         </fieldset>
         <div
@@ -472,324 +495,583 @@ exports[`WorkoutListForm matches snapshot for edit mode (multiple exercises) 1`]
               class="exerciseList"
             >
               <div
-                class="exerciseCard"
+                class="item "
+                style="--sortable-transition: transform 0ms linear;"
               >
                 <div
-                  class="exerciseHeader"
+                  class="exerciseCard"
                 >
-                  <span
-                    class="exerciseNumber"
-                  >
-                    1
-                  </span>
-                  <button
-                    aria-label="Remove exercise"
-                    class="removeButton"
-                    type="button"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Name *
-                  </label>
-                  <input
-                    class="input"
-                    placeholder="Bench Press"
-                    required=""
-                    type="text"
-                    value="Bench Press"
-                  />
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Muscle Group
-                  </label>
                   <div
-                    class="listboxWrapper"
-                    data-headlessui-state=""
+                    class="exerciseHeader"
                   >
-                    <button
-                      aria-expanded="false"
-                      aria-haspopup="listbox"
-                      class="listboxButton"
-                      data-headlessui-state=""
-                      id="headlessui-listbox-button-:r10:"
-                      type="button"
+                    <div
+                      class="exerciseHeaderStart"
                     >
+                      <button
+                        aria-label="Drag to reorder"
+                        class="dragHandle"
+                        tabindex="-1"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-grip-vertical"
+                          fill="none"
+                          height="24"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="9"
+                            cy="12"
+                            r="1"
+                          />
+                          <circle
+                            cx="9"
+                            cy="5"
+                            r="1"
+                          />
+                          <circle
+                            cx="9"
+                            cy="19"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="12"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="5"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="19"
+                            r="1"
+                          />
+                        </svg>
+                      </button>
                       <span
-                        class="buttonLabel"
+                        class="exerciseNumber"
                       >
-                        Chest
+                        1
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-chevron-down chevron"
-                        fill="none"
-                        height="18"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.75"
-                        viewBox="0 0 24 24"
-                        width="18"
-                        xmlns="http://www.w3.org/2000/svg"
+                    </div>
+                    <div
+                      class="exerciseActions"
+                    >
+                      <button
+                        aria-disabled="true"
+                        aria-label="Move up"
+                        class="iconButton ghost square md moveButton"
+                        data-headlessui-state=""
+                        id="move-up-ex-1"
+                        type="button"
                       >
-                        <path
-                          d="m6 9 6 6 6-6"
-                        />
-                      </svg>
-                    </button>
+                        <span
+                          class="label"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-chevron-up"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="m18 15-6-6-6 6"
+                            />
+                          </svg>
+                        </span>
+                      </button>
+                      <button
+                        aria-disabled="false"
+                        aria-label="Move down"
+                        class="iconButton ghost square md moveButton"
+                        data-headlessui-state=""
+                        id="move-down-ex-1"
+                        type="button"
+                      >
+                        <span
+                          class="label"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-chevron-down"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="m6 9 6 6 6-6"
+                            />
+                          </svg>
+                        </span>
+                      </button>
+                      <button
+                        aria-label="Remove exercise"
+                        class="removeButton"
+                        type="button"
+                      >
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <div
-                  class="fieldRow"
-                >
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="weight-ex-1"
-                      id="headlessui-label-:r15:"
                     >
-                      Weight (kg)
+                      Name *
                     </label>
                     <input
-                      aria-labelledby="headlessui-label-:r15:"
-                      class="input inputSm "
-                      data-headlessui-state=""
-                      id="weight-ex-1"
-                      inputmode="decimal"
+                      class="input"
+                      placeholder="Bench Press"
+                      required=""
                       type="text"
-                      value="80"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      value="Bench Press"
                     />
                   </div>
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="reps-ex-1"
-                      id="headlessui-label-:r18:"
                     >
-                      Reps
+                      Muscle Group
                     </label>
-                    <input
-                      aria-labelledby="headlessui-label-:r18:"
-                      class="input inputSm "
+                    <div
+                      class="listboxWrapper"
                       data-headlessui-state=""
-                      id="reps-ex-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="10"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <button
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        class="listboxButton"
+                        data-headlessui-state=""
+                        id="headlessui-listbox-button-:r10:"
+                        type="button"
+                      >
+                        <span
+                          class="buttonLabel"
+                        >
+                          Chest
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-chevron-down chevron"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.75"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="m6 9 6 6 6-6"
+                          />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <div
-                    class="field"
-                    data-headlessui-state=""
+                    class="fieldRow"
                   >
-                    <label
-                      class="label"
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      for="sets-ex-1"
-                      id="headlessui-label-:r1b:"
                     >
-                      Sets
-                    </label>
-                    <input
-                      aria-labelledby="headlessui-label-:r1b:"
-                      class="input inputSm "
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="weight-ex-1"
+                        id="headlessui-label-:r15:"
+                      >
+                        Weight (kg)
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r15:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="weight-ex-1"
+                        inputmode="decimal"
+                        type="text"
+                        value="80"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      id="sets-ex-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="3"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="reps-ex-1"
+                        id="headlessui-label-:r18:"
+                      >
+                        Reps
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r18:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="reps-ex-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="10"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
+                      data-headlessui-state=""
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="sets-ex-1"
+                        id="headlessui-label-:r1b:"
+                      >
+                        Sets
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r1b:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="sets-ex-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="3"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
               <div
-                class="exerciseCard"
+                class="item "
+                style="--sortable-transition: transform 0ms linear;"
               >
                 <div
-                  class="exerciseHeader"
+                  class="exerciseCard"
                 >
-                  <span
-                    class="exerciseNumber"
-                  >
-                    2
-                  </span>
-                  <button
-                    aria-label="Remove exercise"
-                    class="removeButton"
-                    type="button"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Name *
-                  </label>
-                  <input
-                    class="input"
-                    placeholder="Bench Press"
-                    required=""
-                    type="text"
-                    value="Overhead Press"
-                  />
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Muscle Group
-                  </label>
                   <div
-                    class="listboxWrapper"
-                    data-headlessui-state=""
+                    class="exerciseHeader"
                   >
-                    <button
-                      aria-expanded="false"
-                      aria-haspopup="listbox"
-                      class="listboxButton"
-                      data-headlessui-state=""
-                      id="headlessui-listbox-button-:r1f:"
-                      type="button"
+                    <div
+                      class="exerciseHeaderStart"
                     >
+                      <button
+                        aria-label="Drag to reorder"
+                        class="dragHandle"
+                        tabindex="-1"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-grip-vertical"
+                          fill="none"
+                          height="24"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="9"
+                            cy="12"
+                            r="1"
+                          />
+                          <circle
+                            cx="9"
+                            cy="5"
+                            r="1"
+                          />
+                          <circle
+                            cx="9"
+                            cy="19"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="12"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="5"
+                            r="1"
+                          />
+                          <circle
+                            cx="15"
+                            cy="19"
+                            r="1"
+                          />
+                        </svg>
+                      </button>
                       <span
-                        class="buttonLabel"
+                        class="exerciseNumber"
                       >
-                        Shoulders
+                        2
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-chevron-down chevron"
-                        fill="none"
-                        height="18"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.75"
-                        viewBox="0 0 24 24"
-                        width="18"
-                        xmlns="http://www.w3.org/2000/svg"
+                    </div>
+                    <div
+                      class="exerciseActions"
+                    >
+                      <button
+                        aria-disabled="false"
+                        aria-label="Move up"
+                        class="iconButton ghost square md moveButton"
+                        data-headlessui-state=""
+                        id="move-up-ex-2"
+                        type="button"
                       >
-                        <path
-                          d="m6 9 6 6 6-6"
-                        />
-                      </svg>
-                    </button>
+                        <span
+                          class="label"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-chevron-up"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="m18 15-6-6-6 6"
+                            />
+                          </svg>
+                        </span>
+                      </button>
+                      <button
+                        aria-disabled="true"
+                        aria-label="Move down"
+                        class="iconButton ghost square md moveButton"
+                        data-headlessui-state=""
+                        id="move-down-ex-2"
+                        type="button"
+                      >
+                        <span
+                          class="label"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-chevron-down"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="m6 9 6 6 6-6"
+                            />
+                          </svg>
+                        </span>
+                      </button>
+                      <button
+                        aria-label="Remove exercise"
+                        class="removeButton"
+                        type="button"
+                      >
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <div
-                  class="fieldRow"
-                >
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="weight-ex-2"
-                      id="headlessui-label-:r1k:"
                     >
-                      Weight (kg)
+                      Name *
                     </label>
                     <input
-                      aria-labelledby="headlessui-label-:r1k:"
-                      class="input inputSm "
-                      data-headlessui-state=""
-                      id="weight-ex-2"
-                      inputmode="decimal"
+                      class="input"
+                      placeholder="Bench Press"
+                      required=""
                       type="text"
-                      value="50"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      value="Overhead Press"
                     />
                   </div>
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="reps-ex-2"
-                      id="headlessui-label-:r1n:"
                     >
-                      Reps
+                      Muscle Group
                     </label>
-                    <input
-                      aria-labelledby="headlessui-label-:r1n:"
-                      class="input inputSm "
+                    <div
+                      class="listboxWrapper"
                       data-headlessui-state=""
-                      id="reps-ex-2"
-                      inputmode="numeric"
-                      type="text"
-                      value="8"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <button
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        class="listboxButton"
+                        data-headlessui-state=""
+                        id="headlessui-listbox-button-:r1f:"
+                        type="button"
+                      >
+                        <span
+                          class="buttonLabel"
+                        >
+                          Shoulders
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-chevron-down chevron"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.75"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="m6 9 6 6 6-6"
+                          />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <div
-                    class="field"
-                    data-headlessui-state=""
+                    class="fieldRow"
                   >
-                    <label
-                      class="label"
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      for="sets-ex-2"
-                      id="headlessui-label-:r1q:"
                     >
-                      Sets
-                    </label>
-                    <input
-                      aria-labelledby="headlessui-label-:r1q:"
-                      class="input inputSm "
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="weight-ex-2"
+                        id="headlessui-label-:r1k:"
+                      >
+                        Weight (kg)
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r1k:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="weight-ex-2"
+                        inputmode="decimal"
+                        type="text"
+                        value="50"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      id="sets-ex-2"
-                      inputmode="numeric"
-                      type="text"
-                      value="4"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="reps-ex-2"
+                        id="headlessui-label-:r1n:"
+                      >
+                        Reps
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r1n:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="reps-ex-2"
+                        inputmode="numeric"
+                        type="text"
+                        value="8"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
+                      data-headlessui-state=""
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="sets-ex-2"
+                        id="headlessui-label-:r1q:"
+                      >
+                        Sets
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:r1q:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="sets-ex-2"
+                        inputmode="numeric"
+                        type="text"
+                        value="4"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+            <div
+              id="DndDescribedBy-2"
+              style="display: none;"
+            />
+            <div
+              aria-atomic="true"
+              aria-live="assertive"
+              id="DndLiveRegion-2"
+              role="status"
+              style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+            />
           </div>
         </fieldset>
         <div
@@ -906,165 +1188,189 @@ exports[`WorkoutListForm matches snapshot for edit mode (single exercise) 1`] = 
               class="exerciseList"
             >
               <div
-                class="exerciseCard"
+                class="item "
+                style="--sortable-transition: transform 0ms linear;"
               >
                 <div
-                  class="exerciseHeader"
+                  class="exerciseCard"
                 >
-                  <span
-                    class="exerciseNumber"
-                  >
-                    1
-                  </span>
-                  <button
-                    aria-label="Remove exercise"
-                    class="removeButton"
-                    type="button"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Name *
-                  </label>
-                  <input
-                    class="input"
-                    placeholder="Bench Press"
-                    required=""
-                    type="text"
-                    value="Bench Press"
-                  />
-                </div>
-                <div>
-                  <label
-                    class="label"
-                  >
-                    Muscle Group
-                  </label>
                   <div
-                    class="listboxWrapper"
-                    data-headlessui-state=""
+                    class="exerciseHeader"
                   >
-                    <button
-                      aria-expanded="false"
-                      aria-haspopup="listbox"
-                      class="listboxButton"
-                      data-headlessui-state=""
-                      id="headlessui-listbox-button-:rh:"
-                      type="button"
+                    <div
+                      class="exerciseHeaderStart"
                     >
                       <span
-                        class="buttonLabel"
+                        class="exerciseNumber"
                       >
-                        Chest
+                        1
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        class="lucide lucide-chevron-down chevron"
-                        fill="none"
-                        height="18"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.75"
-                        viewBox="0 0 24 24"
-                        width="18"
-                        xmlns="http://www.w3.org/2000/svg"
+                    </div>
+                    <div
+                      class="exerciseActions"
+                    >
+                      <button
+                        aria-label="Remove exercise"
+                        class="removeButton"
+                        type="button"
                       >
-                        <path
-                          d="m6 9 6 6 6-6"
-                        />
-                      </svg>
-                    </button>
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <div
-                  class="fieldRow"
-                >
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="weight-ex-1"
-                      id="headlessui-label-:rm:"
                     >
-                      Weight (kg)
+                      Name *
                     </label>
                     <input
-                      aria-labelledby="headlessui-label-:rm:"
-                      class="input inputSm "
-                      data-headlessui-state=""
-                      id="weight-ex-1"
-                      inputmode="decimal"
+                      class="input"
+                      placeholder="Bench Press"
+                      required=""
                       type="text"
-                      value="80"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      value="Bench Press"
                     />
                   </div>
-                  <div
-                    class="field"
-                    data-headlessui-state=""
-                  >
+                  <div>
                     <label
                       class="label"
-                      data-headlessui-state=""
-                      for="reps-ex-1"
-                      id="headlessui-label-:rp:"
                     >
-                      Reps
+                      Muscle Group
                     </label>
-                    <input
-                      aria-labelledby="headlessui-label-:rp:"
-                      class="input inputSm "
+                    <div
+                      class="listboxWrapper"
                       data-headlessui-state=""
-                      id="reps-ex-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="10"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <button
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        class="listboxButton"
+                        data-headlessui-state=""
+                        id="headlessui-listbox-button-:rh:"
+                        type="button"
+                      >
+                        <span
+                          class="buttonLabel"
+                        >
+                          Chest
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-chevron-down chevron"
+                          fill="none"
+                          height="18"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.75"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="m6 9 6 6 6-6"
+                          />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <div
-                    class="field"
-                    data-headlessui-state=""
+                    class="fieldRow"
                   >
-                    <label
-                      class="label"
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      for="sets-ex-1"
-                      id="headlessui-label-:rs:"
                     >
-                      Sets
-                    </label>
-                    <input
-                      aria-labelledby="headlessui-label-:rs:"
-                      class="input inputSm "
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="weight-ex-1"
+                        id="headlessui-label-:rm:"
+                      >
+                        Weight (kg)
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:rm:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="weight-ex-1"
+                        inputmode="decimal"
+                        type="text"
+                        value="80"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
                       data-headlessui-state=""
-                      id="sets-ex-1"
-                      inputmode="numeric"
-                      type="text"
-                      value="3"
-                    />
-                    <span
-                      hidden=""
-                      style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
-                    />
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="reps-ex-1"
+                        id="headlessui-label-:rp:"
+                      >
+                        Reps
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:rp:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="reps-ex-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="10"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
+                    <div
+                      class="field"
+                      data-headlessui-state=""
+                    >
+                      <label
+                        class="label"
+                        data-headlessui-state=""
+                        for="sets-ex-1"
+                        id="headlessui-label-:rs:"
+                      >
+                        Sets
+                      </label>
+                      <input
+                        aria-labelledby="headlessui-label-:rs:"
+                        class="input inputSm "
+                        data-headlessui-state=""
+                        id="sets-ex-1"
+                        inputmode="numeric"
+                        type="text"
+                        value="3"
+                      />
+                      <span
+                        hidden=""
+                        style="position: fixed; top: 1px; left: 1px; width: 1px; height: 0px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; display: none;"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+            <div
+              id="DndDescribedBy-1"
+              style="display: none;"
+            />
+            <div
+              aria-atomic="true"
+              aria-live="assertive"
+              id="DndLiveRegion-1"
+              role="status"
+              style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+            />
           </div>
         </fieldset>
         <div

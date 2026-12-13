@@ -32,3 +32,26 @@ export const isFormFieldPath = (path: string): boolean => {
   const [list = '', position = '', field = ''] = parts;
   return parts.length === 3 && list === 'exercises' && /^\d+$/.test(position) && isExerciseField(field);
 };
+
+/**
+ * The errors with each exercise error moved to the new position of its exercise; `order` lists the old positions
+ * in the new order. An exercise left out of `order` takes its errors with it; the list errors stay.
+ */
+export const reindexExerciseErrors = (
+  errors: Record<string, string>,
+  order: readonly number[],
+): Record<string, string> => {
+  const next: Record<string, string> = {};
+  for (const [path, text] of Object.entries(errors)) {
+    const [list, position, field] = path.split('.');
+    if (list !== 'exercises' || position === undefined || field === undefined) {
+      next[path] = text;
+      continue;
+    }
+    const index = order.indexOf(Number(position));
+    if (index >= 0) {
+      next[`exercises.${index}.${field}`] = text;
+    }
+  }
+  return next;
+};

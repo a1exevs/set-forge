@@ -2101,6 +2101,257 @@
               ]
             },
             {
+              "name": "get year recap",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/workout-sessions/recap?year={{recap_year}}&timeZone=UTC",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workout-sessions",
+                    "recap"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "{{recap_year}}"
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "UTC"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"recap_year\", String(new Date().getUTCFullYear()));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Recap: 200, the one finished workout of this year gives the starter version\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    var data = pm.response.json().data;",
+                      "    pm.expect(data.year).to.eql(Number(pm.collectionVariables.get(\"recap_year\")));",
+                      "    pm.expect(data.version).to.eql(\"starter\");",
+                      "    pm.expect(data.workouts).to.eql(1);",
+                      "    pm.expect(data.details).to.eql(null);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "get year recap (unknown time zone - bad request)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/workout-sessions/recap?year={{recap_year}}&timeZone=Mars/Olympus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workout-sessions",
+                    "recap"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "{{recap_year}}"
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "Mars/Olympus"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"400 with the error codes\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    var body = pm.response.json();",
+                      "    pm.expect(body.resultCode).to.eql(1);",
+                      "    pm.expect(body.data).to.eql(null);",
+                      "    var errors = body.fieldsErrors.map(function (error) {",
+                      "        var item = { code: error.code, params: error.params };",
+                      "        if (error.field !== undefined) {",
+                      "            item.field = error.field;",
+                      "        }",
+                      "        return item;",
+                      "    });",
+                      "    pm.expect(errors).to.eql([{\"code\":\"MUST_BE_A_TIME_ZONE\",\"params\":{},\"field\":\"timeZone\"}]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "get year recap (year before the min - bad request)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/workout-sessions/recap?year=1999&timeZone=UTC",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workout-sessions",
+                    "recap"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "1999"
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "UTC"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"400 with the error codes\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    var body = pm.response.json();",
+                      "    pm.expect(body.resultCode).to.eql(1);",
+                      "    pm.expect(body.data).to.eql(null);",
+                      "    var errors = body.fieldsErrors.map(function (error) {",
+                      "        var item = { code: error.code, params: error.params };",
+                      "        if (error.field !== undefined) {",
+                      "            item.field = error.field;",
+                      "        }",
+                      "        return item;",
+                      "    });",
+                      "    pm.expect(errors).to.eql([{\"code\":\"NUMERIC_MUST_NOT_BE_LESS_THAN_N\",\"params\":{\"min\":2000},\"field\":\"year\"}]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "get year recap (year after the next - bad request)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/workout-sessions/recap?year=9999&timeZone=UTC",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workout-sessions",
+                    "recap"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "9999"
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "UTC"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"400 with the error codes\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    var body = pm.response.json();",
+                      "    pm.expect(body.resultCode).to.eql(1);",
+                      "    pm.expect(body.data).to.eql(null);",
+                      "    var errors = body.fieldsErrors.map(function (error) {",
+                      "        var item = { code: error.code, params: error.params };",
+                      "        if (error.field !== undefined) {",
+                      "            item.field = error.field;",
+                      "        }",
+                      "        return item;",
+                      "    });",
+                      "    pm.expect(errors).to.eql([{\"code\":\"NUMERIC_MUST_NOT_BE_GREATER_THAN_N\",\"params\":{\"max\":new Date().getUTCFullYear() + 1},\"field\":\"year\"}]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "discard workout session (finished - bad request)",
               "request": {
                 "auth": {

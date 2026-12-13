@@ -67,6 +67,29 @@ const noStoresOrQueriesInLogic = {
     'and entity/feature hooks in the data layer.',
 };
 
+/** A top-level component declaration (`const X: FC<Props> = ...`) whose name does not match `pattern`. */
+const componentNamedOtherwise = (pattern: string): string =>
+  declarations(
+    `VariableDeclaration > VariableDeclarator[id.typeAnnotation.typeAnnotation.typeName.name=/^(FC|FunctionComponent)$/][id.name!=${pattern}]`,
+  );
+
+/** component-architecture: a layer is named by its role; the public name is given by the slice or segment index. */
+const logicLayerName = {
+  selector: [
+    componentNamedOtherwise('/LogicLayer$/'),
+    String.raw`ImportDeclaration[source.value=/^\.\//] > ImportDefaultSpecifier[local.name=/View$/]`,
+  ].join(', '),
+  message:
+    'A logic layer is `XLogicLayer` and imports its presentation as `X` — the index exports it under the public ' +
+    "name: `export { default as X } from './x/x-logic-layer'`.",
+};
+
+const dataLayerName = {
+  selector: componentNamedOtherwise('/(DataLayer|Provider)$/'),
+  message:
+    'A data layer is `XDataLayer` (a context provider `XProvider`) — the index exports it under the public name.',
+};
+
 export type UiFileKind = 'presentation' | 'logic' | 'data';
 
 /** Files of a ui segment by role; everything else in a ui segment is presentation. */
@@ -102,7 +125,8 @@ export function uiRule({ shared, kind }: { shared: boolean; kind: UiFileKind }):
       noInlineStyles,
       ...(shared ? [] : [onlyPropsTypes]),
       ...(kind === 'presentation' ? [noHooksInPresentation] : []),
-      ...(kind === 'logic' ? [noStoresOrQueriesInLogic] : []),
+      ...(kind === 'logic' ? [noStoresOrQueriesInLogic, logicLayerName] : []),
+      ...(kind === 'data' ? [dataLayerName] : []),
     ],
   };
 }

@@ -18,6 +18,11 @@ body {
     color 0.2s ease;
 }
 
+// The page colour lives on html alone: a body or page painted the same colour would hide the snow layer under them
+body {
+  background-color: transparent;
+}
+
 #root {
   min-height: 100vh;
   display: flex;

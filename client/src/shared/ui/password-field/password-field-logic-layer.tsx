@@ -1,6 +1,6 @@
 import { FC, useState } from 'react';
 
-import PasswordFieldView from './password-field';
+import PasswordField from './password-field';
 
 type Props = {
   id?: string;
@@ -14,7 +14,7 @@ type Props = {
   onChange: (value: string) => void;
 };
 
-const PasswordField: FC<Props> = ({
+const PasswordFieldLogicLayer: FC<Props> = ({
   id,
   name,
   value,
@@ -28,7 +28,7 @@ const PasswordField: FC<Props> = ({
   const [visible, setVisible] = useState(false);
 
   return (
-    <PasswordFieldView
+    <PasswordField
       id={id}
       name={name}
       value={value}
@@ -44,4 +44,4 @@ const PasswordField: FC<Props> = ({
   );
 };
 
-export default PasswordField;
+export default PasswordFieldLogicLayer;
