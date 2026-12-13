@@ -53,9 +53,9 @@ export type RecapStreakView = {
 };
 
 export type RecapChartSlides = {
-  /** `null` with only cardio sets: the slide is skipped (AC-9 of #173). */
+  /** `null` with only cardio sets: the slide is skipped. */
   muscles: RecapMusclesView | null;
-  /** `null` without an exercise that grew: the slide is skipped (AC-9 of #173). */
+  /** `null` without an exercise that grew: the slide is skipped. */
   progress: RecapProgressView | null;
   chronotype: RecapChronotypeView;
   streak: RecapStreakView;
@@ -82,7 +82,7 @@ const MONDAY = { year: 2026, month: 0, day: 5 };
 /** Whether the muscle map has anything to show: a set outside cardio. */
 export const recapHasMuscles = (details: RecapDetails): boolean => details.muscles !== null;
 
-/** Whether the progress slide has anything to show: an exercise whose weight grew (AC-15 of #173). */
+/** Whether the progress slide has anything to show: an exercise whose weight grew. */
 export const recapHasProgress = (details: RecapDetails): boolean => details.progress !== null;
 
 // Local noon: an ISO date read as midnight UTC would show the day before west of Greenwich

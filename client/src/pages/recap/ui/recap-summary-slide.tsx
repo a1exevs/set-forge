@@ -12,7 +12,7 @@ type Props = {
   /** The card element, for the caller to read from. */
   cardRef: RefObject<HTMLDivElement>;
   saveLabel: string;
-  /** `null` where the device cannot share files: Share is hidden and Save stays (AC-3 of #174). */
+  /** `null` where the device cannot share files: Share is hidden and Save stays. */
   shareLabel: string | null;
   saveProgress: Progress;
   shareProgress: Progress;

@@ -10,7 +10,7 @@ export type RecapSummaryItem = { key: string; label: string; value: string };
 
 export type RecapSummary = {
   heading: string;
-  /** The rank of the year, or how many workouts are left to the first one (D-2 of the task). */
+  /** The rank of the year, or how many workouts are left to the first one. */
   rank: string;
   /** A figure without data is left out. */
   items: RecapSummaryItem[];

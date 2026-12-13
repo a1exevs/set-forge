@@ -35,7 +35,7 @@ export const hoursOf = (minutes: number): number => minutes / MINUTES_PER_HOUR;
 export const RECAP_RANKS: readonly RecapRank[] = ['apprentice', 'smith', 'master-armourer', 'forge-legend'];
 
 /**
- * The completed workouts of the covered year that bring each rank (AC-11 of #173), for the ladder only: the rank
+ * The completed workouts of the covered year that bring each rank, for the ladder only: the rank
  * itself comes from the server, whose year-recap constants are the source of these numbers.
  */
 export const RECAP_RANK_THRESHOLDS: Record<RecapRank, number> = {

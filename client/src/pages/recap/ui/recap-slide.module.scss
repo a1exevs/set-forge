@@ -409,7 +409,7 @@
   font-size: $font-size-xs;
 }
 
-// The charts draw themselves in when their slide opens; reduced motion shows the final frame at once (AC-13 of #173)
+// The charts draw themselves in when their slide opens; reduced motion shows the final frame at once
 @keyframes recap-grow-x {
   from {
     transform: scaleX(0);

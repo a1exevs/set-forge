@@ -5,7 +5,7 @@ import { immer } from 'zustand/middleware/immer';
 import { createSelectors } from '@shared/lib';
 
 type RecapBannerState = {
-  /** The recap year whose banner the user closed on this device (A-1 of #175); `null` until they do. */
+  /** The recap year whose banner the user closed on this device; `null` until they do. */
   dismissedYear: number | null;
   dismiss: (year: number) => void;
 };

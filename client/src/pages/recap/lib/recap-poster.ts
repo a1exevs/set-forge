@@ -31,7 +31,7 @@ export type PosterLayout = {
 /** The texts of the poster that the summary does not hold. */
 export type PosterTexts = { brand: string; footer: string };
 
-/** The app's name on the poster: the brand, never a link (A-1 of #174). */
+/** The app's name on the poster: the brand, never a link. */
 export const RECAP_POSTER_TEXTS: PosterTexts = { brand: 'SET FORGE', footer: 'set-forge' };
 
 /** The name of the saved poster file. */

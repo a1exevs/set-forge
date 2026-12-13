@@ -57,7 +57,7 @@ export type RecapRankView = { title: string; ladder: RecapRankStep[]; next: stri
 
 export type RecapNumberSlides = {
   workouts: RecapWorkoutsView;
-  /** `null` without a weighted exercise: the slide is skipped (AC-9 of #173). */
+  /** `null` without a weighted exercise: the slide is skipped. */
   tonnage: RecapTonnageView | null;
   time: RecapTimeView | null;
   favourite: RecapFavouriteView | null;
@@ -67,11 +67,11 @@ export type RecapNumberSlides = {
 // The months under the weeks grid: the edges and the quarters of the year
 const GRID_MONTHS = [0, 3, 6, 9, 11];
 
-/** Whether the tonnage shows a figure above zero once rounded: a smaller one is no data (AC-9 of #173). */
+/** Whether the tonnage shows a figure above zero once rounded: a smaller one is no data. */
 export const recapHasTonnage = (details: RecapDetails): boolean =>
   details.tonnage !== null && roundForDisplay(tonnesOf(details.tonnage.kilograms)) > 0;
 
-/** Whether the time in the gym shows a figure above zero once rounded (AC-9 of #173). */
+/** Whether the time in the gym shows a figure above zero once rounded. */
 export const recapHasTime = (details: RecapDetails): boolean => roundForDisplay(hoursOf(details.minutes)) > 0;
 
 export const recapHasFavourite = (details: RecapDetails): boolean => details.favourite !== null;

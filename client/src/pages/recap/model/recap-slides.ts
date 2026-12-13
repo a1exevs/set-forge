@@ -19,7 +19,7 @@ export type RecapSlide = {
     | 'summary';
 };
 
-/** The slides of a recap in the order of AC-1 of #173; a slide without data is left out (AC-9). */
+/** The slides of a recap in their fixed order; a slide without data is left out. */
 export function buildRecapSlides(recap: YearRecap): RecapSlide[] {
   if (recap.version === 'none') {
     return [];

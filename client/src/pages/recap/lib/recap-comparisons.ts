@@ -2,10 +2,10 @@ import type { Language } from '@shared/lib';
 
 import { roundForDisplay } from './recap-format';
 
-/** The weight that the tonnage is measured in, by the interface language (D-1 of #173). */
+/** The weight that the tonnage is measured in: one its readers know, by the interface language. */
 export const RECAP_TONNAGE_UNIT_KILOGRAMS: Record<Language, number> = { ru: 202_000, en: 150_000 };
 
-/** The film that the time in the gym is measured in, by the interface language (D-1 of #173). */
+/** The film that the time in the gym is measured in: one its readers know, by the interface language. */
 export const RECAP_FILM_MINUTES: Record<Language, number> = { ru: 184, en: 103 };
 
 /** What the tonnage icons draw: the unit of `RECAP_TONNAGE_UNIT_KILOGRAMS`. */

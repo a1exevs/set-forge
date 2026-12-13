@@ -46,7 +46,7 @@ describe('buildRecapSlides', () => {
     expect(slides.at(-1)).toEqual({ kind: 'summary' });
   });
 
-  it('plays the number slides of a full year in the order of AC-1', () => {
+  it('plays the number slides of a full year in their fixed order', () => {
     expect(buildRecapSlides(fullRecap()).map(slide => slide.kind)).toEqual([
       'cover',
       'workouts',
