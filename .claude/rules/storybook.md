@@ -27,6 +27,8 @@ Chromatic. Few stories per component, each showing one axis or one state, not on
   `with-translate.tsx` (a presentation that takes `t`), `fixtures/` (mock entities).
 - The toolbar language (`preview.tsx`) renders every story in the chosen language; a story never fixes the language
   itself.
+- The toolbar theme (`preview.tsx`, dark by default) sets the app theme; a component that draws both themes shows the
+  light one in its own story with `globals: { theme: 'light' }`, so Chromatic snapshots it.
 
 ## Shape of a `shared` story
 

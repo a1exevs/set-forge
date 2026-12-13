@@ -14,10 +14,12 @@ import { hasRemainingSets } from '@entities/workout-session-exercise/@x/workout-
 
 import type { WorkoutHistoryPage, WorkoutSession } from './workout-session';
 import { workoutSessionQueryKeys } from './workout-session-query-keys';
+import type { YearRecap } from './year-recap';
 import {
   discardWorkoutSession,
   fetchActiveWorkoutSession,
   fetchWorkoutHistory,
+  fetchYearRecap,
   finishWorkoutSession,
   incrementSessionProgress,
   resyncWorkoutSession,
@@ -88,6 +90,15 @@ export function useWorkoutHistoryInfiniteQuery(
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) =>
       lastPage.hasMore ? allPages.reduce((count, page) => count + page.items.length, 0) : undefined,
+    enabled,
+  });
+}
+
+/** The recap of `year` counted in `timeZone`; refreshed together with the history. */
+export function useYearRecapQuery(year: number, timeZone: string, enabled = true): UseQueryResult<YearRecap> {
+  return useQuery<YearRecap>({
+    queryKey: workoutSessionQueryKeys.recap(year, timeZone),
+    queryFn: () => fetchYearRecap(year, timeZone),
     enabled,
   });
 }

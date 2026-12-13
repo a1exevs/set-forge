@@ -8,7 +8,7 @@ import {
   sanitizeIntegerInput,
 } from '@shared/lib';
 
-import NumericFieldView from './numeric-field';
+import NumericField from './numeric-field';
 
 type Props = {
   label: string;
@@ -21,7 +21,16 @@ type Props = {
   size?: 'md' | 'sm';
 };
 
-const NumericField: FC<Props> = ({ label, value, onChange, variant, error, id, disabled = false, size = 'md' }) => {
+const NumericFieldLogicLayer: FC<Props> = ({
+  label,
+  value,
+  onChange,
+  variant,
+  error,
+  id,
+  disabled = false,
+  size = 'md',
+}) => {
   const [draft, setDraft] = useState<string>(() => initialDraft(value, variant));
 
   useEffect((): void => {
@@ -68,7 +77,7 @@ const NumericField: FC<Props> = ({ label, value, onChange, variant, error, id, d
   };
 
   return (
-    <NumericFieldView
+    <NumericField
       label={label}
       id={id}
       disabled={disabled}
@@ -82,4 +91,4 @@ const NumericField: FC<Props> = ({ label, value, onChange, variant, error, id, d
   );
 };
 
-export default NumericField;
+export default NumericFieldLogicLayer;

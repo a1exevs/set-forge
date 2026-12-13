@@ -9,6 +9,7 @@ import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HomePageSkeleton from './home-page-skeleton';
 import classes from './home-page.module.scss';
+import RecapBanner from './recap-banner';
 
 type Props = {
   t: Translate;
@@ -22,7 +23,11 @@ type Props = {
   onImportClick: () => void;
   onImportFile: (event: ChangeEvent<HTMLInputElement>) => void | Promise<void>;
   importInputRef: RefObject<HTMLInputElement>;
+  mainRef: RefObject<HTMLElement>;
   formatDate: (iso: string) => string;
+  /** The ready recap's banner: its year and whether it unfolds; `null` when there is none to show. */
+  recapBanner: { year: number; animate: boolean } | null;
+  onDismissRecap: () => void;
 };
 
 const HomePage: FC<Props> = ({
@@ -37,7 +42,10 @@ const HomePage: FC<Props> = ({
   onImportClick,
   onImportFile,
   importInputRef,
+  mainRef,
   formatDate,
+  recapBanner,
+  onDismissRecap,
 }) => {
   const renderLists = (): JSX.Element | null => {
     if (loadingPhase === 'skeleton') {
@@ -132,7 +140,18 @@ const HomePage: FC<Props> = ({
         </div>
       </header>
 
-      <main className={classes.main} aria-busy={loadingPhase !== 'content'}>
+      <main ref={mainRef} className={classes.main} tabIndex={-1} aria-busy={loadingPhase !== 'content'}>
+        {recapBanner && (
+          <RecapBanner
+            eyebrow={t('home.recap.eyebrow')}
+            title={t('home.recap.title', { year: recapBanner.year })}
+            openLabel={t('home.recap.open')}
+            openName={t('home.recap.openName', { year: recapBanner.year })}
+            closeLabel={t('home.recap.close')}
+            animate={recapBanner.animate}
+            onClose={onDismissRecap}
+          />
+        )}
         {renderLists()}
       </main>
 

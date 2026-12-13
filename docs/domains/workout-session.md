@@ -14,6 +14,7 @@ snapshot of its exercises that counts completed sets. Finished workout sessions 
 - **Resync** — re-snapshot an active workout session from its list after the list was edited, keeping progress where
   the exercise still exists.
 - **Discard** — drop an active workout session without saving it to history.
+- **Year recap** — the figures of one calendar year of history, counted in the time zone of the user's device.
 
 ## Invariants
 
@@ -30,6 +31,10 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 | history-completed-only | History holds completed workout sessions only, newest first, with a stable tiebreaker |
 | list-delete-discards-active | Deleting a list discards its active workout session in the same transaction; completed workout sessions stay in history without the list |
 | finish-on-entry-if-complete | Entering an already complete active workout session (after resync) finishes it once |
+| recap-completed-only | A year recap counts only completed workout sessions that started in the covered year, by the device's local time; active and discarded ones never count |
+| recap-coldest-zone | The coldest zone of a year recap is every strength group with the fewest sets, not one of them picked by order; when every group has as many sets, none is the coldest |
+| recap-hottest-zone | The hottest zone of a year recap is every strength group with the most sets, and groups with as many sets are heated alike; when every group has as many sets, the recap says the load was even |
+| recap-window | The year recap is open from 15 December to 15 January by the device's date; in December it covers the running year, in January the whole previous one |
 | optimistic-no-rewind | A slow progress response never rewinds optimistic progress — ❌ review (the merge keeps the higher `completedSets`, no test) |
 
 ## Flows
@@ -50,14 +55,33 @@ Saving a list that has an active workout session asks whether to also update it:
 resyncs, **Keep session** saves only, **Cancel** saves nothing. The dialog stays open until the save answers, and on
 an error.
 
+### Year recap
+
+1. Inside the window the client asks the server for the recap of the covered year, sending the device's time zone.
+2. The server counts every figure from the history of that year in that zone: the full version from three workout
+   sessions, a starter version for one or two, nothing below. A figure without data comes back empty and its slide is
+   skipped.
+3. Outside the window the page says the recap is not available and asks for nothing; a year without workout
+   sessions shows that there is nothing to sum up yet.
+4. The user pages the slides themselves — tap right or left, the arrow keys — and leaves by the close button or
+   Escape, back to where they came from. The slides follow the app theme, and reduced motion stills the sparks, the
+   count-ups, the charts and the transitions. The playful comparisons follow the interface language.
+5. The last slide's card is saved on the device or handed to the device's share menu as an image in the theme on
+   screen, without any identifier of the account; making and saving the image never reaches the server.
+6. During the window a recap with something to show is offered on Home by a banner, which the user can close on the
+   device until the next window, and at the top of Profile; snow falls behind the signed-in screens, not on the recap,
+   the sign-in forms or the legal pages, and not under reduced motion.
+7. Finishing a workout session refreshes the recap together with the history.
+
 ## Map
 
 | Part | Code |
 |---|---|
 | Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` |
-| Screens | `client/src/pages/workout-mode` · `client/src/pages/history` |
+| Screens | `client/src/pages/workout-mode` · `client/src/pages/history` · `client/src/pages/recap` |
+| Widgets | `client/src/widgets/holiday-snow` |
 | Server module (endpoints, rules) | `server/src/workout-sessions` |
-| Server rules | `server/src/workout-sessions/workout-sessions.service.ts` |
+| Server rules | `server/src/workout-sessions/workout-sessions.service.ts` · `server/src/workout-sessions/year-recap` |
 | Models | `server/src/workout-sessions/workout-session.model.ts` · `server/src/workout-sessions/workout-session-exercise.model.ts` |
 | HTTP contract | `server/src/workout-sessions/workout-sessions.controller.ts` (Swagger) |
 

@@ -1,0 +1,54 @@
+// Under every in-flow block: it shows on the page's background and hides behind cards, never over text
+.snowfall {
+  --snow-colour: rgb(255 255 255 / 85%);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  :global(:root[data-theme='light']) & {
+    --snow-colour: rgb(110 140 175 / 80%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+// Falls on the compositor: only `transform` moves, so no frame of the snow needs the page's main thread
+.flake {
+  position: absolute;
+  top: -1rem;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: var(--snow-colour);
+  opacity: var(--snow-opacity);
+  will-change: transform;
+  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(var(--snow-sway), 26vh, 0);
+  }
+
+  50% {
+    transform: translate3d(0, 52vh, 0);
+  }
+
+  75% {
+    transform: translate3d(calc(var(--snow-sway) * -1), 78vh, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}

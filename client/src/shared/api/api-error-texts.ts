@@ -12,6 +12,7 @@ const ERROR_TEXTS: Record<ErrorCode, ErrorText> = {
   MUST_BE_A_STRING: (t, params) => t('errors.MUST_BE_A_STRING', params),
   MUST_BE_AN_ARRAY: (t, params) => t('errors.MUST_BE_AN_ARRAY', params),
   MUST_BE_A_UUID: (t, params) => t('errors.MUST_BE_A_UUID', params),
+  MUST_BE_A_TIME_ZONE: (t, params) => t('errors.MUST_BE_A_TIME_ZONE', params),
   MUST_BE_ONE_OF: (t, params) => t('errors.MUST_BE_ONE_OF', params),
   MUST_HAS_EMAIL_FORMAT: (t, params) => t('errors.MUST_HAS_EMAIL_FORMAT', params),
   CONSENT_TO_PERSONAL_DATA_PROCESSING_IS_REQUIRED: (t, params) =>

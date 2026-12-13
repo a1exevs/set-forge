@@ -1,6 +1,7 @@
 import { apiRequest, ApiRequestError, ResultCodes } from '@shared/api';
 
 import type { WorkoutHistoryPage, WorkoutSession } from '../model/workout-session';
+import type { YearRecap } from '../model/year-recap';
 
 const BASE = '/workout-sessions';
 
@@ -69,4 +70,10 @@ export async function fetchWorkoutHistory(limit: number, offset: number): Promis
     auth: true,
   });
   return unwrap(res, 'Failed to load workout history');
+}
+
+export async function fetchYearRecap(year: number, timeZone: string): Promise<YearRecap> {
+  const query = new URLSearchParams({ year: String(year), timeZone });
+  const res = await apiRequest<YearRecap>(`${BASE}/recap?${query.toString()}`, { method: 'GET', auth: true });
+  return unwrap(res, 'Failed to load the year recap');
 }
