@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { withFrame } from 'storybook-dir/showcase';
 
 import ForgeAnvil from './forge-anvil';
-import classes from './forge-anvil.stories.module.scss';
+import classes from './forge-anvil.stories.module.css';
 
 const meta = {
   title: 'Shared/ForgeAnvil',

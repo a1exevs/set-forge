@@ -37,7 +37,7 @@
 | [fsd-architecture](.claude/rules/fsd-architecture.md) | FSD layers, slices, segments, imports |
 | [state-management](.claude/rules/state-management.md) | React Query / Zustand |
 | [file-naming](.claude/rules/file-naming.md) | kebab-case, names by purpose |
-| [styling-guidelines](.claude/rules/styling-guidelines.md) | SCSS modules |
+| [styling-guidelines](.claude/rules/styling-guidelines.md) | CSS modules, tokens, `composes`, stylelint |
 | [typescript-guidelines](.claude/rules/typescript-guidelines.md) | TypeScript |
 | [component-typing](.claude/rules/component-typing.md) | FC / Props / JSX callbacks |
 | [code-comments](.claude/rules/code-comments.md) | Comments: why in a line or two, the rule by id, own layer, comment-length lint |

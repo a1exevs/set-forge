@@ -5,7 +5,7 @@ import { FC, Fragment } from 'react';
 import type { Translate } from '@shared/lib';
 import { BrandWordmark, LanguageSelect } from '@shared/ui';
 
-import classes from './legal-document.module.scss';
+import classes from './legal-document.module.css';
 import type { LegalBlock, LegalContent, LegalLink, LegalSection, LegalText } from '../model/legal-content';
 
 type LegalRichTextProps = { text: LegalText };

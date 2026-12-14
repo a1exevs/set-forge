@@ -56,7 +56,7 @@ exports[`WorkoutListForm matches snapshot for create mode (empty) 1`] = `
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"
@@ -173,7 +173,7 @@ exports[`WorkoutListForm matches snapshot for create mode (with exercises) 1`] =
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"
@@ -471,7 +471,7 @@ exports[`WorkoutListForm matches snapshot for edit mode (multiple exercises) 1`]
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"
@@ -1164,7 +1164,7 @@ exports[`WorkoutListForm matches snapshot for edit mode (single exercise) 1`] = 
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"

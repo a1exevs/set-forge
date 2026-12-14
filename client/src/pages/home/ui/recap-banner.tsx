@@ -4,7 +4,7 @@ import { FC } from 'react';
 
 import { ForgeAnvil, IconButton } from '@shared/ui';
 
-import classes from './recap-banner.module.scss';
+import classes from './recap-banner.module.css';
 
 type Props = {
   eyebrow: string;

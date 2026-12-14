@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { ForgeAnvil } from '@shared/ui';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 
 type Props = {
   year: number;

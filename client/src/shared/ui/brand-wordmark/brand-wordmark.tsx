@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './brand-wordmark.module.scss';
+import classes from './brand-wordmark.module.css';
 
 type Props = {
   title?: string;

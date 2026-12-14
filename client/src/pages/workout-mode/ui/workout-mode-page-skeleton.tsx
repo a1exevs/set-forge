@@ -4,7 +4,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { Skeleton } from '@shared/ui';
 
-import classes from './workout-mode-page.module.scss';
+import classes from './workout-mode-page.module.css';
 
 /**
  * The workout screen while the list and the active session load: the shape of the preview, clipped to the first

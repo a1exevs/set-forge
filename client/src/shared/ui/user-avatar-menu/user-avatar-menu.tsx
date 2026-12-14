@@ -1,7 +1,7 @@
 import { MenuButton as HeadlessMenuButton, Menu, MenuItem, MenuItems } from '@headlessui/react';
 import { FC } from 'react';
 
-import classes from './user-avatar-menu.module.scss';
+import classes from './user-avatar-menu.module.css';
 import type { MenuButtonItem } from '../menu-button/menu-button';
 
 type Props = {

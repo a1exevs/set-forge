@@ -19,12 +19,7 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
-declare module '*.scss' {
-  const content: Record<string, string>;
-  export default content;
-}
-
-declare module '*.module.scss' {
+declare module '*.module.css' {
   const content: Record<string, string>;
   export default content;
 }

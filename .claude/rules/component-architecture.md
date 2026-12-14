@@ -12,7 +12,7 @@ role.
 ## Code style
 
 - Components, props and children are typed as component-typing says; default export at the end.
-- TS imports: see fsd-architecture. SCSS imports: see styling-guidelines.
+- TS imports: see fsd-architecture. Style module imports: see styling-guidelines.
 
 ## 3-layer pattern
 
@@ -53,7 +53,7 @@ A control that sends a request shows it one way across the app; the logic layer 
 
 ## File naming
 
-`component-name-data-layer.tsx`, `component-name-logic-layer.tsx`, `component-name.tsx`, `component-name.module.scss`
+`component-name-data-layer.tsx`, `component-name-logic-layer.tsx`, `component-name.tsx`, `component-name.module.css`
 (kebab-case: see file-naming).
 
 The component inside is named by its role too: `ComponentNameDataLayer` (a context provider `ComponentNameProvider`),

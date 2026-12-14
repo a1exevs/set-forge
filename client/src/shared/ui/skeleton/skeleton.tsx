@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './skeleton.module.scss';
+import classes from './skeleton.module.css';
 
 type Props = {
   /** `text` is a line of text, `rect` a block (a field, a button, a bar), `circle` an avatar or an icon. */

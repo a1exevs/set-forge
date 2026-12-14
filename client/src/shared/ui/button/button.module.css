@@ -1,0 +1,81 @@
+.button {
+  composes: actionProgress from '../styles/action-progress.module.css';
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: 44px;
+
+  &[data-disabled],
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &[data-active]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+    transform: scale(0.97);
+  }
+
+  &.primary {
+    background-color: var(--color-primary);
+    color: var(--bg-primary);
+
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      opacity: 0.9;
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  &.secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      background-color: var(--bg-hover);
+      border-color: var(--border-hover);
+    }
+  }
+
+  &.danger {
+    background-color: var(--color-danger);
+    color: white;
+
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      opacity: 0.9;
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  &.accent {
+    background: linear-gradient(90deg, var(--progress-fill-start), var(--progress-fill-end));
+    color: var(--text-primary);
+
+    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
+      filter: brightness(1.08);
+    }
+  }
+
+  &.sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    min-height: 36px;
+  }
+
+  &.md {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-base);
+  }
+
+  &.lg {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    min-height: 52px;
+  }
+}

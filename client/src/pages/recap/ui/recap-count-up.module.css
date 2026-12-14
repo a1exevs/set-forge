@@ -1,0 +1,3 @@
+.final {
+  composes: visuallyHidden from '@shared/ui/styles/visually-hidden.module.css';
+}

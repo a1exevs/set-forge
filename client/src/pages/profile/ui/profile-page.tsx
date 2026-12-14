@@ -7,7 +7,7 @@ import { BrandWordmark, Button, ForgeAnvil, IconButton, UserAvatar } from '@shar
 import { LegalFooter } from '@widgets/legal-footer';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
-import classes from './profile-page.module.scss';
+import classes from './profile-page.module.css';
 
 type Props = {
   t: Translate;

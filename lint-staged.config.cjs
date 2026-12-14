@@ -59,6 +59,21 @@ function clientTsTasks(files) {
   ];
 }
 
+/**
+ * @param {string[]} files
+ * @returns {string[]}
+ */
+function clientCssTasks(files) {
+  if (files.length === 0) {
+    return [];
+  }
+  const rel = toClientRelativePosix(files);
+  return [
+    `prettier --ignore-path client/.prettierignore --write ${files.map((f) => JSON.stringify(f)).join(" ")}`,
+    `npm exec -w @set-forge/client -- stylelint --fix ${rel.map(quoteFileArg).join(" ")}`,
+  ];
+}
+
 function serverTsTasks(files) {
   if (files.length === 0) {
     return [];
@@ -72,7 +87,7 @@ function serverTsTasks(files) {
 
 module.exports = {
   "client/**/*.{ts,tsx}": clientTsTasks,
-  "client/{src,.storybook}/**/*.{css,scss}": ["prettier --ignore-path client/.prettierignore --write"],
+  "client/{src,.storybook}/**/*.css": clientCssTasks,
   "{scripts/**/*.ts,packages/**/*.ts,eslint.config.ts}": ["prettier --write", "eslint --fix"],
   "lint-staged.config.cjs": ["eslint --fix"],
   "server/{src,test}/**/*.ts": serverTsTasks,

@@ -5,7 +5,7 @@ import { withFrame } from 'storybook-dir/showcase';
 
 import type { SortableHandle } from './sortable-item';
 import SortableList from './sortable-list-logic-layer';
-import classes from './sortable-list.stories.module.scss';
+import classes from './sortable-list.stories.module.css';
 
 const meta: Meta<typeof SortableList> = {
   title: 'Shared/SortableList',

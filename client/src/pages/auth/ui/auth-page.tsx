@@ -7,7 +7,7 @@ import { type Progress, Trans, type Translate } from '@shared/lib';
 import { BrandWordmark, Button, LanguageSelect, PasswordField } from '@shared/ui';
 import { LegalFooter } from '@widgets/legal-footer';
 
-import classes from './auth-page.module.scss';
+import classes from './auth-page.module.css';
 import type { AuthTab } from '../model/auth-tab';
 
 type Props = {

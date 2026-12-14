@@ -8,7 +8,7 @@ import { BrandWordmark, IconButton, MenuButton } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HomePageSkeleton from './home-page-skeleton';
-import classes from './home-page.module.scss';
+import classes from './home-page.module.css';
 import RecapBanner from './recap-banner';
 
 type Props = {

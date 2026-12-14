@@ -3,7 +3,7 @@ import { Toaster as SonnerToaster } from 'sonner';
 
 import type { Theme } from '@shared/lib';
 
-import classes from './toaster.module.scss';
+import classes from './toaster.module.css';
 
 type Props = {
   theme: Theme;

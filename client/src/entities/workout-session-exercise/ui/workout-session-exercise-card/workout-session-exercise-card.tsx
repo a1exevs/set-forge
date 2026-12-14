@@ -3,7 +3,7 @@ import { FC, KeyboardEvent } from 'react';
 import { cssVars, formatNumber, type Language, type Translate } from '@shared/lib';
 import { Transition } from '@shared/ui';
 
-import classes from './workout-session-exercise-card.module.scss';
+import classes from './workout-session-exercise-card.module.css';
 import type { WorkoutSessionExercise } from '../../model/workout-session-exercise';
 
 type Props = {

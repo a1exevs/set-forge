@@ -56,7 +56,7 @@ export const Variant: Story = {
   from `@storybook/test`, so the snapshot shows the open state, not the trigger.
 - Local state goes into a small `FC` demo (`StatefulSelect`) rendered by the story; the meta of such a component is
   annotated `Meta<typeof X>` instead of `satisfies`, so stories without `args` type-check.
-- No inline `style`: the `showcase` wrappers, or a `<component>.stories.module.scss` for classes the story itself
+- No inline `style`: the `showcase` wrappers, or a `<component>.stories.module.css` for classes the story itself
   needs (transition classes, a demo box).
 - One viewport (the default) for `shared` components.
 - The Accessibility panel (`@storybook/addon-a11y`, axe) is green on every story: a violation is fixed in the
@@ -95,4 +95,4 @@ export const Variant: Story = {
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
 | The Accessibility panel is green on every story | ❌ review |
-| No inline `style`; wrappers from `client/.storybook/showcase.tsx` or a `*.stories.module.scss` | ❌ review |
+| No inline `style`; wrappers from `client/.storybook/showcase.tsx` or a `*.stories.module.css` | ❌ review |

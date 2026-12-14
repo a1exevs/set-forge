@@ -58,7 +58,7 @@ exports[`EditWorkoutPage matches snapshot when list exists 1`] = `
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"

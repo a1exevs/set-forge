@@ -1,0 +1,32 @@
+.toaster {
+  z-index: var(--z-toaster);
+}
+
+.toast {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+}
+
+.title {
+  color: var(--text-primary) !important;
+}
+
+.description {
+  color: var(--text-secondary) !important;
+}
+
+.success {
+  border-color: var(--color-success) !important;
+}
+
+.error {
+  border-color: var(--color-danger) !important;
+}
+
+.warning {
+  border-color: var(--color-warning) !important;
+}

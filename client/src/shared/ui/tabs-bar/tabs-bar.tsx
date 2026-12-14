@@ -4,7 +4,7 @@ import { FC } from 'react';
 
 import { formatBadgeCount } from '@shared/lib';
 
-import classes from './tabs-bar.module.scss';
+import classes from './tabs-bar.module.css';
 
 export type TabsBarItem = {
   id: string;

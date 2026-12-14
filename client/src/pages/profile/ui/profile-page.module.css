@@ -1,0 +1,125 @@
+.container {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-md));
+}
+
+.header {
+  padding: var(--spacing-lg) 0 var(--spacing-xl);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 800px;
+  margin: 0 auto;
+  gap: var(--spacing-sm);
+}
+
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+.email {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.logoutButton {
+  min-width: 10rem;
+}
+
+.dangerZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--border-color);
+}
+
+.dangerHint {
+  max-width: 28rem;
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+.deleteButton {
+  min-width: 10rem;
+}
+
+.legal {
+  margin-top: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: var(--spacing-xl);
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-xl));
+  }
+}
+
+/* Unfolds when the recap answers after the profile is on screen, the same way the Home banner does */
+.recapReveal {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  > * {
+    min-height: 0;
+  }
+
+  &[data-animate] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: profile-recap-reveal 0.25s ease-out both;
+    }
+  }
+}
+
+@keyframes profile-recap-reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.recapRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background: var(--bg-hover);
+  }
+}
+
+.recapAnvil {
+  flex-shrink: 0;
+  width: 2.25rem;
+}
+
+.recapLabel {
+  flex: 1;
+  font-weight: 600;
+}

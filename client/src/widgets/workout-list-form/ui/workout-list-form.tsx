@@ -14,7 +14,7 @@ import {
   SortableList,
 } from '@shared/ui';
 
-import classes from './workout-list-form.module.scss';
+import classes from './workout-list-form.module.css';
 import type { ExerciseFormData } from '../model/exercise-form-data';
 import { exerciseFieldPath } from '../model/form-fields';
 import { moveButtonId, type MoveDirection } from '../model/move-exercise';
@@ -133,7 +133,7 @@ const WorkoutListForm: FC<Props> = ({
               </div>
             </div>
 
-            <div className={`${classes.section} ${classes.section_withoutGap}`}>
+            <div className={`${classes.section} ${classes.sectionWithoutGap}`}>
               <div className={classes.sectionHeader}>
                 <h2>{t('workoutListForm.exercises')}</h2>
                 <Button type="button" onClick={onAddExercise} size="sm">

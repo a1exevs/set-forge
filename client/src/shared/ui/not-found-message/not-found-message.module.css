@@ -1,0 +1,18 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.title {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.link {
+  text-decoration: none;
+}

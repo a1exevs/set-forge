@@ -1,0 +1,280 @@
+.container {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  padding-bottom: var(--spacing-2xl);
+}
+
+.errorMessage {
+  text-align: center;
+  color: var(--color-danger);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.header {
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+
+  h1 {
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+  }
+}
+
+.main {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* The fields lock as one while the list is saved */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+}
+
+.sectionWithoutGap {
+  gap: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+
+  h2 {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+  }
+}
+
+.fieldError {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+}
+
+.label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.input,
+.textarea,
+.inputSmall {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 16px; /* Prevent iOS zoom */
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(96 165 250 / 10%);
+  }
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.inputSmall {
+  text-align: center;
+  padding: var(--spacing-sm);
+}
+
+.emptyExercises {
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-xl) 0;
+}
+
+.exerciseList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.exerciseCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  position: relative;
+  gap: var(--spacing-md);
+}
+
+.exerciseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exerciseHeaderStart,
+.exerciseActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Only the handle starts a drag on a touch screen; a swipe anywhere else scrolls the form */
+.dragHandle {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+/* At the edge of the list: still focusable, the press does nothing */
+.moveButton[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+
+  &[data-hover] {
+    background-color: transparent;
+  }
+}
+
+.exerciseNumber {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--bg-primary);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.removeButton {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  color: var(--text-tertiary);
+  transition: all 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: white;
+  }
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-lg);
+
+  button {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .container {
+    padding: var(--spacing-xl);
+  }
+
+  .actions {
+    justify-content: flex-end;
+
+    button {
+      flex: 0 0 auto;
+      min-width: 120px;
+    }
+  }
+}
+
+/* Skeleton: the title line and the action buttons keep the form's geometry */
+.titleSkeleton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1.8rem;
+}
+
+.actionSkeleton {
+  flex: 1;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .actionSkeleton {
+    flex: 0 0 auto;
+    width: 120px;
+  }
+}
+
+/* Loading: the skeleton fills the first screen and never scrolls */
+.containerLoading {
+  composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
+}

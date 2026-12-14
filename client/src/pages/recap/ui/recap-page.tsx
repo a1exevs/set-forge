@@ -9,7 +9,7 @@ import RecapChronotypeSlide from './recap-chronotype-slide';
 import RecapCoverSlide from './recap-cover-slide';
 import RecapFavouriteSlide from './recap-favourite-slide';
 import RecapMusclesSlide from './recap-muscles-slide';
-import classes from './recap-page.module.scss';
+import classes from './recap-page.module.css';
 import RecapProgressSlide from './recap-progress-slide';
 import RecapRankSlide from './recap-rank-slide';
 import RecapSparks from './recap-sparks-logic-layer';

@@ -4,7 +4,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { BrandWordmark, LanguageSelect } from '@shared/ui';
 
-import classes from './settings-page.module.scss';
+import classes from './settings-page.module.css';
 
 type Props = {
   t: Translate;

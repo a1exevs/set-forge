@@ -4,7 +4,8 @@ import { ButtonHTMLAttributes, ElementType, FC, MouseEvent, PropsWithChildren } 
 
 import type { Progress } from '@shared/lib';
 
-import classes from './icon-button.module.scss';
+import classes from './icon-button.module.css';
+import progressClasses from '../styles/action-progress.module.css';
 
 type CommonProps = PropsWithChildren<{
   variant?: 'ghost' | 'primary';
@@ -67,9 +68,9 @@ const IconButton: FC<Props> = props => {
         onClick?.(event);
       }}
     >
-      <span className={classes.label}>{children}</span>
+      <span className={progressClasses.label}>{children}</span>
       {progress === 'shown' && (
-        <span className={classes.indicator}>
+        <span className={progressClasses.indicator}>
           <LoaderCircle aria-hidden />
         </span>
       )}

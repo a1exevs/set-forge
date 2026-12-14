@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './forge-anvil.module.scss';
+import classes from './forge-anvil.module.css';
 
 type Props = {
   className?: string;

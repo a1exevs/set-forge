@@ -1,6 +1,8 @@
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import postcssCustomMedia from 'postcss-custom-media';
+import postcssNesting from 'postcss-nesting';
 import { defineConfig, loadEnv } from 'vite';
 
 // https://vitejs.dev/config/
@@ -56,17 +58,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     css: {
-      preprocessorOptions: {
-        scss: {
-          // Every stylesheet gets the tokens and the mixins of shared/ui/styles without an @use of its own.
-          additionalData: ['variables', 'mixins']
-            .map(
-              (name: string): string =>
-                `@use "${resolve(__dirname, `./src/shared/ui/styles/${name}.scss`).replace(/\\/g, '/')}" as *;`,
-            )
-            .join(' '),
-        },
-      },
+      // Native nesting and @custom-media, lowered for the build targets; drop each plugin once the targets have it.
+      postcss: { plugins: [postcssNesting(), postcssCustomMedia()] },
     },
   };
 });

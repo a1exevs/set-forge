@@ -3,7 +3,7 @@ import type { FC, PropsWithChildren, ReactElement } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './showcase.module.scss';
+import classes from './showcase.module.css';
 
 /** The canvas of a story: app background, padding, text colour. Applied to every `shared` meta as a decorator. */
 export const Frame: FC<PropsWithChildren> = ({ children }) => <div className={classes.frame}>{children}</div>;

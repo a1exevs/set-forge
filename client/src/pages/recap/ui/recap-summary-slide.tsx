@@ -3,7 +3,7 @@ import { FC, RefObject } from 'react';
 import type { Progress } from '@shared/lib';
 import { Button } from '@shared/ui';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import type { RecapSummary, RecapSummaryItem } from '../lib/recap-summary';
 
 type Props = {

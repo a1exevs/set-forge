@@ -12,7 +12,7 @@ import {
 import type { YearRecap } from '@entities/workout-session';
 import { useT } from '@shared/lib';
 
-import pageClasses from './recap-page.module.scss';
+import pageClasses from './recap-page.module.css';
 import RecapTimeSlide from './recap-time-slide';
 import { buildRecapNumberSlides } from '../lib/recap-number-slides';
 

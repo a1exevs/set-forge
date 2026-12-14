@@ -339,7 +339,7 @@ exports[`App Page with route / matches snapshot, route /create 1`] = `
             </div>
           </div>
           <div
-            class="section section_withoutGap"
+            class="section sectionWithoutGap"
           >
             <div
               class="sectionHeader"

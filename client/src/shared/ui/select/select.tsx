@@ -2,7 +2,7 @@ import { Label, Listbox } from '@headlessui/react';
 import { ChevronDown } from 'lucide-react';
 import { FC, ReactNode } from 'react';
 
-import classes from './select.module.scss';
+import classes from './select.module.css';
 
 export type SelectOption = {
   value: string;

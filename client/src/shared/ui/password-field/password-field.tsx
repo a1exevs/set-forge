@@ -2,7 +2,7 @@ import { Input } from '@headlessui/react';
 import { Eye, EyeOff } from 'lucide-react';
 import { ChangeEvent, FC } from 'react';
 
-import classes from './password-field.module.scss';
+import classes from './password-field.module.css';
 import IconButton from '../icon-button/icon-button';
 
 type Props = {

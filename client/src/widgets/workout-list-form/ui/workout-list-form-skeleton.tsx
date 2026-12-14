@@ -3,7 +3,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { Skeleton } from '@shared/ui';
 
-import classes from './workout-list-form.module.scss';
+import classes from './workout-list-form.module.css';
 
 /**
  * The shape of the list form while the list it edits loads: the title, the name and description fields, three
@@ -39,7 +39,7 @@ const WorkoutListFormSkeleton: FC<Props> = ({ t }) => (
           </div>
         </div>
 
-        <div className={`${classes.section} ${classes.section_withoutGap}`}>
+        <div className={`${classes.section} ${classes.sectionWithoutGap}`}>
           <div className={classes.sectionHeader}>
             <Skeleton width="6rem" height="1.5rem" />
             <Skeleton variant="rect" width="7.5rem" height="2.25rem" />

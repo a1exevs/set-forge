@@ -4,7 +4,7 @@ import { ChangeEvent, FC } from 'react';
 import { type Progress, Trans, type Translate } from '@shared/lib';
 import { Button, Dialog } from '@shared/ui';
 
-import classes from './document-reconsent-gate.module.scss';
+import classes from './document-reconsent-gate.module.css';
 
 type Props = {
   t: Translate;

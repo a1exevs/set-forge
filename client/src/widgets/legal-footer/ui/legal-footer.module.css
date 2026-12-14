@@ -1,0 +1,19 @@
+.legal {
+  /* A link never breaks inside: a title too long to share a line with the other moves under it. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.legalLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+}

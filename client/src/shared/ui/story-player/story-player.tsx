@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { FC, ReactNode, RefObject } from 'react';
 
-import classes from './story-player.module.scss';
+import classes from './story-player.module.css';
 import IconButton from '../icon-button/icon-button';
 
 type Props = {

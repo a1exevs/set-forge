@@ -1,0 +1,40 @@
+.container {
+  background-color: var(--bg-primary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.title {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.description {
+  margin: 0 0 var(--spacing-lg) 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  flex-wrap: wrap;
+
+  &.singleButton {
+    justify-content: flex-end;
+  }
+
+  &.multiButton {
+    justify-content: stretch;
+
+    > * {
+      flex: 1 1 auto;
+      min-width: fit-content;
+    }
+  }
+}

@@ -16,7 +16,7 @@ export const MOCK_FILES_MODULES_MAP = {
 } as const;
 
 export const MOCK_STYLES_MODULES_MAP = {
-  '^.*[.](css|scss|less)$': 'identity-obj-proxy',
+  '^.*[.]css$': 'identity-obj-proxy',
 } as const;
 
 export const UNIT_TESTS_POSTFIX = 'spec.unit';

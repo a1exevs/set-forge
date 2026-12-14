@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './user-avatar.module.scss';
+import classes from './user-avatar.module.css';
 
 type Props = {
   letter: string;

@@ -9,7 +9,7 @@ import { cssVars, type LoadingPhase, type Progress, type Translate } from '@shar
 import { Button, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
-import classes from './workout-mode-page.module.scss';
+import classes from './workout-mode-page.module.css';
 import type { WorkoutPhase } from '../model/workout-phase';
 
 type Props = {
