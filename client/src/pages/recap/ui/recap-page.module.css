@@ -1,9 +1,8 @@
 /* The recap draws its own forge world in both themes: dark by night, light by day. */
 .page {
   composes: forgePalette from '@shared/ui/styles/forge-palette.module.css';
+  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
   display: flex;
-  min-height: 100vh;
-  min-height: 100dvh;
   justify-content: center;
   align-items: center;
   background: var(--forge-bg);

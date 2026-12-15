@@ -1,6 +1,5 @@
 .container {
-  min-height: 100vh;
-  min-height: 100dvh;
+  composes: screenHeight from '../styles/screen-height.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;

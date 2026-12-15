@@ -1,6 +1,5 @@
 .container {
-  min-height: 100vh;
-  min-height: 100dvh;
+  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
   padding: var(--space-4);
 }
 

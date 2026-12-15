@@ -72,7 +72,9 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
   `prefers-reduced-motion` — stands anywhere; a hover effect never hides behind a width.
 - A height by the screen (`height`, `min-height`, `max-height`) is a pair: `min-height: 100vh;` then
   `min-height: 100dvh;`. On a phone `vh` ignores the browser's toolbar, so a block sized by it overflows while the
-  toolbar shows; `dvh` follows it, and `vh` stays the fallback for the build targets without `dvh`.
+  toolbar shows; `dvh` follows it, and `vh` stays the fallback for the build targets without `dvh`. A block at
+  least the screen high composes `screenHeight` (`screen-height.module.css`); the pair is written out only where
+  the property, the share or a condition differs.
 - The prefix notation (`min-width:`): Safari 16 of the build targets (`build.target` in `client/vite.config.ts`)
   has no range syntax.
 
