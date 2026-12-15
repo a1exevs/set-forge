@@ -46,7 +46,7 @@
   text-decoration: none;
 }
 
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .createFab {
     right: var(--space-8);
     bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
@@ -172,7 +172,7 @@
 }
 
 /* Tablet and up */
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .container {
     padding: var(--space-8);
     padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
@@ -189,7 +189,7 @@
 }
 
 /* Desktop */
-@media (min-width: 1024px) {
+@media (--viewport-lg) {
   .listGrid {
     grid-template-columns: repeat(3, 1fr);
   }

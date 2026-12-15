@@ -8,9 +8,9 @@
   --size-tabs-bar: 3.5rem;
 
   /* Content columns */
-  --width-content: 800px;
-  --width-prose: 720px;
-  --width-form: 600px;
-  --width-dialog: 500px;
-  --width-narrow: 400px;
+  --width-content: 50rem;
+  --width-prose: 45rem;
+  --width-form: 37.5rem;
+  --width-dialog: 31.25rem;
+  --width-narrow: 25rem;
 }

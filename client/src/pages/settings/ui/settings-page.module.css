@@ -58,7 +58,7 @@
   width: 12rem;
 }
 
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .container {
     padding: var(--space-8);
   }

@@ -1,5 +1,5 @@
 ---
-description: Styling — CSS modules next to components, camelCase classes, composes, no inline styles
+description: Styling — CSS modules next to components, camelCase classes, composes, responsive by viewport and container, no inline styles
 paths:
   - "client/**"
 ---
@@ -54,10 +54,24 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 ## Patterns
 
 - Several / conditional classes: template literals with `classes.x`, `isActive ? classes.active : ''`.
-- Responsive: `@media (min-width: 768px)` — the prefix notation, the range syntax (`width >= …`) is beyond the build
-  targets; layout with Flexbox / Grid.
+- Layout with Flexbox / Grid; what adapts to the width: § Responsive.
 - `:not()` takes one simple selector, chained for several (`:not([data-disabled]):not(:disabled)`): a list would
   lower the specificity of the chain.
+
+## Responsive
+
+- A page and the app lay out by the viewport: `@media (--viewport-md)`, a breakpoint of
+  [design-tokens](design-tokens.md); never a width literal.
+- A component below the pages adapts to its container, not to the screen — it never knows where it is shown.
+  Its root `.root` declares `container-type: inline-size`, its descendants query it with
+  `@container (min-width: 48em)`: an element cannot query its own size. The one exception is the dialog: a
+  portal bound to the window.
+- A container is the containing block of its `position: fixed` descendants: what must stick to the window renders
+  through a portal (the Headless UI `anchor`, the dialogs).
+- A query that is not about width — `(hover: hover) and (pointer: fine)` for a hover effect,
+  `prefers-reduced-motion` — stands anywhere; a hover effect never hides behind a width.
+- The prefix notation (`min-width:`): Safari 16 of the build targets (`build.target` in `client/vite.config.ts`)
+  has no range syntax.
 
 ## No inline styles
 
@@ -70,6 +84,8 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 | Rule | Checked by |
 |---|---|
 | Valid standard CSS; camelCase classes; `composes` and `:global` known; prefix media notation; simple `:not()` | `npm run client:lint` · `client/stylelint.config.mjs` |
+| No width literal in `@media`; the viewport only in pages, app and the dialog | `npm run client:lint` · stylelint `media-feature-name-disallowed-list` · `client/scripts/check-tokens.ts` |
+| An adaptive component queries a container on its own `.root`; a hover effect asks for hover, not width | ❌ review |
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | CSS modules imported by relative path, no `src/...` | `npm run client:lint` · ESLint `no-restricted-imports` · `client/linter/rules/fsd-imports-rule.ts` |
 | Legacy colours in gradients, module next to the component, repeated blocks via `composes` | ❌ review |

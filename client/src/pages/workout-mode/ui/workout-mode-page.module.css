@@ -118,7 +118,7 @@
 }
 
 .progressBarWrapper {
-  height: 8px;
+  height: 0.5rem;
   background-color: var(--color-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -149,7 +149,7 @@
 }
 
 /* Tablet and up */
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .header {
     padding: var(--space-8) var(--space-6) var(--space-12);
   }

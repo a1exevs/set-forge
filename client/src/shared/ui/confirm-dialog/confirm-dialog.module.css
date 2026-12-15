@@ -2,7 +2,7 @@
   background-color: var(--color-bg-page);
   padding: var(--space-8);
   border-radius: var(--radius-lg);
-  min-width: 300px;
+  min-width: 18.75rem;
   max-width: var(--width-dialog);
 }
 

@@ -67,7 +67,7 @@
   margin-top: var(--space-12);
 }
 
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .container {
     padding: var(--space-8);
     padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));

@@ -3,4 +3,5 @@
   --border-width-thin: 1px;
   --border-width-thick: 2px;
   --focus-ring-offset: 2px;
+  --focus-ring-offset-tight: 1px;
 }

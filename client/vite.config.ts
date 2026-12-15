@@ -1,3 +1,4 @@
+import postcssGlobalData from '@csstools/postcss-global-data';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
@@ -57,9 +58,20 @@ export default defineConfig(({ mode }) => {
         '@shared': resolve(__dirname, './src/shared'),
       },
     },
+    build: {
+      // The first versions with container queries (2022 – early 2023): @container is never lowered.
+      target: ['es2022', 'chrome105', 'edge105', 'safari16', 'firefox110'],
+    },
     css: {
       // Native nesting and @custom-media, lowered for the build targets; drop each plugin once the targets have it.
-      postcss: { plugins: [postcssNesting(), postcssCustomMedia()] },
+      // The breakpoints are global: every module is processed on its own and sees no other file.
+      postcss: {
+        plugins: [
+          postcssNesting(),
+          postcssGlobalData({ files: [resolve(__dirname, './src/shared/ui/styles/tokens/viewport.css')] }),
+          postcssCustomMedia(),
+        ],
+      },
     },
   };
 });

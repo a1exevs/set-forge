@@ -26,7 +26,7 @@
 
 .bar {
   flex: 1;
-  height: 3px;
+  height: 0.1875rem;
   border-radius: var(--radius-xs);
   background: color-mix(in srgb, currentColor 22%, transparent);
 
@@ -105,9 +105,11 @@
   @media (hover: none), (pointer: coarse) {
     /* The visually-hidden block: `composes` cannot apply under a condition */
     &:not(:focus-visible) {
+      --story-player-hidden-size: 1px;
+
       position: absolute;
-      width: 1px;
-      height: 1px;
+      width: var(--story-player-hidden-size);
+      height: var(--story-player-hidden-size);
       margin: calc(var(--border-width-thin) * -1);
       padding: 0;
       overflow: hidden;

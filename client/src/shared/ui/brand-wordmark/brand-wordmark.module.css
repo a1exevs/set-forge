@@ -18,6 +18,7 @@
   --wordmark-fill: #fefefe;
   --wordmark-stroke: #070606;
   --wordmark-glow: rgb(96 165 250 / 70%);
+  --wordmark-stroke-width: 1.5px;
 
   color: var(--wordmark-fill);
   font-size: clamp(1rem, 4vw, 1.35rem);
@@ -25,9 +26,9 @@
   letter-spacing: 0.06em;
   line-height: 1.1;
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px var(--wordmark-stroke);
+  -webkit-text-stroke: var(--wordmark-stroke-width) var(--wordmark-stroke);
   paint-order: stroke fill;
-  text-shadow: 0 4px 10px var(--wordmark-glow);
+  text-shadow: 0 0.25rem 0.625rem var(--wordmark-glow);
   white-space: nowrap;
   margin: 0;
 }

@@ -160,7 +160,7 @@
 .weekLit {
   composes: week;
   background: var(--forge-ember);
-  box-shadow: 0 0 8px var(--forge-glow);
+  box-shadow: 0 0 0.5rem var(--forge-glow);
 }
 
 .months {
@@ -273,7 +273,7 @@
 
   position: relative;
   aspect-ratio: 3 / 4;
-  border-block: 1px solid var(--forge-coal-edge);
+  border-block: var(--border-width-thin) solid var(--forge-coal-edge);
   background:
     var(--reel-holes) top 7% left 0 / 100% 10% no-repeat,
     var(--reel-holes) bottom 7% left 0 / 100% 10% no-repeat,
@@ -310,7 +310,12 @@
       linear-gradient(90deg, transparent 46%, var(--reel-light) 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(transparent 44%, var(--reel-light) 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(var(--forge-ember), var(--forge-ember)) 50% 88% / 44% 52% no-repeat,
-      radial-gradient(circle, var(--reel-snow) 0 0.5px, transparent 1px) 0 0 / 5px 5px,
+      radial-gradient(
+          circle,
+          var(--reel-snow) 0 calc(var(--border-width-thin) / 2),
+          transparent var(--border-width-thin)
+        )
+        0 0 / 0.3125rem 0.3125rem,
       var(--reel-night);
   }
 }
@@ -389,7 +394,7 @@
 
   &[data-state='current'] {
     background: linear-gradient(90deg, var(--forge-glow), transparent);
-    box-shadow: inset 0 0 0 1px var(--forge-ember);
+    box-shadow: inset 0 0 0 var(--border-width-thin) var(--forge-ember);
   }
 }
 
@@ -406,7 +411,7 @@
   [data-state='current'] > & {
     border-color: var(--forge-heat);
     background: var(--forge-ember);
-    box-shadow: 0 0 12px var(--forge-ember);
+    box-shadow: 0 0 0.75rem var(--forge-ember);
   }
 }
 
@@ -611,7 +616,7 @@
 
   &[data-peak] {
     background: var(--forge-ember);
-    box-shadow: 0 0 10px var(--forge-glow);
+    box-shadow: 0 0 0.625rem var(--forge-glow);
   }
 
   @media (prefers-reduced-motion: no-preference) {

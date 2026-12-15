@@ -1,10 +1,11 @@
 ---
-description: Design tokens — the token files, palette and semantic levels, naming, locals, literals only in definitions
+description: Design tokens — the token files, palette and semantic levels, naming, units and breakpoints, locals, literals only in definitions
 paths:
   - "client/src/**/*.css"
   - "client/.storybook/**/*.css"
   - "client/scripts/check-tokens.ts"
   - "client/stylelint.config.mjs"
+  - "client/vite.config.ts"
 ---
 
 # Design Tokens
@@ -21,6 +22,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 | `theme-dark.css`, `theme-light.css` | the semantic colors and shadows of each theme, on the palette; the same keys in both |
 | `color.css` | semantic colors equal in both themes or derived from the theme ones (`--color-on-danger`, `--color-primary-subtle`, `--shadow-focus`) |
 | `space.css`, `size.css`, `type.css`, `radius.css`, `border.css`, `motion.css`, `layer.css` | the theme-independent scales |
+| `viewport.css` | the breakpoints: `@custom-media --viewport-*`, global to every module through `@csstools/postcss-global-data` (`client/vite.config.ts`) |
 
 ## Two levels of color
 
@@ -38,13 +40,25 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   `--border-width-*`, `--shadow-*`, `--duration-*`, `--ease-*`, `--z-*`.
 - Layout sizes by meaning: `--size-*` (touch target, controls, bars), `--width-*` (content columns). A control is
   never smaller than 24px (WCAG 2.5.8, AA); `--size-touch-target` is the default for touch.
+- Breakpoints: `--viewport-sm` / `-md` / `-lg` in em; a `@container` threshold takes one of their values, so both
+  kinds of query share one scale.
 - A new value is snapped to the nearest step; a value no step fits is a new step, named by its place in the scale.
+
+## Units
+
+- A length is rem (a query em), so it follows the user's font size; `px` stands only in a custom property
+  definition — a token or a local.
+- A token keeps px where the size is physical, not typographic: the touch target and the control sizes (a finger
+  does not grow with the font), border widths and focus offsets (a hairline), `--radius-full`. Content columns
+  (`--width-*`) are rem: a column of text grows with its text.
+- A converted px value is divided by 16, never snapped: at the default font size nothing moves.
 
 ## Locals
 
 - A value of one component — art (the recap poster, the wordmark, the snow), a value set from TSX through `cssVars`
   — is a custom property of its module named after its owner (`--recap-size-year`, `--wordmark-fill`,
-  `--exercise-card-tint`), never in a global namespace (`--color-`, `--space-`, …).
+  `--exercise-card-tint`), never in a global namespace (`--color-`, `--space-`, …). A px value of one component (the
+  wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
 
@@ -73,7 +87,10 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change 
 |---|---|
 | A `var()` names a defined token, the forge palette or a local of the module; an outside one has a fallback | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-value-no-unknown-custom-properties` |
 | Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` |
+| `px` only in custom property definitions; no width literal in `@media` | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` · stylelint `media-feature-name-disallowed-list` |
+| Every breakpoint is read; a breakpoint only in pages, app and the dialog; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
+| A token in px only for a physical size | ❌ review |
 | New values snapped to the scale; controls ≥ 24px | ❌ review |
 | The copies follow a change of their value | ❌ review |

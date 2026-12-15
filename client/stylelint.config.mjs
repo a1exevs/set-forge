@@ -19,8 +19,8 @@ export default {
       },
     ],
     'import-notation': 'string',
-    // The build targets (Vite `modules`) have neither media range syntax nor complex `:not()` lists, and a list
-    // would also lower the specificity of a chain
+    // Safari 16 of the build targets has no media range syntax; a `:not()` list would lower the specificity of a
+    // chain
     'media-feature-range-notation': 'prefix',
     'selector-not-notation': 'simple',
     // Safari of the build targets still needs these prefixes
@@ -30,6 +30,16 @@ export default {
     ],
     // Unrelated selectors of one module trip it; the order of overrides is the job of the specificity limits
     'no-descending-specificity': null,
+    // px only in a custom property definition: lengths are rem, so they follow the user's font size
+    'unit-disallowed-list': [
+      'px',
+      { ignoreProperties: { px: ['/^--/'] }, message: 'Expected rem or a token instead of px (%s)' },
+    ],
+    // The width of the viewport is a breakpoint token (`@media (--viewport-md)`); a component queries its container
+    'media-feature-name-disallowed-list': [
+      ['width', 'min-width', 'max-width'],
+      { message: 'Expected a breakpoint (@media (--viewport-md)) or @container instead of %s' },
+    ],
     // A var() names a token or the forge palette, or a local property of the module; one set from outside reads
     // with a fallback
     'csstools/value-no-unknown-custom-properties': [

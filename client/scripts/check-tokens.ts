@@ -4,7 +4,11 @@
 //   3. the palette is read only inside the token files;
 //   4. a color literal (hex, a color function, `white` / `black`) is only the value of a custom property;
 //   5. a custom property defined outside the token files either re-points a global token or keeps out of the
-//      global namespaces, so a local never passes for a token.
+//      global namespaces, so a local never passes for a token;
+//   6. every breakpoint (`@custom-media` of the token files) is read;
+//   7. a breakpoint is read only by pages and app (and the dialog, bound to the window): a component below them
+//      adapts to its container;
+//   8. a `@container` threshold is a breakpoint value, so both kinds of query share one scale.
 // Exit code 1 lists every violation.
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -31,6 +35,8 @@ const GLOBAL_PREFIXES = [
   '--ease-',
   '--z-',
 ];
+// Where a viewport breakpoint may be read: the page layout, and the dialog that is bound to the window.
+const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', 'src/shared/ui/dialog/'];
 const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|(?<![\w-])(?:white|black)\b/i;
 
 const problems: string[] = [];
@@ -46,15 +52,23 @@ function listFiles(dir: string, extensions: RegExp): string[] {
   });
 }
 
+/** A stylesheet with its comments blanked out, the lines kept. */
+function readSource(path: string): string {
+  return readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '));
+}
+
+/** The line of an offset of a source. */
+const lineAt = (source: string, offset: number): number => source.slice(0, offset).split('\n').length;
+
 /** The declarations of a stylesheet with their lines; selectors and at-rules never look like `--x:` or carry colors. */
 function readDeclarations(path: string): Declaration[] {
-  const source = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '));
+  const source = readSource(path);
   const declarations: Declaration[] = [];
   const pattern = /(?<=^|[;{}])\s*([a-z-][\w-]*)\s*:\s*([^;{}]*?)\s*(?=[;}])/gi;
   for (const match of source.matchAll(pattern)) {
     const [, property = '', value = ''] = match;
     const start = match.index + match[0].length - match[0].trimStart().length;
-    declarations.push({ property, value, line: source.slice(0, start).split('\n').length });
+    declarations.push({ property, value, line: lineAt(source, start) });
   }
   return declarations;
 }
@@ -126,10 +140,44 @@ for (const [path, declarations] of declarationsOf) {
   }
 }
 
+// 6–8. breakpoints and container thresholds
+const breakpoints = new Map<string, { value: string; path: string }>();
+for (const path of cssFiles.filter(isTokenFile)) {
+  for (const match of readSource(path).matchAll(/@custom-media\s+(--[\w-]+)\s+\(\s*min-width\s*:\s*([^)\s]+)\s*\)/g)) {
+    breakpoints.set(match[1] ?? '', { value: match[2] ?? '', path });
+  }
+}
+const readBreakpoints = new Set<string>();
+const thresholds = new Set([...breakpoints.values()].map(({ value }) => value));
+for (const path of cssFiles.filter(path => !isTokenFile(path))) {
+  const source = readSource(path);
+  for (const match of source.matchAll(/@media[^{]*?\((--[\w-]+)\)/g)) {
+    const name = match[1] ?? '';
+    readBreakpoints.add(name);
+    if (!VIEWPORT_MEDIA_PLACES.some(place => rel(path).startsWith(place))) {
+      problems.push(
+        `${rel(path)}:${lineAt(source, match.index)}: reads the viewport (${name}) — a component adapts to its container (@container)`,
+      );
+    }
+  }
+  for (const match of source.matchAll(/@container[^{]*?\(\s*min-width\s*:\s*([^)\s]+)\s*\)/g)) {
+    if (!thresholds.has(match[1] ?? '')) {
+      problems.push(
+        `${rel(path)}:${lineAt(source, match.index)}: @container threshold ${match[1]} is no breakpoint value (${[...thresholds].join(', ')})`,
+      );
+    }
+  }
+}
+for (const [name, { path }] of breakpoints) {
+  if (!readBreakpoints.has(name)) {
+    problems.push(`${rel(path)}: ${name} is read nowhere — remove it, the page that needs it brings it back`);
+  }
+}
+
 if (problems.length > 0) {
   process.stderr.write(`Tokens check failed:\n${problems.map(problem => `  ✘ ${problem}`).join('\n')}\n`);
   process.exit(1);
 }
 process.stdout.write(
-  `Tokens OK: ${tokens.size} tokens read, themes in parity, palette and color literals only in definitions.\n`,
+  `Tokens OK: ${tokens.size} tokens and ${breakpoints.size} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages.\n`,
 );

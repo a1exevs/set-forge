@@ -5,8 +5,11 @@
 }
 
 .poster {
-  width: 360px;
-  height: 640px;
+  --story-device-width: 360px;
+  --story-device-height: 640px;
+
+  width: var(--story-device-width);
+  height: var(--story-device-height);
   border-radius: var(--radius-xl);
-  box-shadow: 0 0 0 1px var(--forge-coal-edge);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--forge-coal-edge);
 }

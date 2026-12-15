@@ -160,7 +160,7 @@
 }
 
 .sentinel {
-  height: 1px;
+  height: 0.0625rem;
 }
 
 /* The rows of the next page continue the list at its own spacing */
@@ -168,7 +168,7 @@
   margin-top: var(--space-4);
 }
 
-@media (min-width: 768px) {
+@media (--viewport-md) {
   .container {
     padding: var(--space-8);
     padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));

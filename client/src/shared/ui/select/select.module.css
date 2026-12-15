@@ -5,12 +5,7 @@
 
 /* Names the listbox for screen readers only. */
 .hiddenLabel {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  composes: visuallyHidden from '../styles/visually-hidden.module.css';
 }
 
 .listboxButton {
@@ -54,7 +49,7 @@
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  max-height: 200px;
+  max-height: 12.5rem;
   overflow-y: auto;
   padding: var(--space-1);
 
@@ -106,7 +101,7 @@
 /* Anchored to the trigger (Floating UI places it and flips it when there is no room below). */
 .compactOptions {
   width: max-content;
-  min-width: max(var(--button-width, 0px), 9rem);
+  min-width: max(var(--button-width, 0rem), 9rem);
   margin-top: 0;
 }
 

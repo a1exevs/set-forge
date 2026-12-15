@@ -19,15 +19,15 @@
   overflow: hidden;
   background: var(--forge-surface);
 
-  @media (min-width: 768px) {
+  @media (--viewport-md) {
     width: min(26rem, 100%);
     height: auto;
     aspect-ratio: 9 / 16;
     max-height: 90vh;
     border-radius: 1.75rem;
     box-shadow:
-      0 0 0 1px var(--forge-coal),
-      0 30px 80px -30px var(--forge-glow);
+      0 0 0 var(--border-width-thin) var(--forge-coal),
+      0 1.875rem 5rem -1.875rem var(--forge-glow);
   }
 }
 
