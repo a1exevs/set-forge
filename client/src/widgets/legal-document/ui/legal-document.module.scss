@@ -1,5 +1,6 @@
 .page {
-  min-height: 100vh;
+  @include viewport-height(min-height);
+
   display: flex;
   justify-content: center;
   padding: $spacing-xl $spacing-md;
