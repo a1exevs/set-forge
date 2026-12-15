@@ -36,7 +36,7 @@
   position: relative;
   z-index: 1;
   max-width: 95vw;
-  max-height: 95vh;
+  @include viewport-height(max-height, 95);
   overflow: auto;
 
   &:focus {
@@ -60,6 +60,6 @@
 
   .dialogPanel {
     max-width: 90vw;
-    max-height: 90vh;
+    @include viewport-height(max-height, 90);
   }
 }
