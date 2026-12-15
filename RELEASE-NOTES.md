@@ -1,3 +1,17 @@
+# Release v0.9.0
+## What's Changed
+* [Common] RELEASE-NOTES.md update v0.8.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/168
+* [Bugfix] Keeping overlapping e2e requests from being reset by the test server by @a1exevs in https://github.com/a1exevs/set-forge/pull/169
+* [170][Improvement] Reordering exercises in the workout list form by @a1exevs in https://github.com/a1exevs/set-forge/pull/171
+* [Storybook] Exempting viewport stories from the JSDoc rule by @a1exevs in https://github.com/a1exevs/set-forge/pull/183
+* [172][Feature] Year recap at the forge by @a1exevs in https://github.com/a1exevs/set-forge/pull/184
+* [Common] Version increase v0.9.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/185
+* [Testing] Release v0.9.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/186
+* Release v0.9.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/187
+
+
+**Full Changelog**: https://github.com/a1exevs/set-forge/compare/v0.8.0...v0.9.0
+
 # Release v0.8.0
 ## Upgrade notes
 - **First update with `prod:update`**: v0.7.0 has no `prod:update` — run `git fetch --tags && git checkout v0.8.0` once, then `npm run prod:update -- v0.8.0`.
