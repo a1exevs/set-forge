@@ -1,8 +1,8 @@
 .exerciseCard {
-  background-color: var(--bg-elevated);
-  border: 2px solid var(--border-color);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thick) solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--space-6);
   user-select: none;
 }
 
@@ -10,8 +10,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: var(--spacing-md);
-  min-height: 44px;
+  margin-bottom: var(--space-4);
+  min-height: var(--size-touch-target);
 }
 
 .exerciseInfo {
@@ -19,25 +19,25 @@
 
   h3 {
     font-size: var(--font-size-lg);
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-default);
+    margin-bottom: var(--space-1);
   }
 }
 
 .muscleBadge {
   display: inline-block;
-  background-color: rgb(96 165 250 / 15%);
+  background-color: var(--color-primary-subtle);
   color: var(--color-primary);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .exerciseDetails {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
 .detail {
@@ -47,13 +47,13 @@
 .detailLabel {
   display: block;
   font-size: var(--font-size-xs);
-  color: var(--text-tertiary);
-  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-1);
 }
 
 .detailValue {
   display: block;
   font-size: var(--font-size-lg);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
 }

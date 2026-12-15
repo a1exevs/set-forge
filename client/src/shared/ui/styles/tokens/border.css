@@ -1,0 +1,6 @@
+/* Border widths: borders, outlines, focus rings, hairlines */
+:root {
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --focus-ring-offset: 2px;
+}

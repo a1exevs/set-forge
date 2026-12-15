@@ -4,15 +4,15 @@
   justify-content: center;
   width: 4.5rem;
   height: 4.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-default);
 }
 
 .letter {
   font-size: var(--font-size-2xl);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
   user-select: none;
 }

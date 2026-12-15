@@ -21,14 +21,14 @@
 .flake {
   position: absolute;
   top: -1rem;
-  left: var(--snow-left);
-  width: var(--snow-size);
-  height: var(--snow-size);
-  border-radius: 50%;
+  left: var(--snow-left, 0);
+  width: var(--snow-size, 0);
+  height: var(--snow-size, 0);
+  border-radius: var(--radius-full);
   background: var(--snow-colour);
-  opacity: var(--snow-opacity);
+  opacity: var(--snow-opacity, 1);
   will-change: transform;
-  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  animation: snow-fall var(--snow-duration, 10s) linear var(--snow-delay, 0s) infinite;
 }
 
 @keyframes snow-fall {
@@ -37,7 +37,7 @@
   }
 
   25% {
-    transform: translate3d(var(--snow-sway), 26vh, 0);
+    transform: translate3d(var(--snow-sway, 0), 26vh, 0);
   }
 
   50% {
@@ -45,7 +45,7 @@
   }
 
   75% {
-    transform: translate3d(calc(var(--snow-sway) * -1), 78vh, 0);
+    transform: translate3d(calc(var(--snow-sway, 0) * -1), 78vh, 0);
   }
 
   100% {

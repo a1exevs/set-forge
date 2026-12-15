@@ -1,6 +1,11 @@
-/** Stylelint for the CSS of the client — `.claude/rules/styling-guidelines.md`. */
+/** Stylelint for the CSS of the client — `.claude/rules/styling-guidelines.md`, `.claude/rules/design-tokens.md`. */
+import { fileURLToPath } from 'node:url';
+
+const fromHere = path => fileURLToPath(new URL(path, import.meta.url));
+
 export default {
   extends: ['stylelint-config-standard'],
+  plugins: ['stylelint-value-no-unknown-custom-properties', 'stylelint-declaration-strict-value'],
   rules: {
     // CSS modules: classes are camelCase keys of the `classes` object, `composes` names them
     'selector-class-pattern': ['^[a-z][a-zA-Z0-9]*$', { message: 'Expected a camelCase class name (%s)' }],
@@ -25,5 +30,37 @@ export default {
     ],
     // Unrelated selectors of one module trip it; the order of overrides is the job of the specificity limits
     'no-descending-specificity': null,
+    // A var() names a token or the forge palette, or a local property of the module; one set from outside reads
+    // with a fallback
+    'csstools/value-no-unknown-custom-properties': [
+      true,
+      {
+        importFrom: [
+          fromHere('./src/shared/ui/styles/tokens.css'),
+          fromHere('./src/shared/ui/styles/forge-palette.module.css'),
+        ],
+      },
+    ],
+    // A literal lives only in a custom property definition: these properties take tokens
+    'scale-unlimited/declaration-strict-value': [
+      [
+        '/color$/',
+        'fill',
+        'stroke',
+        'font-weight',
+        'font-size',
+        'transition-duration',
+        'transition-timing-function',
+        'z-index',
+        '/^(margin|padding|gap)/',
+      ],
+      {
+        expandShorthand: true,
+        ignoreValues: {
+          '': ['inherit', 'initial', 'unset', 'currentColor', 'transparent', 'none', '0', 'auto'],
+          'z-index': ['/^-?\\d$/', '10'],
+        },
+      },
+    ],
   },
 };

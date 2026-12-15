@@ -4,42 +4,42 @@
  */
 
 .frame {
-  padding: var(--spacing-lg);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  padding: var(--space-6);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-default);
 }
 
 .panel {
-  padding: var(--spacing-xl);
+  padding: var(--space-8);
   min-width: 300px;
   max-width: 500px;
   border-radius: var(--radius-lg);
-  background-color: var(--bg-primary);
+  background-color: var(--color-bg-page);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--columns, 3), max-content);
   place-items: center center;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
   max-width: 360px;
 }
 
 .caption {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }

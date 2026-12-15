@@ -15,7 +15,7 @@
     right: 0;
     bottom: var(--fade-bottom, 0);
     height: 3rem;
-    background: linear-gradient(to bottom, transparent, var(--bg-primary));
+    background: linear-gradient(to bottom, transparent, var(--color-bg-page));
     pointer-events: none;
   }
 }

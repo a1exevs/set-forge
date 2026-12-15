@@ -6,7 +6,7 @@
 
 /* The shared look of every bone */
 .bone {
-  background-color: var(--skeleton-bone);
+  background-color: var(--color-skeleton);
   animation: pulse 1.6s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
@@ -33,7 +33,7 @@
 .circle {
   width: var(--skeleton-width, 1.5rem);
   height: var(--skeleton-height, 1.5rem);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 /*

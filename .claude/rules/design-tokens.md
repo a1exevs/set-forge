@@ -1,0 +1,79 @@
+---
+description: Design tokens — the token files, palette and semantic levels, naming, locals, literals only in definitions
+paths:
+  - "client/src/**/*.css"
+  - "client/.storybook/**/*.css"
+  - "client/scripts/check-tokens.ts"
+  - "client/stylelint.config.mjs"
+---
+
+# Design Tokens
+
+Every value of the interface that repeats or follows a theme is a token: a custom property of
+`client/src/shared/ui/styles/tokens/`, gathered by `tokens.css` and imported once by `app/styles/global.css`. A
+stylesheet reads tokens; a literal lives only where a custom property is defined.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `palette.css` | raw hues `--palette-<family>-<step>` |
+| `theme-dark.css`, `theme-light.css` | the semantic colors and shadows of each theme, on the palette; the same keys in both |
+| `color.css` | semantic colors equal in both themes or derived from the theme ones (`--color-on-danger`, `--color-primary-subtle`, `--shadow-focus`) |
+| `space.css`, `size.css`, `type.css`, `radius.css`, `border.css`, `motion.css`, `layer.css` | the theme-independent scales |
+
+## Two levels of color
+
+- **Palette** — `--palette-<family>-<step>`: families by purpose, `neutral` (grays) and `accent` (the brand), status
+  families by hue (`red`, `green`, `amber`); steps 50–950 run from light to dark, plus `white`. A rebrand changes
+  the values, never the names. Only the token files read the palette.
+- **Semantic** — `--color-<element>-<role>[-<state>]`, what components read: bg `page` / `surface` / `raised` /
+  `control` / `hover`, text `default` / `muted` / `subtle`, border `default` / `hover`; a fill `X` (`primary`,
+  `danger`, `success`, `warning`) with `on-X` for what lies on it.
+
+## Scales
+
+- Space: `--space-<n>` is n × 0.25rem (`--space-0-5` = 0.125rem); a step joins the scale when a layout needs it.
+- Named steps: `--font-size-*`, `--font-weight-*`, `--line-height-*`, `--radius-*` (`full` for circles and pills),
+  `--border-width-*`, `--shadow-*`, `--duration-*`, `--ease-*`, `--z-*`.
+- Layout sizes by meaning: `--size-*` (touch target, controls, bars), `--width-*` (content columns). A control is
+  never smaller than 24px (WCAG 2.5.8, AA); `--size-touch-target` is the default for touch.
+- A new value is snapped to the nearest step; a value no step fits is a new step, named by its place in the scale.
+
+## Locals
+
+- A value of one component — art (the recap poster, the wordmark, the snow), a value set from TSX through `cssVars`
+  — is a custom property of its module named after its owner (`--recap-size-year`, `--wordmark-fill`,
+  `--exercise-card-tint`), never in a global namespace (`--color-`, `--space-`, …).
+- A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
+- A module may re-point a global token for its subtree (`forge-palette.module.css`).
+
+## Literals
+
+- `color`, `background-color` and the other `*-color`, `fill`, `stroke`, `font-weight`, `font-size`, `margin`,
+  `padding`, `gap`, `transition-duration` / `-timing-function` and `z-index` take tokens; `0`, `auto` and the
+  keywords stay, a `z-index` from −1 to 10 stacks inside a component.
+- Keyframe animations keep their own timings: choreography and loops are one-off by nature.
+- A color literal anywhere else is the value of a custom property, so every color has a name. In a gradient it is
+  hex or `rgba()` (styling-guidelines, Tokens).
+
+## Copies
+
+The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
+`client/index.html`, `theme_color` and `background_color` in `client/public/manifest.json`; the forge palette is
+repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change of the value changes them too.
+
+## Related
+
+- [styling-guidelines](styling-guidelines.md) — CSS modules, `composes`, the stylelint baseline.
+
+## Enforcement
+
+| Rule | Checked by |
+|---|---|
+| A `var()` names a defined token, the forge palette or a local of the module; an outside one has a fallback | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-value-no-unknown-custom-properties` |
+| Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` |
+| Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| Names by the levels and scales above; a local named after its owner | ❌ review |
+| New values snapped to the scale; controls ≥ 24px | ❌ review |
+| The copies follow a change of their value | ❌ review |

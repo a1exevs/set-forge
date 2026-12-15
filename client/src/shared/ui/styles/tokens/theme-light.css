@@ -1,0 +1,36 @@
+/* Light theme: the same keys as the dark one (check-tokens) */
+:root[data-theme='light'] {
+  /* Fills */
+  --color-primary: var(--palette-accent-500);
+  --color-danger: var(--palette-red-500);
+  --color-success: var(--palette-green-500);
+  --color-warning: var(--palette-amber-500);
+
+  /* Text */
+  --color-text-default: var(--palette-neutral-800);
+  --color-text-muted: var(--palette-neutral-500);
+  --color-text-subtle: var(--palette-neutral-400);
+
+  /* Backgrounds */
+  --color-bg-page: var(--palette-white);
+  --color-bg-surface: var(--palette-neutral-50);
+  --color-bg-raised: var(--palette-white);
+  --color-bg-control: var(--palette-neutral-100);
+  --color-bg-hover: var(--palette-neutral-100);
+
+  /* Borders */
+  --color-border-default: var(--palette-neutral-200);
+  --color-border-hover: var(--palette-neutral-300);
+
+  /* Progress bar */
+  --color-progress-track: var(--palette-neutral-200);
+  --color-progress-from: var(--palette-accent-500);
+  --color-progress-to: var(--palette-green-500);
+
+  /* Skeleton bones */
+  --color-skeleton: rgb(0 0 0 / 8%);
+
+  /* Shadows */
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%);
+}

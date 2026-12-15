@@ -1,26 +1,26 @@
 .container {
   min-height: 100vh;
-  padding: var(--spacing-md);
-  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-md));
+  padding: var(--space-4);
+  padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-4));
 }
 
 .header {
-  padding: var(--spacing-lg) 0 var(--spacing-xl);
+  padding: var(--space-6) 0 var(--space-8);
 }
 
 .headerTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 800px;
+  max-width: var(--width-content);
   margin: 0 auto;
-  gap: var(--spacing-sm);
+  gap: var(--space-2);
 }
 
 .headerActions {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-1);
   flex-shrink: 0;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .main {
-  max-width: 800px;
+  max-width: var(--width-content);
   margin: 0 auto;
 
   /* Focused only from code, after the banner leaves: no ring around the whole content */
@@ -40,57 +40,57 @@
 
 .createFab {
   position: fixed;
-  right: var(--spacing-md);
-  bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-md));
+  right: var(--space-4);
+  bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-4));
   z-index: var(--z-fab);
   text-decoration: none;
 }
 
 @media (min-width: 768px) {
   .createFab {
-    right: var(--spacing-xl);
-    bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-xl));
+    right: var(--space-8);
+    bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
   }
 }
 
 .empty {
   text-align: center;
-  padding: var(--spacing-2xl) var(--spacing-md);
-  color: var(--text-secondary);
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text-muted);
 
   p {
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--space-2);
   }
 }
 
 .emptyHint {
   font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
+  color: var(--color-text-subtle);
 }
 
 .listGrid {
   display: grid;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
   grid-template-columns: 1fr;
 }
 
 .card {
   position: relative;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--space-6);
   box-shadow: var(--shadow-md);
-  transition: all 0.2s ease;
+  transition: all var(--duration-base) var(--ease-standard);
 
   &:hover {
     box-shadow: var(--shadow-md);
-    border-color: var(--border-hover);
+    border-color: var(--color-border-hover);
   }
 
   &:has(.cardLink:focus-visible) {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: var(--border-width-thick) solid var(--color-primary);
+    outline-offset: var(--focus-ring-offset);
   }
 }
 
@@ -116,12 +116,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-sm);
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
 
   h2 {
     font-size: var(--font-size-xl);
-    color: var(--text-primary);
+    color: var(--color-text-default);
     flex: 1;
     min-width: 0;
   }
@@ -129,29 +129,29 @@
 
 .badge {
   background-color: var(--color-primary);
-  color: var(--bg-primary);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-bg-page);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
 
 .description {
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-  margin-bottom: var(--spacing-md);
-  line-height: 1.5;
+  margin-bottom: var(--space-4);
+  line-height: var(--line-height-normal);
 }
 
 .cardFooter {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--space-1);
   font-size: var(--font-size-xs);
-  color: var(--text-tertiary);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--border-color);
+  color: var(--color-text-subtle);
+  padding-top: var(--space-2);
+  border-top: var(--border-width-thin) solid var(--color-border-default);
 }
 
 .date,
@@ -164,8 +164,8 @@
   pointer-events: auto;
 
   /* Touch-friendly target */
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,8 +174,8 @@
 /* Tablet and up */
 @media (min-width: 768px) {
   .container {
-    padding: var(--spacing-xl);
-    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + var(--spacing-xl));
+    padding: var(--space-8);
+    padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
   }
 
   .listGrid {
@@ -199,5 +199,5 @@
 .containerLoading {
   composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
 
-  --fade-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0));
+  --fade-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0));
 }

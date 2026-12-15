@@ -3,20 +3,20 @@
 }
 
 .toast {
-  background: var(--bg-elevated) !important;
-  border: 1px solid var(--border-color) !important;
-  color: var(--text-primary) !important;
+  background: var(--color-bg-raised) !important;
+  border: var(--border-width-thin) solid var(--color-border-default) !important;
+  color: var(--color-text-default) !important;
   box-shadow: var(--shadow-lg) !important;
-  font-family: var(--font-family);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
 }
 
 .title {
-  color: var(--text-primary) !important;
+  color: var(--color-text-default) !important;
 }
 
 .description {
-  color: var(--text-secondary) !important;
+  color: var(--color-text-muted) !important;
 }
 
 .success {

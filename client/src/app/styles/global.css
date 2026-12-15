@@ -8,16 +8,16 @@
 
 html,
 body {
-  font-family: var(--font-family);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-base);
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  line-height: 1.5;
+  color: var(--color-text-default);
+  background-color: var(--color-bg-page);
+  line-height: var(--line-height-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
 }
 
 /* The page colour lives on html alone: a body or page painted the same colour would hide the snow layer under them */
@@ -38,8 +38,8 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
 }
 
 h1 {

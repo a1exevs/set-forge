@@ -1,10 +1,10 @@
 .exerciseCard {
-  background-color: var(--bg-elevated);
-  border: 2px solid var(--border-color);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thick) solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--space-6);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--duration-base) var(--ease-standard);
   user-select: none;
 
   &:active {
@@ -13,12 +13,11 @@
   }
 
   &.completed {
+    /* Hex: a modern `rgb()` would move the gradient to oklab */
+    --exercise-card-tint: #34d3990d;
+
     border-color: var(--color-success);
-    background: linear-gradient(
-      135deg,
-      var(--bg-elevated),
-      #34d3990d
-    ); /* hex: a modern `rgb()` would move the gradient to oklab */
+    background: linear-gradient(135deg, var(--color-bg-raised), var(--exercise-card-tint));
   }
 }
 
@@ -26,8 +25,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: var(--spacing-md);
-  min-height: 44px;
+  margin-bottom: var(--space-4);
+  min-height: var(--size-touch-target);
 }
 
 .exerciseInfo {
@@ -37,28 +36,28 @@
 .exerciseName {
   display: block;
   font-size: var(--font-size-lg);
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-default);
+  margin-bottom: var(--space-1);
 }
 
 .muscleBadge {
   display: inline-block;
-  background-color: rgb(96 165 250 / 15%);
+  background-color: var(--color-primary-subtle);
   color: var(--color-primary);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .checkmark {
   font-size: var(--font-size-2xl);
   color: var(--color-success);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
 }
 
 .checkEnter {
-  transition: all 300ms ease-out;
+  transition: all var(--duration-slow) var(--ease-out);
 }
 
 .checkEnterFrom {
@@ -72,7 +71,7 @@
 }
 
 .checkLeave {
-  transition: all 300ms ease-in;
+  transition: all var(--duration-slow) var(--ease-in);
 }
 
 .checkLeaveFrom {
@@ -88,8 +87,8 @@
 .exerciseDetails {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-md);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .detail {
@@ -99,31 +98,31 @@
 .detailLabel {
   display: block;
   font-size: var(--font-size-xs);
-  color: var(--text-tertiary);
-  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-1);
 }
 
 .detailValue {
   display: block;
   font-size: var(--font-size-lg);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
 }
 
 .progressBarContainer {
   height: 12px;
-  background-color: var(--progress-bg);
+  background-color: var(--color-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--space-2);
 }
 
 .progressBar {
   width: var(--progress, 0%);
   height: 100%;
-  background: linear-gradient(90deg, var(--progress-fill-start), var(--progress-fill-end));
+  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
   border-radius: var(--radius-lg);
-  transition: width 0.3s ease;
+  transition: width var(--duration-slow) var(--ease-standard);
 
   &.progressCompleted {
     background: var(--color-success);
@@ -133,7 +132,7 @@
 .hint {
   text-align: center;
   font-size: var(--font-size-xs);
-  color: var(--text-tertiary);
+  color: var(--color-text-subtle);
   margin: 0;
 }
 

@@ -1,0 +1,9 @@
+/* Transitions of the interface; keyframe animations (choreography, loops) keep their own timings */
+:root {
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
+  --duration-slow: 0.3s;
+  --ease-standard: ease;
+  --ease-out: ease-out;
+  --ease-in: ease-in;
+}

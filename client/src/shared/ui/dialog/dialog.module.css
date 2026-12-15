@@ -7,7 +7,7 @@
 .dialogBackdrop {
   position: absolute;
   inset: 0;
-  background-color: var(--dialog-backdrop);
+  background-color: var(--dialog-backdrop, transparent);
   opacity: 0.9;
 
   &[data-closed] {
@@ -16,7 +16,7 @@
 
   &[data-enter],
   &[data-leave] {
-    transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity var(--duration-slow) var(--ease-standard);
   }
 }
 
@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: var(--space-2);
 }
 
 .dialogPanel {
@@ -46,13 +46,13 @@
 
   &[data-enter],
   &[data-leave] {
-    transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity var(--duration-slow) var(--ease-standard);
   }
 }
 
 @media (min-width: 600px) {
   .dialogOverlay {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .dialogPanel {

@@ -7,10 +7,10 @@
   border: none;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 
   svg {
     display: block;
@@ -28,18 +28,18 @@
 
   /* Color / surface */
   &.ghost {
-    padding: var(--spacing-xs);
+    padding: var(--space-1);
     background-color: transparent;
-    color: var(--text-primary);
+    color: var(--color-text-default);
 
     &[data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true']) {
-      background-color: var(--bg-hover);
+      background-color: var(--color-bg-hover);
     }
   }
 
   &.primary {
     background-color: var(--color-primary);
-    color: var(--bg-primary);
+    color: var(--color-bg-page);
     box-shadow: var(--shadow-lg);
 
     &[data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true']) {
@@ -58,7 +58,7 @@
   }
 
   &.circle {
-    border-radius: 50%;
+    border-radius: var(--radius-full);
   }
 
   /* Size */
@@ -69,12 +69,12 @@
   }
 
   &.md {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: var(--size-touch-target);
+    min-height: var(--size-touch-target);
   }
 
   &.lg {
-    min-width: 56px;
-    min-height: 56px;
+    min-width: var(--size-fab);
+    min-height: var(--size-fab);
   }
 }

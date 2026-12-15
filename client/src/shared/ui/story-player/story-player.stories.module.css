@@ -3,7 +3,7 @@
   width: 320px;
   height: 568px;
   border-radius: var(--radius-xl);
-  background: var(--bg-secondary);
+  background: var(--color-bg-surface);
 }
 
 .slide {
@@ -12,7 +12,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: var(--spacing-xl);
-  font-size: 2rem;
-  font-weight: 800;
+  padding: var(--space-8);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
 }

@@ -1,7 +1,7 @@
 .wordmark {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--space-2);
   flex-shrink: 0;
   min-width: 0;
 }
@@ -14,23 +14,28 @@
 }
 
 .title {
-  color: #fefefe;
+  /* The brand lettering: the same white with a dark stroke and a blue glow in both themes */
+  --wordmark-fill: #fefefe;
+  --wordmark-stroke: #070606;
+  --wordmark-glow: rgb(96 165 250 / 70%);
+
+  color: var(--wordmark-fill);
   font-size: clamp(1rem, 4vw, 1.35rem);
-  font-weight: 800;
+  font-weight: var(--font-weight-extrabold);
   letter-spacing: 0.06em;
   line-height: 1.1;
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px #070606;
+  -webkit-text-stroke: 1.5px var(--wordmark-stroke);
   paint-order: stroke fill;
-  text-shadow: 0 4px 10px rgb(96 165 250 / 70%);
+  text-shadow: 0 4px 10px var(--wordmark-glow);
   white-space: nowrap;
   margin: 0;
 }
 
 .leadingTitle {
   font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-default);
   line-height: 1.1;
   white-space: nowrap;
 }

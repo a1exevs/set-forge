@@ -1,28 +1,28 @@
 .container {
   min-height: 100vh;
-  padding: var(--spacing-md);
-  padding-bottom: var(--spacing-2xl);
+  padding: var(--space-4);
+  padding-bottom: var(--space-12);
 }
 
 .errorMessage {
   text-align: center;
   color: var(--color-danger);
   font-size: var(--font-size-lg);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--space-6);
 }
 
 .header {
   text-align: center;
-  padding: var(--spacing-lg) 0;
+  padding: var(--space-6) 0;
 
   h1 {
     font-size: var(--font-size-2xl);
-    color: var(--text-primary);
+    color: var(--color-text-default);
   }
 }
 
 .main {
-  max-width: 600px;
+  max-width: var(--width-form);
   margin: 0 auto;
 }
 
@@ -30,7 +30,7 @@
 .fields {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xl);
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   border: none;
@@ -40,17 +40,17 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xl);
+  gap: var(--space-8);
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
-  gap: var(--spacing-md);
+  padding: var(--space-6);
+  gap: var(--space-4);
 }
 
 .sectionWithoutGap {
@@ -61,16 +61,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--space-6);
 
   h2 {
     font-size: var(--font-size-xl);
-    color: var(--text-primary);
+    color: var(--color-text-default);
   }
 }
 
 .fieldError {
-  margin: var(--spacing-xs) 0 0;
+  margin: var(--space-1) 0 0;
   font-size: var(--font-size-xs);
   color: var(--color-danger);
 }
@@ -78,9 +78,9 @@
 .label {
   display: block;
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
 }
 
 .input,
@@ -88,22 +88,22 @@
 .inputSmall {
   composes: fieldDisabled from '@shared/ui/styles/field.module.css';
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-bg-control);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 16px; /* Prevent iOS zoom */
-  transition: all 0.2s ease;
+  color: var(--color-text-default);
+  font-size: var(--font-size-base); /* Prevent iOS zoom */
+  transition: all var(--duration-base) var(--ease-standard);
 
   &:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgb(96 165 250 / 10%);
+    box-shadow: var(--shadow-focus);
   }
 
   &::placeholder {
-    color: var(--text-tertiary);
+    color: var(--color-text-subtle);
   }
 }
 
@@ -114,31 +114,31 @@
 
 .inputSmall {
   text-align: center;
-  padding: var(--spacing-sm);
+  padding: var(--space-2);
 }
 
 .emptyExercises {
   text-align: center;
-  color: var(--text-tertiary);
+  color: var(--color-text-subtle);
   font-size: var(--font-size-sm);
-  padding: var(--spacing-xl) 0;
+  padding: var(--space-8) 0;
 }
 
 .exerciseList {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
 .exerciseCard {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-bg-control);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
-  padding: var(--spacing-md);
+  padding: var(--space-4);
   position: relative;
-  gap: var(--spacing-md);
+  gap: var(--space-4);
 }
 
 .exerciseHeader {
@@ -151,7 +151,7 @@
 .exerciseActions {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-1);
 }
 
 /* Only the handle starts a drag on a touch screen; a swipe anywhere else scrolls the form */
@@ -160,13 +160,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
   padding: 0;
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--text-tertiary);
+  color: var(--color-text-subtle);
   cursor: grab;
   touch-action: none;
 
@@ -187,12 +187,12 @@
 
 .exerciseNumber {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-primary);
-  background-color: var(--bg-primary);
+  background-color: var(--color-bg-page);
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,15 +201,15 @@
 .removeButton {
   composes: fieldDisabled from '@shared/ui/styles/field.module.css';
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--space-1) var(--space-2);
   cursor: pointer;
   font-size: var(--font-size-lg);
-  color: var(--text-tertiary);
-  transition: all 0.2s ease;
-  min-width: 44px;
-  min-height: 44px;
+  color: var(--color-text-subtle);
+  transition: all var(--duration-base) var(--ease-standard);
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,31 +217,31 @@
   &:hover:not(:disabled) {
     background: var(--color-danger);
     border-color: var(--color-danger);
-    color: white;
+    color: var(--color-on-danger);
   }
 }
 
 .fieldRow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-sm);
+  gap: var(--space-2);
 }
 
 .actions {
   display: flex;
-  gap: var(--spacing-md);
-  padding: 0 var(--spacing-lg);
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
 
   button {
     flex: 1;
-    min-height: 44px;
+    min-height: var(--size-touch-target);
   }
 }
 
 /* Tablet and up */
 @media (min-width: 768px) {
   .container {
-    padding: var(--spacing-xl);
+    padding: var(--space-8);
   }
 
   .actions {

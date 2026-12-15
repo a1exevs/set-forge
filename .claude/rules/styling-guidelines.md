@@ -1,5 +1,5 @@
 ---
-description: Styling — CSS modules next to components, camelCase classes, tokens, composes, no inline styles
+description: Styling — CSS modules next to components, camelCase classes, composes, no inline styles
 paths:
   - "client/**"
 ---
@@ -22,10 +22,8 @@ targets support the feature natively.
 
 ## Tokens
 
-- The tokens are custom properties of `client/src/shared/ui/styles/tokens.css` (imported once by `global.css`):
-  `var(--spacing-md)`, `var(--color-primary)`, `var(--radius-md)`, `var(--font-size-sm)`, `var(--z-modal)` — never a
-  literal value they cover.
-- A value set by a theme comes from a token, so it switches with `data-theme`.
+- Values come from the design tokens (`var(--space-4)`, `var(--color-text-muted)`): their files, names and where a
+  literal may stand — [design-tokens](design-tokens.md).
 - A colour inside a gradient stays in the legacy notation (hex, `rgba()`): one colour in modern syntax moves the
   whole gradient's interpolation to oklab.
 
@@ -37,7 +35,7 @@ A block repeated in several modules is a class in a module of `client/src/shared
 ```css
 .input {
   composes: fieldDisabled from '@shared/ui/styles/field.module.css';
-  padding: var(--spacing-sm);
+  padding: var(--space-2);
 }
 ```
 
@@ -74,4 +72,4 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 | Valid standard CSS; camelCase classes; `composes` and `:global` known; prefix media notation; simple `:not()` | `npm run client:lint` · `client/stylelint.config.mjs` |
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | CSS modules imported by relative path, no `src/...` | `npm run client:lint` · ESLint `no-restricted-imports` · `client/linter/rules/fsd-imports-rule.ts` |
-| Tokens instead of literals, legacy colours in gradients, module next to the component, repeated blocks via `composes` | ❌ review |
+| Legacy colours in gradients, module next to the component, repeated blocks via `composes` | ❌ review |

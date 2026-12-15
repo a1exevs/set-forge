@@ -1,7 +1,7 @@
 /* The card's phone frame and the poster it gives, side by side */
 .pair {
   flex-flow: row wrap;
-  gap: var(--spacing-xl);
+  gap: var(--space-8);
 }
 
 .poster {
