@@ -1,11 +1,18 @@
 @use './variables' as *;
 
+// A height by the screen: on a phone `vh` ignores the browser's toolbar and overflows while it shows; `dvh` follows
+// it, and `vh` stays the fallback for browsers without `dvh`.
+@mixin viewport-height($property, $share: 100) {
+  #{$property}: #{$share}vh;
+  #{$property}: #{$share}dvh;
+}
+
 // The loading state of a page: it fills the first screen and never scrolls, and the cut at the bottom fades into
 // the page. `$fade-bottom` is where the fade ends — above a fixed bottom bar, or the bottom of the screen.
 @mixin loading-screen($fade-bottom: 0) {
+  @include viewport-height(height);
+
   position: relative;
-  height: 100vh;
-  height: 100dvh;
   overflow: hidden;
 
   &::after {

@@ -32,6 +32,9 @@ Use the variables of `client/src/shared/ui/styles/variables.scss` (`$spacing-*`,
 - Nesting: `&:hover`, `&.modifier`, `&Header`.
 - Several / conditional classes: template literals with `classes.x`, `isActive ? classes.active : ''`.
 - Responsive: `@media (min-width: 768px)`; layout with Flexbox / Grid; transitions `transition: all 0.2s ease-in-out`.
+- A height, min-height or max-height by the screen goes through `@include viewport-height(min-height)` (a share:
+  `viewport-height(max-height, 90)`), never a bare `vh`: on a phone `vh` ignores the browser's toolbar, so a block
+  sized by it overflows the screen while the toolbar shows.
 
 ## No inline styles
 
@@ -46,3 +49,4 @@ Use the variables of `client/src/shared/ui/styles/variables.scss` (`$spacing-*`,
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | SCSS modules imported by relative path, no `src/...` | `npm run client:lint` · ESLint `no-restricted-imports` · `client/linter/rules/fsd-imports-rule.ts` |
 | camelCase classes, variables instead of literals, module next to the component, repeated blocks as mixins | ❌ review |
+| Screen heights through `viewport-height`, no bare `vh` | ❌ review |

@@ -1,5 +1,6 @@
 .container {
-  min-height: 100vh;
+  @include viewport-height(min-height);
+
   padding: $spacing-md;
   padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0) + $spacing-md);
 }

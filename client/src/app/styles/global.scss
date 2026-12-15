@@ -24,7 +24,8 @@ body {
 }
 
 #root {
-  min-height: 100vh;
+  @include viewport-height(min-height);
+
   display: flex;
   flex-direction: column;
 }
