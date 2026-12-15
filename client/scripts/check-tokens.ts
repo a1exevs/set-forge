@@ -8,7 +8,8 @@
 //   6. every breakpoint (`@custom-media` of the token files) is read;
 //   7. a breakpoint is read only by pages and app (and the dialog, bound to the window): a component below them
 //      adapts to its container;
-//   8. a `@container` threshold is a breakpoint value, so both kinds of query share one scale.
+//   8. a `@container` threshold is a breakpoint value, so both kinds of query share one scale;
+//   9. a height by the screen in `vh` is followed by the same height in `dvh`, `vh` staying its fallback.
 // Exit code 1 lists every violation.
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -168,6 +169,18 @@ for (const path of cssFiles.filter(path => !isTokenFile(path))) {
     }
   }
 }
+// 9. screen heights: `vh` ignores a phone browser's toolbar, `dvh` follows it
+for (const path of cssFiles) {
+  const source = readSource(path);
+  for (const match of source.matchAll(/\b((?:min-|max-)?height)\s*:\s*([\d.]+)vh\s*;(\s*\1\s*:\s*\2dvh\s*;)?/g)) {
+    if (match[3] === undefined) {
+      problems.push(
+        `${rel(path)}:${lineAt(source, match.index)}: ${match[1]}: ${match[2]}vh needs ${match[1]}: ${match[2]}dvh right after it`,
+      );
+    }
+  }
+}
+
 for (const [name, { path }] of breakpoints) {
   if (!readBreakpoints.has(name)) {
     problems.push(`${rel(path)}: ${name} is read nowhere — remove it, the page that needs it brings it back`);
@@ -179,5 +192,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 process.stdout.write(
-  `Tokens OK: ${tokens.size} tokens and ${breakpoints.size} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages.\n`,
+  `Tokens OK: ${tokens.size} tokens and ${breakpoints.size} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages, screen heights in dvh.\n`,
 );

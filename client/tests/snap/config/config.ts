@@ -18,6 +18,9 @@ const setupTestsEnvPath = resolve(rootDir, 'tests', 'common', 'setup-tests-env.t
 const setupTestingLibraryPath = resolve(rootDir, 'tests', 'common', 'setup-testing-library.ts');
 const jsdomEnvironmentPath = resolve(rootDir, 'tests', 'common', 'jsdom-environment.ts');
 
+// A day outside the recap window (workout-session/recap-window): no snow or recap banner, the same output any day
+const SNAPSHOT_DAY = new Date(2026, 5, 1, 12, 0);
+
 const config: Config = {
   moduleFileExtensions: ['js', 'jsx', 'json', 'ts', 'tsx'],
   rootDir,
@@ -26,6 +29,27 @@ const config: Config = {
   transformIgnorePatterns: ['/node_modules/(?!(@wavesurfer/react|wavesurfer.js)/)'],
   setupFiles: [setupTestsEnvPath],
   setupFilesAfterEnv: [setupTestingLibraryPath],
+  // Only the clock is fixed; timers stay real, so async rendering runs as without fakes
+  fakeTimers: {
+    enableGlobally: true,
+    now: SNAPSHOT_DAY.getTime(),
+    doNotFake: [
+      'hrtime',
+      'nextTick',
+      'performance',
+      'queueMicrotask',
+      'requestAnimationFrame',
+      'cancelAnimationFrame',
+      'requestIdleCallback',
+      'cancelIdleCallback',
+      'setImmediate',
+      'clearImmediate',
+      'setInterval',
+      'clearInterval',
+      'setTimeout',
+      'clearTimeout',
+    ],
+  },
   transform: {
     '^.+\\.[jt]sx?$': ['ts-jest', { tsconfig: 'tsconfig.spec.json' }],
   },

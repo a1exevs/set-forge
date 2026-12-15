@@ -70,6 +70,9 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
   through a portal (the Headless UI `anchor`, the dialogs).
 - A query that is not about width — `(hover: hover) and (pointer: fine)` for a hover effect,
   `prefers-reduced-motion` — stands anywhere; a hover effect never hides behind a width.
+- A height by the screen (`height`, `min-height`, `max-height`) is a pair: `min-height: 100vh;` then
+  `min-height: 100dvh;`. On a phone `vh` ignores the browser's toolbar, so a block sized by it overflows while the
+  toolbar shows; `dvh` follows it, and `vh` stays the fallback for the build targets without `dvh`.
 - The prefix notation (`min-width:`): Safari 16 of the build targets (`build.target` in `client/vite.config.ts`)
   has no range syntax.
 
@@ -85,6 +88,7 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 |---|---|
 | Valid standard CSS; camelCase classes; `composes` and `:global` known; prefix media notation; simple `:not()` | `npm run client:lint` · `client/stylelint.config.mjs` |
 | No width literal in `@media`; the viewport only in pages, app and the dialog | `npm run client:lint` · stylelint `media-feature-name-disallowed-list` · `client/scripts/check-tokens.ts` |
+| A screen height in `vh` is followed by its `dvh` | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | An adaptive component queries a container on its own `.root`; a hover effect asks for hover, not width | ❌ review |
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | CSS modules imported by relative path, no `src/...` | `npm run client:lint` · ESLint `no-restricted-imports` · `client/linter/rules/fsd-imports-rule.ts` |

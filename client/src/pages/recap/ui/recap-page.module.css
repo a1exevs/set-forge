@@ -24,6 +24,7 @@
     height: auto;
     aspect-ratio: 9 / 16;
     max-height: 90vh;
+    max-height: 90dvh;
     border-radius: 1.75rem;
     box-shadow:
       0 0 0 var(--border-width-thin) var(--forge-coal),
