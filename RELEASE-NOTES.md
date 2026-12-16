@@ -1,3 +1,16 @@
+# Release v0.9.1
+## What's Changed
+* [Common] RELEASE-NOTES.md update v0.9.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/188
+* [Bugfix] Fixing the date of the client snapshot tests by @a1exevs in https://github.com/a1exevs/set-forge/pull/191
+* [Common] Version increase v0.9.1 by @a1exevs in https://github.com/a1exevs/set-forge/pull/192
+* [Testing] Release v0.9.1 by @a1exevs in https://github.com/a1exevs/set-forge/pull/193
+* [Bugfix] Fitting page heights to the visible screen on phones by @a1exevs in https://github.com/a1exevs/set-forge/pull/190
+* [Testing] Release v0.9.1 by @a1exevs in https://github.com/a1exevs/set-forge/pull/195
+* Release v0.9.1 by @a1exevs in https://github.com/a1exevs/set-forge/pull/194
+
+
+**Full Changelog**: https://github.com/a1exevs/set-forge/compare/v0.9.0...v0.9.1
+
 # Release v0.9.0
 ## What's Changed
 * [Common] RELEASE-NOTES.md update v0.8.0 by @a1exevs in https://github.com/a1exevs/set-forge/pull/168
