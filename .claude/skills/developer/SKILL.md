@@ -214,7 +214,7 @@ A red visual check is judged image by image: open the `-diff.png` and `-actual.p
 `client/test-results/visual/` and set them against the task. A difference the task asks for, in a story within the
 reach of step 4 → `npm run client:test:visual-update`, the refreshed references go into the same commit and are listed
 in the report. A difference outside that reach, or one that looks broken (a shifted layout, lost text, an error frame)
-→ a defect, fixed in the iteration; one that cannot be explained stops autonomous mode like a contradiction.
+→ a defect, fixed in the iteration.
 
 - **Manual (default).** Per iteration: implement → verify → a table of files and changes → GATE. Changes requested →
   revise and re-gate. Tick the iteration in `status.md` only after the yes; never start N+1 before N is approved.
