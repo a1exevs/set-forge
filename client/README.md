@@ -56,7 +56,7 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 | `npm run test:e2e:debug` | Playwright debug (step through with inspector) |
 | `npm run test` | Unit + snap + e2e |
 | `npm run storybook` / `npm run build-storybook` | Storybook |
-| `npm run chromatic` | Chromatic |
+| `npm run test:visual` / `npm run test:visual-update` | Visual check of the Storybook stories in Docker / refresh its references |
 | `npm run docs` | TypeDoc |
 | `npm run generate:icons` | Regenerate favicon/OG PNG/ICO from `public/*.svg` (see below) |
 | `npm run e2e:install` | Download Playwright browsers (required once after `npm install` or Playwright upgrade) |

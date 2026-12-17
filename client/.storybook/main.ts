@@ -37,7 +37,6 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
     getAbsolutePath('@storybook/addon-essentials'),
-    getAbsolutePath('@chromatic-com/storybook'),
     getAbsolutePath('@storybook/addon-interactions'),
     // Accessibility panel: axe runs on the open story; keep it green (see .claude/rules/storybook.md).
     // TODO: axe and play functions on every story in CI — @storybook/test-runner, or the Vitest addon of Storybook 9.

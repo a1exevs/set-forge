@@ -56,7 +56,8 @@ const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/;
 /** TanStack Router file routes: `__root.tsx`, `$id.tsx`. */
 const ROUTE_FILE = /^(__root|\$[a-z][a-zA-Z0-9]*)\.tsx$/;
 const KEBAB_ROOTS = ['src', 'tests', 'linter', 'scripts'];
-const SKIP_NAMES = new Set(['node_modules', '__snapshots__', '__mocks__', '@x']);
+// Generated output is named by its generator: Jest snapshots, the story-id screenshots of the visual check
+const SKIP_NAMES = new Set(['node_modules', '__snapshots__', '__screenshots__', '__mocks__', '@x']);
 
 const problems: string[] = [];
 const rel = (path: string): string => relative(clientDir, path).split('\\').join('/');
