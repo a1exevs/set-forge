@@ -204,10 +204,17 @@ GATE. On yes save `lld.md` with the answers (and `hld.md` if it changed).
 | `client/` | `npm run client:lint` · `npm run client:test` |
 | `server/` | `npm run server:lint` · `npm run server:test:unit` |
 | `scripts/`, `docs/`, root configs | `npm run lint:root` |
+| how a component or page looks — its markup, styles or stories, `client/.storybook/` | `npm run client:test:visual` |
 | a behavior you can see — on screen or in the API — while iterating | the verification stand (§7) |
 
 Update snapshots (`npm run client:test:snap-update`) only for an intended visual change, and say so. The e2e suites
 belong to the testing stage.
+
+A red visual check is judged image by image: open the `-diff.png` and `-actual.png` of each failed story in
+`client/test-results/visual/` and set them against the task. A difference the task asks for, in a story within the
+reach of step 4 → `npm run client:test:visual-update`, the refreshed references go into the same commit and are listed
+in the report. A difference outside that reach, or one that looks broken (a shifted layout, lost text, an error frame)
+→ a defect, fixed in the iteration.
 
 - **Manual (default).** Per iteration: implement → verify → a table of files and changes → GATE. Changes requested →
   revise and re-gate. Tick the iteration in `status.md` only after the yes; never start N+1 before N is approved.

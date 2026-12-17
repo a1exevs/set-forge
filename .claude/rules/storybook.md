@@ -1,5 +1,5 @@
 ---
-description: Storybook — one stories file next to every component, titles by FSD layer, showcase stories, viewports, Chromatic
+description: Storybook — one stories file next to every component, titles by FSD layer, showcase stories, viewports, the visual check
 paths:
   - "client/src/**/ui/**"
   - "client/src/**/*.stories.tsx"
@@ -9,7 +9,7 @@ paths:
 # Storybook
 
 Every component has one `*.stories.tsx` next to it; the story is the component's visual contract and the input of
-Chromatic. Few stories per component, each showing one axis or one state, not one story per prop combination.
+the visual check. Few stories per component, each showing one axis or one state, not one story per prop combination.
 
 ## One file per component
 
@@ -28,7 +28,7 @@ Chromatic. Few stories per component, each showing one axis or one state, not on
 - The toolbar language (`preview.tsx`) renders every story in the chosen language; a story never fixes the language
   itself.
 - The toolbar theme (`preview.tsx`, dark by default) sets the app theme; a component that draws both themes shows the
-  light one in its own story with `globals: { theme: 'light' }`, so Chromatic snapshots it.
+  light one in its own story with `globals: { theme: 'light' }`, so the visual check shoots it.
 
 ## Shape of a `shared` story
 
@@ -76,11 +76,20 @@ export const Variant: Story = {
   the auth forms) with fixtures from `.storybook/fixtures/` and `fn()` callbacks. Pages and widgets never render a
   data layer: theirs hold the queries.
 
-## Chromatic
+## Visual check
 
-- Chromatic snapshots every story, so a matrix story covers all its variants in one snapshot and `play` decides
-  what the snapshot shows.
-- Chromatic honours the story's `viewport.defaultViewport`, which is what the `build*StoryObj` helpers set.
+`npm run client:test:visual` shoots every story of the built Storybook and compares it with its reference image in
+`client/tests/visual/__screenshots__/`, in the Playwright Docker image so the pixels match on every machine and in CI
+(`client/tests/visual/`, `client/scripts/run-visual-tests.ts`). An intended change refreshes the references with
+`npm run client:test:visual-update` in the same change; the report with the reference, the new image and their
+difference is `client/playwright-report/visual/`.
+
+- A matrix story covers all its variants in one image, and `play` decides what the image shows.
+- The page takes the size of the story's `viewport.defaultViewport` (what the `build*StoryObj` helpers set), else
+  `DEFAULT_VIEWPORT` of `client/tests/visual/helpers/stories.ts`; the image is the full page, portals included.
+- The `visual` parameter: `prefersReducedMotion: 'reduce'` for a story that animates, so the image is the final
+  frame; `mask: ['<selector>']` paints over an element that is random by design; `disableSnapshot: true` for a
+  story that cannot hold still at all.
 - Nothing in a story depends on time, randomness or the network: fixtures and `fn()` only.
 
 ## Enforcement
@@ -92,6 +101,7 @@ export const Variant: Story = {
 | Page stories cover `Desktop4k`, `Desktop`, `Tablet` and `Mobile` | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | JSDoc on every story not built by a `build<Viewport>StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Stories compile and render | `npm run client:build-storybook` |
+| Every story matches its reference image, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
 | The Accessibility panel is green on every story | ❌ review |

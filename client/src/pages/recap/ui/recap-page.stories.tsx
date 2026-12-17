@@ -57,6 +57,10 @@ const renderRecapPage =
 const meta = {
   title: 'Pages/RecapPage',
   component: RecapPageLogicLayer,
+  parameters: {
+    // The cover animates and its sparks fall at random: the final frame, with the sparks masked out
+    visual: { prefersReducedMotion: 'reduce', mask: ['canvas'] },
+  },
 } satisfies Meta<typeof RecapPageLogicLayer>;
 
 export default meta;

@@ -48,7 +48,7 @@ npm run client:e2e:install # once, for the client e2e
 | [E2E Tests](.github/workflows/e2e-tests.yml) | `windows-latest` + `ubuntu-latest` | Client Playwright e2e; server Jest e2e (Docker + Testcontainers) |
 | [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client/server build, Storybook build |
 | [Production images](.github/workflows/production-images.yml) | `ubuntu-latest` | The production images build from a clean checkout; the stack (without Caddy) starts with the example config, migrates and answers the health check through nginx |
-| [Chromatic](.github/workflows/chromatic.yml) | — | Visual regression (Storybook) |
+| [Visual Tests](.github/workflows/visual-tests.yml) | `ubuntu-latest` | Every Storybook story against its reference screenshot (Playwright in Docker); the report is the `visual-report` artifact |
 
 ## Available scripts
 
@@ -95,7 +95,8 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run client:stand:stop` | Stop the stands of this checkout (`-- --slot=<k>` another one, `-- --list` the running ones) |
 | `npm run client:test` | Full client test script (unit + snap + e2e) |
 | `npm run client:storybook` / `npm run client:build-storybook` | Storybook |
-| `npm run client:chromatic` | Chromatic |
+| `npm run client:test:visual` | Visual check: every Storybook story against its reference screenshot, in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
+| `npm run client:test:visual-update` | The same, refreshing the references of the stories that changed |
 | `npm run client:docs` | TypeDoc |
 | `npm run client:generate:icons` | Regenerate favicon/OG PNG/ICO from client `public/*.svg` (sources: `logo.svg`, `favicon.svg` — see [client README](client/README.md#generateicons)) |
 | `npm run client:e2e:install` | Download Playwright browsers (once after install or Playwright upgrade) |
