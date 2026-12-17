@@ -24,7 +24,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
     // The sparks are random and move: no snapshot can hold them still
-    chromatic: { disableSnapshot: true },
+    visual: { disableSnapshot: true },
     docs: {
       description: {
         component:

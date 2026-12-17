@@ -73,7 +73,13 @@ const registerMismatchArgs: Story['args'] = {
 const captchaArgs: Story['args'] = {
   activeTab: 'login',
   showCaptcha: true,
-  captchaImageUrl: 'https://placehold.co/200x60/png?text=Captcha',
+  // An inline image: a story never reaches the network (storybook rule)
+  captchaImageUrl:
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60"><rect width="200" height="60" fill="#ccc"/>' +
+        '<text x="100" y="40" font-size="28" text-anchor="middle" fill="#333">Captcha</text></svg>',
+    ),
   formError: 'Please complete the captcha',
 };
 

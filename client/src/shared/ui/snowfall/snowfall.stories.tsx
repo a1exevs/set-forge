@@ -12,7 +12,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
     // The flakes are random and move: no snapshot can hold them still
-    chromatic: { disableSnapshot: true },
+    visual: { disableSnapshot: true },
     docs: {
       description: {
         component:

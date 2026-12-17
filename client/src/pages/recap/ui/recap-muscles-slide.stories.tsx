@@ -48,8 +48,8 @@ const meta = {
   component: Demo,
   parameters: {
     layout: 'fullscreen',
-    // A snapshot taken mid-animation would differ every run: Chromatic sees the final frame
-    chromatic: { prefersReducedMotion: 'reduce' },
+    // A snapshot taken mid-animation would differ every run: the visual check sees the final frame
+    visual: { prefersReducedMotion: 'reduce' },
     docs: {
       description: {
         component:

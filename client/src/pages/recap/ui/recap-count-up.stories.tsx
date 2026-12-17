@@ -31,8 +31,8 @@ const meta = {
   ),
   parameters: {
     layout: 'fullscreen',
-    // A snapshot taken mid-count would differ every run: Chromatic sees the final number
-    chromatic: { prefersReducedMotion: 'reduce' },
+    // A snapshot taken mid-count would differ every run: the visual check sees the final number
+    visual: { prefersReducedMotion: 'reduce' },
     docs: {
       description: {
         component:
