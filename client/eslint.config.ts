@@ -130,11 +130,13 @@ export default defineConfig(
     },
   },
   {
-    // Node CLI scripts, the Playwright API stack and the stand: TypeScript that Node runs as is (typescript-guidelines)
+    // Node CLI scripts, the Playwright API stack, the stand and the seed states: TypeScript that Node runs as is (typescript-guidelines)
     files: [
       'scripts/**/*.ts',
       'tests/e2e/stack/start-api-stack.ts',
       'tests/e2e/stack/api-stack.ts',
+      'tests/e2e/stack/run-e2e.ts',
+      'tests/seed/seed-state.ts',
       'tests/stand/**/*.ts',
     ],
     languageOptions: { globals: { ...globals.node } },

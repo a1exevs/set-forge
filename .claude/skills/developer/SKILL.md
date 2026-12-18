@@ -346,15 +346,16 @@ The steps are the same; the weight moves.
 ## 7. The verification stand
 
 The e2e stack kept running for a hand check: its own throwaway MySQL, Nest and Vite on the ports of a free slot
-(API `5300+k`, client `5400+k`), so it never touches the user's dev servers (5000 / 5173), their `mysql-dev` or
-another session's stand. Code: `client/tests/stand/`.
+(API `5300+k`, client `5400+k`), so it never touches the user's dev servers (5000 / 5173), their `mysql-dev`,
+another session's stand or an e2e run, which takes a slot of the same registry. Code: `client/tests/stand/`.
 
 - Start — in the background (Bash `run_in_background`), from the task's checkout:
   `npm run client:stand -- --preset=<name>`. Wait for the line `[stand] Ready: <client url> …`; the lines before it
   name the slot, and the preset's notes (the login) follow it. Open the client URL in the Browser pane
   (`preview_start` with `url`); the server log is the output of the background task. Record `stand: running:
   slot <k>` in `status.md`.
-- Presets — the state the stand starts in, built through the public API (`client/tests/stand/stand-presets.ts`):
+- Presets — the state the stand starts in, built through the public API (`client/tests/stand/stand-presets.ts`, on the
+  states of `client/tests/seed/seed-state.ts` that the e2e tests seed too):
   `empty` (no users — for flows that start at registration), `user` (a registered user without data), `data` (a
   registered user with two lists and one completed workout session), `active-session` (`data` plus an active workout
   session of the first list with one set logged — resync after a list edit), `history` (`data` plus enough completed

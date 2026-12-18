@@ -6,8 +6,8 @@ import { isCI } from 'tests/e2e/helpers/ci-helpers';
 import { E2E_CLIENT_ORIGIN, E2E_CLIENT_PORT, E2E_HEALTH_URL, E2E_SERVER_ORIGIN } from 'tests/e2e/stack/ports';
 
 /**
- * Full-stack Playwright e2e: ephemeral MySQL + Nest (:5101) + Vite (:5174).
- * See tests/e2e/stack/start-api-stack.ts.
+ * Full-stack Playwright e2e: ephemeral MySQL + Nest + Vite on the ports of this run (tests/e2e/stack/ports.ts).
+ * Started by tests/e2e/stack/run-e2e.ts; see tests/e2e/stack/start-api-stack.ts.
  */
 export default defineConfig({
   testMatch: '**/*.spec.e2e.ts',
@@ -33,7 +33,7 @@ export default defineConfig({
       use: { ...devices['Pixel 5'] },
     },
   ],
-  // Always start a fresh stack — reusing :5101/:5174 can attach to a stale Nest without this run's MySQL.
+  // Always start a fresh stack — a reused port can attach to a stale Nest without this run's MySQL.
   webServer: [
     {
       command: 'node tests/e2e/stack/start-api-stack.ts',
@@ -45,7 +45,7 @@ export default defineConfig({
       stderr: 'pipe',
     },
     {
-      command: `npx cross-env VITE_DEV_SERVER_PORT=${E2E_CLIENT_PORT} VITE_DEV_API_PROXY=${E2E_SERVER_ORIGIN} npm run dev`,
+      command: `npx cross-env VITE_DEV_SERVER_PORT=${E2E_CLIENT_PORT} VITE_DEV_API_PROXY=${E2E_SERVER_ORIGIN} npm run dev -- --strictPort`,
       url: E2E_CLIENT_ORIGIN,
       cwd: rootDir,
       reuseExistingServer: false,

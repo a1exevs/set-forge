@@ -64,7 +64,7 @@ npm run server:test:e2e
 
 On startup, Jest `globalSetup` migrates and seeds the container database using `server/.e2e.env` (see `.e2e.env.example`). Runtime `MYSQL_*` values are written to `test/e2e/.runtime-env.json` (gitignored) and injected before each spec file runs.
 
-Browser full-stack e2e (`npm run client:test:e2e`) uses the same `.e2e.env` secrets and a separate ephemeral MySQL container, but starts a **listening** Nest process on port **5101** with `CLIENT_URL=http://localhost:5174`.
+Browser full-stack e2e (`npm run client:test:e2e`) uses the same `.e2e.env` secrets and a separate ephemeral MySQL container, but starts a **listening** Nest process on the API port of its slot, with `CLIENT_URL` set to the client of the same slot (in CI: port **5101** and `http://localhost:5174`).
 
 ## Database schema (Sequelize migrations)
 
