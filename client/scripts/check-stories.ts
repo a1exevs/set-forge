@@ -31,7 +31,7 @@ const PAGE_VIEWPORTS = ['Desktop4k', 'Desktop', 'Tablet', 'Mobile'];
 const STORY_DECLARATION = /^export const (\w+)[^=]*=\s*(.*?)\s*$/;
 const VIEWPORT_HELPER = /^build(Desktop4K|Desktop|Tablet|Mobile)StoryObj\b/;
 const DIRECTIVE_OR_BLANK = /^\s*(\/\/.*|\/\*(?!\*).*\*\/)?\s*$/;
-const SKIP_DIRS = new Set(['specs', '__snapshots__', '__mocks__']);
+const SKIP_DIRS = new Set(['specs', '__mocks__']);
 
 const problems: string[] = [];
 const rel = (path: string): string => relative(clientDir, path).split('\\').join('/');
@@ -62,7 +62,7 @@ function uiSegments(): UiSegment[] {
   return segments.filter(segment => existsSync(segment.dir));
 }
 
-/** The folder and every nested one (component folders of `shared/ui`), tests and snapshots skipped. */
+/** The folder and every nested one (component folders of `shared/ui`), tests skipped. */
 function folders(dir: string, out: string[] = []): string[] {
   out.push(dir);
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

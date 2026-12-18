@@ -1,0 +1,7 @@
+- text: Reps
+- textbox "Reps"
+- text: Reps
+- textbox "Reps" [invalid]
+- paragraph: Enter a valid number of reps
+- text: Sets
+- textbox "Sets" [disabled]: "3"

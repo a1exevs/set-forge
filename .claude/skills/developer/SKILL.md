@@ -156,7 +156,7 @@ work).
 |---|---|
 | **Exists already** | components, hooks, helpers and server services that already do part of the job — `client/src/shared/ui/index.ts`, the slices of the touched domain, `server/src/<module>` |
 | **Domain and slice** | the domain doc's Map; the FSD layer and slice the change lands in (`.claude/rules/fsd-architecture.md`) |
-| **Reach** | for every file the change touches: who imports it (grep the import path), the invariants of the domain — the `❌ review` ones too — and the snapshot / e2e tests that cover it |
+| **Reach** | for every file the change touches: who imports it (grep the import path), the invariants of the domain — the `❌ review` ones too — and the stories and e2e tests that cover it |
 | **Rules that bite** | the `.claude/rules/*.md` whose `paths` match the touched files, and the sections of them this change runs into |
 | **Contract** | a change of an endpoint, a DTO or Swagger (`.claude/rules/server-api.md`) — or `none` |
 | **Copies** | the same logic elsewhere that a change of behavior must follow — or `none` after a search; `n/a` for a purely additive change |
@@ -207,14 +207,14 @@ GATE. On yes save `lld.md` with the answers (and `hld.md` if it changed).
 | how a component or page looks — its markup, styles or stories, `client/.storybook/` | `npm run client:test:visual` |
 | a behavior you can see — on screen or in the API — while iterating | the verification stand (§7) |
 
-Update snapshots (`npm run client:test:snap-update`) only for an intended visual change, and say so. The e2e suites
-belong to the testing stage.
+The e2e suites belong to the testing stage.
 
-A red visual check is judged image by image: open the `-diff.png` and `-actual.png` of each failed story in
-`client/test-results/visual/` and set them against the task. A difference the task asks for, in a story within the
-reach of step 4 → `npm run client:test:visual-update`, the refreshed references go into the same commit and are listed
-in the report. A difference outside that reach, or one that looks broken (a shifted layout, lost text, an error frame)
-→ a defect, fixed in the iteration.
+A red visual check is judged story by story, each of its two references (`storybook` Visual check): open the
+`-diff.png` and `-actual.png` of a failed image in `client/test-results/visual/`, read the diff the report prints
+for a failed accessibility tree, and set them against the task. A difference the task asks for, in a story within
+the reach of step 4 → `npm run client:test:visual-update`, the refreshed references go into the same commit and are
+listed in the report. A difference outside that reach, or one that looks broken (a shifted layout, lost text, an
+error frame, a role or a name gone from the tree) → a defect, fixed in the iteration.
 
 - **Manual (default).** Per iteration: implement → verify → a table of files and changes → GATE. Changes requested →
   revise and re-gate. Tick the iteration in `status.md` only after the yes; never start N+1 before N is approved.

@@ -1,0 +1,6 @@
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "Video"
+  - tab "Messages"
+  - tab "Notifications"
+  - tab "More"

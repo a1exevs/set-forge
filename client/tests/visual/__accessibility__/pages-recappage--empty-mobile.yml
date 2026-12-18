@@ -1,0 +1,4 @@
+- main:
+  - button "Close the recap"
+  - heading "Nothing to sum up yet" [level=1]
+  - paragraph: Finish a workout this year and the forge will light up

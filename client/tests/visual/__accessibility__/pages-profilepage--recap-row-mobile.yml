@@ -1,0 +1,19 @@
+- banner:
+  - text: Profile
+  - link "Settings":
+    - /url: /settings
+- main:
+  - link "2026 recap":
+    - /url: /recap
+  - paragraph: jane@example.com
+  - button "Log out"
+  - paragraph: Deleting your account permanently removes all your data. This cannot be undone.
+  - button "Delete account"
+  - link "Privacy Policy":
+    - /url: /privacy
+  - link "Terms of Use":
+    - /url: /terms
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "History"
+  - tab "Profile"

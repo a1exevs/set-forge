@@ -1,0 +1,10 @@
+- paragraph: Toasts appear at the bottom-left of the viewport.
+- button "Success"
+- button "Failure"
+- region "Notifications alt+T":
+  - list:
+    - listitem:
+      - button "Close toast":
+        - img
+      - img
+      - text: Workout list created

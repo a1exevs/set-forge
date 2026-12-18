@@ -1,0 +1,4 @@
+- text: Reps
+- textbox "Reps": "10"
+- text: Weight (kg)
+- textbox "Weight (kg)": "62.5"

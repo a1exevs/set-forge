@@ -1,0 +1,10 @@
+- paragraph: Heat map
+- heading "You heated up the most" [level=2]
+- paragraph: Everywhere evenly
+- list:
+  - listitem: Chest 17%
+  - listitem: Back 17%
+  - listitem: Legs 17%
+  - listitem: Shoulders 17%
+  - listitem: Arms 17%
+  - listitem: Core 17%

@@ -1,0 +1,4 @@
+- button "Account menu for jane@example.com" [expanded]
+- menu "Account menu for jane@example.com":
+  - menuitem "Profile"
+  - menuitem "Log out"

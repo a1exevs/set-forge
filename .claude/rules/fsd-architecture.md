@@ -146,8 +146,8 @@ ui ──→ model ──→ api
   public API (§7).
 - `app` is exempt: its segments are wiring (routes, router, query client, styles), not layers of logic.
 
-**Tests** (`*.spec.unit.tsx`, `*.spec.snap.tsx`) live in a `specs/` folder next to the code they test (Jest picks
-them up there); `specs/` holds only tests, `__snapshots__` and `test-utils`. Tests that render the whole app through
+**Tests** (`*.spec.unit.tsx`) live in a `specs/` folder next to the code they test (Jest picks them up there);
+`specs/` holds only tests and `test-utils`. Tests that render the whole app through
 the router live in `app/router/specs/`.
 
 ## 5. Public API (`index.ts`)

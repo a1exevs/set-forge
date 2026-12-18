@@ -1,0 +1,6 @@
+- dialog "Finish workout?":
+  - heading "Finish workout?" [level=2]
+  - paragraph: Two exercises still have sets left.
+  - button "Keep going"
+  - button "Discard"
+  - button "Finish"
