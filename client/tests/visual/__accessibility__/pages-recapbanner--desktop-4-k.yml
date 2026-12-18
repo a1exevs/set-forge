@@ -1,0 +1,7 @@
+- region "Year recap":
+  - button "Hide the recap banner"
+  - paragraph: Year recap
+  - paragraph: Your 2026 recap is ready
+  - link "Open the 2026 recap":
+    - /url: /recap
+    - text: Open

@@ -1,0 +1,5 @@
+- contentinfo:
+  - link "Privacy Policy":
+    - /url: /privacy
+  - link "Terms of Use":
+    - /url: /terms

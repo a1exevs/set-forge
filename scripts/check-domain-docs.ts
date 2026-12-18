@@ -19,7 +19,7 @@ const SECTIONS = ['Glossary', 'Invariants', 'Flows', 'Map'];
 const OPTIONAL_LAST = 'Related';
 const MAX_LINES = 150;
 const PATH_PREFIXES = ['client/', 'server/', 'docs/', '.claude/'];
-const TEST_FILE = /(\.spec\.(unit|snap|e2e)\.tsx?|\.spec\.ts|\.e2e-spec\.ts)$/;
+const TEST_FILE = /(\.spec\.(unit|e2e)\.tsx?|\.spec\.ts|\.e2e-spec\.ts)$/;
 const REVIEW = '❌ review';
 /** Server modules that are infrastructure, not a domain. */
 const INFRA_MODULES = new Set(['app', 'health', 'logger']);

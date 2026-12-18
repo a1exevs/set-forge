@@ -1,0 +1,3 @@
+- dialog "Example dialog":
+  - heading "Dialog title" [level=2]
+  - paragraph: "Focus stays inside; `Esc` and a click on the backdrop call `onClose`."

@@ -1,0 +1,12 @@
+- banner: History 2 workouts
+- main:
+  - button "Push Day Jun 5, 2026 1/2 exercises · 52 min":
+    - heading "Push Day" [level=2]
+    - text: Jun 5, 2026 1/2 exercises · 52 min
+  - button "Leg Day Jun 3, 2026 1/1 exercise · 1 h 5 min":
+    - heading "Leg Day" [level=2]
+    - text: Jun 3, 2026 1/1 exercise · 1 h 5 min
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "History"
+  - tab "Profile"

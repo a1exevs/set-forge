@@ -1,0 +1,31 @@
+- banner:
+  - heading "Set Forge" [level=1]
+  - paragraph: Sign in to sync workouts across devices
+- tablist "Authentication":
+  - link "Log in":
+    - /url: /login
+  - link "Register":
+    - /url: /register
+- text: Email
+- textbox "Email"
+- text: Password
+- textbox "Password": correct-horse
+- text: Confirm password
+- textbox "Confirm password": correct-hrose
+- paragraph: Passwords do not match
+- checkbox "I consent to the processing of my personal data as described in the Privacy Policy" [checked]
+- text: I consent to the processing of my personal data as described in the
+- link "Privacy Policy":
+  - /url: /privacy
+- checkbox "I accept the Terms of Use" [checked]
+- text: I accept the
+- link "Terms of Use":
+  - /url: /terms
+- button "Create account"
+- contentinfo:
+  - link "Privacy Policy":
+    - /url: /privacy
+  - link "Terms of Use":
+    - /url: /terms
+- text: Language
+- button "Language English": English

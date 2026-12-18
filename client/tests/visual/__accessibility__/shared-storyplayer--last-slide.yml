@@ -1,0 +1,6 @@
+- region "Year recap":
+  - button "Close"
+  - group "Slide 4 of 4": Four
+  - button "Previous slide"
+  - button "Next slide" [disabled]
+  - paragraph: Slide 4 of 4

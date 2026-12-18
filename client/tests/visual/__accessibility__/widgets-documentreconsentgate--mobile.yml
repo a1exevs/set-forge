@@ -1,0 +1,13 @@
+- dialog "We’ve updated our documents":
+  - heading "We’ve updated our documents" [level=2]
+  - paragraph: Please review and accept the updated documents to keep using Set Forge.
+  - checkbox "I consent to the processing of my personal data as described in the Privacy Policy"
+  - text: I consent to the processing of my personal data as described in the
+  - link "Privacy Policy":
+    - /url: /privacy
+  - checkbox "I accept the Terms of Use"
+  - text: I accept the
+  - link "Terms of Use":
+    - /url: /terms
+  - button "Log out"
+  - button "Accept" [disabled]

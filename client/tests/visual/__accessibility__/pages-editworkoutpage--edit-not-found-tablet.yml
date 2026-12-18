@@ -1,0 +1,4 @@
+- heading "Workout list not found" [level=2]
+- link "Back to Home":
+  - /url: /
+  - button "Back to Home"

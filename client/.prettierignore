@@ -1,2 +1,5 @@
 # TanStack Router generated file - do not format
 src/app/router/route-tree.gen.ts
+
+# References of the visual check: written by Playwright, compared byte for byte
+tests/visual/__accessibility__

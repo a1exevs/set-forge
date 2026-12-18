@@ -1,0 +1,4 @@
+- button "Workout list actions" [expanded]
+- menu "Workout list actions":
+  - menuitem "Edit"
+  - menuitem "Delete"
