@@ -98,7 +98,7 @@ npm run e2e:install          # from client/
 npm run client:e2e:install
 ```
 
-`test:e2e` runs **full-stack** Playwright scenarios: ephemeral MySQL (Testcontainers) + Nest on port **5101** + Vite on port **5174** (separate from local `client:dev` / `server:start:dev`). Docker must be running. `npm run setup:env` creates `server/.e2e.env` from its example (CI copies the example itself). To watch tests in a real browser window, use `test:e2e:headed` or `test:e2e:ui`.
+`test:e2e` runs **full-stack** Playwright scenarios: ephemeral MySQL (Testcontainers) + Nest + Vite on the ports of a free slot — the registry the verification stand uses (API `5300+k`, client `5400+k`), so runs from several checkouts and the stands next to them never collide, and local `client:dev` / `server:start:dev` stay untouched. With every slot taken the run stops at once and names the holders. CI claims no slot and keeps ports **5101** / **5174**. Docker must be running. `npm run setup:env` creates `server/.e2e.env` from its example (CI copies the example itself). To watch tests in a real browser window, use `test:e2e:headed` or `test:e2e:ui`.
 
 ## API base and dev proxy
 

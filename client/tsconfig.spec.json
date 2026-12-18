@@ -14,7 +14,8 @@
     "build",
     "coverage",
     "tests/e2e/stack/start-api-stack.ts",
+    "tests/e2e/stack/run-e2e.ts",
     "tests/e2e/stack/api-stack.ts",
-    "tests/stand/**/*.ts"
+    "tests/stand/*.ts"
   ]
 }
