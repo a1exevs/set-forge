@@ -78,7 +78,7 @@ Fast checks run in every iteration of the work, heavy ones once, when the change
 | Touched | Every iteration | Once before review |
 |---|---|---|
 | `client/` | `npm run client:lint` · `npm run client:test:unit` | `npm run client:test` |
-| how a component or a page looks — its markup, styles or stories, `client/.storybook/` | `npm run client:test:visual -- --grep "<story>"` for the touched stories | — (the row above) |
+| how a component or a page looks — its markup, styles or stories, `client/.storybook/` | `npm run client:test:visual -- --grep <story>` for the touched stories ([storybook](storybook.md) Visual check) | — (the row above) |
 | `server/` | `npm run server:lint` · `npm run server:test:unit` | `npm run server:test:e2e` · `npm run client:test:e2e` |
 | an endpoint added or changed | — | `npm run server:test:api` against a verification stand |
 | `scripts/`, `docs/`, root configs | `npm run lint:root` · `npm run test:scripts` | — |

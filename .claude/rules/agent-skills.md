@@ -15,7 +15,8 @@ stand.
 
 A skill decides only what its stage owns and never asks the user for another stage's decision: `/analyst` — what
 and why (scope, acceptance, the split into sub-issues by acceptance); `/developer` — how (design, the cut into
-parts, their order, what runs in parallel). A decision found at the wrong stage is handed over with a link
+parts, their order, what runs in parallel); `/tester` — whether the result meets the criteria (the scenarios, what
+proves a criterion, what is a defect). A decision found at the wrong stage is handed over with a link
 (`/analyst #N` for a requirement), not taken.
 
 ## Outward actions

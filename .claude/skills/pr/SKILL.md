@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Create a GitHub Pull Request for the current branch (into develop, the parent branch of a sub-issue or the shared branch of a part) with the repository's title, description and label conventions, linked to its task (issue) with the acceptance criteria as checkboxes — or refresh the description of the branch's open PR from the task folder. Use when the user asks to open / create / refresh a PR or runs /pr.
+description: Create a GitHub Pull Request for the current branch (into develop, the parent branch of a sub-issue or the shared branch of a part) with the repository's title, description and label conventions, linked to its task (issue) with the acceptance criteria as checkboxes, the developer's check, the QA check and the code review — or refresh the description of the branch's open PR from the task folder. Use when the user asks to open / create / refresh a PR or runs /pr.
 ---
 
 # pr
@@ -80,6 +80,9 @@ exists → copy it under `## Developer check` verbatim, its `## Hand check` sect
 tables, so they neither look like the user's acceptance nor count in the checkbox progress. No file →
 `_No stand check was recorded._` (any branch, a sub-branch included).
 
+Then the tester's check, right after it: `/tester` keeps it in `qa-check.md` of the same folder. The file exists →
+copy it under `## QA check` verbatim, a static table like the developer's; no file → no section (any branch).
+
 4. CODE REVIEW LOG
 `/code-review` keeps its findings in `code-review.md` of the branch's task folder (branches §2), in the format of
 `.claude/skills/code-review/SKILL.md`. Read that file (never modify it) and end the PR description with a
@@ -126,7 +129,8 @@ parent branch → the parent's card only.
 7. REFRESH
 Reached from step 1 when the branch already has an open PR (`gh pr view --json number,body`). Rebuild the
 description by steps 2–4 from the current state — the commits, `stand-check.md` (its `## Hand check` included),
-`code-review.md` and, for a parent branch, its sub-issue PRs — and keep the acceptance boxes exactly as ticked. Show
-the diff of the description in one line and apply it with `gh pr edit <n> --body-file <file>` after the user's yes —
-inside `/developer`'s autonomous PR horizon its step 6 yes covers it. Called by `/developer` after a CI fix or the
-hand check (its step 8), or by the user as `/pr` on the same branch.
+`qa-check.md`, `code-review.md` and, for a parent branch, its sub-issue PRs — and keep the acceptance boxes exactly
+as ticked. Show the diff of the description in one line and apply it with `gh pr edit <n> --body-file <file>` after
+the user's yes — inside `/developer`'s autonomous PR horizon its step 6 yes covers it, as the yes of `/tester`'s
+last gate does. Called by `/developer` after a CI fix or the hand check (its step 8), by `/tester` with its result
+(its step 5), or by the user as `/pr` on the same branch.
