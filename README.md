@@ -94,7 +94,7 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run client:stand:stop` | Stop the stands of this checkout (`-- --slot=<k>` another one, `-- --list` the running ones) |
 | `npm run client:test` | Full client test script (unit + e2e) |
 | `npm run client:storybook` / `npm run client:build-storybook` | Storybook |
-| `npm run client:test:visual` | Visual check: every Storybook story against its reference screenshot, in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
+| `npm run client:test:visual` | Visual check: every Storybook story against its two references — the screenshot and the accessibility tree — in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
 | `npm run client:test:visual-update` | The same, refreshing the references of the stories that changed |
 | `npm run client:docs` | TypeDoc |
 | `npm run client:generate:icons` | Regenerate favicon/OG PNG/ICO from client `public/*.svg` (sources: `logo.svg`, `favicon.svg` — see [client README](client/README.md#generateicons)) |
