@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Senior-engineer review of a change set with every finding verified (reproduced or tested), ranked as blocker / important / nit, printed as one table and logged per branch in its task folder under .runtime/tasks/ so that later rounds mark what got fixed and /pr can attach the result. Use when the user asks to review the current changes, the branch since its base, or a commit range, or runs /code-review [base | range].
+description: Senior-engineer review of a change set with every finding verified (reproduced or tested), checked against the acceptance criteria of its task, ranked as blocker / important / nit, printed as one table and logged per branch in its task folder under .runtime/tasks/ so that later rounds mark what got fixed and /pr can attach the result. Use when the user asks to review the current changes, the branch since its base, or a commit range, or runs /code-review [base | range].
 argument-hint: "[<base> | <base>..<head>]"
 ---
 
@@ -39,17 +39,33 @@ log entry made before the commit is not mistaken for one made after it.
 Review **only the changed lines**. Read surrounding code, tests, `.claude/rules/` and `docs/domains/` as much as
 needed to judge them — that is context, not scope.
 
-## 2. What to look for
+## 2. Lenses
 
-1. Bugs: wrong results, crashes, unhandled edge cases, logic errors, races.
-2. Security: leaked secrets, injection, auth or ownership bypass, unsafe file / shell handling.
-3. Repository rules (`.claude/rules/*.md`) and architecture that the lint does not catch (the `❌ review` rows of
-   each rule's Enforcement table).
-4. Domain docs (`docs/domains/*.md`): a changed business rule needs its invariant and test updated in the same change.
-   The invariants of a touched domain that end with `❌ review` have no test — check by hand that the change still
-   holds them.
-5. Tests: changed behavior without a changed test.
-6. Readability, naming, DRY, simplification, performance that is measurable in this app.
+Read the change once through each lens, in this order; a lens with nothing of its kind in the change is skipped.
+
+| Lens | Looks for |
+|---|---|
+| Requirements | the change against the acceptance criteria of its task (below) |
+| Correctness | wrong results, crashes, unhandled edge cases, logic errors, races |
+| Security | leaked secrets, injection, auth or ownership bypass, unsafe file / shell handling |
+| Rules | the repository rules (`.claude/rules/*.md`) and architecture that the lint does not catch — the `❌ review` rows of each rule's Enforcement table |
+| Domain | a changed business rule without its invariant and test updated in the same change (`docs/domains/*.md`); the invariants of a touched domain that end with `❌ review` have no test — check by hand that the change still holds them |
+| Tests | changed behavior without a changed test; a behavior tested above the lowest level that sees it, or twice ([testing](../../rules/testing.md)) |
+| Readability | naming, DRY, simplification, performance that is measurable in this app |
+
+**Requirements.** The criteria: for a branch of a task (`/branches` §2) the `## Acceptance criteria` of its issue —
+`gh issue view <N> --json body`; without an issue the same section of `understanding.md` in the task folder. None
+found → the Requirements line (§6) says so and the lens reports nothing. Every criterion gets one verdict:
+
+| Verdict | Means | Finding |
+|---|---|---|
+| met | the change, or the code it leaves in place, does what the criterion says | — |
+| contradicted | the change does something the criterion rules out | in any scope; a behavioral claim (§3) |
+| not met | nothing delivers the criterion | when the scope is the whole task: a `<base>` or a range (§1) on a branch that is not a sub-branch — 🟠, the proof names what was searched and is absent |
+| not in this scope | not delivered yet, and the scope is uncommitted work alone or a sub-branch | — |
+
+The Problem of such a finding starts with the criterion id: `AC-3: …`. A criterion only the running app can show
+(a look, a timing) is judged by the code that should produce it; its walk belongs to the checks after the review.
 
 ## 3. Verify before you report
 
@@ -134,9 +150,10 @@ Rules for every round after the first:
 ## 6. Output in the chat
 
 Print the scope line, a one-line delta since the previous round (skip it on round 1), **one table with the open
-rows only** — new and carried-over — sorted 🔴 → 🟠 → 🟡 (by impact within a group), the rules line, then the
-verdict and, when something is open above 🟡, the re-run hint. Nothing else — no prose summary before or after, no
-repeating the findings in text. Fixed and `wontfix` rows live in the log, not in the chat.
+rows only** — new and carried-over — sorted 🔴 → 🟠 → 🟡 (by impact within a group), the rules line, the
+requirements line, then the verdict and, when something is open above 🟡, the re-run hint. Nothing else — no prose
+summary before or after, no repeating the findings in text. Fixed and `wontfix` rows live in the log, not in the
+chat.
 
 ```
 Reviewed: develop (77b0a62, 7 files) · round 2 · log: .runtime/tasks/common--setup-skill/code-review.md
@@ -148,6 +165,7 @@ Since round 1: 1 fixed (#1), 1 still open (#2), 1 wontfix (#3)
 | 2 | 🟠 | .claude/skills/setup/SKILL.md:88 | … | unverified: … | … | open (r1) |
 
 Rules: agent-docs ✓ · agent-skills ✓ · typescript-guidelines ✓
+Requirements: AC-1 ✓ · AC-2 ✓ · AC-3 #4 · AC-4 not in this scope
 
 Verdict: Not ready — 1 blocker, 1 important.
 Fix what you choose to, then run /code-review again: the log gets the fixed marks, the chat gets the fresh table.
@@ -160,6 +178,8 @@ Fix what you choose to, then run /code-review again: the log gets the fixed mark
 - **Status** in the chat: `new (rN)` for this round's findings, `open (rK)` for carried-over ones.
 - **Rules:** every rule whose `paths` match a changed file — ✓ when its `❌ review` rows (§2) hold, else the numbers
   of its findings.
+- **Requirements:** every criterion with its verdict (§2) — ✓ for met, the number of its finding, or
+  `not in this scope`; without criteria the line is `Requirements: no acceptance criteria — nothing to check`.
 
 Verdict, one line:
 

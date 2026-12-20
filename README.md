@@ -92,7 +92,7 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run client:test:e2e:debug` | Playwright debug (step through with inspector) |
 | `npm run client:stand -- [--preset=empty\|user]` | Verification stand for a hand check: the e2e stack kept running on the ports of a free slot (API `5300+k`, client `5400+k`), throwaway MySQL, data from a preset (`client/tests/stand/`); needs Docker |
 | `npm run client:stand:stop` | Stop the stands of this checkout (`-- --slot=<k>` another one, `-- --list` the running ones) |
-| `npm run client:test` | Full client test script (unit + e2e) |
+| `npm run client:test` | Full client test script (unit + visual + e2e) |
 | `npm run client:storybook` / `npm run client:build-storybook` | Storybook |
 | `npm run client:test:visual` | Visual check: every Storybook story against its two references — the screenshot and the accessibility tree — in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
 | `npm run client:test:visual-update` | The same, refreshing the references of the stories that changed |
