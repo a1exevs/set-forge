@@ -25,21 +25,30 @@ for (const story of readStories()) {
     await page.emulateMedia({ reducedMotion: shot.reducedMotion ? 'reduce' : 'no-preference' });
     await openStory(page, story.id);
 
-    await expect(page).toHaveScreenshot(`${story.id}.png`, {
+    // Soft: a story that fails on its image still reports its accessibility tree.
+    await expect.soft(page, 'screenshot').toHaveScreenshot(`${story.id}.png`, {
       fullPage: true,
       mask: shot.mask.map((selector: string) => page.locator(selector)),
     });
+    // Compared as text: `toMatchAriaSnapshot` passes a tree that has gained an element.
+    const tree = await page.locator('body').ariaSnapshot();
+    expect(`${tree}\n`, 'accessibility tree').toMatchSnapshot(`${story.id}.yml`);
   });
 }
 
-test('every reference image belongs to a shot story', ({ storyShots }) => {
-  const shot = new Set(
-    Object.entries(storyShots)
-      .filter(([, { skip }]: [string, StoryShot]) => !skip)
-      .map(([id]: [string, StoryShot]) => `${id}.png`),
-  );
-  const orphans = readdirSync(dirname(test.info().snapshotPath('any.png'))).filter((file: string) => !shot.has(file));
+test('every reference belongs to a shot story', ({ storyShots }) => {
+  const shot = Object.entries(storyShots)
+    .filter(([, { skip }]: [string, StoryShot]) => !skip)
+    .map(([id]: [string, StoryShot]) => id);
+  const orphansOf = (kind: 'screenshot' | 'snapshot', extension: string): string[] => {
+    const expected = new Set(shot.map((id: string) => `${id}${extension}`));
 
-  // A story renamed, deleted or no longer shot leaves its old image behind: delete it with the story
-  expect(orphans).toEqual([]);
+    return readdirSync(dirname(test.info().snapshotPath(`any${extension}`, { kind }))).filter(
+      (file: string) => !expected.has(file),
+    );
+  };
+
+  // A story renamed, deleted or no longer shot leaves its old references behind: delete them with the story
+  expect(orphansOf('screenshot', '.png')).toEqual([]);
+  expect(orphansOf('snapshot', '.yml')).toEqual([]);
 });

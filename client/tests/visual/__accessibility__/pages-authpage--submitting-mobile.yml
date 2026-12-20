@@ -1,0 +1,21 @@
+- banner:
+  - heading "Set Forge" [level=1]
+  - paragraph: Sign in to sync workouts across devices
+- tablist "Authentication":
+  - link "Log in":
+    - /url: /login
+  - link "Register":
+    - /url: /register
+- text: Email
+- textbox "Email" [disabled]: jane@example.com
+- text: Password
+- textbox "Password" [disabled]: correct-horse
+- button "Show password" [disabled]
+- button "Log in" [disabled]
+- contentinfo:
+  - link "Privacy Policy":
+    - /url: /privacy
+  - link "Terms of Use":
+    - /url: /terms
+- text: Language
+- button "Language English": English

@@ -1,0 +1,4 @@
+- button "Language English" [expanded]: English
+- listbox "English":
+  - option "English" [selected]
+  - option "Русский"

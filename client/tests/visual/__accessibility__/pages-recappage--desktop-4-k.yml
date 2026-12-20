@@ -1,0 +1,11 @@
+- main:
+  - region "Year recap":
+    - button "Close the recap"
+    - group "Slide 1 of 11":
+      - paragraph: "2026"
+      - heading "Your year at the forge" [level=1]
+      - paragraph: Let's see what you forged this year
+      - paragraph: Tap to continue
+    - button "Previous slide" [disabled]
+    - button "Next slide"
+    - paragraph: Slide 1 of 11

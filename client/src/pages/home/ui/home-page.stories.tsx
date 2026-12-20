@@ -20,18 +20,18 @@ import HomePageLogicLayer from './home-page-logic-layer';
 
 const HomePage = withTranslate(HomePagePresentation);
 
-type RecapState = { recapYear: number | null; recapAvailable: boolean };
+type RecapState = { recapYear: number | null; recapAvailable: boolean; workoutLists?: typeof mockWorkoutLists };
 
 const NO_RECAP: RecapState = { recapYear: null, recapAvailable: false };
 
 const renderHomePage =
-  ({ recapYear, recapAvailable }: RecapState = NO_RECAP) =>
+  ({ recapYear, recapAvailable, workoutLists = mockWorkoutLists }: RecapState = NO_RECAP) =>
   (): ReturnType<typeof renderWithPageRouter> =>
     renderWithPageRouter({
       initialEntries: ['/'],
       component: (): JSX.Element => (
         <HomePageLogicLayer
-          workoutLists={mockWorkoutLists}
+          workoutLists={workoutLists}
           isLoading={false}
           deleteWorkoutList={async (): Promise<void> => undefined}
           clearWorkoutSessionCachesForDeletedList={(): void => undefined}
@@ -89,6 +89,11 @@ const renderHomePageLoading = (): ReturnType<typeof renderWithPageRouter> =>
 
 /** The lists are still loading: the header is real, the cards are a skeleton. */
 export const LoadingMobile = buildMobileStoryObj<typeof meta>({ render: renderHomePageLoading });
+
+/** No lists yet: the empty message in place of the cards. */
+export const EmptyMobile = buildMobileStoryObj<typeof meta>({
+  render: renderHomePage({ ...NO_RECAP, workoutLists: [] }),
+});
 
 const RECAP_READY: RecapState = { recapYear: 2026, recapAvailable: true };
 

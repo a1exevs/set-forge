@@ -1,0 +1,15 @@
+- banner:
+  - heading "New Workout List" [level=1]
+- main:
+  - group:
+    - text: List Name *
+    - textbox "List Name *":
+      - /placeholder: e.g., Push Day
+    - text: Description
+    - textbox "Description":
+      - /placeholder: Chest, shoulders, triceps
+    - heading "Exercises" [level=2]
+    - button "+ Add Exercise"
+    - paragraph: Add exercises to your list
+  - button "Cancel"
+  - button "Create List"

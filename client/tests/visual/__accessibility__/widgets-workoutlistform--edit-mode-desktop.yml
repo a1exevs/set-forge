@@ -1,0 +1,47 @@
+- banner:
+  - heading "Editing Push Day" [level=1]
+- main:
+  - group:
+    - text: List Name *
+    - textbox "List Name *":
+      - /placeholder: e.g., Push Day
+      - text: Push Day
+    - text: Description
+    - textbox "Description":
+      - /placeholder: Chest, shoulders, triceps
+      - text: Chest, shoulders, triceps
+    - heading "Exercises" [level=2]
+    - button "+ Add Exercise"
+    - button "Drag to reorder"
+    - text: "1"
+    - button "Move up" [disabled]
+    - button "Move down"
+    - button "Remove exercise": ✕
+    - text: Name *
+    - textbox "Bench Press"
+    - text: Muscle Group
+    - button "Chest"
+    - text: Weight (kg)
+    - textbox "Weight (kg)": "80"
+    - text: Reps
+    - textbox "Reps": "10"
+    - text: Sets
+    - textbox "Sets": "3"
+    - button "Drag to reorder"
+    - text: "2"
+    - button "Move up"
+    - button "Move down" [disabled]
+    - button "Remove exercise": ✕
+    - text: Name *
+    - textbox "Bench Press": Overhead Press
+    - text: Muscle Group
+    - button "Shoulders"
+    - text: Weight (kg)
+    - textbox "Weight (kg)": "50"
+    - text: Reps
+    - textbox "Reps": "8"
+    - text: Sets
+    - textbox "Sets": "4"
+    - status
+  - button "Cancel"
+  - button "Save"

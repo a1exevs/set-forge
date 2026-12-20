@@ -53,7 +53,7 @@ export const Variant: Story = {
 - `Default` plus one story per axis (`Variant`, `Size`, `Matrix`) and one per state (`Disabled`, `States`, `Open`).
   A matrix is one `render` mapping a local constant array into a `Row` / `Grid`.
 - A state that needs a user action (an open menu, a dialog, a toast, a visible password) is reached through `play`
-  from `@storybook/test`, so the snapshot shows the open state, not the trigger.
+  from `@storybook/test`, so the references show the open state, not the trigger.
 - Local state goes into a small `FC` demo (`StatefulSelect`) rendered by the story; the meta of such a component is
   annotated `Meta<typeof X>` instead of `satisfies`, so stories without `args` type-check.
 - No inline `style`: the `showcase` wrappers, or a `<component>.stories.module.scss` for classes the story itself
@@ -78,11 +78,16 @@ export const Variant: Story = {
 
 ## Visual check
 
-`npm run client:test:visual` shoots every story of the built Storybook and compares it with its reference image in
-`client/tests/visual/__screenshots__/`, in the Playwright Docker image so the pixels match on every machine and in CI
-(`client/tests/visual/`, `client/scripts/run-visual-tests.ts`). An intended change refreshes the references with
-`npm run client:test:visual-update` in the same change; the report with the reference, the new image and their
-difference is `client/playwright-report/visual/`.
+`npm run client:test:visual` opens every story of the built Storybook and compares it with its two references: the
+image in `client/tests/visual/__screenshots__/` and the accessibility tree — roles, names and states, as text — in
+`client/tests/visual/__accessibility__/`. It runs in the Playwright Docker image, so the pixels match on every
+machine and in CI (`client/tests/visual/`, `client/scripts/run-visual-tests.ts`). An intended change refreshes the
+references with `npm run client:test:visual-update` in the same change (`-- --grep "<story>"` narrows either
+command); the report with each reference, what the run got and their difference is
+`client/playwright-report/visual/`.
+
+- The tree is what guards the markup: a role, a name or a state that changes with no visible change fails the
+  check, so a state worth guarding is a story — there are no hand-written snapshot tests.
 
 - A matrix story covers all its variants in one image, and `play` decides what the image shows.
 - The page takes the size of the story's `viewport.defaultViewport` (what the `build*StoryObj` helpers set), else
@@ -101,7 +106,7 @@ difference is `client/playwright-report/visual/`.
 | Page stories cover `Desktop4k`, `Desktop`, `Tablet` and `Mobile` | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | JSDoc on every story not built by a `build<Viewport>StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Stories compile and render | `npm run client:build-storybook` |
-| Every story matches its reference image, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
+| Every story matches its reference image and accessibility tree, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
 | The Accessibility panel is green on every story | ❌ review |

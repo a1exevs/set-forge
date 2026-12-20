@@ -59,3 +59,9 @@ export const CompletedTablet = buildTabletStoryObj<typeof meta>({
 export const CompletedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: COMPLETED_EXERCISE },
 });
+
+/** The moment a set closes the exercise: the check mark is on the card. */
+export const JustCompletedMobile = buildMobileStoryObj<typeof meta>({
+  args: { exercise: COMPLETED_EXERCISE, justCompleted: true },
+  parameters: { visual: { prefersReducedMotion: 'reduce' } },
+});

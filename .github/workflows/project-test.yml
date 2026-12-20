@@ -30,6 +30,3 @@ jobs:
           npm run test:scripts
           npm run client:test:unit
           npm run server:test:unit
-
-      - name: Snapshot tests
-        run: npm run client:test:snap

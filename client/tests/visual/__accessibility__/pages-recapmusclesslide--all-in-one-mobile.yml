@@ -1,0 +1,11 @@
+- paragraph: Heat map
+- heading "You heated up the most" [level=2]
+- paragraph: Shoulders
+- list:
+  - listitem: Shoulders 100%
+  - listitem: Chest 0%
+  - listitem: Back 0%
+  - listitem: Legs 0%
+  - listitem: Arms 0%
+  - listitem: Core 0%
+- paragraph: "The coldest zones: chest, back, legs, arms, and core. Warm them up in 2027? ❄"

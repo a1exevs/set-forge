@@ -1,0 +1,7 @@
+- button "Legs" [expanded]
+- listbox "Legs":
+  - option "Chest"
+  - option "Back"
+  - option "Legs" [selected]
+  - option "Shoulders"
+  - option "Arms"

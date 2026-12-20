@@ -1,0 +1,4 @@
+- main:
+  - button "Close the recap"
+  - heading "The recap is still in the forge" [level=1]
+  - paragraph: Your year recap opens on 15 December and stays until 15 January

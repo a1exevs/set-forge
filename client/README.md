@@ -49,12 +49,11 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 | `npm run lint:i18n` | Dictionaries: every key used in code is in every language, none unused, none empty |
 | `npm run lint:unused` | knip (unused files, exports, dependencies) |
 | `npm run test:unit` / `npm run test:unit-cov` | Jest unit tests |
-| `npm run test:snap` / `npm run test:snap-cov` / `npm run test:snap-update` | Snapshot tests |
 | `npm run test:e2e` | Playwright e2e (headless in CI; headed locally via config) |
 | `npm run test:e2e:headed` | Playwright with a visible browser, one worker |
 | `npm run test:e2e:ui` | Playwright UI mode (pick and watch tests) |
 | `npm run test:e2e:debug` | Playwright debug (step through with inspector) |
-| `npm run test` | Unit + snap + e2e |
+| `npm run test` | Unit + e2e |
 | `npm run storybook` / `npm run build-storybook` | Storybook |
 | `npm run test:visual` / `npm run test:visual-update` | Visual check of the Storybook stories in Docker / refresh its references |
 | `npm run docs` | TypeDoc |

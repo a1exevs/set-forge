@@ -1,0 +1,8 @@
+- region "Year recap":
+  - button "Close"
+  - group "Slide 1 of 2":
+    - text: One
+    - button "Save"
+  - button "Previous slide" [disabled]
+  - button "Next slide"
+  - paragraph: Slide 1 of 2

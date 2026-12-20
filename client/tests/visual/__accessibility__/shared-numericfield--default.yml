@@ -1,0 +1,2 @@
+- text: Weight (kg)
+- textbox "Weight (kg)": "80"

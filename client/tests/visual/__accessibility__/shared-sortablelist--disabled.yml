@@ -1,0 +1,9 @@
+- button "Drag Bench Press" [disabled]: ⋮⋮
+- text: Bench Press
+- button "Drag Overhead Press" [disabled]: ⋮⋮
+- text: Overhead Press
+- button "Drag Triceps Pushdown" [disabled]: ⋮⋮
+- text: Triceps Pushdown
+- button "Drag Lateral Raise" [disabled]: ⋮⋮
+- text: Lateral Raise
+- status
