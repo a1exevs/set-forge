@@ -217,7 +217,9 @@ For local development against `mysql-dev`, the equivalent flow is `npm run db:up
 `/analyst` turns a feature request into a GitHub issue with acceptance criteria on the Set-forge project board
 ([`.claude/skills/analyst/SKILL.md`](.claude/skills/analyst/SKILL.md)); `/developer #<N>` takes it from the branch
 through understanding, HLD and LLD to a reviewed commit
-([`.claude/skills/developer/SKILL.md`](.claude/skills/developer/SKILL.md)), and `/pr` opens the pull request. The
+([`.claude/skills/developer/SKILL.md`](.claude/skills/developer/SKILL.md)), `/pr` opens the pull request, and
+`/tester` covers its acceptance criteria with e2e tests
+([`.claude/skills/tester/SKILL.md`](.claude/skills/tester/SKILL.md)). The
 task, branch and title rules are in the skills under
 [`.claude/skills/`](.claude/skills/).
 

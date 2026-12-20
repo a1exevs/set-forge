@@ -7,10 +7,10 @@
 - Rules in `.claude/rules/` are immutable conventions in the shape of [agent-docs](.claude/rules/agent-docs.md),
   checked by `npm run client:lint`.
 - Skills in `.claude/skills/<name>/SKILL.md` are the repository workflows (`/setup`, `/analyst`, `/developer`,
-  `/branches`, `/commit`, `/pr`, `/code-review`, `/stand`, `/privacy-audit`, `/release`); Claude also picks them up
-  from a plain request ("write up this feature", "take #12 into work", "commit this", "make a release", "set up my
-  machine").
-  The stages of the pipeline are named by role (`/analyst`, `/developer`), the tools they use by action.
+  `/tester`, `/branches`, `/commit`, `/pr`, `/code-review`, `/stand`, `/privacy-audit`, `/release`); Claude also picks
+  them up from a plain request ("write up this feature", "take #12 into work", "commit this", "make a release",
+  "set up my machine").
+  The stages of the pipeline are named by role (`/analyst`, `/developer`, `/tester`), the tools they use by action.
 - Branch operations wait for the user's yes — `/branches` §4.
 - Secrets (`.env*`, `secrets/`, `*.pem`, `*.key`) are denied to the agent in `.claude/settings.json`.
 - No change logs or task plans in the repo: requirements live in GitHub issues on the Set-forge board (written by

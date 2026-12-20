@@ -82,9 +82,10 @@ export const Variant: Story = {
 image in `client/tests/visual/__screenshots__/` and the accessibility tree — roles, names and states, as text — in
 `client/tests/visual/__accessibility__/`. It runs in the Playwright Docker image, so the pixels match on every
 machine and in CI (`client/tests/visual/`, `client/scripts/run-visual-tests.ts`). An intended change refreshes the
-references with `npm run client:test:visual-update` in the same change (`-- --grep "<story>"` narrows either
-command); the report with each reference, what the run got and their difference is
-`client/playwright-report/visual/`.
+references with `npm run client:test:visual-update` in the same change; the report with each reference, what the
+run got and their difference is `client/playwright-report/visual/`. `-- --grep <pattern>` narrows either command to
+the stories whose title matches; the pattern has no spaces — `.` stands for one (`MenuButton.+Default`), because a
+quoted space does not survive npm on Windows.
 
 - The tree is what guards the markup: a role, a name or a state that changes with no visible change fails the
   check, so a state worth guarding is a story — there are no hand-written snapshot tests.
