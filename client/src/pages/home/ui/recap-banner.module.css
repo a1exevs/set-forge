@@ -36,15 +36,12 @@
   color: var(--forge-text);
 }
 
-/* Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in */
-.banner .close {
+.close {
   position: absolute;
   top: var(--space-1);
   right: var(--space-1);
-
-  &.close {
-    color: var(--forge-muted);
-  }
+  display: flex;
+  color: var(--forge-muted);
 }
 
 .body {
@@ -55,6 +52,7 @@
 }
 
 .anvil {
+  display: block;
   flex-shrink: 0;
   width: 4.5rem;
 }

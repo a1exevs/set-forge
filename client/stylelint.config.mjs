@@ -28,8 +28,11 @@ export default {
       true,
       { ignoreProperties: ['background-clip', 'box-decoration-break', 'user-select'] },
     ],
-    // Unrelated selectors of one module trip it; the order of overrides is the job of the specificity limits
-    'no-descending-specificity': null,
+    // A component is styled through its props and properties, never out-ranked: one class and one state at most, a
+    // guard wrapped in `:where()`, nothing `!important`
+    'selector-max-specificity': '0,2,0',
+    'no-descending-specificity': true,
+    'declaration-no-important': true,
     // px only in a custom property definition: lengths are rem, so they follow the user's font size
     'unit-disallowed-list': [
       'px',

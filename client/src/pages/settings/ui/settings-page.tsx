@@ -28,7 +28,9 @@ const SettingsPage: FC<Props> = ({ t, onBack }) => {
           <span className={classes.rowLabel} aria-hidden>
             {t('language.label')}
           </span>
-          <LanguageSelect ariaLabel={t('language.label')} className={classes.rowControl} />
+          <div className={classes.rowControl}>
+            <LanguageSelect ariaLabel={t('language.label')} />
+          </div>
         </section>
       </main>
     </div>

@@ -8,7 +8,7 @@
   overflow: hidden;
   pointer-events: none;
 
-  :global(:root[data-theme='light']) & {
+  :global(:where(:root[data-theme='light'])) & {
     --snow-colour: rgb(110 140 175 / 80%);
   }
 

@@ -5,12 +5,13 @@ import classes from './brand-wordmark.module.css';
 type Props = {
   title?: string;
   leadingTitle?: string;
-  className?: string;
   titleAs?: 'span' | 'h1';
+  /** Where the mark sits in its row: at the start, or centred (a page of its own). */
+  align?: 'start' | 'center';
 };
 
-const BrandWordmark: FC<Props> = ({ title, leadingTitle, className, titleAs: TitleTag = 'span' }) => {
-  const classNames = [classes.wordmark, className].filter(Boolean).join(' ');
+const BrandWordmark: FC<Props> = ({ title, leadingTitle, titleAs: TitleTag = 'span', align = 'start' }) => {
+  const classNames: string = [classes.wordmark, align === 'center' && classes.center].filter(Boolean).join(' ');
 
   return (
     <div className={classNames}>

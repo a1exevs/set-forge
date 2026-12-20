@@ -80,6 +80,7 @@
 }
 
 .anvil {
+  display: block;
   width: 12rem;
   max-width: 100%;
 }
@@ -298,14 +299,14 @@
       linear-gradient(var(--reel-night) 0 68%, var(--reel-snow) 68%);
   }
 
-  &:nth-child(3n + 2)::after {
+  &:where(:nth-child(3n + 2))::after {
     background:
       radial-gradient(circle at 50% 14%, var(--reel-light) 0 7%, transparent 9%),
       linear-gradient(transparent 76%, var(--reel-snow) 76%),
       conic-gradient(from 155deg at 50% 14%, var(--reel-fir) 0 50deg, transparent 50deg), var(--reel-night);
   }
 
-  &:nth-child(3n)::after {
+  &:where(:nth-child(3n))::after {
     background:
       linear-gradient(90deg, transparent 46%, var(--reel-light) 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(transparent 44%, var(--reel-light) 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
@@ -661,25 +662,15 @@
   display: flex;
   gap: var(--space-2);
 
-  > * {
+  /* The forge's colours for Save and Share; Share keeps its opacity on hover, for AA on the light ember */
+  --button-secondary-bg: transparent;
+  --button-secondary-border: var(--forge-coal-edge);
+  --button-secondary-text: var(--forge-text);
+  --button-primary-bg: var(--forge-ember);
+  --button-primary-text: var(--forge-bg);
+  --button-primary-hover-opacity: 1;
+
+  > :where(*) {
     flex: 1;
-  }
-
-  /* The forge's own colours over Button's: three classes beat its two (`.button.primary`), whatever the load order */
-  .saveButton.saveButton {
-    border-color: var(--forge-coal-edge);
-    background: transparent;
-    color: var(--forge-text);
-  }
-
-  .shareButton.shareButton {
-    border-color: var(--forge-ember);
-    background: var(--forge-ember);
-    color: var(--forge-bg);
-
-    /* Button's hover fades it to 0.9, below AA on the light ember; the same conditions plus one class keep it whole */
-    &[data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked']) {
-      opacity: 1;
-    }
   }
 }

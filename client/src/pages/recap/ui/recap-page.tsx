@@ -59,9 +59,11 @@ const RecapPage: FC<Props> = ({
 }) => {
   const renderMessage = (title: string, hint: string): ReactNode => (
     <>
-      <IconButton className={classes.close} aria-label={t('recap.close')} onClick={onClose}>
-        <X size={20} aria-hidden="true" />
-      </IconButton>
+      <div className={classes.close}>
+        <IconButton variant="inherit" aria-label={t('recap.close')} onClick={onClose}>
+          <X size={20} aria-hidden="true" />
+        </IconButton>
+      </div>
       <div className={classes.message}>
         <h1 className={classes.messageTitle}>{title}</h1>
         <p className={classes.messageHint}>{hint}</p>

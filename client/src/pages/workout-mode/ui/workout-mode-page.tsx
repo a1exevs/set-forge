@@ -89,9 +89,11 @@ const WorkoutModePage: FC<Props> = ({
           <div className={classes.previewStart}>
             <p className={classes.previewHint}>{t('workoutMode.previewHint')}</p>
             <div className={classes.actionBar}>
-              <Button variant="accent" className={classes.startButton} progress={startProgress} onClick={onStart}>
-                {t('workoutMode.start')}
-              </Button>
+              <div className={classes.startAction}>
+                <Button variant="accent" fullWidth progress={startProgress} onClick={onStart}>
+                  {t('workoutMode.start')}
+                </Button>
+              </div>
             </div>
             <div className={`${classes.exerciseList} ${classes.previewExerciseList}`}>
               {workoutList.exercises.map((exercise: WorkoutExercise) => (

@@ -147,148 +147,147 @@ const WorkoutListForm: FC<Props> = ({
                 {exercises.length === 0 ? (
                   <p className={classes.emptyExercises}>{t('workoutListForm.noExercises')}</p>
                 ) : (
-                  <SortableList
-                    itemIds={exercises.map((exercise: ExerciseFormData) => exercise.tempId)}
-                    onMove={onMoveExercise}
-                    disabled={!reorderable || submitProgress !== 'idle'}
-                    className={classes.exerciseList}
-                    renderItem={(_id: string, index: number, handle: SortableHandle): ReactNode => {
-                      const exercise = exercises[index];
-                      if (!exercise) {
-                        return null;
-                      }
-                      return (
-                        <div className={classes.exerciseCard}>
-                          <div className={classes.exerciseHeader}>
-                            <div className={classes.exerciseHeaderStart}>
-                              {reorderable && (
+                  <div className={classes.exerciseList}>
+                    <SortableList
+                      itemIds={exercises.map((exercise: ExerciseFormData) => exercise.tempId)}
+                      onMove={onMoveExercise}
+                      disabled={!reorderable || submitProgress !== 'idle'}
+                      renderItem={(_id: string, index: number, handle: SortableHandle): ReactNode => {
+                        const exercise = exercises[index];
+                        if (!exercise) {
+                          return null;
+                        }
+                        return (
+                          <div className={classes.exerciseCard}>
+                            <div className={classes.exerciseHeader}>
+                              <div className={classes.exerciseHeaderStart}>
+                                {reorderable && (
+                                  <button
+                                    type="button"
+                                    ref={handle.ref}
+                                    className={classes.dragHandle}
+                                    tabIndex={-1}
+                                    aria-label={t('workoutListForm.dragExercise')}
+                                    {...handle.listeners}
+                                  >
+                                    <GripVertical aria-hidden />
+                                  </button>
+                                )}
+                                <span className={classes.exerciseNumber}>{index + 1}</span>
+                              </div>
+                              <div className={classes.exerciseActions}>
+                                {reorderable && (
+                                  <>
+                                    <IconButton
+                                      id={moveButtonId(exercise.tempId, 'up')}
+                                      aria-label={t('workoutListForm.moveExerciseUp')}
+                                      aria-disabled={index === 0}
+                                      onClick={(): void => onStepExercise(exercise.tempId, 'up')}
+                                    >
+                                      <ChevronUp aria-hidden />
+                                    </IconButton>
+                                    <IconButton
+                                      id={moveButtonId(exercise.tempId, 'down')}
+                                      aria-label={t('workoutListForm.moveExerciseDown')}
+                                      aria-disabled={index === exercises.length - 1}
+                                      onClick={(): void => onStepExercise(exercise.tempId, 'down')}
+                                    >
+                                      <ChevronDown aria-hidden />
+                                    </IconButton>
+                                  </>
+                                )}
                                 <button
                                   type="button"
-                                  ref={handle.ref}
-                                  className={classes.dragHandle}
-                                  tabIndex={-1}
-                                  aria-label={t('workoutListForm.dragExercise')}
-                                  {...handle.listeners}
+                                  className={classes.removeButton}
+                                  onClick={(): void => onRemoveExercise(exercise.tempId)}
+                                  aria-label={t('workoutListForm.removeExercise')}
                                 >
-                                  <GripVertical aria-hidden />
+                                  ✕
                                 </button>
-                              )}
-                              <span className={classes.exerciseNumber}>{index + 1}</span>
+                              </div>
                             </div>
-                            <div className={classes.exerciseActions}>
-                              {reorderable && (
-                                <>
-                                  <IconButton
-                                    id={moveButtonId(exercise.tempId, 'up')}
-                                    className={classes.moveButton}
-                                    aria-label={t('workoutListForm.moveExerciseUp')}
-                                    aria-disabled={index === 0}
-                                    onClick={(): void => onStepExercise(exercise.tempId, 'up')}
-                                  >
-                                    <ChevronUp aria-hidden />
-                                  </IconButton>
-                                  <IconButton
-                                    id={moveButtonId(exercise.tempId, 'down')}
-                                    className={classes.moveButton}
-                                    aria-label={t('workoutListForm.moveExerciseDown')}
-                                    aria-disabled={index === exercises.length - 1}
-                                    onClick={(): void => onStepExercise(exercise.tempId, 'down')}
-                                  >
-                                    <ChevronDown aria-hidden />
-                                  </IconButton>
-                                </>
-                              )}
-                              <button
-                                type="button"
-                                className={classes.removeButton}
-                                onClick={(): void => onRemoveExercise(exercise.tempId)}
-                                aria-label={t('workoutListForm.removeExercise')}
-                              >
-                                ✕
-                              </button>
-                            </div>
-                          </div>
 
-                          <div>
-                            <label className={classes.label}>{t('workoutListForm.exerciseName')}</label>
-                            <input
-                              type="text"
-                              value={exercise.name}
-                              onChange={(e: ChangeEvent<HTMLInputElement>): void =>
-                                onUpdateExercise(exercise.tempId, 'name', e.target.value)
-                              }
-                              className={classes.input}
-                              placeholder={t('workoutListForm.exerciseNamePlaceholder')}
-                              required
-                            />
-                            {getServerFieldError(exerciseFieldPath(index, 'name')) && (
-                              <p className={classes.fieldError}>
-                                {getServerFieldError(exerciseFieldPath(index, 'name'))}
-                              </p>
-                            )}
-                          </div>
-
-                          <div>
-                            <label className={classes.label}>{t('workoutListForm.muscleGroup')}</label>
-                            <Select
-                              value={exercise.muscleGroup}
-                              options={muscleGroupOptions}
-                              onChange={(value: string): void => {
-                                const muscleGroup = muscleGroups.find((group: MuscleGroup) => group === value);
-                                if (muscleGroup) {
-                                  onUpdateExercise(exercise.tempId, 'muscleGroup', muscleGroup);
+                            <div>
+                              <label className={classes.label}>{t('workoutListForm.exerciseName')}</label>
+                              <input
+                                type="text"
+                                value={exercise.name}
+                                onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+                                  onUpdateExercise(exercise.tempId, 'name', e.target.value)
                                 }
-                              }}
-                            />
-                            {getServerFieldError(exerciseFieldPath(index, 'muscleGroup')) && (
-                              <p className={classes.fieldError}>
-                                {getServerFieldError(exerciseFieldPath(index, 'muscleGroup'))}
-                              </p>
-                            )}
-                          </div>
+                                className={classes.input}
+                                placeholder={t('workoutListForm.exerciseNamePlaceholder')}
+                                required
+                              />
+                              {getServerFieldError(exerciseFieldPath(index, 'name')) && (
+                                <p className={classes.fieldError}>
+                                  {getServerFieldError(exerciseFieldPath(index, 'name'))}
+                                </p>
+                              )}
+                            </div>
 
-                          <div className={classes.fieldRow}>
-                            <NumericField
-                              label={t('workoutListForm.weightLabel')}
-                              id={`weight-${exercise.tempId}`}
-                              value={exercise.weight}
-                              onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'weight', v)}
-                              variant="decimal"
-                              size="sm"
-                              error={
-                                (submitAttempted ? getExerciseNumericFieldError(exercise, 'weight') : undefined) ??
-                                getServerFieldError(exerciseFieldPath(index, 'weight'))
-                              }
-                            />
-                            <NumericField
-                              label={t('exercise.reps')}
-                              id={`reps-${exercise.tempId}`}
-                              value={exercise.reps}
-                              onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'reps', v)}
-                              variant="integer"
-                              size="sm"
-                              error={
-                                (submitAttempted ? getExerciseNumericFieldError(exercise, 'reps') : undefined) ??
-                                getServerFieldError(exerciseFieldPath(index, 'reps'))
-                              }
-                            />
-                            <NumericField
-                              label={t('exercise.sets')}
-                              id={`sets-${exercise.tempId}`}
-                              value={exercise.sets}
-                              onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'sets', v)}
-                              variant="integer"
-                              size="sm"
-                              error={
-                                (submitAttempted ? getExerciseNumericFieldError(exercise, 'sets') : undefined) ??
-                                getServerFieldError(exerciseFieldPath(index, 'sets'))
-                              }
-                            />
+                            <div>
+                              <label className={classes.label}>{t('workoutListForm.muscleGroup')}</label>
+                              <Select
+                                value={exercise.muscleGroup}
+                                options={muscleGroupOptions}
+                                onChange={(value: string): void => {
+                                  const muscleGroup = muscleGroups.find((group: MuscleGroup) => group === value);
+                                  if (muscleGroup) {
+                                    onUpdateExercise(exercise.tempId, 'muscleGroup', muscleGroup);
+                                  }
+                                }}
+                              />
+                              {getServerFieldError(exerciseFieldPath(index, 'muscleGroup')) && (
+                                <p className={classes.fieldError}>
+                                  {getServerFieldError(exerciseFieldPath(index, 'muscleGroup'))}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className={classes.fieldRow}>
+                              <NumericField
+                                label={t('workoutListForm.weightLabel')}
+                                id={`weight-${exercise.tempId}`}
+                                value={exercise.weight}
+                                onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'weight', v)}
+                                variant="decimal"
+                                size="sm"
+                                error={
+                                  (submitAttempted ? getExerciseNumericFieldError(exercise, 'weight') : undefined) ??
+                                  getServerFieldError(exerciseFieldPath(index, 'weight'))
+                                }
+                              />
+                              <NumericField
+                                label={t('exercise.reps')}
+                                id={`reps-${exercise.tempId}`}
+                                value={exercise.reps}
+                                onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'reps', v)}
+                                variant="integer"
+                                size="sm"
+                                error={
+                                  (submitAttempted ? getExerciseNumericFieldError(exercise, 'reps') : undefined) ??
+                                  getServerFieldError(exerciseFieldPath(index, 'reps'))
+                                }
+                              />
+                              <NumericField
+                                label={t('exercise.sets')}
+                                id={`sets-${exercise.tempId}`}
+                                value={exercise.sets}
+                                onChange={(v: number | null): void => onUpdateExercise(exercise.tempId, 'sets', v)}
+                                variant="integer"
+                                size="sm"
+                                error={
+                                  (submitAttempted ? getExerciseNumericFieldError(exercise, 'sets') : undefined) ??
+                                  getServerFieldError(exerciseFieldPath(index, 'sets'))
+                                }
+                              />
+                            </div>
                           </div>
-                        </div>
-                      );
-                    }}
-                  />
+                        );
+                      }}
+                    />
+                  </div>
                 )}
               </div>
             </fieldset>

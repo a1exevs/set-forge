@@ -1,7 +1,8 @@
-/* Carries the forge palette itself, so it is drawn alike inside the forge and on any other surface */
+/* Carries the forge palette, so it is drawn alike inside the forge and anywhere else; as wide as its parent */
 .anvil {
   composes: forgePalette from '../styles/forge-palette.module.css';
   display: block;
+  width: 100%;
 }
 
 .body {

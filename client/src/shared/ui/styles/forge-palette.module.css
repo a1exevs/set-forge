@@ -18,7 +18,7 @@
   --color-bg-hover: var(--forge-coal);
   --color-border-hover: var(--forge-coal-edge);
 
-  :global(:root[data-theme='light']) & {
+  :global(:where(:root[data-theme='light'])) & {
     --forge-bg: #f7f1e8;
     --forge-surface: #fffaf3;
     --forge-text: #2a1d17;

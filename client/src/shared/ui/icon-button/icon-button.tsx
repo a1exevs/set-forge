@@ -8,21 +8,23 @@ import classes from './icon-button.module.css';
 import progressClasses from '../styles/action-progress.module.css';
 
 type CommonProps = PropsWithChildren<{
-  variant?: 'ghost' | 'primary';
+  /** `inherit` takes the colour of its parent, the ghost's surface otherwise. */
+  variant?: 'ghost' | 'primary' | 'inherit';
   shape?: 'square' | 'circle';
   size?: 'sm' | 'md' | 'lg';
   /** Ignores presses while not `idle`; `shown` swaps the icon for an indicator, `locked` looks disabled. */
   progress?: Progress;
 }>;
 
+// Closed to outside classes and inline styles: the look comes from the props and the `--icon-button-*` properties.
 type AsButtonProps = CommonProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> & {
     as?: 'button';
     to?: never;
   };
 
 type AsLinkProps = CommonProps &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'className' | 'style'> & {
     as: ElementType;
     to: string;
   };
@@ -37,7 +39,6 @@ const IconButton: FC<Props> = props => {
     shape = 'square',
     size = 'md',
     progress = 'idle',
-    className = undefined,
     onClick,
     ...rest
   } = props;
@@ -46,9 +47,7 @@ const IconButton: FC<Props> = props => {
   const { type: _type, ...headlessRest } = rest as AsButtonProps;
   const inFlight = progress !== 'idle';
 
-  const classNames: string = [classes.iconButton, classes[variant], classes[shape], classes[size], className]
-    .filter(Boolean)
-    .join(' ');
+  const classNames: string = [classes.iconButton, classes[variant], classes[shape], classes[size]].join(' ');
 
   return (
     <HeadlessButton

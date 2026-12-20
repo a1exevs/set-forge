@@ -48,7 +48,9 @@ const ProfilePage: FC<Props> = ({
         {recapRow && (
           <div className={classes.recapReveal} data-animate={recapRow.animate || undefined}>
             <Link to="/recap" className={classes.recapRow}>
-              <ForgeAnvil className={classes.recapAnvil} />
+              <span className={classes.recapAnvil}>
+                <ForgeAnvil />
+              </span>
               <span className={classes.recapLabel}>{t('profile.recap', { year: recapRow.year })}</span>
               <ChevronRight size={18} strokeWidth={1.75} aria-hidden />
             </Link>
@@ -57,26 +59,20 @@ const ProfilePage: FC<Props> = ({
         <div className={classes.account}>
           <UserAvatar letter={avatarLetter} />
           <p className={classes.email}>{email}</p>
-          <Button
-            variant="secondary"
-            progress={logoutProgress}
-            onClick={(): void => void onLogout()}
-            className={classes.logoutButton}
-          >
-            {t('common.logOut')}
-          </Button>
+          <div className={classes.logoutAction}>
+            <Button variant="secondary" progress={logoutProgress} onClick={(): void => void onLogout()}>
+              {t('common.logOut')}
+            </Button>
+          </div>
         </div>
 
         <div className={classes.dangerZone}>
           <p className={classes.dangerHint}>{t('profile.deleteAccountHint')}</p>
-          <Button
-            variant="danger"
-            progress={deleteAccountProgress}
-            onClick={(): void => void onDeleteAccount()}
-            className={classes.deleteButton}
-          >
-            {t('profile.deleteAccount')}
-          </Button>
+          <div className={classes.deleteAction}>
+            <Button variant="danger" progress={deleteAccountProgress} onClick={(): void => void onDeleteAccount()}>
+              {t('profile.deleteAccount')}
+            </Button>
+          </div>
         </div>
 
         <LegalFooter className={classes.legal} />

@@ -6,6 +6,7 @@ paths:
   - "server/src/**/*.spec.ts"
   - "server/test/**"
   - "scripts/specs/**"
+  - "client/scripts/specs/**"
 ---
 
 # Testing
@@ -23,7 +24,7 @@ second test of the same thing has to be kept in step with the first.
 | Server unit | a DTO, a controller or a service alone, its neighbours mocked | `*.spec.ts` next to the file | `npm run server:test:unit` |
 | Server e2e | the API over a real database: guards, filters, transactions, concurrency | `server/test/e2e/`, `*.e2e-spec.ts` | `npm run server:test:e2e` |
 | API collection | the requests a tester would send, against a running API | `server/test/api/` | `npm run server:test:api` |
-| Scripts | a repository script as a function | `scripts/specs/`, `*.spec.ts` | `npm run test:scripts` |
+| Scripts | a repository script as a function | `scripts/specs/`, `client/scripts/specs/`, `*.spec.ts` | `npm run test:scripts` · `npm run client:test:unit` |
 | Lint rules | an ESLint rule of the shared config | `packages/eslint-config/` | `npm run eslint-config:test` |
 
 `npm run client:test` runs every client level — unit, visual, e2e.

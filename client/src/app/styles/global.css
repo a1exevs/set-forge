@@ -25,7 +25,7 @@ body {
   background-color: transparent;
 }
 
-#root {
+:where(#root) {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;

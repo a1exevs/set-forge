@@ -65,11 +65,11 @@
   transition: all var(--duration-base) var(--ease-standard);
   min-height: var(--size-control-lg);
 
-  &:hover:not(:disabled) {
+  &:hover:where(:not(:disabled)) {
     filter: brightness(1.08);
   }
 
-  &:active:not(:disabled) {
+  &:active:where(:not(:disabled)) {
     transform: scale(0.99);
   }
 
@@ -82,11 +82,13 @@
 }
 
 /* Start workout: the accent `Button` in the place and size of the action bar */
-.startButton {
+.startAction {
+  --button-radius: var(--radius-lg);
+  --button-min-height: var(--size-control-lg);
+
+  display: flex;
   width: 100%;
   max-width: var(--width-narrow);
-  min-height: var(--size-control-lg);
-  border-radius: var(--radius-lg);
 }
 
 .header h1 {
@@ -168,13 +170,9 @@
   align-items: center;
 }
 
-.progressBarSkeleton {
-  border-radius: var(--radius-lg);
-}
-
 .actionButtonSkeleton {
+  width: 100%;
   max-width: var(--width-narrow);
-  border-radius: var(--radius-lg);
 }
 
 .exerciseCardSkeleton {

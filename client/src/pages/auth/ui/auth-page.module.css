@@ -22,10 +22,6 @@
   margin-bottom: var(--space-8);
 }
 
-.wordmark {
-  justify-content: center;
-}
-
 .subtitle {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -154,8 +150,8 @@
 }
 
 .submit {
+  display: flex;
   margin-top: var(--space-4);
-  width: 100%;
 }
 
 .footer {

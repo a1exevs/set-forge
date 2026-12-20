@@ -53,15 +53,11 @@
   text-wrap: balance;
 }
 
-/* Two classes win IconButton's own position, three its ghost colour, whatever order the stylesheets load in */
-.frame .close {
+.close {
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
-
-  &.close {
-    color: inherit;
-  }
+  display: flex;
 }
 
 .skeleton {

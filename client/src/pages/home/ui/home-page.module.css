@@ -43,7 +43,7 @@
   right: var(--space-4);
   bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-4));
   z-index: var(--z-fab);
-  text-decoration: none;
+  display: flex;
 }
 
 @media (--viewport-md) {
@@ -83,14 +83,14 @@
   box-shadow: var(--shadow-md);
   transition: all var(--duration-base) var(--ease-standard);
 
+  &:where(:has(.cardLink:focus-visible)) {
+    outline: var(--border-width-thick) solid var(--color-primary);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   &:hover {
     box-shadow: var(--shadow-md);
     border-color: var(--color-border-hover);
-  }
-
-  &:has(.cardLink:focus-visible) {
-    outline: var(--border-width-thick) solid var(--color-primary);
-    outline-offset: var(--focus-ring-offset);
   }
 }
 

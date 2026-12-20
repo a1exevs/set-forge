@@ -20,6 +20,7 @@ const Toaster: FC<Props> = ({ theme, ariaLabel }) => {
       closeButton
       className={classes.toaster}
       toastOptions={{
+        unstyled: true,
         classNames: {
           toast: classes.toast,
           title: classes.title,

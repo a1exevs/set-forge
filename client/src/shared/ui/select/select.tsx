@@ -22,25 +22,15 @@ type Props = {
   appearance?: 'field' | 'compact';
   /** Shown before the selected label. */
   icon?: ReactNode;
-  className?: string;
 };
 
-const Select: FC<Props> = ({
-  value,
-  options,
-  onChange,
-  disabled = false,
-  ariaLabel,
-  appearance = 'field',
-  icon,
-  className,
-}) => {
+const Select: FC<Props> = ({ value, options, onChange, disabled = false, ariaLabel, appearance = 'field', icon }) => {
   const selected = options.find((option: SelectOption) => option.value === value);
   const compact = appearance === 'compact';
 
   return (
     <Listbox value={value} onChange={onChange} disabled={disabled}>
-      <div className={className ? `${classes.listboxWrapper} ${className}` : classes.listboxWrapper}>
+      <div className={classes.listboxWrapper}>
         {ariaLabel && <Label className={classes.hiddenLabel}>{ariaLabel}</Label>}
         <Listbox.Button className={compact ? classes.compactButton : classes.listboxButton}>
           {icon}

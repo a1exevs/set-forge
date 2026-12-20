@@ -6,6 +6,10 @@
   min-width: 0;
 }
 
+.center {
+  justify-content: center;
+}
+
 .icon {
   display: block;
   height: 2.5rem;

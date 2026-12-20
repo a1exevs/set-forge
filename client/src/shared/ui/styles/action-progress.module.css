@@ -21,7 +21,7 @@
     justify-content: center;
     pointer-events: none;
 
-    & svg {
+    & :where(svg) {
       width: 1.125rem;
       height: 1.125rem;
       animation: spin 0.8s linear infinite;
@@ -43,7 +43,7 @@
     cursor: not-allowed;
   }
 
-  &[data-progress='shown'] .label {
+  &:where([data-progress='shown']) .label {
     opacity: 0;
   }
 }

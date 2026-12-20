@@ -61,6 +61,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
+- A component of `shared/ui` reads its own properties, named after its folder (`--button-primary-bg`), each once
+  with the semantic token as the default ([styling-guidelines](styling-guidelines.md) § Closed components); a
+  property set anywhere is read somewhere.
 
 ## Literals
 
@@ -90,6 +93,8 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change 
 | `px` only in custom property definitions; no width literal in `@media` | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` · stylelint `media-feature-name-disallowed-list` |
 | Every breakpoint is read; a breakpoint only in pages, app and the dialog; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| A component property read only by its folder, once; every property set is read | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
 | A token in px only for a physical size | ❌ review |
 | New values snapped to the scale; controls ≥ 24px | ❌ review |

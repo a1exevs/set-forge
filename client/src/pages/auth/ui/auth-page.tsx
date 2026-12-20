@@ -98,7 +98,7 @@ const AuthPage: FC<Props> = ({
     <div className={classes.page}>
       <div className={classes.card}>
         <header className={classes.header}>
-          <BrandWordmark title="Set Forge" titleAs="h1" className={classes.wordmark} />
+          <BrandWordmark title="Set Forge" titleAs="h1" align="center" />
           <p className={classes.subtitle}>{t('auth.subtitle')}</p>
         </header>
 
@@ -252,9 +252,11 @@ const AuthPage: FC<Props> = ({
 
           {formError && <p className={classes.formError}>{formError}</p>}
 
-          <Button type="submit" size="lg" progress={submitProgress} className={classes.submit}>
-            {isRegister ? t('auth.submit.register') : t('auth.submit.login')}
-          </Button>
+          <div className={classes.submit}>
+            <Button type="submit" size="lg" fullWidth progress={submitProgress}>
+              {isRegister ? t('auth.submit.register') : t('auth.submit.login')}
+            </Button>
+          </div>
         </form>
 
         <div className={classes.footer}>

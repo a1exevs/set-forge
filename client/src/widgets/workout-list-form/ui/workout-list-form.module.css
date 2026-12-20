@@ -130,9 +130,7 @@
 }
 
 .exerciseList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  --sortable-list-gap: var(--space-4);
 }
 
 .exerciseCard {
@@ -153,7 +151,10 @@
 }
 
 .exerciseHeaderStart,
+/* A move button at the edge of the list stays focusable, fainter than a disabled one */
 .exerciseActions {
+  --icon-button-disabled-opacity: 0.4;
+
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -177,16 +178,6 @@
 
   &:active {
     cursor: grabbing;
-  }
-}
-
-/* At the edge of the list: still focusable, the press does nothing */
-.moveButton[aria-disabled='true'] {
-  opacity: 0.4;
-  cursor: not-allowed;
-
-  &[data-hover] {
-    background-color: transparent;
   }
 }
 
@@ -219,7 +210,7 @@
   align-items: center;
   justify-content: center;
 
-  &:hover:not(:disabled) {
+  &:hover:where(:not(:disabled)) {
     background: var(--color-danger);
     border-color: var(--color-danger);
     color: var(--color-on-danger);
@@ -269,7 +260,6 @@
 
 .actionSkeleton {
   flex: 1;
-  border-radius: var(--radius-md);
 }
 
 @container (min-width: 48em) {
