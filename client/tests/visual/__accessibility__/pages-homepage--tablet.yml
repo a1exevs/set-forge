@@ -1,0 +1,25 @@
+- banner:
+  - text: Workout lists
+  - button "Export workout lists"
+  - button "Import workout lists"
+- main:
+  - link "Open Push Day":
+    - /url: /workout/list-1
+  - heading "Push Day" [level=2]
+  - text: 2 ex.
+  - button "Workout list actions"
+  - paragraph: Chest, shoulders, triceps
+  - text: "Created: Jan 1"
+  - link "Open Pull Day":
+    - /url: /workout/list-2
+  - heading "Pull Day" [level=2]
+  - text: 1 ex.
+  - button "Workout list actions"
+  - paragraph: Back and biceps
+  - text: "Created: Jan 15 Last used: Feb 1"
+- link "Create workout list":
+  - /url: /create
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "History"
+  - tab "Profile"

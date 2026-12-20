@@ -48,7 +48,7 @@ const BANNED_FOLDERS = new Set([
 ]);
 const BANNED_FILE =
   /^(types|consts|constants|utils|helpers)\.tsx?$|\.(types|consts|constants|utils|helpers|store)\.tsx?$/;
-const SPEC_FILE = /\.spec\.(unit|snap)\.tsx?$/;
+const SPEC_FILE = /\.spec\.unit\.tsx?$/;
 const SPEC_HELPERS = new Set(['test-utils.tsx', 'test-utils.ts']);
 
 /** kebab-case segments separated by dots: `home-page.tsx`, `button.module.css`, `button.spec.unit.tsx`. */
@@ -56,8 +56,8 @@ const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/;
 /** TanStack Router file routes: `__root.tsx`, `$id.tsx`. */
 const ROUTE_FILE = /^(__root|\$[a-z][a-zA-Z0-9]*)\.tsx$/;
 const KEBAB_ROOTS = ['src', 'tests', 'linter', 'scripts'];
-// Generated output is named by its generator: Jest snapshots, the story-id screenshots of the visual check
-const SKIP_NAMES = new Set(['node_modules', '__snapshots__', '__screenshots__', '__mocks__', '@x']);
+// Generated output is named by its generator: the story-id references of the visual check
+const SKIP_NAMES = new Set(['node_modules', '__screenshots__', '__accessibility__', '__mocks__', '@x']);
 
 const problems: string[] = [];
 const rel = (path: string): string => relative(clientDir, path).split('\\').join('/');
@@ -67,10 +67,8 @@ function walkFiles(dir: string, visit: Visit): void {
   for (const entry of entries(dir)) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name !== '__snapshots__') {
-        visit(path, entry, true);
-        walkFiles(path, visit);
-      }
+      visit(path, entry, true);
+      walkFiles(path, visit);
     } else {
       visit(path, entry, false);
     }
@@ -186,7 +184,7 @@ function checkSpecs(): void {
       problems.push(`${rel(path)}: tests live in a specs/ folder next to the code they test`);
     }
     if (!isDir && inSpecs && !SPEC_FILE.test(entry.name) && !SPEC_HELPERS.has(entry.name)) {
-      problems.push(`${rel(path)}: specs/ holds only *.spec.unit|snap files and test-utils`);
+      problems.push(`${rel(path)}: specs/ holds only *.spec.unit files and test-utils`);
     }
   });
 }

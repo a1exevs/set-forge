@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   // Public APIs (slice / shared segment index.ts) must export only what other slices use.
   "entry": [
-    "src/**/*.spec.{unit,snap}.{ts,tsx}",
+    "src/**/*.spec.unit.{ts,tsx}",
     "src/**/*.stories.tsx",
     "tests/**/*.ts",
     ".storybook/*.{ts,tsx}",

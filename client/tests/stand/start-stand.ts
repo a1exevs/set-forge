@@ -13,6 +13,7 @@ import { type ChildProcess } from 'node:child_process';
 import { existsSync, rmSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { type StandEntry } from './stand-entry.ts';
 import { applyPreset, isStandPreset, presetServerEnv, STAND_PRESETS, type StandPreset } from './stand-presets.ts';
 import {
   claimSlot,
@@ -21,7 +22,6 @@ import {
   recordContainers,
   releaseSlot,
   STAND_START_TIMEOUT_MS,
-  type StandEntry,
   stopRequestPath,
   taskOfBranch,
 } from './stand-registry.ts';
@@ -81,6 +81,7 @@ async function main(): Promise<void> {
 
   const branch = currentBranch(CLIENT_ROOT);
   const entry: StandEntry = await claimSlot(CLIENT_ROOT, {
+    kind: 'stand',
     pid: process.pid,
     branch,
     task: taskOfBranch(branch),

@@ -1,13 +1,12 @@
 ---
-description: NestJS API conventions — envelope, errors by code, Swagger, DTO, thin controllers, tests, API collection
+description: NestJS API conventions — envelope, errors by code, Swagger, DTO, thin controllers
 paths:
   - "server/**"
 ---
 
 # Server API
 
-Conventions for the NestJS API: response envelope, errors by code, Swagger, DTOs, thin controllers, tested services,
-the API collection.
+Conventions for the NestJS API: response envelope, errors by code, Swagger, DTOs, thin controllers.
 
 ## Response envelope
 
@@ -77,44 +76,25 @@ export namespace FooRequest {
 - Request/Query DTO: `class-validator` + `validationError(code, params)` (§ Errors by code).
 - Response DTO: constructor for mapping; nested DTOs as inner classes.
 
-## DTO tests
-
-- `<dto-name>.spec.ts` next to the DTO — required for all Request, Response, and Query DTOs.
-- Request/Query: `validateDto` from `@test/unit/helpers` — happy path + key validation errors.
-- Response: `checkForApiProperties(dto, Class)` — see `server/src/auth/dto/authentication.response.spec.ts`.
-
 ## Controller — thin
 
 - Only: guards/filters/interceptors, `request.user.id`, service call, status code mapping when needed
   (`response.status(created ? 201 : 200)`).
 - Business logic lives in the service only.
 - Register static routes (`export`, `import`, `active`) before `/:id`.
-- Every controller: `*.controller.spec.ts` — mock service, assert delegation and `userId` scoping.
 
-## Service + tests
+## Service
 
 - `*.service.ts` — business logic, ownership checks, transactions.
-- `*.service.spec.ts` — mock `@InjectModel` / `@InjectConnection`, cover happy path and exceptions.
-- E2E for cross-cutting flows: `server/test/e2e/`.
+
+## Tests
+
+A spec for every DTO, controller and service, the e2e tests and the API collection — [testing](testing.md).
 
 ## Sequelize models
 
 - `@ApiProperty({ example, description })` on every column (see `workout-list.model.ts`).
 - `synchronize: false`; schema via migrations.
-
-## API collection
-
-`server/test/api/set-forge.postman_collection.json` — the requests a tester would send, run by newman:
-`npm run server:test:api -- --env-var baseUrl=<API origin>/api/1.0`. When adding or changing an endpoint, update it.
-
-- Folder `api` runs in CI in order against an empty database, so it creates everything it needs: the user comes
-  from `{{email}}` (generated per run) and `{{password}}`. Its subfolders mirror the controller modules.
-- Folder `manual` holds what needs a person (the captcha); its description is the walk.
-- One request per endpoint variant (happy path, key error cases); kebab-case names, the error case in parentheses.
-- URL: `{{baseUrl}}/<module>/...`; protected routes `Bearer {{access_token}}`; chain ids via
-  `pm.collectionVariables.set` in test scripts.
-- Tests: the status and the essential fields of `data`; an error request asserts the `code`, `params` and `field`
-  of every item. The collection-level test checks the envelope of every response.
 
 ## New endpoint checklist
 
@@ -132,8 +112,6 @@ export namespace FooRequest {
 
 | Rule | Checked by |
 |---|---|
-| DTO, controller and service specs pass | `npm run server:test:unit` |
 | Imports order, curly braces | `npm run server:lint` · ESLint `curly` · ESLint `import/order` |
 | Every response in the envelope, every error with its code | `npm run server:test:e2e` · `server/test/e2e/error-envelope.e2e-spec.ts` |
-| The API collection passes against an empty database | `npm run server:test:api` · CI job `server-api` (`.github/workflows/e2e-tests.yml`) |
-| Swagger decorators per endpoint, strings from `docs.ts`, spec for every DTO / controller / service, API collection updated, a code on every thrown error and decorator | ❌ review |
+| Swagger decorators per endpoint, strings from `docs.ts`, a code on every thrown error and decorator | ❌ review |

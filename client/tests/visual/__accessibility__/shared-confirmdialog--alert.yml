@@ -1,0 +1,3 @@
+- dialog "Please enter a list name":
+  - heading "Please enter a list name" [level=2]
+  - button "Ok"

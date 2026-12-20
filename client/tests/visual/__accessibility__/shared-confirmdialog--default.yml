@@ -1,0 +1,5 @@
+- dialog "Delete workout list?":
+  - heading "Delete workout list?" [level=2]
+  - paragraph: This action cannot be undone.
+  - button "Cancel"
+  - button "Delete"

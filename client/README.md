@@ -49,12 +49,11 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 | `npm run lint:i18n` | Dictionaries: every key used in code is in every language, none unused, none empty |
 | `npm run lint:unused` | knip (unused files, exports, dependencies) |
 | `npm run test:unit` / `npm run test:unit-cov` | Jest unit tests |
-| `npm run test:snap` / `npm run test:snap-cov` / `npm run test:snap-update` | Snapshot tests |
 | `npm run test:e2e` | Playwright e2e (headless in CI; headed locally via config) |
 | `npm run test:e2e:headed` | Playwright with a visible browser, one worker |
 | `npm run test:e2e:ui` | Playwright UI mode (pick and watch tests) |
 | `npm run test:e2e:debug` | Playwright debug (step through with inspector) |
-| `npm run test` | Unit + snap + e2e |
+| `npm run test` | Unit + visual + e2e |
 | `npm run storybook` / `npm run build-storybook` | Storybook |
 | `npm run test:visual` / `npm run test:visual-update` | Visual check of the Storybook stories in Docker / refresh its references |
 | `npm run docs` | TypeDoc |
@@ -98,7 +97,7 @@ npm run e2e:install          # from client/
 npm run client:e2e:install
 ```
 
-`test:e2e` runs **full-stack** Playwright scenarios: ephemeral MySQL (Testcontainers) + Nest on port **5101** + Vite on port **5174** (separate from local `client:dev` / `server:start:dev`). Docker must be running. `npm run setup:env` creates `server/.e2e.env` from its example (CI copies the example itself). To watch tests in a real browser window, use `test:e2e:headed` or `test:e2e:ui`.
+`test:e2e` runs **full-stack** Playwright scenarios: ephemeral MySQL (Testcontainers) + Nest + Vite on the ports of a free slot — the registry the verification stand uses (API `5300+k`, client `5400+k`), so runs from several checkouts and the stands next to them never collide, and local `client:dev` / `server:start:dev` stay untouched. With every slot taken the run stops at once and names the holders. CI claims no slot and keeps ports **5101** / **5174**. Docker must be running. `npm run setup:env` creates `server/.e2e.env` from its example (CI copies the example itself). To watch tests in a real browser window, use `test:e2e:headed` or `test:e2e:ui`.
 
 ## API base and dev proxy
 

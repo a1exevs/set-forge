@@ -13,17 +13,17 @@
 import { rmSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { describeEntry as describe, type StandEntry } from './stand-entry.ts';
 import {
   currentWorktree,
   findStand,
+  isHolderAlive,
   isProcessAlive,
-  isStandProcess,
   listStands,
   releaseSlot,
   removeLeftovers,
   requestStop,
   STAND_START_TIMEOUT_MS,
-  type StandEntry,
   stopRequestPath,
 } from './stand-registry.ts';
 import { CLIENT_ROOT, killProcessTree } from '../e2e/stack/api-stack.ts';
@@ -34,11 +34,6 @@ const KILL_TIMEOUT_MS = 10_000;
 function log(message: string): void {
   // eslint-disable-next-line no-console
   console.log(`[stand] ${message}`);
-}
-
-function describe(entry: StandEntry, running: boolean): string {
-  const pid = running ? `pid ${entry.pid}` : `pid ${entry.pid} (gone, leftovers to remove)`;
-  return `slot ${entry.slot} · client http://localhost:${entry.clientPort} · API http://localhost:${entry.serverPort} · ${entry.branch} · ${entry.worktree} · preset "${entry.preset}" · ${pid}`;
 }
 
 async function waitForExit(pid: number, timeoutMs: number): Promise<boolean> {
@@ -84,9 +79,13 @@ async function waitForContainer(entry: StandEntry): Promise<void> {
 
 async function stop(entry: StandEntry): Promise<void> {
   // A pid that no longer runs a stand (dead, or reused by another process) is only a record of leftovers.
-  const running = isStandProcess(entry.pid);
+  const running = isHolderAlive(entry);
   log(`Stopping ${describe(entry, running)}`);
-  if (running) {
+  if (running && entry.kind === 'e2e') {
+    // An e2e run listens for no stop request: its process tree goes, the leftovers below take the rest.
+    killProcessTree(entry.pid, 'SIGKILL');
+    await waitForExit(entry.pid, KILL_TIMEOUT_MS);
+  } else if (running) {
     askToStop(entry);
     await waitForContainer(entry);
     if (!(await waitForExit(entry.pid, GRACEFUL_STOP_TIMEOUT_MS))) {
@@ -115,7 +114,7 @@ async function main(): Promise<void> {
       log('No stands are running.');
     }
     for (const entry of stands) {
-      log(describe(entry, isStandProcess(entry.pid)));
+      log(describe(entry, isHolderAlive(entry)));
     }
     return;
   }
@@ -124,12 +123,13 @@ async function main(): Promise<void> {
   const worktree = currentWorktree(CLIENT_ROOT);
   const targets = slotArg
     ? stands.filter(entry => entry.slot === Number(slotArg))
-    : stands.filter(entry => entry.worktree === worktree);
+    : // An e2e run frees its slot itself when it ends; only its leftovers are this command's to remove.
+      stands.filter(entry => entry.worktree === worktree && (entry.kind === 'stand' || !isHolderAlive(entry)));
 
   if (targets.length === 0) {
     log(slotArg ? `No stand runs in slot ${slotArg}.` : `No stand runs from ${worktree}.`);
     for (const entry of stands) {
-      log(`running: ${describe(entry, isStandProcess(entry.pid))}`);
+      log(`running: ${describe(entry, isHolderAlive(entry))}`);
     }
     return;
   }

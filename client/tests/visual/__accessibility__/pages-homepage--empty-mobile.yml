@@ -1,0 +1,13 @@
+- banner:
+  - text: Workout lists
+  - button "Export workout lists" [disabled]
+  - button "Import workout lists"
+- main:
+  - paragraph: No workout lists yet
+  - paragraph: Create your first list to start tracking progress
+- link "Create workout list":
+  - /url: /create
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "History"
+  - tab "Profile"

@@ -146,9 +146,7 @@ ui ──→ model ──→ api
   public API (§7).
 - `app` is exempt: its segments are wiring (routes, router, query client, styles), not layers of logic.
 
-**Tests** (`*.spec.unit.tsx`, `*.spec.snap.tsx`) live in a `specs/` folder next to the code they test (Jest picks
-them up there); `specs/` holds only tests, `__snapshots__` and `test-utils`. Tests that render the whole app through
-the router live in `app/router/specs/`.
+**Tests** live in a `specs/` folder next to the code they test — [testing](testing.md).
 
 ## 5. Public API (`index.ts`)
 
@@ -310,7 +308,7 @@ script types → ESLint → Steiger → dictionary checks → knip. The domain d
 | `shared` imports no other layer; other `shared` segments only via `@shared/<segment>` | `npm run client:lint` · ESLint `no-restricted-imports` · Steiger `fsd/forbidden-imports` |
 | `index.ts` placement, `@x` file names, allowed segments, nothing but `index.ts` in a slice root | `npm run client:lint` · `client/scripts/check-structure.ts` · Steiger `fsd/public-api` · Steiger `fsd/no-layer-public-api` · Steiger `fsd/no-segmentless-slices` |
 | No `export *`; no `eslint-disable` of FSD rules | `npm run client:lint` · `client/scripts/check-structure.ts` |
-| Names by purpose, tests in `specs/`, kebab-case | `npm run client:lint` · `client/scripts/check-structure.ts` · Steiger `fsd/segments-by-purpose` |
+| Names by purpose, kebab-case | `npm run client:lint` · `client/scripts/check-structure.ts` · Steiger `fsd/segments-by-purpose` |
 | No unused exports, files or dependencies | `npm run client:lint` · knip · `client/knip.jsonc` |
 | Requests (`api/`) are not exported from a slice's `index.ts` | ❌ review |
 | Pages first | `npm run client:lint` · Steiger `fsd/insignificant-slice` (warning only) |

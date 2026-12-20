@@ -8,13 +8,15 @@ paths:
 
 `.claude/skills/<name>/SKILL.md` are the repository workflows; everything of [agent-docs](agent-docs.md) applies.
 The owners among them: `/branches` — the branch model, base, gate and task folder; `/analyst` — the task model,
-statuses and issue format; `/pr` — the PR description and what runs before a PR.
+statuses and issue format; `/pr` — the PR description and what runs before a PR; `/stand` — the verification
+stand.
 
 ## Decisions by stage
 
 A skill decides only what its stage owns and never asks the user for another stage's decision: `/analyst` — what
 and why (scope, acceptance, the split into sub-issues by acceptance); `/developer` — how (design, the cut into
-parts, their order, what runs in parallel). A decision found at the wrong stage is handed over with a link
+parts, their order, what runs in parallel); `/tester` — whether the result meets the criteria (the scenarios, what
+proves a criterion, what is a defect). A decision found at the wrong stage is handed over with a link
 (`/analyst #N` for a requirement), not taken.
 
 ## Outward actions

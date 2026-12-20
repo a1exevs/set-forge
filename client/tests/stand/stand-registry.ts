@@ -7,9 +7,10 @@ import { closeSync, mkdirSync, openSync, readFileSync, rmSync, statSync, unlinkS
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { busySlotsMessage, type SlotKind, type StandEntry } from './stand-entry.ts';
 import { isPortFree, killListeners } from '../e2e/stack/api-stack.ts';
 
-/** Slot k serves the API on 5300 + k and the client on 5400 + k — clear of dev (5000 / 5173) and e2e (5101 / 5174). */
+/** Slot k serves the API on 5300 + k and the client on 5400 + k — clear of dev (5000 / 5173) and the e2e of CI. */
 const SERVER_PORT_BASE = 5300;
 const CLIENT_PORT_BASE = 5400;
 const SLOT_COUNT = 10;
@@ -20,21 +21,8 @@ const LOCK_TIMEOUT_MS = 15_000;
 /** How long a stand may take to come up (an image pull, the API build) — `client:stand:stop` waits as long for one. */
 export const STAND_START_TIMEOUT_MS = 300_000;
 
-export type StandEntry = {
-  slot: number;
-  serverPort: number;
-  clientPort: number;
-  /** The stand process; a dead pid marks an abandoned entry. */
-  pid: number;
-  branch: string;
-  /** The issue number of a task branch (`/branches` §2), or null. */
-  task: string | null;
-  worktree: string;
-  preset: string;
-  /** Its MySQL and Redis containers, once started — removed by `client:stand:stop` when the stand was killed. */
-  containerIds: string[];
-  startedAt: string;
-};
+/** What the command line of a slot's holder contains: the script that claimed the slot. */
+const HOLDER_SCRIPTS: Record<SlotKind, string> = { stand: 'start-stand', e2e: 'run-e2e' };
 
 type Registry = { stands: StandEntry[] };
 
@@ -89,11 +77,11 @@ function commandLineOf(pid: number): string {
 }
 
 /**
- * The pid runs a stand. A pid alone proves nothing: after a reboot or enough process churn the pid of a dead stand
- * belongs to something else, and that something must not be asked to stop, waited for or killed.
+ * The pid still runs what claimed the slot. A pid alone proves nothing: after a reboot or enough process churn the
+ * pid of a dead holder belongs to something else, and that something must not be asked to stop, waited for or killed.
  */
-export function isStandProcess(pid: number): boolean {
-  return isProcessAlive(pid) && commandLineOf(pid).includes('start-stand');
+export function isHolderAlive(entry: Pick<StandEntry, 'pid' | 'kind'>): boolean {
+  return isProcessAlive(entry.pid) && commandLineOf(entry.pid).includes(HOLDER_SCRIPTS[entry.kind]);
 }
 
 function registryPaths(cwd: string): { dir: string; file: string; lock: string } {
@@ -116,15 +104,21 @@ export function requestStop(cwd: string, slot: number): void {
   writeFileSync(stopRequestPath(cwd, slot), `${new Date().toISOString()}\n`);
 }
 
-// An entry written before the stand had Redis names its only container in `containerId`.
-type StoredEntry = Omit<StandEntry, 'containerIds'> & { containerIds?: string[]; containerId?: string | null };
+// An entry written before the stand had Redis names its only container in `containerId`; one written before the
+// e2e runs took slots has no `kind`.
+type StoredEntry = Omit<StandEntry, 'containerIds' | 'kind'> & {
+  containerIds?: string[];
+  containerId?: string | null;
+  kind?: SlotKind;
+};
 
 function readRegistry(file: string): Registry {
   try {
     const { stands } = JSON.parse(readFileSync(file, 'utf8')) as { stands: StoredEntry[] };
     return {
-      stands: stands.map(({ containerId, containerIds, ...entry }: StoredEntry) => ({
+      stands: stands.map(({ containerId, containerIds, kind, ...entry }: StoredEntry) => ({
         ...entry,
+        kind: kind ?? 'stand',
         containerIds: containerIds ?? (containerId ? [containerId] : []),
       })),
     };
@@ -202,12 +196,13 @@ export function claimSlot(
 ): Promise<StandEntry> {
   return withLock(cwd, async file => {
     const registry = readRegistry(file);
-    const live = registry.stands.filter(entry => isStandProcess(entry.pid));
-    // A stand that died without `client:stand:stop` left its container: the registry is the last place that knows it.
+    const live = registry.stands.filter(entry => isHolderAlive(entry));
+    // A holder that died without freeing its slot left its container: the registry is the last place that knows it.
     for (const dead of registry.stands.filter(entry => !live.includes(entry))) {
       removeLeftovers(dead);
     }
 
+    const foreignSlots: number[] = [];
     for (let slot = 0; slot < SLOT_COUNT; slot++) {
       if (live.some(entry => entry.slot === slot)) {
         continue;
@@ -216,6 +211,7 @@ export function claimSlot(
       const clientPort = CLIENT_PORT_BASE + slot;
       // A port held by something outside the registry (an orphan Nest after a hard kill) skips the slot.
       if (!(await isPortFree(serverPort)) || !(await isPortFree(clientPort))) {
+        foreignSlots.push(slot);
         continue;
       }
       const entry: StandEntry = { slot, serverPort, clientPort, containerIds: [], ...stand };
@@ -223,9 +219,7 @@ export function claimSlot(
       return entry;
     }
 
-    throw new Error(
-      `All ${SLOT_COUNT} stand slots are busy: ${file}. Stop a stand with \`npm run client:stand:stop\`.`,
-    );
+    throw new Error(busySlotsMessage(live, foreignSlots));
   });
 }
 

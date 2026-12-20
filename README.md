@@ -44,7 +44,7 @@ npm run client:e2e:install # once, for the client e2e
 
 | Workflow | Runs on | What it checks |
 |----------|---------|----------------|
-| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, client unit + snap, server unit |
+| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, client unit, server unit |
 | [E2E Tests](.github/workflows/e2e-tests.yml) | `windows-latest` + `ubuntu-latest` | Client Playwright e2e; server Jest e2e (Docker + Testcontainers) |
 | [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client/server build, Storybook build |
 | [Production images](.github/workflows/production-images.yml) | `ubuntu-latest` | The production images build from a clean checkout; the stack (without Caddy) starts with the example config, migrates and answers the health check through nginx |
@@ -86,16 +86,15 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run client:lint:i18n` | Dictionaries: every key used in code is in every language, none unused, none empty |
 | `npm run client:lint:unused` | knip (unused files, exports, dependencies) |
 | `npm run client:test:unit` / `npm run client:test:unit-cov` | Jest unit tests |
-| `npm run client:test:snap` / `npm run client:test:snap-cov` / `npm run client:test:snap-update` | Snapshot tests |
 | `npm run client:test:e2e` | Playwright e2e (headless in CI; headed locally via config) |
 | `npm run client:test:e2e:headed` | Playwright with a visible browser, one worker |
 | `npm run client:test:e2e:ui` | Playwright UI mode (pick and watch tests) |
 | `npm run client:test:e2e:debug` | Playwright debug (step through with inspector) |
 | `npm run client:stand -- [--preset=empty\|user]` | Verification stand for a hand check: the e2e stack kept running on the ports of a free slot (API `5300+k`, client `5400+k`), throwaway MySQL, data from a preset (`client/tests/stand/`); needs Docker |
 | `npm run client:stand:stop` | Stop the stands of this checkout (`-- --slot=<k>` another one, `-- --list` the running ones) |
-| `npm run client:test` | Full client test script (unit + snap + e2e) |
+| `npm run client:test` | Full client test script (unit + visual + e2e) |
 | `npm run client:storybook` / `npm run client:build-storybook` | Storybook |
-| `npm run client:test:visual` | Visual check: every Storybook story against its reference screenshot, in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
+| `npm run client:test:visual` | Visual check: every Storybook story against its two references — the screenshot and the accessibility tree — in the Playwright Docker image (needs Docker; `-- --grep <story>` narrows it) |
 | `npm run client:test:visual-update` | The same, refreshing the references of the stories that changed |
 | `npm run client:docs` | TypeDoc |
 | `npm run client:generate:icons` | Regenerate favicon/OG PNG/ICO from client `public/*.svg` (sources: `logo.svg`, `favicon.svg` — see [client README](client/README.md#generateicons)) |
@@ -218,7 +217,9 @@ For local development against `mysql-dev`, the equivalent flow is `npm run db:up
 `/analyst` turns a feature request into a GitHub issue with acceptance criteria on the Set-forge project board
 ([`.claude/skills/analyst/SKILL.md`](.claude/skills/analyst/SKILL.md)); `/developer #<N>` takes it from the branch
 through understanding, HLD and LLD to a reviewed commit
-([`.claude/skills/developer/SKILL.md`](.claude/skills/developer/SKILL.md)), and `/pr` opens the pull request. The
+([`.claude/skills/developer/SKILL.md`](.claude/skills/developer/SKILL.md)), `/pr` opens the pull request, and
+`/tester` covers its acceptance criteria with e2e tests
+([`.claude/skills/tester/SKILL.md`](.claude/skills/tester/SKILL.md)). The
 task, branch and title rules are in the skills under
 [`.claude/skills/`](.claude/skills/).
 

@@ -21,6 +21,3 @@ export const MOCK_STYLES_MODULES_MAP = {
 
 export const UNIT_TESTS_POSTFIX = 'spec.unit';
 export const UNIT_TESTS_COVERAGE_DIR_NAME = 'unit-tests';
-
-export const SNAPSHOT_TESTS_POSTFIX = 'spec.snap';
-export const SNAPSHOT_TESTS_COVERAGE_DIR_NAME = 'snap-tests';

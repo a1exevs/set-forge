@@ -1,0 +1,4 @@
+- main:
+  - button "Close the recap"
+  - heading "Could not load your recap" [level=1]
+  - paragraph: Please try again later

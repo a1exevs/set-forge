@@ -1,0 +1,7 @@
+- banner: History
+- main:
+  - status "Loading history"
+- tablist "Main navigation":
+  - tab "Home"
+  - tab "History"
+  - tab "Profile"

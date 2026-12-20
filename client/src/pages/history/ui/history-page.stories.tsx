@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn, userEvent, within } from '@storybook/test';
 import { createRef } from 'react';
 
 import { mockWorkoutSessions } from 'storybook-dir/fixtures/workout-sessions';
@@ -46,6 +46,14 @@ export const Desktop4k = buildDesktop4KStoryObj<typeof meta>({ render: renderHis
 export const Desktop = buildDesktopStoryObj<typeof meta>({ render: renderHistoryPage });
 export const Tablet = buildTabletStoryObj<typeof meta>({ render: renderHistoryPage });
 export const Mobile = buildMobileStoryObj<typeof meta>({ render: renderHistoryPage });
+
+/** A session opened by a tap on its row: its exercises under the summary. */
+export const ExpandedMobile = {
+  ...buildMobileStoryObj<typeof meta>({ render: renderHistoryPage }),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> => {
+    await userEvent.click(await within(canvasElement).findByRole('button', { name: /^Push Day/ }));
+  },
+};
 
 type LoadingStateProps = {
   sessions: typeof mockWorkoutSessions;

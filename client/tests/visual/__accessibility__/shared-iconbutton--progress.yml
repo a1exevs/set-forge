@@ -1,0 +1,4 @@
+- button "Download, idle"
+- button "Download, pending" [disabled]
+- button "Download, shown" [disabled]
+- button "Download, locked" [disabled]

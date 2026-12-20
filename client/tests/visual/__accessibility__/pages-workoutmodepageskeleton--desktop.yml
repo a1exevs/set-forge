@@ -1,0 +1,6 @@
+- banner:
+  - link "← Back":
+    - /url: /
+- main:
+  - status "Loading workout":
+    - paragraph

@@ -1,0 +1,6 @@
+- banner:
+  - button "Back"
+  - heading "Settings" [level=1]
+- main:
+  - text: Language
+  - button "Language English": English
