@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Gated implementation of a task from its issue to a reviewed commit — intake → understanding (root cause for a bug) → scope / breakdown into sub-branches → reuse & reach → HLD with 3 options → LLD iterations → manual or autonomous implementation → /code-review → an optional check on the verification stand → one commit (autonomous mode may stop before it with the diff left for the user, or go on to the PR with a green CI) → the hand check by the user on the stand that stays up, with an approval gate after every step, the work in its own worktree by default and artifacts kept per task in .runtime/tasks/ of the main checkout. Use when the user wants to implement / take into work / fix an issue ("берём #12", "implement #12"), resumes a task on its branch, or runs /developer.
+description: Gated implementation of a task from its issue to a reviewed commit — intake → understanding (root cause for a bug) → scope / breakdown into sub-branches → reuse & reach → HLD with 3 options → LLD iterations → manual or autonomous implementation → /code-review → an optional check on the verification stand (/stand) → one commit (autonomous mode may stop before it with the diff left for the user, or go on to the PR with a green CI) → the hand check by the user on the stand that stays up, with an approval gate after every step, the work in its own worktree by default and artifacts kept per task in .runtime/tasks/ of the main checkout. Use when the user wants to implement / take into work / fix an issue ("берём #12", "implement #12"), resumes a task on its branch, or runs /developer.
 argument-hint: "[#<issue> | <task without an issue>]"
 ---
 
@@ -34,7 +34,7 @@ The artifacts live in the task folder of `/branches` §2 (`<key>`, `part-<n>/` f
 ```
 .runtime/tasks/<key>/
   status.md          # the single source of where the task is
-  understanding.md
+  understanding.md   # with the acceptance criteria of a task without an issue
   breakdown.md       # only when cut into parts
   reuse.md
   hld.md
@@ -93,7 +93,7 @@ Written by a sub-issue's step 2 when missing (a parent branch made by hand has n
 | 3 | Scope | small → one line; large → ordered parts | `breakdown.md` |
 | 4 | Reuse & reach | what exists, what the change touches | `reuse.md` |
 | 5 | HLD | 3 options, one recommended | `hld.md` |
-| 6 | LLD | iterations, HLD consistency check, the mode | `lld.md` |
+| 6 | LLD | iterations, the criteria mapped to tests, HLD consistency check, the mode | `lld.md` |
 | 7 | Implement | the iterations, verified | `status.md` per iteration |
 | 8 | Finish | review, the stand check, one commit (the diff horizon: on the user's word; the PR horizon: the PR with a green CI), the report, the hand check by the user on the stand | `stand-check.md`, `status.md` → done |
 
@@ -122,6 +122,10 @@ In scope: …
 Out of scope: …
 Open questions: …
 ```
+
+A task without an issue has no acceptance criteria — draft them here, under `Acceptance criteria:`, in the form
+of `/analyst` §1 The issue (`AC-<n>`, one observable behavior each). They are agreed at this gate, saved as the
+`## Acceptance criteria` section of `understanding.md`, and are the criteria of every later step.
 
 For a bug add `Root cause:` — the hypothesis with its evidence (a reproduction, a log, a failing test), and where it
 lives: client, server, env / configuration, or data. A second defect found on the way is not carried along: propose
@@ -156,7 +160,7 @@ work).
 |---|---|
 | **Exists already** | components, hooks, helpers and server services that already do part of the job — `client/src/shared/ui/index.ts`, the slices of the touched domain, `server/src/<module>` |
 | **Domain and slice** | the domain doc's Map; the FSD layer and slice the change lands in (`.claude/rules/fsd-architecture.md`) |
-| **Reach** | for every file the change touches: who imports it (grep the import path), the invariants of the domain — the `❌ review` ones too — and the stories and e2e tests that cover it |
+| **Reach** | for every file the change touches: who imports it (grep the import path), the invariants of the domain — the `❌ review` ones too — and the tests of every level that cover it (`testing` Levels) |
 | **Rules that bite** | the `.claude/rules/*.md` whose `paths` match the touched files, and the sections of them this change runs into |
 | **Contract** | a change of an endpoint, a DTO or Swagger (`.claude/rules/server-api.md`) — or `none` |
 | **Copies** | the same logic elsewhere that a change of behavior must follow — or `none` after a search; `n/a` for a purely additive change |
@@ -169,14 +173,22 @@ first.
 recommended one first and marked. Fewer only when there really are no other sensible ways — say so instead of
 inventing a straw option. GATE for the pick. On yes save `hld.md` with the choice marked.
 
-**6 LLD.** Deep code research. A table `# | Iteration | Changes (files) | Tests | Result` — few, small iterations.
+**6 LLD.** Deep code research. Two tables.
+
+The iterations — `# | Iteration | Changes (files) | Tests | Result`, few and small:
 
 - A changed business rule changes its invariant and its test in the same task (`CLAUDE.md`); a new invariant gets a
   test tagged `// @invariant <domain>/<id>`.
+- An iteration that creates or changes a component carries its story and the story's references
+  (`.claude/rules/storybook.md`), so the iteration is verified on what it built.
 - The last iteration is **Docs** whenever anything applies: the domain doc (invariants, flows, the Map for a new
-  slice or module — `npm run lint:root` fails otherwise), the stories of a new or changed component
-  (`.claude/rules/storybook.md`), `/privacy-audit` when the issue's `Privacy` is not `none`. A change that leaves a
-  doc wrong is not finished.
+  slice or module — `npm run lint:root` fails otherwise) and `/privacy-audit` when the issue's `Privacy` is not
+  `none`. A change that leaves a doc wrong is not finished.
+
+The criteria — `AC | Level | Test | Iteration`, a row for every acceptance criterion: the lowest level that sees
+it (`.claude/rules/testing.md` Choosing the level), the test or the story that proves it and the iteration that
+writes it. A criterion that takes a client e2e test → `e2e — the testing stage`; one no test can see → `none` with
+the reason and how it is checked instead (the stand check, the review).
 
 Run the HLD consistency check (§3). At the same gate ask three things:
 
@@ -188,7 +200,7 @@ Run the HLD consistency check (§3). At the same gate ask three things:
   `git push -u origin <branch>`, `/pr` into its base (`/branches` §3), the fix pushes, the description refreshes —
   so the yes is the one `/branches` §4 wants;
 - **the stand check** (step 8) — name what it will walk (the acceptance criteria, or for a task without them the
-  flows from the reach of step 4) and with which preset (§7):
+  flows from the reach of step 4) and with which preset (`/stand` §2):
   - yes by default for any change of how the running app behaves — in the client or in the API alone (a validation,
     a status code, an access rule, a response shape);
   - yes for a refactoring that is large or risky: it touches a wide reach (step 4), a shared piece, the data flow,
@@ -197,17 +209,10 @@ Run the HLD consistency check (§3). At the same gate ask three things:
 
 GATE. On yes save `lld.md` with the answers (and `hld.md` if it changed).
 
-**7 Implement.** Verify every iteration before it counts:
-
-| Touched | Run |
-|---|---|
-| `client/` | `npm run client:lint` · `npm run client:test` |
-| `server/` | `npm run server:lint` · `npm run server:test:unit` |
-| `scripts/`, `docs/`, root configs | `npm run lint:root` |
-| how a component or page looks — its markup, styles or stories, `client/.storybook/` | `npm run client:test:visual` |
-| a behavior you can see — on screen or in the API — while iterating | the verification stand (§7) |
-
-The e2e suites belong to the testing stage.
+**7 Implement.** Verify every iteration before it counts — the fast checks of what it touched, by the Checks table
+of `.claude/rules/testing.md`; a behavior to see while iterating — on screen or in the API — on a stand (`/stand`).
+After the last iteration, before step 8, the heavy checks of that table run once for everything the task touched;
+a red one is fixed as part of the iteration it belongs to. Writing client e2e tests belongs to the testing stage.
 
 A red visual check is judged story by story, each of its two references (`storybook` Visual check): open the
 `-diff.png` and `-actual.png` of a failed image in `client/test-results/visual/`, read the diff the report prints
@@ -230,12 +235,14 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
 
 1. `/code-review origin/<base>` over the whole task, the base by `/branches` §3, before the commit. Manual: one round,
    then the user picks what to fix (the fixes are re-verified and reviewed again). Autonomous: rounds of review → fix
-   everything 🔴 and 🟠 → review again, until a round is clean or 5 rounds are spent.
+   everything 🔴 and 🟠 → review again, until a round is clean or 5 rounds are spent. A fix is verified by the
+   fast checks of what it touched, and by a heavy check only when it touched what that check covers.
 2. **The stand check**, when step 6 chose it — after the review, so the code checked is the code committed:
-   start the stand (§7), walk everything it was chosen for, watch the console, the network and the server log.
-   Each criterion the way a person would check it: one about the screen in the Browser pane; one about the
-   API with HTTP requests, the way a tester uses Postman (§7); a server change that has a path through the UI — both,
-   the request proves the contract, the screen proves the client shows it. Write `stand-check.md`:
+   start the stand (`/stand` §1), record `stand: running: slot <k>` in `status.md`, walk everything it was chosen
+   for, watch the console, the network and the server log. Each criterion the way a person would check it: one
+   about the screen in the Browser pane; one about the API with HTTP requests, the way a tester uses Postman
+   (`/stand` §6); a server change that has a path through the UI — both, the request proves the contract, the
+   screen proves the client shows it. Write `stand-check.md`:
 
    ```
    Stand: slot <k> · client <url> · preset <name> · <date>
@@ -250,20 +257,21 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
    `✓` seen working, `✗` broken, `—` cannot be checked on the stand. A `✗` → fix, verify the iteration, one more
    `/code-review` round on the fix, check that criterion again. Manual: the table goes to the user before the
    commit. Docker is not running → say so; the user starts it or the check is skipped and noted in the report.
-   The stand stays up after the walk — the user checks on it (p. 6); never stop it here.
+   A criterion that needs a state no preset gives gets a preset in the same task (`/stand` §2). The stand stays up
+   after the walk — the user checks on it (p. 6); never stop it here.
 3. One commit with the `/commit` template. Manual: `/commit` asks for its approval as usual. Autonomous: choosing the
    mode was that approval — commit without asking. No push — except the PR horizon (p. 4). The diff horizon: no
    commit here — the report (p. 5) comes first, `status.md` becomes `step 8: Finish | diff ready`, and the commit waits
    for the user's word, through `/commit` with its own approval; edits the user made in the diff are verified by the
-   table of step 7 before it.
+   checks of step 7 before it.
 4. **The PR horizon** (autonomous → PR only). Run `/pr` into the base of `/branches` §3, as the gate line of step 6
    named it; it pushes the branch (`git push -u origin <branch>`), and its confirmation was the yes of step 6 (`/pr`
    §6). A red local step (`/pr` §6) is fixed like a red check below. Into `develop`, the CI: the app binds the PR and
    reports its checks — never poll them yourself (no `gh` loops). The turn ends with one line, not the report: "PR #<n>
    is open, CI is running, the stand is up at <url>". A red check → read its log, fix it as an iteration (verify, one
-   `/code-review` round), one commit through `/commit`, push; a change in `server/` also restarts the stand (§7), so the
-   stand shows the code of the PR. Up to 3 fix rounds; still red → stop and report it as open. A change of
-   `stand-check.md` while the PR exists → refresh its description (`/pr` §7).
+   `/code-review` round), one commit through `/commit`, push; a change in `server/` also restarts the stand
+   (`/stand` §4), so the stand shows the code of the PR. Up to 3 fix rounds; still red → stop and report it as
+   open. A change of `stand-check.md` while the PR exists → refresh its description (`/pr` §7).
 5. Report, in the chat — after the commit; in the diff horizon after the review and the stand check (when chosen),
    with the checkout path of the uncommitted changes in place of the hashes; in the PR horizon after the checks are
    green (the CI, or the local steps of `/pr` §6) or the rounds are spent: the iterations, the review rounds and what
@@ -273,7 +281,8 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
    (`stand: running: slot <k>`, or as it was) and, unless a PR exists, offer `/pr` — it links the task, carries the
    acceptance criteria and the stand check, and moves the card to In review. The diff horizon offers `/commit`
    instead; `/pr` and done follow the commit.
-6. **The hand check.** Only the user's word stops the stand (§7). A defect the user finds → fix it as an iteration
+6. **The hand check.** Only the user's word stops the stand: it outlives the commit and the PR so the user can walk
+   the acceptance criteria on it. A defect the user finds → fix it as an iteration
    (verify, one `/code-review` round, that criterion again on the stand when there is one) and **its own commit**
    through `/commit` (approved by the rule of p. 3) — never folded into the first one: the gap between your walk
    and the user's is the signal that improves this skill and its presets, keep it visible; in the diff horizon the
@@ -290,7 +299,7 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
 
    A PR exists → refresh its description (`/pr` §7). Before any next step of the task that is not about the stand
    (an iteration, `/pr`, a branch operation) ask once: "is the stand still needed?". On the user's stop →
-   `npm run client:stand:stop -- --slot=<k>` and `stand: stopped` in `status.md`.
+   `/stand` §5 for its slot and `stand: stopped` in `status.md`.
 
 A part finishes on its sub-branch the same way (its PR goes into the shared branch); after the last part, the shared
 branch, brought up to date (`/branches` §5 Shared or parent branch to its PR), goes to `/pr` into its own base. A
@@ -328,7 +337,7 @@ Read before proposing, in this order:
 `understanding.md` for a part, the parent issue's `status.md` for a sub-issue), report the current step in one line
 and go on from there — every save still waits for its gate. `diff ready` → the review and the stand check are done:
 offer `/commit` (step 8 p. 3). `status.md` names a worktree → it is the task's checkout (`/branches` §2).
-`stand: running: slot <k>` → `npm run client:stand:stop -- --list`: still running → ask first whether to stop it or
+`stand: running: slot <k>` → the list of `/stand` §3: still running → ask first whether to stop it or
 keep it for the hand check; gone → `stand: stopped`.
 
 ## 6. Task types
@@ -342,38 +351,3 @@ The steps are the same; the weight moves.
 | `improvement` | usually small (step 3 is one line); the weight is on steps 4–5 |
 | `refactoring` | behavior must not change: step 4's reach is the whole risk assessment, every iteration ends with a no-behavior-change check (the same tests pass unchanged); a large or risky one also walks its reach on the stand (step 6) |
 | `common`, `documentation`, `storybook`, `tests` | often without an issue — steps 1–2 agree the source and the goal in the chat; HLD may have fewer real options — say so instead of inventing them |
-
-## 7. The verification stand
-
-The e2e stack kept running for a hand check: its own throwaway MySQL, Nest and Vite on the ports of a free slot
-(API `5300+k`, client `5400+k`), so it never touches the user's dev servers (5000 / 5173), their `mysql-dev`,
-another session's stand or an e2e run, which takes a slot of the same registry. Code: `client/tests/stand/`.
-
-- Start — in the background (Bash `run_in_background`), from the task's checkout:
-  `npm run client:stand -- --preset=<name>`. Wait for the line `[stand] Ready: <client url> …`; the lines before it
-  name the slot, and the preset's notes (the login) follow it. Open the client URL in the Browser pane
-  (`preview_start` with `url`); the server log is the output of the background task. Record `stand: running:
-  slot <k>` in `status.md`.
-- Presets — the state the stand starts in, built through the public API (`client/tests/stand/stand-presets.ts`, on the
-  states of `client/tests/seed/seed-state.ts` that the e2e tests seed too):
-  `empty` (no users — for flows that start at registration), `user` (a registered user without data), `data` (a
-  registered user with two lists and one completed workout session), `active-session` (`data` plus an active workout
-  session of the first list with one set logged — resync after a list edit), `history` (`data` plus enough completed
-  workout sessions for a second page of history), `reconsent` (the `user` user with every accepted document version one
-  below the current, written to the stand's database — the re-consent gate after login),
-  `rate-limit` (the `user` user and a server restarted with the production limit of sign-in attempts). The stand
-  trusts one proxy hop, so API requests may carry `X-Forwarded-For` to act from another address. A criterion
-  that needs more (an active workout session, …)
-  gets a new preset there, in the same task — never a hand-made state.
-- Stop — `npm run client:stand:stop` (every stand of this checkout) or `-- --slot=<k>`; `-- --list` shows every
-  running stand. The stand stops Nest, Vite and its MySQL itself; one that died or was killed is cleaned up by the
-  same command (its orphans on the slot's ports, its container). Only the user's word stops it (step 8): the stand
-  outlives the commit and the PR so the user can walk the acceptance criteria on it; then `stand: stopped` in
-  `status.md`.
-- API checks — the API URL is in the `Ready` line, every route under `/api/1.0`. A token: `POST /api/1.0/auth/login`
-  with the preset user's login (`user` preset) → `accessToken` → `Authorization: Bearer <token>`. The contract —
-  request and response shapes — is the stand's Swagger: `/api/docs`, as JSON `/api/docs-json`. Requests go through
-  `curl` or `node -e "fetch(…)"`; record each as method, path, the essential body and what came back.
-- The API is built once, at start: a change in `server/` → restart the stand (`client:stand:stop`, then
-  `client:stand`). Client changes reach the open page by themselves (Vite).
-- Docker is the only prerequisite (`/setup`).

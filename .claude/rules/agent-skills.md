@@ -8,7 +8,8 @@ paths:
 
 `.claude/skills/<name>/SKILL.md` are the repository workflows; everything of [agent-docs](agent-docs.md) applies.
 The owners among them: `/branches` — the branch model, base, gate and task folder; `/analyst` — the task model,
-statuses and issue format; `/pr` — the PR description and what runs before a PR.
+statuses and issue format; `/pr` — the PR description and what runs before a PR; `/stand` — the verification
+stand.
 
 ## Decisions by stage
 
