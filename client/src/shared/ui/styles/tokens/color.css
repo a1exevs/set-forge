@@ -1,6 +1,6 @@
 /* Semantic colors derived from the theme ones or equal in both themes; resolved per theme on :root */
 :root {
   --color-on-danger: var(--palette-white);
-  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 10%, transparent);
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }

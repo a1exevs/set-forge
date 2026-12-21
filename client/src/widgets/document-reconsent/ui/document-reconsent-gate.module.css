@@ -37,7 +37,7 @@
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   text-decoration: none;
 
   &:hover {
@@ -48,7 +48,7 @@
 .error {
   margin: 0;
   font-size: var(--font-size-sm);
-  color: var(--color-danger);
+  color: var(--color-text-danger);
 }
 
 .actions {

@@ -43,7 +43,7 @@
 .muscleBadge {
   display: inline-block;
   background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
@@ -52,7 +52,7 @@
 
 .checkmark {
   font-size: var(--font-size-2xl);
-  color: var(--color-success);
+  color: var(--color-text-success);
   font-weight: var(--font-weight-bold);
 }
 

@@ -30,8 +30,19 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   families by hue (`red`, `green`, `amber`); steps 50–950 run from light to dark, plus `white`. A rebrand changes
   the values, never the names. Only the token files read the palette.
 - **Semantic** — `--color-<element>-<role>[-<state>]`, what components read: bg `page` / `surface` / `raised` /
-  `control` / `hover`, text `default` / `muted` / `subtle`, border `default` / `hover`; a fill `X` (`primary`,
-  `danger`, `success`, `warning`) with `on-X` for what lies on it.
+  `control` / `hover`, text `default` / `muted` / `subtle` and the status text `primary` / `danger` / `success`,
+  border `default` / `hover` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`) with `on-X` for what
+  lies on it.
+
+## Contrast
+
+- Every pair the interface draws meets WCAG 2 AA in both themes: 4.5:1 for text, 3:1 for a part of a control (a
+  focus ring, a selected or a failed field's border).
+- A fill and the text of the same status are separate tokens: one value seldom carries white on it and also reads
+  on the page (`--color-danger` under `--color-on-danger`, `--color-text-danger` on a card).
+- The pairs are listed in `client/scripts/contrast-pairs.ts`; a pair drawn somewhere new joins the list. What a
+  token pair cannot show — a translucent layer, a mixed colour, a local of a module — is caught by axe on the
+  rendered stories ([storybook](storybook.md) Visual check).
 
 ## Scales
 
@@ -94,7 +105,10 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change 
 | Every breakpoint is read; a breakpoint only in pages, app and the dialog; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | A component property read only by its folder, once; every property set is read | `npm run client:lint` · `client/scripts/check-tokens.ts` |
-| The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` |
+| The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
+| Every story meets WCAG 2 AA contrast in both themes | `npm run client:test:visual` · `client/tests/visual/helpers/contrast.ts` |
+| The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |
+| A pair drawn somewhere new is on the list; a fill and its text are separate tokens | ❌ review |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
 | A token in px only for a physical size | ❌ review |
 | New values snapped to the scale; controls ≥ 24px | ❌ review |

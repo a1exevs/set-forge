@@ -16,7 +16,7 @@
 }
 
 .backButton {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
@@ -76,7 +76,7 @@
   &:disabled {
     background: var(--color-bg-raised);
     border: var(--border-width-thin) solid var(--color-success);
-    color: var(--color-success);
+    color: var(--color-text-success);
     cursor: default;
   }
 }

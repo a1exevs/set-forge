@@ -18,11 +18,11 @@
 }
 
 .title {
-  /* The brand lettering: the same white with a dark stroke and a blue glow in both themes */
+  /* The brand lettering: white with a blue glow; the dark stroke only where it is the edge, on the light page */
   --wordmark-fill: #fefefe;
   --wordmark-stroke: #070606;
   --wordmark-glow: rgb(96 165 250 / 70%);
-  --wordmark-stroke-width: 1.5px;
+  --wordmark-stroke-width: 0;
 
   color: var(--wordmark-fill);
   font-size: clamp(1rem, 4vw, 1.35rem);
@@ -35,6 +35,10 @@
   text-shadow: 0 0.25rem 0.625rem var(--wordmark-glow);
   white-space: nowrap;
   margin: 0;
+
+  :global(:where(:root[data-theme='light'])) & {
+    --wordmark-stroke-width: 1.5px;
+  }
 }
 
 .leadingTitle {

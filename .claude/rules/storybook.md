@@ -60,7 +60,7 @@ export const Variant: Story = {
   needs (transition classes, a demo box).
 - One viewport (the default) for `shared` components.
 - The Accessibility panel (`@storybook/addon-a11y`, axe) is green on every story: a violation is fixed in the
-  component, not hidden in the story.
+  component, not hidden in the story. The visual check holds its `color-contrast` rule (§ Visual check).
 
 ## Pages, widgets, entities
 
@@ -89,6 +89,9 @@ quoted space does not survive npm on Windows.
 
 - The tree is what guards the markup: a role, a name or a state that changes with no visible change fails the
   check, so a state worth guarding is a story — there are no hand-written snapshot tests.
+- Then axe runs its `color-contrast` rule on the story in both themes: the second theme is set in place, unless the
+  story fixes its own (`globals.theme`) — its pair story covers the other one. A violation fails the story with the
+  element, its colours and their ratio.
 
 - A matrix story covers all its variants in one image, and `play` decides what the image shows.
 - The page takes the size of the story's `viewport.defaultViewport` (what the `build*StoryObj` helpers set), else
@@ -110,5 +113,6 @@ quoted space does not survive npm on Windows.
 | Every story matches its reference image and accessibility tree, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
-| The Accessibility panel is green on every story | ❌ review |
+| Every story meets WCAG 2 AA contrast in both themes | `npm run client:test:visual` · `client/tests/visual/helpers/contrast.ts` |
+| The Accessibility panel is green on every story (the rules other than contrast) | ❌ review |
 | No inline `style`; wrappers from `client/.storybook/showcase.tsx` or a `*.stories.module.css` | ❌ review |

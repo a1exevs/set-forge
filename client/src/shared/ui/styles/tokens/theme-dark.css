@@ -3,7 +3,7 @@
 :root[data-theme='dark'] {
   /* Fills */
   --color-primary: var(--palette-accent-400);
-  --color-danger: var(--palette-red-400);
+  --color-danger: var(--palette-red-600);
   --color-success: var(--palette-green-400);
   --color-warning: var(--palette-amber-400);
 
@@ -11,6 +11,9 @@
   --color-text-default: var(--palette-neutral-50);
   --color-text-muted: var(--palette-neutral-300);
   --color-text-subtle: var(--palette-neutral-400);
+  --color-text-primary: var(--palette-accent-400);
+  --color-text-danger: var(--palette-red-300);
+  --color-text-success: var(--palette-green-400);
 
   /* Backgrounds */
   --color-bg-page: var(--palette-neutral-900);
@@ -22,6 +25,7 @@
   /* Borders */
   --color-border-default: var(--palette-neutral-700);
   --color-border-hover: var(--palette-neutral-600);
+  --color-border-danger: var(--palette-red-400);
 
   /* Progress bar */
   --color-progress-track: var(--palette-neutral-700);

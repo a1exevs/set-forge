@@ -19,7 +19,7 @@ second test of the same thing has to be kept in step with the first.
 | Level | Sees | Lives in | Command |
 |---|---|---|---|
 | Client unit | a function, a hook, a store; what a component or a page renders and calls in jsdom, its requests mocked | `specs/` next to the code, `*.spec.unit.ts(x)` | `npm run client:test:unit` |
-| Client visual | how every state of a component or a page looks and what it exposes to assistive technology — its roles, names and states | the stories ([storybook](storybook.md)) | `npm run client:test:visual` |
+| Client visual | how every state of a component or a page looks and what it exposes to assistive technology — its roles, names and states, its colour contrast in both themes | the stories ([storybook](storybook.md)) | `npm run client:test:visual` |
 | Client e2e | a flow through the built client, the API and the database: navigation, the session, what survives a reload | `client/tests/e2e/tests/`, `*.spec.e2e.ts` | `npm run client:test:e2e` |
 | Server unit | a DTO, a controller or a service alone, its neighbours mocked | `*.spec.ts` next to the file | `npm run server:test:unit` |
 | Server e2e | the API over a real database: guards, filters, transactions, concurrency | `server/test/e2e/`, `*.e2e-spec.ts` | `npm run server:test:e2e` |

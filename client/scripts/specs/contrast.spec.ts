@@ -1,0 +1,49 @@
+import { deepStrictEqual, match, strictEqual } from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { checkContrast, type ContrastPair, contrastRatio } from '../contrast.ts';
+import { type SourceFile, TOKENS_DIR } from '../token-checks.ts';
+
+const tokens = (dark: string, light: string): SourceFile[] => [
+  { path: `${TOKENS_DIR}palette.css`, source: ':root { --palette-white: #fff; --palette-ink: #111827; }' },
+  { path: `${TOKENS_DIR}color.css`, source: ':root { --color-on-fill: var(--palette-white); }' },
+  { path: `${TOKENS_DIR}theme-dark.css`, source: `:root { ${dark} }` },
+  { path: `${TOKENS_DIR}theme-light.css`, source: `:root[data-theme='light'] { ${light} }` },
+];
+
+const TEXT: ContrastPair[] = [{ foreground: '--color-text', background: '--color-bg', level: 4.5 }];
+
+describe('checkContrast', () => {
+  it('computes the WCAG ratio', () => {
+    strictEqual(contrastRatio('#000', '#fff').toFixed(2), '21.00');
+    strictEqual(contrastRatio('#dc2626', '#ffffff').toFixed(2), '4.83');
+  });
+
+  it('passes a pair at its level in both themes, through palette and shared tokens', () => {
+    const css = tokens(
+      '--color-text: var(--color-on-fill); --color-bg: var(--palette-ink);',
+      '--color-text: var(--palette-ink); --color-bg: var(--palette-white);',
+    );
+    deepStrictEqual(checkContrast(css, TEXT), []);
+  });
+
+  it('finds a pair under its level in the theme where it fails', () => {
+    const css = tokens('--color-text: #fff; --color-bg: #111827;', '--color-text: #9ca3af; --color-bg: #fff;');
+    const problems = checkContrast(css, TEXT);
+    strictEqual(problems.length, 1);
+    match(problems[0] ?? '', /theme-light\.css: --color-text on --color-bg is 2\.\d\d:1, under 4\.5:1/);
+  });
+
+  it('holds a part of a control to 3:1 only', () => {
+    const css = tokens('--color-edge: #767676; --color-bg: #fff;', '--color-edge: #767676; --color-bg: #fff;');
+    deepStrictEqual(checkContrast(css, [{ foreground: '--color-edge', background: '--color-bg', level: 3 }]), []);
+  });
+
+  it('finds a pair whose colour is no plain hex', () => {
+    const css = tokens(
+      '--color-text: color-mix(in srgb, #fff 50%, transparent); --color-bg: #000;',
+      '--color-text: #000; --color-bg: #fff;',
+    );
+    match(checkContrast(css, TEXT).join('\n'), /--color-text is no plain colour/);
+  });
+});

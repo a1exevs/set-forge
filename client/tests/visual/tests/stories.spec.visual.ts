@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
+import { readContrastViolations } from 'tests/visual/helpers/contrast';
 import { DEFAULT_VIEWPORT, openStory, readStories, readStoryShots, type StoryShot } from 'tests/visual/helpers/stories';
 
 const test = base.extend<object, { storyShots: Record<string, StoryShot> }>({
@@ -32,7 +33,9 @@ for (const story of readStories()) {
     });
     // Compared as text: `toMatchAriaSnapshot` passes a tree that has gained an element.
     const tree = await page.locator('body').ariaSnapshot();
-    expect(`${tree}\n`, 'accessibility tree').toMatchSnapshot(`${story.id}.yml`);
+    expect.soft(`${tree}\n`, 'accessibility tree').toMatchSnapshot(`${story.id}.yml`);
+    // Last: it switches the theme of the page
+    expect(await readContrastViolations(page, story.id), 'color contrast, WCAG 2 AA').toEqual([]);
   });
 }
 

@@ -41,11 +41,11 @@
 }
 
 .inputInvalid {
-  border-color: var(--color-danger);
+  border-color: var(--color-border-danger);
 }
 
 .error {
   margin-top: var(--space-1);
   font-size: var(--font-size-xs);
-  color: var(--color-danger);
+  color: var(--color-text-danger);
 }

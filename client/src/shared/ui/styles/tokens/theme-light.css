@@ -1,15 +1,18 @@
 /* Light theme: the same keys as the dark one (check-tokens) */
 :root[data-theme='light'] {
   /* Fills */
-  --color-primary: var(--palette-accent-500);
-  --color-danger: var(--palette-red-500);
-  --color-success: var(--palette-green-500);
+  --color-primary: var(--palette-accent-600);
+  --color-danger: var(--palette-red-600);
+  --color-success: var(--palette-green-600);
   --color-warning: var(--palette-amber-500);
 
   /* Text */
   --color-text-default: var(--palette-neutral-800);
-  --color-text-muted: var(--palette-neutral-500);
-  --color-text-subtle: var(--palette-neutral-400);
+  --color-text-muted: var(--palette-neutral-600);
+  --color-text-subtle: var(--palette-neutral-500);
+  --color-text-primary: var(--palette-accent-700);
+  --color-text-danger: var(--palette-red-700);
+  --color-text-success: var(--palette-green-700);
 
   /* Backgrounds */
   --color-bg-page: var(--palette-white);
@@ -21,6 +24,7 @@
   /* Borders */
   --color-border-default: var(--palette-neutral-200);
   --color-border-hover: var(--palette-neutral-300);
+  --color-border-danger: var(--palette-red-600);
 
   /* Progress bar */
   --color-progress-track: var(--palette-neutral-200);
