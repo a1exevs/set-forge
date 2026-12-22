@@ -7,6 +7,8 @@ export default {
   extends: ['stylelint-config-standard'],
   plugins: ['stylelint-value-no-unknown-custom-properties', 'stylelint-declaration-strict-value'],
   rules: {
+    // `font` would carry a weight and a size past the token check below: the longhands take tokens
+    'property-disallowed-list': ['font'],
     // CSS modules: classes are camelCase keys of the `classes` object, `composes` names them
     'selector-class-pattern': ['^[a-z][a-zA-Z0-9]*$', { message: 'Expected a camelCase class name (%s)' }],
     'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
@@ -19,9 +21,9 @@ export default {
       },
     ],
     'import-notation': 'string',
-    // Safari 16 of the build targets has no media range syntax; a `:not()` list would lower the specificity of a
-    // chain
+    // Safari 16 of the build targets has no media range syntax
     'media-feature-range-notation': 'prefix',
+    // `:not(.a, .b)` weighs as one class, `:not(.a):not(.b)` as two: one notation keeps a guard's weight predictable
     'selector-not-notation': 'simple',
     // Safari of the build targets still needs these prefixes
     'property-no-vendor-prefix': [
@@ -65,13 +67,14 @@ export default {
         'transition-duration',
         'transition-timing-function',
         'z-index',
-        '/^(margin|padding|gap)/',
+        '/^(margin|padding)/',
+        '/gap$/',
       ],
       {
         expandShorthand: true,
         ignoreValues: {
-          '': ['inherit', 'initial', 'unset', 'currentColor', 'transparent', 'none', '0', 'auto'],
-          'z-index': ['/^-?\\d$/', '10'],
+          '': ['inherit', 'initial', 'unset', 'currentColor', 'currentcolor', 'transparent', 'none', '0', 'auto'],
+          'z-index': ['/^(-1|\\d|10)$/', 'auto', 'inherit', 'initial', 'unset'],
         },
       },
     ],

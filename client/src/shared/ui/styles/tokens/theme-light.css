@@ -6,6 +6,9 @@
   --color-success: var(--palette-green-600);
   --color-warning: var(--palette-amber-500);
 
+  /* The primary at 10%: `color-mix` is newer than the build targets */
+  --color-primary-subtle: rgb(37 99 235 / 10%);
+
   /* Text */
   --color-text-default: var(--palette-neutral-800);
   --color-text-muted: var(--palette-neutral-600);

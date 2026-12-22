@@ -285,6 +285,8 @@
   --reel-snow: color-mix(in srgb, var(--forge-frost) 15%, white);
   --reel-fir: color-mix(in srgb, var(--color-success) 65%, black);
   --reel-light: var(--forge-heat);
+  --reel-dot: 0.5px;
+  --reel-dot-edge: 1px;
 
   &::after {
     content: '';
@@ -311,12 +313,8 @@
       linear-gradient(90deg, transparent 46%, var(--reel-light) 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(transparent 44%, var(--reel-light) 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(var(--forge-ember), var(--forge-ember)) 50% 88% / 44% 52% no-repeat,
-      radial-gradient(
-          circle,
-          var(--reel-snow) 0 calc(var(--border-width-thin) / 2),
-          transparent var(--border-width-thin)
-        )
-        0 0 / 0.3125rem 0.3125rem,
+      radial-gradient(circle, var(--reel-snow) 0 var(--reel-dot), transparent var(--reel-dot-edge)) 0 0 / 0.3125rem
+        0.3125rem,
       var(--reel-night);
   }
 }

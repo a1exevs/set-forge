@@ -24,7 +24,7 @@ targets support the feature natively.
 
 - Values come from the design tokens (`var(--space-4)`, `var(--color-text-muted)`): their files, names and where a
   literal may stand — [design-tokens](design-tokens.md).
-- A colour inside a gradient stays in the legacy notation (hex, `rgba()`): one colour in modern syntax moves the
+- A color inside a gradient stays in the legacy notation (hex, `rgba()`): one color in modern syntax moves the
   whole gradient's interpolation to oklab.
 
 ## Shared blocks: `composes`
@@ -42,7 +42,7 @@ A block repeated in several modules is a class in a module of `client/src/shared
 - `composes` is the first declaration of a rule whose selector is a single class.
 - From inside `shared/ui` the path is relative (`'../styles/field.module.css'`); from other layers
   `@shared/ui/styles/…`.
-- A parameter is a custom property set next to it (`--fade-bottom` for `loadingScreen`).
+- A parameter is a custom property set next to it (`--loading-screen-fade-bottom` for `loadingScreen`).
 - A block applied under a condition (a media query, a state) cannot be composed — it is written out there.
 - A component that renders the parts of a shared block takes their classes from its module
   (`action-progress.module.css`: `actionProgress`, `label`, `indicator`).
@@ -55,7 +55,7 @@ the first step that fits:
 
 1. **The parent.** Space, size and placement belong to the parent: `gap`, `padding`, a wrapper that positions the
    control (a close button, a FAB), `> *` for the layout of the children — never their look.
-2. **An area.** A subtree in other colours re-points the semantic tokens for itself (`forge-palette.module.css`):
+2. **An area.** A subtree in other colors re-points the semantic tokens for itself (`forge-palette.module.css`):
    every control inside follows.
 3. **A variant.** A meaning that recurs in two places or more is a prop of the component (`variant`, `size`,
    `fullWidth`, `align`): an enum for the look, a boolean only for a state or the layout.
@@ -64,7 +64,8 @@ the first step that fits:
 A component reads each of its properties (`--<component>-*`, named after its folder) once, with the semantic token
 as the default: `var(--button-secondary-bg, var(--color-bg-control))`. A default on `:root` would resolve the
 semantic token there and hide an area's re-pointing from the component. A value read in several places is resolved
-once on the component into a property of its own (`--icon-button-ghost-ink`).
+once on the component into a property of its own (`--icon-button-ghost-ink`). A property set anywhere is read
+somewhere.
 
 ## Specificity
 
@@ -109,7 +110,7 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 ## No inline styles
 
 - No `style` attribute (stories: see storybook).
-- A runtime value (a progress width, a caller-given colour) reaches the stylesheet as a CSS custom property through
+- A runtime value (a progress width, a caller-given color) reaches the stylesheet as a CSS custom property through
   `cssVars` from `@shared/lib`: `style={cssVars({ '--progress': `${n}%` })}` + `width: var(--progress, 0%);`.
 
 ## Enforcement
@@ -126,4 +127,4 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 | No `className` on the rest of `shared/ui`; a look change by the first step that fits | ❌ review |
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |
 | CSS modules imported by relative path, no `src/...` | `npm run client:lint` · ESLint `no-restricted-imports` · `client/linter/rules/fsd-imports-rule.ts` |
-| Legacy colours in gradients, module next to the component, repeated blocks via `composes` | ❌ review |
+| Legacy colors in gradients, module next to the component, repeated blocks via `composes` | ❌ review |

@@ -1,4 +1,4 @@
-/* Viewport breakpoints in em, so they follow the user's font size; read by pages and app only */
+/* Viewport breakpoints in em, so they follow the user's font size; where they are read: styling-guidelines */
 @custom-media --viewport-sm (min-width: 37.5em);
 @custom-media --viewport-md (min-width: 48em);
 @custom-media --viewport-lg (min-width: 64em);

@@ -88,10 +88,13 @@
   margin-bottom: var(--space-1);
 }
 
+.input {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+}
+
 .input,
 .textarea,
 .inputSmall {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
   width: 100%;
   padding: var(--space-2) var(--space-4);
   background-color: var(--color-bg-control);
@@ -113,11 +116,13 @@
 }
 
 .textarea {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
   resize: vertical;
   min-height: 3.75rem;
 }
 
 .inputSmall {
+  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
   text-align: center;
   padding: var(--space-2);
 }
@@ -151,13 +156,15 @@
 }
 
 .exerciseHeaderStart,
-/* A move button at the edge of the list stays focusable, fainter than a disabled one */
 .exerciseActions {
-  --icon-button-disabled-opacity: 0.4;
-
   display: flex;
   align-items: center;
   gap: var(--space-1);
+}
+
+/* A move button at the edge of the list stays focusable, fainter than a disabled one */
+.exerciseActions {
+  --icon-button-inactive-opacity: 0.4;
 }
 
 /* Only the handle starts a drag on a touch screen; a swipe anywhere else scrolls the form */
@@ -228,9 +235,8 @@
   gap: var(--space-4);
   padding: 0 var(--space-6);
 
-  button {
+  > * {
     flex: 1;
-    min-height: var(--size-touch-target);
   }
 }
 
@@ -243,7 +249,7 @@
   .actions {
     justify-content: flex-end;
 
-    button {
+    > * {
       flex: 0 0 auto;
       min-width: 7.5rem;
     }
@@ -256,17 +262,6 @@
   justify-content: center;
   align-items: center;
   min-height: 1.8rem;
-}
-
-.actionSkeleton {
-  flex: 1;
-}
-
-@container (min-width: 48em) {
-  .actionSkeleton {
-    flex: 0 0 auto;
-    width: 7.5rem;
-  }
 }
 
 /* Loading: the skeleton fills the first screen and never scrolls */

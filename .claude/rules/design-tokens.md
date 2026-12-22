@@ -20,7 +20,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 |---|---|
 | `palette.css` | raw hues `--palette-<family>-<step>` |
 | `theme-dark.css`, `theme-light.css` | the semantic colors and shadows of each theme, on the palette; the same keys in both |
-| `color.css` | semantic colors equal in both themes or derived from the theme ones (`--color-on-danger`, `--color-primary-subtle`, `--shadow-focus`) |
+| `color.css` | semantic colors equal in both themes or built on the theme ones (`--color-on-danger`, `--shadow-focus`) |
 | `space.css`, `size.css`, `type.css`, `radius.css`, `border.css`, `motion.css`, `layer.css` | the theme-independent scales |
 | `viewport.css` | the breakpoints: `@custom-media --viewport-*`, global to every module through `@csstools/postcss-global-data` (`client/vite.config.ts`) |
 
@@ -41,8 +41,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 - A fill and the text of the same status are separate tokens: one value seldom carries white on it and also reads
   on the page (`--color-danger` under `--color-on-danger`, `--color-text-danger` on a card).
 - The pairs are listed in `client/scripts/contrast-pairs.ts`; a pair drawn somewhere new joins the list. What a
-  token pair cannot show — a translucent layer, a mixed colour, a local of a module — is caught by axe on the
-  rendered stories ([storybook](storybook.md) Visual check).
+  token pair cannot show — a translucent layer, a mixed color, a local of a module — is caught by axe on the
+  rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
+  that text is checked by eye.
 
 ## Scales
 
@@ -53,7 +54,8 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   never smaller than 24px (WCAG 2.5.8, AA); `--size-touch-target` is the default for touch.
 - Breakpoints: `--viewport-sm` / `-md` / `-lg` in em; a `@container` threshold takes one of their values, so both
   kinds of query share one scale.
-- A new value is snapped to the nearest step; a value no step fits is a new step, named by its place in the scale.
+- A value put on a token is snapped to the nearest step, and the change is listed where the work is planned; a
+  value no step fits is a new step, named by its place in the scale.
 
 ## Units
 
@@ -62,7 +64,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 - A token keeps px where the size is physical, not typographic: the touch target and the control sizes (a finger
   does not grow with the font), border widths and focus offsets (a hairline), `--radius-full`. Content columns
   (`--width-*`) are rem: a column of text grows with its text.
-- A converted px value is divided by 16, never snapped: at the default font size nothing moves.
+- A px value that stays a length of its own is divided by 16, never snapped: at the default font size nothing moves.
 
 ## Locals
 
@@ -72,16 +74,18 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
-- A component of `shared/ui` reads its own properties, named after its folder (`--button-primary-bg`), each once
-  with the semantic token as the default ([styling-guidelines](styling-guidelines.md) § Closed components); a
-  property set anywhere is read somewhere.
+- A component of `shared/ui` reads its own properties: [styling-guidelines](styling-guidelines.md) § Closed
+  components.
 
 ## Literals
 
 - `color`, `background-color` and the other `*-color`, `fill`, `stroke`, `font-weight`, `font-size`, `margin`,
   `padding`, `gap`, `transition-duration` / `-timing-function` and `z-index` take tokens; `0`, `auto` and the
   keywords stay, a `z-index` from −1 to 10 stacks inside a component.
-- Keyframe animations keep their own timings: choreography and loops are one-off by nature.
+- A keyframe animation that stands for a transition — an element fading or sliding in — takes the motion tokens;
+  choreography (a chart drawing in, reveals staged by delays) and loops keep their own timings: they are one-off.
+- A function over tokens (`calc()`, `env()`, a gradient) stays; a literal inside it is a token or a local, as anywhere
+  (`--wordmark-size: clamp(…)`).
 - A color literal anywhere else is the value of a custom property, so every color has a name. In a gradient it is
   hex or `rgba()` (styling-guidelines, Tokens).
 
@@ -89,7 +93,8 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
 `client/index.html`, `theme_color` and `background_color` in `client/public/manifest.json`; the forge palette is
-repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change of the value changes them too.
+repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-primary-subtle` repeats the RGB of
+`--palette-accent-400` and `-600` in the theme files. A change of the value changes them too.
 
 ## Related
 
@@ -100,16 +105,17 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`. A change 
 | Rule | Checked by |
 |---|---|
 | A `var()` names a defined token, the forge palette or a local of the module; an outside one has a fallback | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-value-no-unknown-custom-properties` |
-| Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` |
-| `px` only in custom property definitions; no width literal in `@media` | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` · stylelint `media-feature-name-disallowed-list` |
-| Every breakpoint is read; a breakpoint only in pages, app and the dialog; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` · stylelint `property-disallowed-list` |
+| `px` only in custom property definitions | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
+| A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
-| A component property read only by its folder, once; every property set is read | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
-| Every story meets WCAG 2 AA contrast in both themes | `npm run client:test:visual` · `client/tests/visual/helpers/contrast.ts` |
 | The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |
 | A pair drawn somewhere new is on the list; a fill and its text are separate tokens | ❌ review |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
 | A token in px only for a physical size | ❌ review |
+| No literal inside a function in the properties of § Literals (the lint passes functions) | ❌ review |
+| Keyframe timings: the motion tokens for a transition, their own for choreography and loops | ❌ review |
 | New values snapped to the scale; controls ≥ 24px | ❌ review |
 | The copies follow a change of their value | ❌ review |

@@ -1,4 +1,4 @@
-/* Transitions of the interface; keyframe animations (choreography, loops) keep their own timings */
+/* Transitions and reveals of the interface; choreography and loops keep their own timings */
 :root {
   --duration-fast: 0.15s;
   --duration-base: 0.2s;

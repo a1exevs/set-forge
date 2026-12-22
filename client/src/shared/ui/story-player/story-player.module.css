@@ -28,10 +28,11 @@
   flex: 1;
   height: 0.1875rem;
   border-radius: var(--radius-xs);
-  background: color-mix(in srgb, currentColor 22%, transparent);
+  background: currentColor;
+  opacity: 0.22;
 
   &[data-filled] {
-    background: currentColor;
+    opacity: 1;
   }
 }
 
@@ -87,8 +88,8 @@
 
   /* Touch screens page by the tap zones; the buttons stay for keyboards and screen readers, shown while focused */
   @media (hover: none), (pointer: coarse) {
-    /* The visually-hidden block: `composes` cannot apply under a condition; without `:has` the arrow stays shown */
-    &:not(:has(:focus-visible)) {
+    /* The visually-hidden block: `composes` cannot apply under a condition */
+    &:not(:focus-within) {
       --story-player-hidden-size: 1px;
 
       position: absolute;

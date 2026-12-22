@@ -199,5 +199,5 @@
 .containerLoading {
   composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
 
-  --fade-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0));
+  --loading-screen-fade-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0));
 }

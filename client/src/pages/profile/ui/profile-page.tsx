@@ -59,7 +59,7 @@ const ProfilePage: FC<Props> = ({
         <div className={classes.account}>
           <UserAvatar letter={avatarLetter} />
           <p className={classes.email}>{email}</p>
-          <div className={classes.logoutAction}>
+          <div className={classes.action}>
             <Button variant="secondary" progress={logoutProgress} onClick={(): void => void onLogout()}>
               {t('common.logOut')}
             </Button>
@@ -68,7 +68,7 @@ const ProfilePage: FC<Props> = ({
 
         <div className={classes.dangerZone}>
           <p className={classes.dangerHint}>{t('profile.deleteAccountHint')}</p>
-          <div className={classes.deleteAction}>
+          <div className={classes.action}>
             <Button variant="danger" progress={deleteAccountProgress} onClick={(): void => void onDeleteAccount()}>
               {t('profile.deleteAccount')}
             </Button>

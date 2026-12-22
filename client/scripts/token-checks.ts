@@ -20,7 +20,8 @@ export type SourceFile = { path: string; source: string };
 
 export type TokenReport = { problems: string[]; tokenCount: number; breakpointCount: number };
 
-type Declaration = { property: string; value: string; line: number };
+// `block` counts the braces before a declaration: two declarations of one rule share it
+type Declaration = { property: string; value: string; line: number; block: number };
 
 export const TOKENS_DIR = 'src/shared/ui/styles/tokens/';
 const SHARED_UI_DIR = 'src/shared/ui/';
@@ -42,9 +43,166 @@ const GLOBAL_PREFIXES = [
   '--ease-',
   '--z-',
 ];
+const HEIGHT_PROPERTIES = new Set(['height', 'block-size'].flatMap(name => [name, `min-${name}`, `max-${name}`]));
 // Where a viewport breakpoint may be read: the page layout, and the dialog that is bound to the window.
 const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', 'src/shared/ui/dialog/'];
-const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|(?<![\w-])(?:white|black)\b/i;
+// Properties whose value is a name: `gold` there is no color
+const NAME_PROPERTIES = new Set(['composes', 'grid-area', 'grid-template-areas', 'animation-name', 'container-name']);
+// The CSS named colors; `transparent` and `currentcolor` are keywords and stay
+const NAMED_COLORS = [
+  'aliceblue',
+  'antiquewhite',
+  'aqua',
+  'aquamarine',
+  'azure',
+  'beige',
+  'bisque',
+  'black',
+  'blanchedalmond',
+  'blue',
+  'blueviolet',
+  'brown',
+  'burlywood',
+  'cadetblue',
+  'chartreuse',
+  'chocolate',
+  'coral',
+  'cornflowerblue',
+  'cornsilk',
+  'crimson',
+  'cyan',
+  'darkblue',
+  'darkcyan',
+  'darkgoldenrod',
+  'darkgray',
+  'darkgreen',
+  'darkgrey',
+  'darkkhaki',
+  'darkmagenta',
+  'darkolivegreen',
+  'darkorange',
+  'darkorchid',
+  'darkred',
+  'darksalmon',
+  'darkseagreen',
+  'darkslateblue',
+  'darkslategray',
+  'darkslategrey',
+  'darkturquoise',
+  'darkviolet',
+  'deeppink',
+  'deepskyblue',
+  'dimgray',
+  'dimgrey',
+  'dodgerblue',
+  'firebrick',
+  'floralwhite',
+  'forestgreen',
+  'fuchsia',
+  'gainsboro',
+  'ghostwhite',
+  'gold',
+  'goldenrod',
+  'gray',
+  'green',
+  'greenyellow',
+  'grey',
+  'honeydew',
+  'hotpink',
+  'indianred',
+  'indigo',
+  'ivory',
+  'khaki',
+  'lavender',
+  'lavenderblush',
+  'lawngreen',
+  'lemonchiffon',
+  'lightblue',
+  'lightcoral',
+  'lightcyan',
+  'lightgoldenrodyellow',
+  'lightgray',
+  'lightgreen',
+  'lightgrey',
+  'lightpink',
+  'lightsalmon',
+  'lightseagreen',
+  'lightskyblue',
+  'lightslategray',
+  'lightslategrey',
+  'lightsteelblue',
+  'lightyellow',
+  'lime',
+  'limegreen',
+  'linen',
+  'magenta',
+  'maroon',
+  'mediumaquamarine',
+  'mediumblue',
+  'mediumorchid',
+  'mediumpurple',
+  'mediumseagreen',
+  'mediumslateblue',
+  'mediumspringgreen',
+  'mediumturquoise',
+  'mediumvioletred',
+  'midnightblue',
+  'mintcream',
+  'mistyrose',
+  'moccasin',
+  'navajowhite',
+  'navy',
+  'oldlace',
+  'olive',
+  'olivedrab',
+  'orange',
+  'orangered',
+  'orchid',
+  'palegoldenrod',
+  'palegreen',
+  'paleturquoise',
+  'palevioletred',
+  'papayawhip',
+  'peachpuff',
+  'peru',
+  'pink',
+  'plum',
+  'powderblue',
+  'purple',
+  'rebeccapurple',
+  'red',
+  'rosybrown',
+  'royalblue',
+  'saddlebrown',
+  'salmon',
+  'sandybrown',
+  'seagreen',
+  'seashell',
+  'sienna',
+  'silver',
+  'skyblue',
+  'slateblue',
+  'slategray',
+  'slategrey',
+  'snow',
+  'springgreen',
+  'steelblue',
+  'tan',
+  'teal',
+  'thistle',
+  'tomato',
+  'turquoise',
+  'violet',
+  'wheat',
+  'white',
+  'whitesmoke',
+  'yellow',
+  'yellowgreen',
+];
+const COLOR_LITERAL = new RegExp(
+  `#[0-9a-f]{3,8}\\b|\\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(|(?<![\\w-])(?:${NAMED_COLORS.join('|')})(?![\\w-])`,
+  'i',
+);
 
 /** A stylesheet with its comments blanked out, the lines kept. */
 const withoutComments = (source: string): string =>
@@ -60,7 +218,8 @@ function readDeclarations(source: string): Declaration[] {
   for (const match of source.matchAll(pattern)) {
     const [, property = '', value = ''] = match;
     const start = match.index + match[0].length - match[0].trimStart().length;
-    declarations.push({ property, value, line: lineAt(source, start) });
+    const block = (source.slice(0, start).match(/[{}]/g) ?? []).length;
+    declarations.push({ property, value, line: lineAt(source, start), block });
   }
   return declarations;
 }
@@ -70,7 +229,7 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
   const isTokenFile = (path: string): boolean => path.startsWith(TOKENS_DIR);
   const sheets = css.map(({ path, source }) => {
     const bare = withoutComments(source);
-    return { path, raw: source, bare, declarations: readDeclarations(bare) };
+    return { path, bare, declarations: readDeclarations(bare) };
   });
 
   const tokens = new Map<string, string>();
@@ -82,14 +241,21 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
 
   // 1. unused tokens
   const reads = new Set<string>();
-  for (const { raw } of sheets) {
-    for (const match of raw.matchAll(/var\(\s*(--[\w-]+)/g)) {
+  for (const { bare } of sheets) {
+    for (const match of bare.matchAll(/var\(\s*(--[\w-]+)/g)) {
       reads.add(match[1] ?? '');
     }
   }
-  for (const { source } of ts) {
-    for (const match of source.matchAll(/['"`](--[\w-]+)['"`]/g)) {
-      reads.add(match[1] ?? '');
+  // A key of an object (`cssVars({ '--x': … })`) sets the property; any other mention reads it
+  const tsSets = new Map<string, Set<string>>();
+  for (const { path, source } of ts) {
+    for (const match of source.matchAll(/['"`](--[\w-]+)['"`](\s*:)?/g)) {
+      const name = match[1] ?? '';
+      if (match[2] === undefined) {
+        reads.add(name);
+      } else {
+        tsSets.set(name, (tsSets.get(name) ?? new Set()).add(path));
+      }
     }
   }
   for (const [token, path] of tokens) {
@@ -121,8 +287,9 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       if (!isTokenFile(path) && /var\(\s*--palette-/.test(value)) {
         problems.push(`${where}: ${property} reads the palette — use a semantic --color-* token`);
       }
-      // 4. color literals outside custom property definitions
-      if (!property.startsWith('--') && COLOR_LITERAL.test(value)) {
+      // 4. color literals outside custom property definitions; names, strings and urls hold none
+      const colorPart = value.replace(/'[^']*'|"[^"]*"|url\([^)]*\)/g, '');
+      if (!property.startsWith('--') && !NAME_PROPERTIES.has(property) && COLOR_LITERAL.test(colorPart)) {
         problems.push(`${where}: ${property} holds a color literal — use a token or a named local property`);
       }
       // 5. locals in a global namespace
@@ -140,36 +307,63 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       breakpoints.set(match[1] ?? '', { value: match[2] ?? '', path });
     }
   }
+  for (const { path, bare } of sheets.filter(({ path }) => !isTokenFile(path))) {
+    for (const match of bare.matchAll(/@custom-media\s+(--[\w-]+)/g)) {
+      problems.push(
+        `${path}:${lineAt(bare, match.index)}: ${match[1]} is a breakpoint of its own — use a --viewport-*`,
+      );
+    }
+  }
   const readBreakpoints = new Set<string>();
   const thresholds = new Set([...breakpoints.values()].map(({ value }) => value));
   for (const { path, bare } of sheets.filter(({ path }) => !isTokenFile(path))) {
-    for (const match of bare.matchAll(/@media[^{]*?\((--[\w-]+)\)/g)) {
-      const name = match[1] ?? '';
+    const mediaReads = [...bare.matchAll(/@media[^{]*/g)].flatMap(media =>
+      [...media[0].matchAll(/\((--[\w-]+)\)/g)].map(read => ({ name: read[1] ?? '', index: media.index })),
+    );
+    for (const { name, index } of mediaReads) {
       readBreakpoints.add(name);
+      if (!breakpoints.has(name)) {
+        problems.push(
+          `${path}:${lineAt(bare, index)}: ${name} is no breakpoint (${[...breakpoints.keys()].join(', ')})`,
+        );
+      }
       if (!VIEWPORT_MEDIA_PLACES.some(place => path.startsWith(place))) {
         problems.push(
-          `${path}:${lineAt(bare, match.index)}: reads the viewport (${name}) — a component adapts to its container (@container)`,
+          `${path}:${lineAt(bare, index)}: reads the viewport (${name}) — a component adapts to its container (@container)`,
         );
       }
     }
-    for (const match of bare.matchAll(/@container[^{]*?\(\s*min-width\s*:\s*([^)\s]+)\s*\)/g)) {
-      if (!thresholds.has(match[1] ?? '')) {
-        problems.push(
-          `${path}:${lineAt(bare, match.index)}: @container threshold ${match[1]} is no breakpoint value (${[...thresholds].join(', ')})`,
-        );
+    for (const container of bare.matchAll(/@container[^{]*/g)) {
+      const where = `${path}:${lineAt(bare, container.index)}`;
+      for (const [, feature = ''] of container[0].matchAll(/\(([^()]*)\)/g)) {
+        const threshold = feature.match(/^\s*min-width\s*:\s*(\S+)\s*$/)?.[1];
+        if (threshold === undefined) {
+          if (/width|inline-size/.test(feature)) {
+            problems.push(
+              `${where}: @container (${feature.trim()}) — a container is queried by (min-width: <breakpoint>)`,
+            );
+          }
+        } else if (!thresholds.has(threshold)) {
+          problems.push(
+            `${where}: @container threshold ${threshold} is no breakpoint value (${[...thresholds].join(', ')})`,
+          );
+        }
       }
     }
   }
 
   // 9. screen heights: `vh` ignores a phone browser's toolbar, `dvh` follows it
-  for (const { path, bare } of sheets) {
-    for (const match of bare.matchAll(/\b((?:min-|max-)?height)\s*:\s*([\d.]+)vh\s*;(\s*\1\s*:\s*\2dvh\s*;)?/g)) {
-      if (match[3] === undefined) {
-        problems.push(
-          `${path}:${lineAt(bare, match.index)}: ${match[1]}: ${match[2]}vh needs ${match[1]}: ${match[2]}dvh right after it`,
-        );
+  for (const { path, declarations } of sheets) {
+    declarations.forEach(({ property, value, line, block }, index) => {
+      if (!HEIGHT_PROPERTIES.has(property) || !/(?<![\w.])[\d.]+vh\b/.test(value)) {
+        return;
       }
-    }
+      const next = declarations[index + 1];
+      const paired = value.replace(/(?<![\w.])([\d.]+)vh\b/g, '$1dvh');
+      if (next?.block !== block || next.property !== property || next.value !== paired) {
+        problems.push(`${path}:${line}: ${property}: ${value} needs ${property}: ${paired} right after it`);
+      }
+    });
   }
 
   for (const [name, { path }] of breakpoints) {
@@ -184,12 +378,16 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       .map(({ path }) => path)
       .filter(path => path.startsWith(SHARED_UI_DIR) && !path.startsWith(`${SHARED_UI_DIR}styles/`))
       .map(path => path.slice(SHARED_UI_DIR.length).split('/')[0] ?? '')
-      .find(folder => folder !== '' && name.startsWith(`--${folder}-`));
+      .filter(folder => folder !== '' && name.startsWith(`--${folder}-`))
+      .reduce<string | undefined>(
+        (longest, folder) => (folder.length > (longest?.length ?? 0) ? folder : longest),
+        undefined,
+      );
   const groupReads = new Map<string, { path: string; line: number }[]>();
-  const setIn = new Map<string, Set<string>>();
+  const setIn = new Map<string, Set<string>>(tsSets);
   for (const { path, bare, declarations } of sheets) {
     for (const { property } of declarations.filter(({ property }) => property.startsWith('--'))) {
-      setIn.set(property, (setIn.get(property) ?? new Set()).add(path));
+      setIn.set(property, new Set(setIn.get(property)).add(path));
     }
     for (const match of bare.matchAll(/var\(\s*(--[\w-]+)/g)) {
       const name = match[1] ?? '';
@@ -207,9 +405,7 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
   }
   for (const [name, places] of groupReads) {
     const folder = places[0]?.path.split('/').slice(0, -1).join('/') ?? '';
-    const ownSet =
-      [...(setIn.get(name) ?? [])].some(path => path.startsWith(`${folder}/`)) ||
-      ts.some(({ path, source }) => path.startsWith(`${folder}/`) && source.includes(`'${name}'`));
+    const ownSet = [...(setIn.get(name) ?? [])].some(path => path.startsWith(`${folder}/`));
     if (places.length > 1 && !ownSet) {
       const where = places.map(({ path, line }) => `${path}:${line}`).join(', ');
       problems.push(`${where}: ${name} is read ${places.length} times — one read holds its default`);

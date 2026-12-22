@@ -39,11 +39,29 @@ describe('checkContrast', () => {
     deepStrictEqual(checkContrast(css, [{ foreground: '--color-edge', background: '--color-bg', level: 3 }]), []);
   });
 
-  it('finds a pair whose colour is no plain hex', () => {
+  it('finds a pair whose color is no plain hex', () => {
     const css = tokens(
       '--color-text: color-mix(in srgb, #fff 50%, transparent); --color-bg: #000;',
       '--color-text: #000; --color-bg: #fff;',
     );
-    match(checkContrast(css, TEXT).join('\n'), /--color-text is no plain colour/);
+    match(checkContrast(css, TEXT).join('\n'), /--color-text is no plain color/);
+  });
+
+  it('names the file that holds a color that is no plain hex', () => {
+    const css = tokens('--color-bg: #000;', '--color-bg: #fff;').map(file =>
+      file.path.endsWith('color.css')
+        ? { ...file, source: ':root { --color-on: color-mix(in srgb, #fff 50%, transparent); }' }
+        : file,
+    );
+    const pair: ContrastPair[] = [{ foreground: '--color-on', background: '--color-bg', level: 4.5 }];
+    deepStrictEqual(checkContrast(css, pair), [
+      `${TOKENS_DIR}color.css: --color-on is no plain color — a contrast pair needs its hex`,
+    ]);
+  });
+
+  it('finds a pair naming a token no file defines', () => {
+    const css = tokens('--color-text: #fff; --color-bg: #000;', '--color-text: #000; --color-bg: #fff;');
+    const typo: ContrastPair[] = [{ foreground: '--color-txet', background: '--color-bg', level: 4.5 }];
+    deepStrictEqual(checkContrast(css, typo), ['scripts/contrast-pairs.ts: --color-txet is defined by no token file']);
   });
 });

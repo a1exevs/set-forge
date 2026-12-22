@@ -80,10 +80,10 @@ const WorkoutListFormSkeleton: FC<Props> = ({ t }) => (
           </div>
 
           <div className={classes.actions}>
-            <div className={classes.actionSkeleton}>
+            <div>
               <Skeleton variant="rect" height="44px" />
             </div>
-            <div className={classes.actionSkeleton}>
+            <div>
               <Skeleton variant="rect" height="44px" />
             </div>
           </div>

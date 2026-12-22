@@ -23,9 +23,10 @@
   --wordmark-stroke: #070606;
   --wordmark-glow: rgb(96 165 250 / 70%);
   --wordmark-stroke-width: 0;
+  --wordmark-size: clamp(1rem, 4vw, 1.35rem);
 
   color: var(--wordmark-fill);
-  font-size: clamp(1rem, 4vw, 1.35rem);
+  font-size: var(--wordmark-size);
   font-weight: var(--font-weight-extrabold);
   letter-spacing: 0.06em;
   line-height: 1.1;

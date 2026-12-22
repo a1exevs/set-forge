@@ -5,7 +5,7 @@ import { cssVars } from '@shared/lib';
 
 import classes from './showcase.module.css';
 
-/** The canvas of a story: app background, padding, text colour. Applied to every `shared` meta as a decorator. */
+/** The canvas of a story: app background, padding, text color. Applied to every `shared` meta as a decorator. */
 export const Frame: FC<PropsWithChildren> = ({ children }) => <div className={classes.frame}>{children}</div>;
 
 export const withFrame: Decorator = (Story): ReactElement => (

@@ -37,7 +37,7 @@
   overflow-wrap: anywhere;
 }
 
-.logoutAction {
+.action {
   display: flex;
 
   > * {
@@ -61,14 +61,6 @@
   text-align: center;
   font-size: var(--font-size-sm);
   color: var(--color-text-subtle);
-}
-
-.deleteAction {
-  display: flex;
-
-  > * {
-    min-width: 10rem;
-  }
 }
 
 .legal {

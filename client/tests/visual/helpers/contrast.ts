@@ -32,11 +32,13 @@ async function contrastViolations(page: Page, theme: Theme): Promise<Violation[]
  */
 export async function readContrastViolations(page: Page, storyId: string): Promise<string[]> {
   await page.addScriptTag({ content: axeSource });
-  const pinned = await page.evaluate(async (id: string) => {
-    type Preview = { extract: () => Promise<Record<string, { storyGlobals?: { theme?: string } }>> };
-    const preview = (window as { __STORYBOOK_PREVIEW__?: Preview }).__STORYBOOK_PREVIEW__;
-
-    return (await preview?.extract())?.[id]?.storyGlobals?.theme !== undefined;
+  const pinned = await page.evaluate((id: string) => {
+    type Preview = { currentRender?: { story?: { id?: string; storyGlobals?: { theme?: string } } } };
+    const story = (window as { __STORYBOOK_PREVIEW__?: Preview }).__STORYBOOK_PREVIEW__?.currentRender?.story;
+    if (story?.id !== id) {
+      throw new Error(`The rendered story is ${story?.id ?? 'none'}, not ${id}`);
+    }
+    return story.storyGlobals?.theme !== undefined;
   }, storyId);
   const current = await page.evaluate(() => document.documentElement.dataset['theme']);
   const first = THEMES.find((theme: Theme) => theme === current) ?? 'dark';
@@ -44,7 +46,7 @@ export async function readContrastViolations(page: Page, storyId: string): Promi
 
   if (!pinned) {
     const second = first === 'dark' ? 'light' : 'dark';
-    // A transition would let axe read a colour halfway between the themes
+    // A transition would let axe read a color halfway between the themes
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
     await page.evaluate((theme: string) => {
       type Channel = { emit: (event: string, payload: object) => void };
