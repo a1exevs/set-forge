@@ -71,7 +71,7 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 |------|----------|
 | [`logo.svg`](public/logo.svg) | Header wordmark (`/logo.svg` on the home page); also drives OG assets |
 | [`favicon.svg`](public/favicon.svg) | Anvil with two sparks — the logo mark and the icons of the installed app |
-| [`favicon-tab.svg`](public/favicon-tab.svg) | The same anvil drawn simpler for the smallest sizes — the browser tab |
+| [`favicon-tab.svg`](public/favicon-tab.svg) | The same mark with a bigger anvil and sparks for the smallest sizes — the browser tab |
 
 [`manifest.json`](public/manifest.json) is **not** generated — update it by hand (app name, theme colors, icon paths).
 

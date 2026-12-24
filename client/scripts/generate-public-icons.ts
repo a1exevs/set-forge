@@ -95,7 +95,7 @@ const logoOgSvg = `<?xml version="1.0" encoding="utf-8"?>
 writeFileSync(join(publicDir, 'logo-og.svg'), logoOgSvg);
 
 const faviconSvg = readFileSync(join(publicDir, 'favicon.svg'), 'utf8');
-// The small sparks of the logo are dust at these sizes: a simpler drawing with a bigger anvil
+// The sparks of the logo are dust at these sizes: the same drawing with a bigger anvil and bigger sparks
 const tabSvg = readFileSync(join(publicDir, 'favicon-tab.svg'), 'utf8');
 
 const pngTargets = [
