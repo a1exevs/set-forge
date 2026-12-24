@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     // The files of the app (client/public), served at the same address
     icons: {
       icon: [
-        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-tab.svg', type: 'image/svg+xml' },
         { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
       ],
       apple: '/favicon-180x180.png',

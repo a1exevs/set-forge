@@ -15,7 +15,7 @@ const renderPng = (svg: string, outputPath: string, width: number, { withText = 
       ? {
           font: {
             loadSystemFonts: true,
-            defaultFontFamily: 'sans-serif',
+            defaultFontFamily: 'Arial',
           },
         }
       : {}),
@@ -24,7 +24,7 @@ const renderPng = (svg: string, outputPath: string, width: number, { withText = 
 };
 
 const logoSvg = readFileSync(join(publicDir, 'logo.svg'), 'utf8');
-const logoInnerMatch = logoSvg.match(/<\/clipPath>([\s\S]*)<\/svg>/);
+const logoInnerMatch = logoSvg.match(/<\/defs>([\s\S]*)<\/svg>/);
 const defsMatch = logoSvg.match(/<defs>[\s\S]*?<\/defs>/);
 if (!logoInnerMatch) {
   throw new Error('Failed to parse logo.svg');
@@ -68,7 +68,7 @@ const logoOgSvg = `<?xml version="1.0" encoding="utf-8"?>
     x="${LOGO_VIEWBOX_WIDTH / 2}"
     y="${TAGLINE_Y}"
     text-anchor="middle"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-family="Arial, sans-serif"
     font-size="${TAGLINE_FONT_SIZE}"
     font-weight="600"
     fill="${TEXT_DARK}"
@@ -85,7 +85,7 @@ const logoOgSvg = `<?xml version="1.0" encoding="utf-8"?>
     x="${BADGE_X + BADGE_WIDTH / 2}"
     y="${BADGE_Y + BADGE_HEIGHT / 2 + BADGE_FONT_SIZE * 0.35}"
     text-anchor="middle"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-family="Arial, sans-serif"
     font-size="${BADGE_FONT_SIZE}"
     font-weight="600"
     fill="#ffffff"
@@ -95,11 +95,13 @@ const logoOgSvg = `<?xml version="1.0" encoding="utf-8"?>
 writeFileSync(join(publicDir, 'logo-og.svg'), logoOgSvg);
 
 const faviconSvg = readFileSync(join(publicDir, 'favicon.svg'), 'utf8');
+// The small sparks of the logo are dust at these sizes: a simpler drawing with a bigger anvil
+const tabSvg = readFileSync(join(publicDir, 'favicon-tab.svg'), 'utf8');
 
 const pngTargets = [
-  { svg: faviconSvg, name: 'favicon-16x16.png', width: 16 },
-  { svg: faviconSvg, name: 'favicon-32x32.png', width: 32 },
-  { svg: faviconSvg, name: 'favicon-48x48.png', width: 48 },
+  { svg: tabSvg, name: 'favicon-16x16.png', width: 16 },
+  { svg: tabSvg, name: 'favicon-32x32.png', width: 32 },
+  { svg: tabSvg, name: 'favicon-48x48.png', width: 48 },
   { svg: faviconSvg, name: 'favicon-180x180.png', width: 180 },
   { svg: faviconSvg, name: 'favicon-192x192.png', width: 192 },
   { svg: faviconSvg, name: 'favicon-512x512.png', width: 512 },

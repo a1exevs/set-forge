@@ -70,7 +70,8 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 | File | Used for |
 |------|----------|
 | [`logo.svg`](public/logo.svg) | Header wordmark (`/logo.svg` on the home page); also drives OG assets |
-| [`favicon.svg`](public/favicon.svg) | Dumbbell icon — all favicon / PWA PNG sizes |
+| [`favicon.svg`](public/favicon.svg) | Anvil with two sparks — the logo mark and the icons of the installed app |
+| [`favicon-tab.svg`](public/favicon-tab.svg) | The same anvil drawn simpler for the smallest sizes — the browser tab |
 
 [`manifest.json`](public/manifest.json) is **not** generated — update it by hand (app name, theme colors, icon paths).
 
@@ -78,7 +79,8 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 
 | File | From |
 |------|------|
-| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `favicon-180x180.png`, `favicon-192x192.png`, `favicon-512x512.png` | `favicon.svg` |
+| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` | `favicon-tab.svg` |
+| `favicon-180x180.png`, `favicon-192x192.png`, `favicon-512x512.png` | `favicon.svg` |
 | `favicon.ico` | PNG 16 / 32 / 48 |
 | `logo-og.svg`, `logo-og.png` | `logo.svg` (1200×630, vertical padding for `og:image` in [`index.html`](index.html)) |
 
