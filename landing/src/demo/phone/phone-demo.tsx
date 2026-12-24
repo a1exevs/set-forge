@@ -11,7 +11,7 @@ type Props = {
   texts: DemoTexts;
   workout: WorkoutSessionExercise[];
   liftedText: string;
-  /** The share of the logged sets, 0 to 1: the phone heats up with the workout. */
+  /** The share of the logged sets, 0 to 1: the phone heats up with the workout and cools when it is over. */
   heat: number;
   isFinished: boolean;
   onTap: (id: string) => void;

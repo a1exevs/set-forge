@@ -20,7 +20,7 @@ const PhoneDemoLogicLayer: FC = () => {
         texts={texts}
         workout={state.workout}
         liftedText={`${formatNumber(liftedTotal(state.workout), language)} ${texts.lifted}`}
-        heat={done / count}
+        heat={state.finishedAt === null ? done / count : 0}
         isFinished={state.finishedAt !== null}
         onTap={onTap}
         onPointerDown={onPointerDown}

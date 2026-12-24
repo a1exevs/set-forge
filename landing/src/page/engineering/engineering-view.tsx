@@ -12,7 +12,7 @@ type Props = PropsWithChildren<{
 
 const EngineeringView: FC<Props> = ({ toggleId, texts, isOn, onToggle, children }) => (
   <>
-    <Button id={toggleId} size="lg" aria-pressed={isOn} onClick={onToggle}>
+    <Button id={toggleId} size="lg" variant={isOn ? 'primary' : 'secondary'} aria-pressed={isOn} onClick={onToggle}>
       {texts.toggle}
     </Button>
     {children}

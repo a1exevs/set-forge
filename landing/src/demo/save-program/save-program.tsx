@@ -9,7 +9,7 @@ type Props = {
 };
 
 const SaveProgram: FC<Props> = ({ texts, onSave }) => (
-  <Button variant="secondary" size="lg" onClick={onSave}>
+  <Button variant="secondary" size="lg" fullWidth onClick={onSave}>
     {texts.save}
   </Button>
 );

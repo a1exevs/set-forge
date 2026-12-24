@@ -23,12 +23,10 @@
   min-width: 0;
 }
 
+/* One edge to read along: the words, then the way in under them */
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-6) var(--space-12);
+  display: grid;
+  gap: var(--space-6);
   padding-block-end: var(--space-16);
 }
 
