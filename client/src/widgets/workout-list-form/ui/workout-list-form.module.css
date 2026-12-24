@@ -138,6 +138,13 @@
   --sortable-list-gap: var(--space-4);
 }
 
+/* The skeleton has no `SortableList` to lay the cards out */
+.exerciseListSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .exerciseCard {
   display: flex;
   flex-direction: column;

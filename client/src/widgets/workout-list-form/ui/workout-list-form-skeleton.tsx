@@ -45,7 +45,7 @@ const WorkoutListFormSkeleton: FC<Props> = ({ t }) => (
               <Skeleton width="6rem" height="1.5rem" />
               <Skeleton variant="rect" width="7.5rem" height="2.25rem" />
             </div>
-            <div className={classes.exerciseList}>
+            <div className={classes.exerciseListSkeleton}>
               {Array.from({ length: 3 }, (_: unknown, index: number) => (
                 <div key={index} className={classes.exerciseCard}>
                   <div className={classes.exerciseHeader}>
