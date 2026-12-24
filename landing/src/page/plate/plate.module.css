@@ -24,6 +24,9 @@
 
   color: var(--plate-ink);
   background-color: var(--plate-metal);
+
+  /* A word wider than the column, as with enlarged text, breaks instead of leaving the plate */
+  overflow-wrap: anywhere;
 }
 
 .column {

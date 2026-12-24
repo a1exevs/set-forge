@@ -21,6 +21,13 @@
 
 .billet {
   font-stretch: 25%;
+
+  /* Russian capitals have feet below the line (Д, Ц, Щ) */
+  &:lang(ru) {
+    --rolled-heading-feet: 0.1em;
+
+    padding-block-end: var(--rolled-heading-feet);
+  }
 }
 
 .sheet {

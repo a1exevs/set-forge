@@ -51,7 +51,8 @@ test.describe('Public page', () => {
     await page.evaluate(() => localStorage.removeItem('signed-in'));
     await page.reload();
     await page.getByRole('link', { name: 'Log in' }).first().click();
-    await expect(page).toHaveURL('/lists');
+    // The dev server alone may take five seconds to load the app
+    await expect(page).toHaveURL('/lists', { timeout: 20_000 });
   });
 
   // @invariant session/public-page
