@@ -1,8 +1,8 @@
+import { Button } from '@set-forge/ui';
 import { Link } from '@tanstack/react-router';
 import { FC } from 'react';
 
 import classes from './not-found-message.module.css';
-import Button from '../button/button';
 
 type Props = {
   title: string;

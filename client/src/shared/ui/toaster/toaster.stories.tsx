@@ -1,3 +1,4 @@
+import { Button } from '@set-forge/ui';
 import type { Meta, StoryObj } from '@storybook/react';
 import { userEvent, within } from '@storybook/test';
 import { FC, ReactElement } from 'react';
@@ -7,7 +8,6 @@ import { Caption, Row, Stack, withFrame } from 'storybook-dir/showcase';
 import { toastError, toastSuccess } from '@shared/lib';
 
 import Toaster from './toaster-data-layer';
-import Button from '../button/button';
 
 const meta = {
   title: 'Shared/Toaster',

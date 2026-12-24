@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json
 COPY server/package.json ./server/package.json
 COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
+COPY packages/ui/package.json ./packages/ui/package.json
 RUN npm ci --workspace @set-forge/client --include-workspace-root
 
 # Produce static assets under client/dist.
@@ -21,6 +22,7 @@ ARG VITE_PRIVACY_OPERATOR_NAME_EN
 ENV VITE_PRIVACY_OPERATOR_NAME_EN=$VITE_PRIVACY_OPERATOR_NAME_EN
 ARG VITE_PRIVACY_CONTACT_EMAIL
 ENV VITE_PRIVACY_CONTACT_EMAIL=$VITE_PRIVACY_CONTACT_EMAIL
+COPY packages/ui ./packages/ui
 COPY client ./client
 RUN npm run build -w @set-forge/client
 

@@ -1,5 +1,5 @@
 // Lints the files of the repository root: the scripts Node runs as they are, the shared packages and the lint-staged
-// config. The client and the server keep their own configs (client/eslint.config.ts, server/eslint.config.ts).
+// config. The client, the server and the kit keep their own configs (`<folder>/eslint.config.ts`).
 
 import eslintJs from '@eslint/js';
 import { commentLengthConfigs } from '@set-forge/eslint-config';
@@ -10,7 +10,7 @@ import tsEslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['client/**', 'server/**', 'node_modules/**'],
+    ignores: ['client/**', 'server/**', 'packages/ui/**', 'node_modules/**'],
   },
   eslintJs.configs.recommended,
   tsEslint.configs.recommended,

@@ -2,6 +2,7 @@
 description: File naming — kebab-case everywhere, names by purpose in the client, route import names
 paths:
   - "client/**"
+  - "packages/ui/**"
   - "server/**"
 ---
 

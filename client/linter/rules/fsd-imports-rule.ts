@@ -48,6 +48,12 @@ const uiKitImports: Pattern = {
     '`@shared/lib` (`useT`, `Translate`).',
 };
 
+/** The kit comes in through the segments and entities that re-export it, so a slice sees one public API. */
+const kitImports: Pattern = {
+  group: ['@set-forge/ui'],
+  message: 'Import the kit through `@shared/ui` / `@shared/lib` or the entity that re-exports it.',
+};
+
 /** Server state lives in the `model` / `api` segments, components get it through entity hooks. */
 const queryClientImports: Pattern = {
   group: ['@tanstack/react-query'],
@@ -101,7 +107,7 @@ export function fsdImportsConfigs(): Linter.Config[] {
 
   configs.push({
     files: ['src/app/**/*.{ts,tsx}'],
-    rules: rule([...base(), uiKitImports]),
+    rules: rule([...base(), uiKitImports, kitImports]),
   });
 
   for (const layer of slicedLayers) {
@@ -116,7 +122,7 @@ export function fsdImportsConfigs(): Linter.Config[] {
     } else {
       configs.push({
         files: [`src/${layer}/**/*.{ts,tsx}`],
-        rules: rule([...base(), ...common, sameLayerImports(layer)]),
+        rules: rule([...base(), ...common, kitImports, sameLayerImports(layer)]),
       });
     }
   }
@@ -155,6 +161,7 @@ export function fsdImportsConfigs(): Linter.Config[] {
           ...base(slice),
           upperLayerImports(layer),
           uiKitImports,
+          layer === 'entities' ? null : kitImports,
           sameLayerImports(layer, slice),
           queryClientImports,
         ]),

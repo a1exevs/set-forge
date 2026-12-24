@@ -1,6 +1,5 @@
+import { usePrefersReducedMotion } from '@set-forge/ui/lib';
 import { useEffect, useState } from 'react';
-
-import { usePrefersReducedMotion } from './use-prefers-reduced-motion';
 
 const DEFAULT_DURATION_MS = 900;
 

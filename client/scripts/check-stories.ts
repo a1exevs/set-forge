@@ -18,6 +18,7 @@ type UiSegment = {
 
 const clientDir = join(import.meta.dirname, '..');
 const srcDir = join(clientDir, 'src');
+const kitDir = join(clientDir, '..', 'packages', 'ui', 'src');
 
 const LAYERS = ['pages', 'widgets', 'features', 'entities', 'shared'];
 const LAYER_SUFFIX = /-(data-layer|logic-layer|provider)$/;
@@ -41,7 +42,7 @@ const pascal = (kebab: string): string =>
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 
-/** Every `ui` segment folder: `src/shared/ui` and `src/<layer>/<slice>/ui`. */
+/** Every `ui` segment folder: `src/shared/ui`, `src/<layer>/<slice>/ui` and the component folders of the kit. */
 function uiSegments(): UiSegment[] {
   const segments: UiSegment[] = [];
   for (const layer of LAYERS) {
@@ -59,6 +60,11 @@ function uiSegments(): UiSegment[] {
       }
     }
   }
+  // The kit keeps the groups its components have in the showcase
+  segments.push(
+    { layer: 'shared', dir: join(kitDir, 'controls') },
+    { layer: 'entities', dir: join(kitDir, 'workout') },
+  );
   return segments.filter(segment => existsSync(segment.dir));
 }
 

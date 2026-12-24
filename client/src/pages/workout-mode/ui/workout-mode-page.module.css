@@ -1,5 +1,5 @@
 .container {
-  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
 }
 
 .header {
@@ -203,5 +203,5 @@
 
 /* Loading: the skeleton fills the first screen and never scrolls */
 .containerLoading {
-  composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
+  composes: loadingScreen from '@set-forge/ui/styles/loading-screen.module.css';
 }

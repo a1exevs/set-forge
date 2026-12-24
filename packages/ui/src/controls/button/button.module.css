@@ -1,0 +1,81 @@
+/*
+ * Closed to outside classes; a caller adjusts the look through the `--button-*` properties read below, each read once
+ * with the semantic token as its default, so an area that re-points that token still reaches the button.
+ */
+.button {
+  composes: actionProgress from '../../styles/action-progress.module.css';
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--button-radius, var(--radius-md));
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-standard);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+
+  &[data-disabled],
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &[data-active]:where(:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
+    transform: scale(0.97);
+  }
+
+  &.primary {
+    background-color: var(--button-primary-bg, var(--color-primary));
+    color: var(--button-primary-text, var(--color-bg-page));
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
+      background-color: var(--button-primary-hover-bg, var(--color-primary-hover));
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  &.secondary {
+    background-color: var(--button-secondary-bg, var(--color-bg-control));
+    color: var(--button-secondary-text, var(--color-text-default));
+    border: var(--border-width-thin) solid var(--button-secondary-border, var(--color-border-default));
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
+      background-color: var(--color-bg-hover);
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  &.danger {
+    background-color: var(--color-danger);
+    color: var(--color-on-danger);
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
+      background-color: var(--color-danger-hover);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  &.sm {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-sm);
+    min-height: var(--size-control-sm);
+  }
+
+  &.md {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-base);
+  }
+
+  &.lg {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-tight); /* the height does not depend on the font of the system */
+    min-height: var(--size-control-lg);
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}

@@ -14,8 +14,8 @@
   "scripts": {
     "setup:env": "node scripts/setup-env.ts",
     "prepare": "node -e \"if (process.env.HUSKY === '0') process.exit(0); const {existsSync}=require('node:fs'); if (existsSync('node_modules/husky')) require('node:child_process').execSync('husky install',{stdio:'inherit'});\"",
-    "format:root": "prettier --write \"scripts/**/*.ts\" \"packages/**/*.ts\" eslint.config.ts",
-    "format:root:check": "prettier --check \"scripts/**/*.ts\" \"packages/**/*.ts\" eslint.config.ts",
+    "format:root": "prettier --write \"scripts/**/*.ts\" \"packages/eslint-config/**/*.ts\" eslint.config.ts",
+    "format:root:check": "prettier --check \"scripts/**/*.ts\" \"packages/eslint-config/**/*.ts\" eslint.config.ts",
     "lint:root": "npm run lint:scripts && npm run lint:packages && npm run lint:config && npm run lint:eslint && npm run lint:docs && npm run lint:migrations && npm run lint:documents",
     "lint:scripts": "tsc -p scripts/tsconfig.json",
     "lint:packages": "tsc -p packages/eslint-config/tsconfig.json",

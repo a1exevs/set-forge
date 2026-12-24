@@ -68,7 +68,7 @@ export default defineConfig(({ mode }) => {
       postcss: {
         plugins: [
           postcssNesting(),
-          postcssGlobalData({ files: [resolve(__dirname, './src/shared/ui/styles/tokens/viewport.css')] }),
+          postcssGlobalData({ files: [resolve(__dirname, '../packages/ui/src/styles/tokens/viewport.css')] }),
           postcssCustomMedia(),
         ],
       },
