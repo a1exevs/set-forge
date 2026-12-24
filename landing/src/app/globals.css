@@ -1,13 +1,13 @@
 @import '@set-forge/ui/styles/tokens.css';
 @import '@set-forge/ui/styles/base.css';
 
+/* The theme of the app, set by the entry script; dark unless the visitor chose the light one there */
 :root {
-  --font-family-base: var(--onest-latin, sans-serif), var(--onest-cyrillic, sans-serif), sans-serif;
+  color-scheme: dark;
 
-  /* The last plate goes on under the page when it is pulled past its end */
-  --color-bg-page: #101416;
-
-  color-scheme: light dark;
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
 }
 
 /* Under the sticky panel of the engineering view (figures-panel.module.css) nothing gets the focus unseen */

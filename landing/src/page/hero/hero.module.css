@@ -7,14 +7,6 @@
   padding-block: var(--space-4);
 }
 
-.brand {
-  composes: display from '../display.module.css';
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-black);
-  font-stretch: 120%;
-  text-transform: uppercase;
-}
-
 .languages {
   display: flex;
   gap: var(--space-4);

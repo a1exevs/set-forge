@@ -1,10 +1,29 @@
-/* A plate of the page is metal at one temperature: it re-points the colors of the kit for everything on it */
+/* A plate of the page: cold, it is the app itself, in the theme of the app */
 .plate {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-page);
+
+  /* A word wider than the column, as with enlarged text, breaks instead of leaving the plate */
+  overflow-wrap: anywhere;
+
+  &:not(:first-child) {
+    border-block-start: var(--border-width-thin) solid var(--color-border-default);
+  }
+}
+
+.column {
+  container-type: inline-size;
+  width: min(100% - 2 * var(--space-6), 75rem);
+  margin-inline: auto;
+}
+
+/* Metal with a color of its own, the same in both themes: it re-points the colors of the kit for everything on it */
+.heated {
   --color-bg-page: var(--plate-metal);
   --color-bg-surface: var(--plate-raised);
   --color-bg-raised: var(--plate-raised);
   --color-bg-control: var(--plate-raised);
-  --color-bg-hover: var(--plate-line);
+  --color-bg-hover: var(--plate-hover);
   --color-text-default: var(--plate-ink);
   --color-text-muted: var(--plate-muted);
   --color-text-subtle: var(--plate-muted);
@@ -20,86 +39,31 @@
   --color-progress-track: var(--plate-line);
   --color-progress-from: var(--plate-ink);
   --color-progress-to: var(--plate-ink);
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-
-  color: var(--plate-ink);
-  background-color: var(--plate-metal);
-
-  /* A word wider than the column, as with enlarged text, breaks instead of leaving the plate */
-  overflow-wrap: anywhere;
-}
-
-.column {
-  container-type: inline-size;
-  width: min(100% - 2 * var(--space-6), 75rem);
-  margin-inline: auto;
-}
-
-/* Cold metal follows the theme of the device, hot and quenched metal has a color of its own */
-.steel {
-  --plate-metal: #1f2629;
-  --plate-raised: #2b3438;
-  --plate-line: #4a565b;
-  --plate-ink: #e3e9ec;
-  --plate-muted: #b3bfc4;
-
-  @media (prefers-color-scheme: light) {
-    --plate-metal: #cfd4d7;
-    --plate-raised: #e2e6e8;
-    --plate-line: #a3acb1;
-    --plate-ink: #15181a;
-    --plate-muted: #3b4347;
-  }
-}
-
-.cold {
-  --plate-metal: #14191b;
-  --plate-raised: #20282b;
-  --plate-line: #434e52;
-  --plate-ink: #e3e9ec;
-  --plate-muted: #aab6bb;
-  --plate-danger: #ff9d8a;
-
-  @media (prefers-color-scheme: light) {
-    --plate-metal: #eceeef;
-    --plate-raised: #fff;
-    --plate-line: #b9c0c4;
-    --plate-ink: #15181a;
-    --plate-muted: #454d51;
-    --plate-danger: #a62a12;
-  }
 }
 
 .hot {
+  composes: heated;
+
   --plate-metal: #f4581c;
   --plate-raised: #ff7c47;
+  --plate-hover: #ff976c;
   --plate-line: #c23c08;
   --plate-ink: #170904;
   --plate-muted: #260e05;
 }
 
-.quenched {
-  --plate-metal: #1b272e;
-  --plate-raised: #27363f;
-  --plate-line: #4a5e69;
-  --plate-ink: #e8eef1;
-  --plate-muted: #b4c3ca;
-}
-
+/* The accent of the brand, as steel turns blue */
 .blue {
-  --plate-metal: #2257a8;
-  --plate-raised: #1a478c;
-  --plate-line: #7fa5dd;
+  composes: heated;
+
+  --plate-metal: #1e40af;
+  --plate-raised: #1e3a8a;
+  --plate-hover: #1d4ed8;
+  --plate-line: #60a5fa;
   --plate-ink: #fff;
-  --plate-muted: #dbe7fa;
+  --plate-muted: #dbeafe;
 }
 
-.scale {
-  --plate-metal: #101416;
-  --plate-raised: #1c2225;
-  --plate-line: #3e484c;
-  --plate-ink: #d8dfe2;
-  --plate-muted: #a5b1b6;
+.surface {
+  background-color: var(--color-bg-surface);
 }

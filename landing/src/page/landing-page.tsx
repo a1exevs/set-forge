@@ -38,7 +38,7 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
       );
     case 'record':
       return (
-        <Section key={id} id={id} metal="quenched" texts={texts.record}>
+        <Section key={id} id={id} metal="cold" texts={texts.record}>
           <Part id="record" texts={texts.engineering}>
             <RecordDemo />
           </Part>
@@ -56,7 +56,7 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
       );
     case 'hood':
       return (
-        <Section key={id} id={id} metal="steel" texts={texts.hood}>
+        <Section key={id} id={id} metal="cold" texts={texts.hood}>
           <Part id="hood" texts={texts.engineering}>
             <LazyEngineeringView language={language} texts={texts.engineering} />
           </Part>

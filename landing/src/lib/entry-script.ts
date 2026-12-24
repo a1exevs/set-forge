@@ -1,4 +1,4 @@
-import { SIGNED_IN_MARK_KEY } from '@set-forge/ui/lib';
+import { SIGNED_IN_MARK_KEY, THEME_STORAGE_KEY } from '@set-forge/ui/lib';
 
 import { APP_PATHS } from '../config/app-paths';
 
@@ -15,6 +15,9 @@ export const ENTRY_SCRIPT = `(function () {
   function mark() {
     try {
       document.documentElement.toggleAttribute('data-signed-in', localStorage.getItem('${SIGNED_IN_MARK_KEY}') !== null);
+      var stored = JSON.parse(localStorage.getItem('${THEME_STORAGE_KEY}') || '{}');
+      var light = !!stored.state && stored.state.theme === 'light';
+      document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
     } catch (error) {}
   }
   mark();

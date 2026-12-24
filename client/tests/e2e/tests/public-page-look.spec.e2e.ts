@@ -5,6 +5,27 @@ import { contrastViolations } from 'tests/visual/helpers/contrast';
 const WIDTHS = [320, 768, 1440];
 
 test.describe('Look of the public page', () => {
+  test('the page and the sign-in form look like one product', async ({ page }) => {
+    const look = (selector: string, properties: string[]): Promise<string[]> =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element, names) => names.map(name => getComputedStyle(element).getPropertyValue(name)), properties);
+    const button = ['background-color', 'color', 'border-radius', 'font-family'];
+
+    await page.goto('/en');
+    await expect(page.getByText('Set Forge', { exact: true }).first()).toBeVisible();
+    const pageLook = [await look('html', ['background-color']), await look('a[href="/register"]', button)];
+
+    await page.getByRole('link', { name: 'Log in' }).first().click();
+    await expect(page.locator('#auth-email')).toBeVisible({ timeout: 20_000 });
+    // Off the button the click of the link left the pointer on
+    await page.mouse.move(0, 0);
+    await expect
+      .poll(async () => [await look('html', ['background-color']), await look('button[type="submit"]', button)])
+      .toEqual(pageLook);
+  });
+
   test('the lines of the Russian headline never touch', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/ru');
@@ -40,11 +61,43 @@ test.describe('Look of the public page', () => {
     }
   });
 
+  test('the text of a hovered button meets AA on the plates with a color of their own', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/en');
+    // A transition would let axe read a color halfway to the hovered one
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+    const training = page.getByRole('region', { name: 'Strike by strike' });
+    for (const [name, sets] of [
+      [/Bench press/, 3],
+      [/Bent-over row/, 3],
+      [/Biceps curl/, 2],
+    ] as const) {
+      for (let set = 0; set < sets; set++) {
+        await training.getByRole('button', { name }).dblclick({ delay: 20 });
+      }
+    }
+
+    for (const name of ['Train again', 'Save as a file']) {
+      const button = page.getByRole('button', { name });
+      const colorOf = (): Promise<string> => button.evaluate(element => getComputedStyle(element).backgroundColor);
+      const atRest = await colorOf();
+      await button.hover();
+      await expect.poll(colorOf, name).not.toBe(atRest);
+      expect(await contrastViolations(page), name).toEqual([]);
+    }
+  });
+
   for (const language of ['en', 'ru']) {
-    for (const colorScheme of ['light', 'dark'] as const) {
-      test(`${language}, ${colorScheme}: the text meets AA and nothing is cut off`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const theme of ['light', 'dark'] as const) {
+      test(`${language}, ${theme}: the text meets AA and nothing is cut off`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript(
+          chosen => localStorage.setItem('theme-storage', JSON.stringify({ state: { theme: chosen }, version: 0 })),
+          theme,
+        );
         await page.goto(`/${language}`);
+
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: 800 });

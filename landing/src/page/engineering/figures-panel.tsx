@@ -16,7 +16,7 @@ type Props = {
 
 const FiguresPanel: FC<Props> = ({ panelRef, texts, figures, onClose }) => (
   <div ref={panelRef} className={classes.panel}>
-    <Plate metal="scale" labelledBy="figures">
+    <Plate metal="surface" labelledBy="figures">
       <div className={classes.layout}>
         <h2 id="figures" className={classes.heading}>
           {texts.figures}
