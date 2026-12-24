@@ -4,11 +4,6 @@
   gap: var(--space-4);
 }
 
-/* A double tap logs a set: it must not zoom the page */
-.cards {
-  touch-action: manipulation;
-}
-
 .head {
   display: flex;
   align-items: center;
