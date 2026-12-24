@@ -1,0 +1,10 @@
+.area {
+  min-width: 0;
+
+  /* Without scripts the controls never come alive, and their text stays readable */
+  @media (scripting: enabled) {
+    &[inert] {
+      opacity: 0.5;
+    }
+  }
+}

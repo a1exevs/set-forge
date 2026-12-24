@@ -4,7 +4,7 @@ import type { WorkoutList } from '@entities/workout-list';
 import { countCompletedExercises, isSessionFullyComplete, type WorkoutSession } from '@entities/workout-session';
 import { hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
-import { toastError, useConfirm, useLoadingPhase, useProgress, useT } from '@shared/lib';
+import { isDoubleTap, toastError, useConfirm, useLoadingPhase, useProgress, useT } from '@shared/lib';
 
 import WorkoutModePage from './workout-mode-page';
 import { fireWorkoutCompleteConfetti } from '../lib/fire-workout-complete-confetti';
@@ -95,11 +95,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
   const handleTap = (exerciseId: string): void => {
     const now = Date.now();
-    const lastTap = lastTapRef.current[exerciseId] || 0;
-    const timeSinceLastTap = now - lastTap;
 
-    const DOUBLE_TAP_THRESHOLD_MS = 300;
-    if (timeSinceLastTap < DOUBLE_TAP_THRESHOLD_MS && timeSinceLastTap > 0) {
+    if (isDoubleTap(lastTapRef.current[exerciseId], now)) {
       handleExerciseClick(exerciseId);
       lastTapRef.current[exerciseId] = 0;
     } else {

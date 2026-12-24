@@ -7,9 +7,17 @@
   transition: all var(--duration-base) var(--ease-standard);
   user-select: none;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   &:active {
     transform: scale(0.98);
     border-color: var(--color-primary);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
   }
 
   &.completed {
@@ -58,6 +66,10 @@
 
 .checkEnter {
   transition: all var(--duration-slow) var(--ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .checkEnterFrom {
@@ -72,6 +84,10 @@
 
 .checkLeave {
   transition: all var(--duration-slow) var(--ease-in);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .checkLeaveFrom {
@@ -123,6 +139,10 @@
   background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
   border-radius: var(--radius-lg);
   transition: width var(--duration-slow) var(--ease-standard);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   &.progressCompleted {
     background: var(--color-success);

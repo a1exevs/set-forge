@@ -69,5 +69,13 @@ describe('NumericField', () => {
       await user.type(input, '12.5');
       expect(onChange).toHaveBeenLastCalledWith(12.5);
     });
+
+    it('takes a decimal comma', async () => {
+      const user = userEvent.setup();
+      const onChange = jest.fn();
+      render(<NumericField label="Weight" id="w-field" value={null} onChange={onChange} variant="decimal" size="sm" />);
+      await user.type(screen.getByLabelText('Weight'), '42,5');
+      expect(onChange).toHaveBeenLastCalledWith(42.5);
+    });
   });
 });

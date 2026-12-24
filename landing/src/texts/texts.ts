@@ -1,10 +1,16 @@
+import type { WorkoutExercise } from '@set-forge/ui';
 import type { Language } from '@set-forge/ui/lib';
 
 import { en } from './en';
 import { ru } from './ru';
 
 /** English names the texts; a language that misses one does not compile. */
-export type Texts = typeof en;
+export type Texts = Omit<typeof en, 'exercises'> & {
+  /** The program the demo starts with. */
+  exercises: WorkoutExercise[];
+};
+
+export type DemoTexts = Texts['demo'];
 
 export type SectionTexts = Texts['program'];
 

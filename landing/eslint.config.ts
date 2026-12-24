@@ -56,6 +56,11 @@ export default defineConfig(
       '@typescript-eslint/no-restricted-imports': ['error', { patterns: [appImports] }],
     },
   },
+  {
+    // The one file that reads the app: its dictionaries, so the kit says the same on both sites
+    files: ['src/texts/kit-texts.ts'],
+    rules: { '@typescript-eslint/no-restricted-imports': 'off' },
+  },
   ...literalTextConfigs(),
   ...commentLengthConfigs(),
 );

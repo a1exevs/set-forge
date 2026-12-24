@@ -18,7 +18,7 @@ import {
 import classes from './workout-list-form.module.css';
 import type { ExerciseFormData } from '../model/exercise-form-data';
 import { exerciseFieldPath } from '../model/form-fields';
-import { moveButtonId, type MoveDirection } from '../model/move-exercise';
+import { moveButtonId, type MoveDirection } from '../model/move-button-id';
 
 type Props = {
   t: Translate;

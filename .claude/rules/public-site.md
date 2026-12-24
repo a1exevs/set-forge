@@ -14,7 +14,8 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 ## Two sites, one address
 
 - The app and the public site are two builds. They share `@set-forge/ui` ([fsd-architecture](fsd-architecture.md) §10)
-  and nothing else: no import from `client/`, no call to the API, no session.
+  and nothing else: no import from `client/`, no call to the API, no session. The one exception is
+  `landing/src/texts/kit-texts.ts`: it takes the texts of the kit's components from the app's dictionaries at build.
 - Between them only plain links with a full page load; the addresses of the app are in
   `landing/src/config/app-paths.ts`.
 - An address of the public site is named twice: in `client/nginx.conf` for production, in
@@ -33,6 +34,15 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 
 `landing/src/texts/<language>.ts`, typed by the English one: a language that misses a text does not compile. No i18next:
 the page is built once per language. A component takes its texts as a prop.
+
+## Demo
+
+- The visitor's program, workout and record live in `landing/src/demo/`: one state for the page (`DemoProvider`),
+  gone when the page closes. It logs a set as the app does — by a double tap — and saves the file the app imports.
+- Each part is in the HTML, and its script comes after the page (`landing/src/demo/demo-parts.tsx`).
+- A section about a planned feature names its flag in `landing/src/config/sections.ts`. The flags
+  (`landing/src/config/features.ts`) are read at build by server components only: switched off, the feature is neither
+  in the HTML nor in the scripts.
 
 ## Look
 
@@ -61,5 +71,6 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | Title, description, preview, language versions, links to the forms, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
 | Contrast of the text in both themes, no sideways scroll | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
+| The demo by mouse and keyboard, the saved file imported by the app | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-demo.spec.e2e.ts` |
 | The addresses in nginx answer | CI job `production-stack` (`.github/workflows/production-images.yml`) |
 | The addresses in nginx and in the Vite servers are the same; server components by default | ❌ review |
