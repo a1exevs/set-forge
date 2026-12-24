@@ -278,7 +278,9 @@ no build of its own.
 
 - **It knows no site**: no router, store, server state or dictionary. The language and the texts come as `language`
   and `t`. A component that needs more stays in `shared/ui` or its slice.
-- The direction inside: `workout → controls → lib`; `styles` is read by every component.
+- The direction inside: `workout → controls → lib`; `styles` is read by every component. In `workout/` the cards read
+  the types and rules next to them, never the other way round.
+- Headless UI is wrapped in `controls/` only; a card holds no type but its props.
 - In the app it is seen through `@shared/ui`, `@shared/lib` and the entity that owns the concept, never imported by
   a page, widget or feature: a slice has one place to look. The shared blocks of `styles/` are the exception, taken
   by their path in `composes`.

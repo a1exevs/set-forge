@@ -19,7 +19,11 @@ import unusedVarsRule from '../../client/linter/rules/unused-vars-rule';
 import settings from '../../client/linter/settings';
 
 const TESTS_AND_STORIES = ['src/**/specs/**', 'src/**/*.stories.tsx'];
-const COMPONENT_DIRS = ['src/controls', 'src/workout/*'];
+/** `ownTypes`: only a control exports the types of its contract; the types of a card are its domain's. */
+const COMPONENT_DIRS = [
+  { dir: 'src/controls', ownTypes: true },
+  { dir: 'src/workout/*', ownTypes: false },
+];
 
 /** The kit knows no site: neither the app's code nor what only the app has — its router, stores and server state. */
 const siteImports = {
@@ -38,6 +42,11 @@ const translateRuntime = {
   group: ['i18next'],
   allowTypeImports: true,
   message: 'Texts come from the site: take `t` as a prop (`Translate`), only its type is known here.',
+};
+
+const primitiveImports = {
+  regex: '^(@headlessui/|sonner$)',
+  message: 'A primitive is wrapped in `controls/` — take the control, or add one there first.',
 };
 
 export default defineConfig(
@@ -85,8 +94,18 @@ export default defineConfig(
     },
   },
   {
-    // The direction inside the kit: controls and lib know nothing about workouts, lib knows no component
-    files: ['src/lib/**/*.{ts,tsx}', 'src/controls/**/*.{ts,tsx}'],
+    files: ['src/lib/**/*.{ts,tsx}', 'src/workout/**/*.{ts,tsx}'],
+    ignores: TESTS_AND_STORIES,
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        { patterns: [siteImports, ownIndexImports, translateRuntime, primitiveImports] },
+      ],
+    },
+  },
+  {
+    // The direction inside the kit: controls and lib know nothing about workouts, lib and the rules know no component
+    files: ['src/lib/**/*.{ts,tsx}', 'src/controls/**/*.{ts,tsx}', 'src/workout/*.ts'],
     rules: {
       'import/no-restricted-paths': [
         'error',
@@ -95,6 +114,12 @@ export default defineConfig(
             { target: './src/lib/**/*', from: './src/controls/**/*', message: 'lib is below controls.' },
             { target: './src/lib/**/*', from: './src/workout/**/*', message: 'lib is below workout.' },
             { target: './src/controls/**/*', from: './src/workout/**/*', message: 'Controls know no domain.' },
+            {
+              // `**`: on Windows the plugin takes a single star after a separator for an escaped one
+              target: './src/workout/**/*.ts',
+              from: './src/workout/*/**/*',
+              message: 'Types and rules are below the cards.',
+            },
           ],
         },
       ],
@@ -105,16 +130,16 @@ export default defineConfig(
     files: ['src/workout/*.ts'],
     rules: { '@typescript-eslint/consistent-type-definitions': 'off' },
   },
-  ...COMPONENT_DIRS.flatMap(dir => [
+  ...COMPONENT_DIRS.flatMap(({ dir, ownTypes }) => [
     {
       files: [`${dir}/**/*.tsx`],
       ignores: [...TESTS_AND_STORIES, ...uiLayerFiles.logic, ...uiLayerFiles.data],
-      rules: uiRule({ shared: true, kind: 'presentation' }),
+      rules: uiRule({ shared: ownTypes, kind: 'presentation' }),
     },
     ...(['logic', 'data'] as const).map(kind => ({
       files: uiLayerFiles[kind].map(pattern => `${dir}/${pattern}`),
       ignores: TESTS_AND_STORIES,
-      rules: uiRule({ shared: true, kind }),
+      rules: uiRule({ shared: ownTypes, kind }),
     })),
   ]),
   ...literalTextConfigs(),
