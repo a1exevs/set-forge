@@ -6,7 +6,7 @@
 
 ## Description
 
-Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.
+Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.
 
 Workspaces:
 
@@ -14,6 +14,7 @@ Workspaces:
 |--------|------|----------------------|
 | **@set-forge/client** | [`client/`](client/) | React / Vite web app |
 | **@set-forge/server** | [`server/`](server/) | Nest API / backend   |
+| **@set-forge/landing** | [`landing/`](landing/) | Next.js public site: a static page in every interface language at the site root |
 | **@set-forge/ui** | [`packages/ui/`](packages/ui/) | The interface kit: design tokens, controls and workout cards, compiled from source by the sites that draw them |
 | **@set-forge/eslint-config** | [`packages/eslint-config/`](packages/eslint-config/) | ESLint rules shared by the client, the server and the root |
 
@@ -45,9 +46,9 @@ npm run client:e2e:install # once, for the client e2e
 
 | Workflow | Runs on | What it checks |
 |----------|---------|----------------|
-| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, client unit, server unit |
+| [Project test](.github/workflows/project-test.yml) | `ubuntu-latest` | ESLint rules, repo scripts, client, public site and server unit |
 | [E2E Tests](.github/workflows/e2e-tests.yml) | `windows-latest` + `ubuntu-latest` | Client Playwright e2e; server Jest e2e (Docker + Testcontainers) |
-| [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client/server build, Storybook build |
+| [Project build](.github/workflows/project-build.yml) | `ubuntu-latest` | Format, lint, client / public site / server build, Storybook build |
 | [Production images](.github/workflows/production-images.yml) | `ubuntu-latest` | The production images build from a clean checkout; the stack (without Caddy) starts with the example config, migrates and answers the health check through nginx |
 | [Visual Tests](.github/workflows/visual-tests.yml) | `ubuntu-latest` | Every Storybook story against its reference screenshot (Playwright in Docker); the report is the `visual-report` artifact |
 
@@ -68,6 +69,19 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run lint:eslint:fix` | ESLint autofix for the same root files |
 | `npm run version:patch` / `npm run version:minor` / `npm run version:major` | Bump version via `scripts/increase-version.ts` |
 | `npm run update-version:patch` / `npm run update-version:minor` / `npm run update-version:major` | Version bump branch (`scripts/update-version.ts`), run by `/release` in phase A |
+
+### Public site (`@set-forge/landing`)
+
+The app's dev server shows the last build of the page at `/`; `landing:dev` serves the page alone with hot reload.
+
+| Command | Description |
+|---------|-------------|
+| `npm run landing:dev` | Next.js dev server of the page (`http://localhost:5174/en`) |
+| `npm run landing:build` | Static export to `landing/out` |
+| `npm run landing:check:build` | Checks the export: titles, previews, language versions, links, the script budget |
+| `npm run landing:format` / `npm run landing:format:check` | Prettier |
+| `npm run landing:lint` | Types, ESLint, stylelint, knip |
+| `npm run landing:test:unit` | Tests of the build checks (`node --test`) |
 
 ### Client (`@set-forge/client`)
 
@@ -149,7 +163,7 @@ A single `npm run prod:up` builds and starts five containers:
 - `redis` — no host port (API reaches it as `redis:6379`): the captcha answers and the failed sign-in counts, append-only file on the `redis_data_prod` volume.
 - **Dev:** `mysql-dev` (profile `dev`) maps `127.0.0.1:${MYSQL_PUBLIC_PORT:-3306}` and `redis-dev` maps `127.0.0.1:${REDIS_PUBLIC_PORT:-6379}` for tools on the host (`npm run db:up`).
 - `server-prod` — Nest API, **internal-only** (no host port; reachable inside the compose network as `server-prod:5000`).
-- `client-prod` — nginx (image built from [`client/Dockerfile`](client/Dockerfile)) serving the built SPA on internal port 80. nginx also reverse-proxies `/api/` to `server-prod:5000` (see [`client/nginx.conf`](client/nginx.conf)).
+- `client-prod` — nginx (image built from [`client/Dockerfile`](client/Dockerfile)) serving the built public site at `/` and the built SPA everywhere else on internal port 80. nginx also reverse-proxies `/api/` to `server-prod:5000` (see [`client/nginx.conf`](client/nginx.conf)).
 - `caddy` — public TLS reverse proxy in front of `client-prod`; binds `${HTTP_PORT:-80}` and `${HTTPS_PORT:-443}` on the host and serves the whole app on one HTTPS origin.
 
 Persistent Docker volumes:

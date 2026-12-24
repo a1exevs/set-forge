@@ -3,6 +3,7 @@ import { createRootRouteWithContext, Outlet, redirect } from '@tanstack/react-ro
 import type { JSX } from 'react';
 
 import { bootstrapSessionAndPrimeCache, getCachedCurrentUser } from '@entities/session';
+import { HOME_PATH } from '@shared/config';
 import { createSingleFlight } from '@shared/lib';
 import { DocumentReconsentGate } from '@widgets/document-reconsent';
 import { HolidaySnow } from '@widgets/holiday-snow';
@@ -37,8 +38,17 @@ type SessionUser = Awaited<ReturnType<typeof bootstrapSessionAndPrimeCache>>;
 
 const sharedBootstrap = createSingleFlight(bootstrapSessionAndPrimeCache);
 
+// The apps (one per page load, one per test) whose session is verified already, whatever the answer was
+const verified = new WeakSet<QueryClient>();
+
+const verifySession = async (queryClient: QueryClient): Promise<SessionUser> => {
+  const user = await sharedBootstrap(queryClient);
+  verified.add(queryClient);
+  return user;
+};
+
 const resolveSessionUser = (queryClient: QueryClient): SessionUser | Promise<SessionUser> =>
-  getCachedCurrentUser(queryClient) ?? sharedBootstrap(queryClient);
+  getCachedCurrentUser(queryClient) ?? verifySession(queryClient);
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: async ({ context, location }) => {
@@ -51,8 +61,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     }
 
     if (GUEST_ONLY_PATHS.has(path)) {
-      if (getCachedCurrentUser(context.queryClient)) {
-        throw redirect({ to: '/' });
+      // The public page leads here by the device's mark, which may be missing while the session is alive
+      const { queryClient } = context;
+      const user = verified.has(queryClient)
+        ? getCachedCurrentUser(queryClient)
+        : await resolveSessionUser(queryClient);
+      if (user) {
+        throw redirect({ to: HOME_PATH });
       }
       return;
     }

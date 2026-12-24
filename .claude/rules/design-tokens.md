@@ -4,6 +4,7 @@ paths:
   - "client/src/**/*.css"
   - "client/.storybook/**/*.css"
   - "packages/ui/src/**/*.css"
+  - "landing/src/**/*.css"
   - "client/scripts/check-tokens.ts"
   - "client/stylelint.config.mjs"
   - "client/vite.config.ts"

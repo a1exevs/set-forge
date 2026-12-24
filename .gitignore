@@ -45,6 +45,9 @@ dist-ssr
 
 # Build output
 build
+landing/.next/
+landing/out/
+landing/next-env.d.ts
 .cache
 
 # Test coverage

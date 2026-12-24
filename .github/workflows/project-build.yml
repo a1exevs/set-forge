@@ -33,12 +33,16 @@ jobs:
           npm run lint:root
           npm run client:format:check
           npm run client:lint
+          npm run landing:format:check
+          npm run landing:lint
           npm run server:format:check
           npm run server:lint
 
       - name: Project build
         run: |
           npm run client:build
+          npm run landing:build
+          npm run landing:check:build
           npm run server:build
 
       - name: Client Storybook build

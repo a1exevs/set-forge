@@ -1,0 +1,36 @@
+{
+  "name": "@set-forge/landing",
+  "private": true,
+  "description": "The public site of Set Forge: a static page in every interface language, served at the site root.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 5174",
+    "build": "next build",
+    "check:build": "node scripts/check-build.ts",
+    "format": "prettier --write \"{src,scripts}/**/*.{ts,tsx,css}\" eslint.config.ts next.config.ts postcss.config.mjs",
+    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,tsx,css}\" eslint.config.ts next.config.ts postcss.config.mjs",
+    "lint": "npm run lint:types && npm run lint:eslint && npm run lint:styles && npm run lint:unused",
+    "lint:types": "next typegen && tsc && tsc -p tsconfig.scripts.json",
+    "lint:eslint": "eslint --config eslint.config.ts src scripts eslint.config.ts next.config.ts",
+    "lint:styles": "stylelint --config ../client/stylelint.config.mjs \"src/**/*.css\"",
+    "lint:unused": "knip --no-config-hints",
+    "test:unit": "node --test \"scripts/specs/*.spec.ts\""
+  },
+  "dependencies": {
+    "@set-forge/ui": "*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@csstools/postcss-global-data": "4.0.0",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "knip": "6.38.0",
+    "postcss-custom-media": "12.0.4",
+    "postcss-nesting": "14.0.3",
+    "stylelint": "18.2.0",
+    "typescript": "5.9.3"
+  }
+}

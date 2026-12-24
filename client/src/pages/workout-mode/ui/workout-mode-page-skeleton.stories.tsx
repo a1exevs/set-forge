@@ -16,7 +16,7 @@ const WorkoutModePageSkeleton = withTranslate(WorkoutModePageSkeletonPresentatio
 
 const renderSkeleton = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => <WorkoutModePageSkeleton />,
   });
 

@@ -3,6 +3,7 @@ import { FC, useState } from 'react';
 
 import type { UpdateWorkoutListDto, WorkoutList } from '@entities/workout-list';
 import { apiErrorText } from '@shared/api';
+import { HOME_PATH } from '@shared/config';
 import { toastError, toastSuccess, useConfirm, useLoadingPhase, useProgress, useT } from '@shared/lib';
 import { formServerErrors } from '@widgets/workout-list-form';
 
@@ -76,7 +77,7 @@ const EditWorkoutPageLogicLayer: FC<Props> = ({ id, workout, activeSessionId, up
     }
 
     toastSuccess(t('workoutList.toasts.updated'));
-    navigate({ to: '/' });
+    navigate({ to: HOME_PATH });
   };
 
   return (
@@ -88,7 +89,7 @@ const EditWorkoutPageLogicLayer: FC<Props> = ({ id, workout, activeSessionId, up
       serverFieldErrors={serverFieldErrors}
       onSubmit={(dto: UpdateWorkoutListDto): void => void onSubmit(dto)}
       onCancel={(): void => {
-        navigate({ to: '/' });
+        navigate({ to: HOME_PATH });
       }}
     />
   );

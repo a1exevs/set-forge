@@ -36,6 +36,7 @@
 | [domain-docs](.claude/rules/domain-docs.md) | `docs/domains/`, what domain docs hold and never duplicate |
 | [component-architecture](.claude/rules/component-architecture.md) | Client data / logic / presentation layers |
 | [fsd-architecture](.claude/rules/fsd-architecture.md) | FSD layers, slices, segments, imports |
+| [public-site](.claude/rules/public-site.md) | `landing/`: the static page at the site root, what it shares with the app, texts, addresses, script budget |
 | [state-management](.claude/rules/state-management.md) | React Query / Zustand |
 | [file-naming](.claude/rules/file-naming.md) | kebab-case, names by purpose |
 | [styling-guidelines](.claude/rules/styling-guidelines.md) | CSS modules, `composes`, responsive by viewport and container, stylelint |

@@ -1,7 +1,7 @@
 {
   "name": "@set-forge/client",
   "version": "0.9.1",
-  "description": "Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.",
+  "description": "Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.",
   "private": true,
   "author": "AlexEvs",
   "bugs": {
@@ -11,7 +11,7 @@
     "exercise lists",
     "workout",
     "training",
-    "progress visualization",
+    "workout history",
     "sport",
     "exercises",
     "workout planning"

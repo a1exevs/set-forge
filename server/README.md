@@ -19,7 +19,7 @@ NestJS HTTP API for Set Forge web-client: authentication, workout lists flow (Se
 
 ## Description
 
-Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.
+Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.
 
 ## Prerequisites
 
