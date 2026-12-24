@@ -7,21 +7,14 @@ import type { Texts } from '../../texts/texts';
 
 type Props = PropsWithChildren<{
   texts: Texts;
-  /** Next to the way to sign up, for the visitor who already has an account. */
-  withSignIn?: boolean;
 }>;
 
-const WaysIn: FC<Props> = ({ texts, withSignIn = false, children }) => (
+const WaysIn: FC<Props> = ({ texts, children }) => (
   <div className={classes.root}>
     <div className={classes.guest}>
       <ButtonLink href={APP_PATHS.signUp} size="lg">
         {texts.signUp}
       </ButtonLink>
-      {withSignIn && (
-        <ButtonLink href={APP_PATHS.signIn} size="lg" variant="secondary">
-          {texts.signIn}
-        </ButtonLink>
-      )}
     </div>
     <div className={classes.member}>
       <ButtonLink href={APP_PATHS.home} size="lg">

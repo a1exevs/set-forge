@@ -53,6 +53,7 @@ export default {
         importFrom: [
           fromHere('../packages/ui/src/styles/tokens.css'),
           fromHere('../packages/ui/src/styles/forge-palette.module.css'),
+          fromHere('../landing/src/app/globals.css'),
         ],
       },
     ],

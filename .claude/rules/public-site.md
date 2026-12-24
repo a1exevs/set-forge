@@ -30,15 +30,25 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
   is loaded after the page.
 - `landing/src/lib/entry-script.ts` is the only inline script: it runs before the first paint.
 
+## Header
+
+The header (`landing/src/page/site-header/`) keeps the way in at hand and leads to the sections of
+`landing/src/config/menu.ts`. Its height is `--site-header-height` in `landing/src/app/globals.css`: whatever sticks
+under it and the scroll to a section start from there.
+
 ## Texts
 
 `landing/src/texts/<language>.ts`, typed by the English one: a language that misses a text does not compile. No i18next:
 the page is built once per language. A component takes its texts as a prop.
 
+The features and the answers say only what the app does today: no ratings, reviews or numbers of users.
+
 ## Demo
 
 - The visitor's program, workout and record live in `landing/src/demo/`: one state for the page (`DemoProvider`),
   gone when the page closes. It logs a set as the app does — by a double tap — and saves the file the app imports.
+- The phone beside the heading and the training section show one workout: a set is logged in either by `useSetLog`.
+  The phone is drawn on a wide page only; a real phone needs no picture of one.
 - Each part is in the HTML, and its script comes after the page (`landing/src/demo/demo-parts.tsx`).
 - A section about a planned feature names its flag in `landing/src/config/sections.ts`. The flags
   (`landing/src/config/features.ts`) are read at build by server components only: switched off, the feature is neither
@@ -79,8 +89,10 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | Title, description, preview, language versions, links to the forms, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
 | Contrast of the text in both themes, no sideways scroll, the look of the sign-in form | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
-| The demo by mouse and keyboard, the saved file imported by the app | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-demo.spec.e2e.ts` |
+| The header on a phone and on a wide page, its links, the answers without scripts | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-header.spec.e2e.ts` |
+| The demo by mouse and keyboard, the phone beside the heading, the saved file imported by the app | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-demo.spec.e2e.ts` |
 | The source of an outlined part exists | `npm run client:test:unit` · `landing/src/config/specs/part-sources.spec.unit.ts` |
 | The engineering view, the running workout updated by its program, the seasonal line | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-engineering.spec.e2e.ts` |
+| The features and the answers are true of the app | ❌ review |
 | The addresses in nginx answer | CI job `production-stack` (`.github/workflows/production-images.yml`) |
 | The addresses in nginx and in the Vite servers are the same; server components by default | ❌ review |

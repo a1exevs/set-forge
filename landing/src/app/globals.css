@@ -3,6 +3,9 @@
 
 /* The theme of the app, set by the entry script; dark unless the visitor chose the light one there */
 :root {
+  /* The sticky header of the page (site-header.module.css) */
+  --site-header-height: 4.5rem;
+
   color-scheme: dark;
 
   &[data-theme='light'] {
@@ -10,8 +13,12 @@
   }
 }
 
-/* Under the sticky panel of the engineering view (figures-panel.module.css) nothing gets the focus unseen */
+/* Under the sticky header and the panel of the engineering view nothing gets the focus unseen */
 @media (min-height: 40em) {
+  :root {
+    scroll-padding-block-start: calc(var(--site-header-height) + var(--space-4));
+  }
+
   :root[data-engineering] {
     scroll-padding-block-end: calc(var(--figures-panel-height, 0rem) + var(--space-4));
   }

@@ -1,0 +1,75 @@
+/* The way in and the sections stay at hand; a phone held sideways has no height to spare */
+.bar {
+  border-block-end: var(--border-width-thin) solid var(--color-border-default);
+
+  @media (min-height: 40em) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--site-header-height);
+}
+
+.menu {
+  display: none;
+
+  @container (min-width: 64em) {
+    display: flex;
+    gap: var(--space-6);
+    margin-inline-start: var(--space-4);
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-text-muted);
+  text-underline-offset: 0.3em;
+
+  &:hover {
+    color: var(--color-text-default);
+    text-decoration: underline;
+  }
+}
+
+.languages {
+  display: none;
+  margin-inline-start: auto;
+
+  @container (min-width: 37.5em) {
+    display: block;
+  }
+}
+
+.guest {
+  composes: guest from '../ways-in/ways-in.module.css';
+}
+
+.member {
+  composes: member from '../ways-in/ways-in.module.css';
+}
+
+.guest,
+.member {
+  flex-wrap: nowrap;
+  margin-inline-start: auto;
+
+  @container (min-width: 37.5em) {
+    margin-inline-start: 0;
+  }
+}
+
+.signUp {
+  display: none;
+
+  @container (min-width: 48em) {
+    display: block;
+  }
+}

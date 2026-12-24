@@ -1,0 +1,55 @@
+/* A phone drawn by its edge; the glow around it grows with every logged set */
+.phone {
+  --phone-demo-radius: 2.5rem;
+  --phone-demo-ember: #f4581c;
+  --phone-demo-glow: #f4581c80;
+
+  position: relative;
+  padding: var(--space-2);
+  background-color: var(--color-bg-control);
+  border-radius: var(--phone-demo-radius);
+  touch-action: manipulation;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-thick) solid var(--phone-demo-ember);
+    border-radius: inherit;
+    box-shadow: 0 0 4rem var(--phone-demo-glow);
+    opacity: var(--phone-demo-heat, 0);
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-slow) var(--ease-out);
+    }
+  }
+}
+
+.screen {
+  --phone-demo-screen-radius: 2rem;
+
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-2) var(--space-6);
+  background-color: var(--color-bg-page);
+  border-radius: var(--phone-demo-screen-radius);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.name {
+  font-weight: var(--font-weight-bold);
+}
+
+.lifted {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}

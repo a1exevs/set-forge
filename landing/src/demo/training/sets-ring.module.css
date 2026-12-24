@@ -1,0 +1,37 @@
+.ring {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  aspect-ratio: 1;
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/* Filled from the top, clockwise */
+.drawing {
+  width: 100%;
+  fill: none;
+  stroke-width: 8;
+  transform: rotate(-90deg);
+}
+
+.track {
+  stroke: var(--color-progress-track);
+}
+
+.done {
+  stroke: var(--color-progress-from);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--sets-ring-done, 0));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
+  }
+}
+
+.count {
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

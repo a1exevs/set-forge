@@ -4,8 +4,11 @@ import type { FC, ReactElement } from 'react';
 import { LazyEngineeringView } from './engineering/lazy-engineering-view';
 import Part from './engineering/part';
 import Hero from './hero/hero';
+import Questions from './questions/questions';
 import Section from './section/section';
 import SiteFooter from './site-footer/site-footer';
+import SiteHeader from './site-header/site-header';
+import Tools from './tools/tools';
 import WaysIn from './ways-in/ways-in';
 import { type SectionId, shownSections } from '../config/sections';
 import { ProgramDemo, RecordDemo, SaveProgram, TrainingDemo } from '../demo/demo-parts';
@@ -44,6 +47,18 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
           </Part>
         </Section>
       );
+    case 'features':
+      return (
+        <Section key={id} id={id} metal="surface" texts={texts.features}>
+          <Tools texts={texts.tools} />
+        </Section>
+      );
+    case 'questions':
+      return (
+        <Section key={id} id={id} metal="cold" texts={texts.questions}>
+          <Questions answers={texts.answers} />
+        </Section>
+      );
     case 'stamp':
       return (
         <Section key={id} id={id} metal="blue" texts={texts.stamp}>
@@ -73,6 +88,7 @@ const LandingPage: FC<Props> = ({ language, texts }) => (
     program={texts.exercises}
     spare={texts.spare}
   >
+    <SiteHeader language={language} texts={texts} />
     <main>
       <Hero language={language} texts={texts} />
       {shownSections().map((id: SectionId) => section(id, language, texts))}

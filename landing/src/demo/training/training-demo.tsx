@@ -2,8 +2,10 @@ import { Button, ButtonLink, type WorkoutSessionExercise, WorkoutSessionExercise
 import type { Language, Translate } from '@set-forge/ui/lib';
 import type { FC, PointerEvent, Ref } from 'react';
 
+import SetsRing from './sets-ring';
 import classes from './training-demo.module.css';
 import type { DemoTexts } from '../../texts/texts';
+import type { SetsProgress } from '../demo-state';
 
 type Props = {
   t: Translate;
@@ -11,6 +13,8 @@ type Props = {
   texts: DemoTexts;
   workout: WorkoutSessionExercise[];
   liftedText: string;
+  progress: SetsProgress;
+  progressText: string;
   justCompleted: string | null;
   isFinished: boolean;
   onTap: (id: string) => void;
@@ -27,6 +31,8 @@ const TrainingDemo: FC<Props> = ({
   texts,
   workout,
   liftedText,
+  progress,
+  progressText,
   justCompleted,
   isFinished,
   onTap,
@@ -36,12 +42,15 @@ const TrainingDemo: FC<Props> = ({
   cardsRef,
 }) => (
   <div className={classes.training}>
-    <p className={classes.total} role="status">
-      <span key={liftedText} className={classes.number}>
-        {liftedText}
-      </span>{' '}
-      {texts.lifted}
-    </p>
+    <div className={classes.head}>
+      <p className={classes.total} role="status">
+        <span key={liftedText} className={classes.number}>
+          {liftedText}
+        </span>{' '}
+        {texts.lifted}
+      </p>
+      <SetsRing progress={progress} label={progressText} />
+    </div>
     <div
       ref={cardsRef}
       className={classes.cards}
