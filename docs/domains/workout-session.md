@@ -51,8 +51,8 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 
 ### Editing a list during a workout session
 
-Saving a list that has an active workout session asks whether to also update it: **Update session** saves and
-resyncs, **Keep session** saves only, **Cancel** saves nothing. The dialog stays open until the save answers, and on
+Saving a list that has an active workout session asks whether to also update it: **Update workout** saves and
+resyncs, **Keep workout** saves only, **Cancel** saves nothing. The dialog stays open until the save answers, and on
 an error.
 
 ### Year recap

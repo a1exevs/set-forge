@@ -15,7 +15,7 @@ test.describe('Under the hood of the public page', () => {
     await program.getByRole('group', { name: 'Bench press' }).getByRole('button', { name: 'Remove exercise' }).click();
     await expect(program.getByRole('button', { name: 'Bench press' })).toBeFocused();
     await program.getByRole('button', { name: 'Overhead press' }).click();
-    await program.getByRole('button', { name: 'Update the workout' }).click();
+    await program.getByRole('button', { name: 'Update workout' }).click();
 
     await expect(training.getByRole('button', { name: /Bent-over row/ })).toContainText('1 / 3');
     await expect(training.getByRole('button', { name: /Overhead press/ })).toContainText('0 / 3');

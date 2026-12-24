@@ -6,13 +6,14 @@
   cursor: pointer;
   transition: all var(--duration-base) var(--ease-standard);
   user-select: none;
+  -webkit-tap-highlight-color: transparent; /* the press has its own answer, and the strike its own colors */
   touch-action: manipulation; /* a double tap logs a set: it must not zoom the page */
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 
-  &:active:where(:not(.completed)) {
+  &:active:where(:not(.closed)) {
     transform: scale(0.98);
 
     @media (prefers-reduced-motion: reduce) {
@@ -25,7 +26,7 @@
     border-color: var(--color-border-heat);
   }
 
-  &.completed {
+  &.closed {
     cursor: default;
   }
 }
@@ -103,22 +104,26 @@
   color: var(--color-text-default);
 }
 
-.hint {
+.status {
   text-align: center;
   font-size: var(--font-size-xs);
   color: var(--color-text-subtle);
   margin: var(--space-2) 0 0;
+
+  &.statusCompleted {
+    color: var(--color-text-success);
+    font-weight: var(--font-weight-semibold);
+  }
 }
 
-/* The lift follows a pointer that hovers; a tap on a touch screen would leave it stuck */
+/* The card stays where it is: a lift would take it from under a pointer at its edge and make it shake */
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
-    &:hover:where(:not(.completed):not(.inWork)) {
+    &:hover:where(:not(.closed):not(.inWork)) {
       border-color: var(--color-primary);
     }
 
-    &:hover:where(:not(.completed)) {
-      transform: translateY(-0.125rem);
+    &:hover:where(:not(.closed)) {
       box-shadow: var(--shadow-md);
     }
   }

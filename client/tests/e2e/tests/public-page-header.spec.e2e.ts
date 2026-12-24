@@ -7,7 +7,7 @@ test.describe('Header of the public page', () => {
     const header = page.getByRole('banner');
     await header.getByRole('link', { name: 'Questions' }).click();
 
-    const heading = page.getByRole('heading', { name: 'Asked before the first strike' });
+    const heading = page.getByRole('heading', { name: 'Questions before the first strike' });
     await expect(heading).toBeInViewport();
     await expect(header.getByRole('link', { name: 'Create account' })).toBeInViewport();
     const bottom = await header.evaluate(element => element.getBoundingClientRect().bottom);

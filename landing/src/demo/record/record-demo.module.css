@@ -34,10 +34,16 @@
     border-radius: var(--radius-lg);
     opacity: 0;
     pointer-events: none;
+  }
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-      animation: quench 1.4s ease-out;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .hot::after {
+    opacity: 1;
+  }
+
+  .quenched::after {
+    animation: quench 1.4s ease-out;
   }
 }
 

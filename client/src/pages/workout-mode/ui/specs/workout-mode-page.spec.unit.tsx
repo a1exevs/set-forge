@@ -112,7 +112,7 @@ describe('WorkoutModePage', () => {
     expect(screen.getByText(/Ready to train\?/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start workout' })).toBeInTheDocument();
     expect(screen.getByText('Bench Press')).toBeInTheDocument();
-    expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
+    expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
   });
 

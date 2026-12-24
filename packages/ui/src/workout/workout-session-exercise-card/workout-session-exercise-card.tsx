@@ -35,11 +35,17 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   onClick,
   onKeyDown,
 }) => {
-  const heat = isCompleted ? classes.completed : exercise.completedSets > 0 && !isFinished ? classes.inWork : '';
+  const isClosed = isCompleted || isFinished;
+  const state = isClosed ? classes.closed : exercise.completedSets > 0 ? classes.inWork : '';
+  const status = isCompleted
+    ? t('workoutSession.card.completed')
+    : isFinished
+      ? t('workoutSession.card.notFinished')
+      : t('workoutSession.card.hint');
 
   return (
     <div
-      className={`${classes.exerciseCard} ${heat}`}
+      className={`${classes.exerciseCard} ${state}`}
       role="button"
       tabIndex={0}
       aria-label={t('workoutSession.card.label', {
@@ -47,8 +53,8 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         completed: exercise.completedSets,
         count: exercise.sets,
       })}
-      aria-describedby={detailsId}
-      aria-disabled={isCompleted || isFinished || undefined}
+      aria-describedby={`${detailsId} ${detailsId}-status`}
+      aria-disabled={isClosed || undefined}
       onClick={onClick}
       onKeyDown={onKeyDown}
     >
@@ -83,7 +89,10 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
 
       <HeatBar progress={progress} isOver={isFinished} />
 
-      {!isCompleted && !isFinished && <p className={classes.hint}>{t('workoutSession.card.hint')}</p>}
+      {/* A line in every state: the cards below would jump if it came and went */}
+      <p id={`${detailsId}-status`} className={`${classes.status} ${isCompleted ? classes.statusCompleted : ''}`}>
+        {status}
+      </p>
     </div>
   );
 };

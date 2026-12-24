@@ -54,7 +54,11 @@ const PhoneDemo: FC<Props> = ({
           onLogSet={onLogSet}
         />
       ))}
-      {isFinished && <ButtonLink href="#record">{texts.toRecord}</ButtonLink>}
+      <div className={isFinished ? undefined : classes.notYet}>
+        <ButtonLink href="#record" fullWidth>
+          {texts.toRecord}
+        </ButtonLink>
+      </div>
     </div>
   </div>
 );

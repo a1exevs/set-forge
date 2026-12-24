@@ -158,7 +158,7 @@ describe('EditWorkoutPageLogicLayer', () => {
     });
   });
 
-  it('saves without resync when Keep session is chosen', async () => {
+  it('saves without resync when Keep workout is chosen', async () => {
     const user = userEvent.setup();
     confirmDialogMock.mockImplementation(answerWith('alternate'));
     const updateWorkoutList = jest.fn().mockResolvedValue(undefined);
@@ -184,7 +184,7 @@ describe('EditWorkoutPageLogicLayer', () => {
     });
   });
 
-  it('saves and resyncs when Update session is chosen', async () => {
+  it('saves and resyncs when Update workout is chosen', async () => {
     const user = userEvent.setup();
     confirmDialogMock.mockImplementation(answerWith('confirm'));
     const updateWorkoutList = jest.fn().mockResolvedValue(undefined);
@@ -258,7 +258,7 @@ describe('EditWorkoutPageLogicLayer', () => {
     await waitFor((): void => {
       expect(updateWorkoutList).toHaveBeenCalled();
       expect(resyncSession).toHaveBeenCalledWith('sess-1');
-      expect(toastErrorMock).toHaveBeenCalledWith('Failed to update the current session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to update the current workout');
       expect(toastSuccessMock).not.toHaveBeenCalled();
       expect(navigateMock).not.toHaveBeenCalled();
     });

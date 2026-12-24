@@ -154,7 +154,7 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Start workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith('Failed to start workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to start the workout');
     });
   });
 
@@ -213,7 +213,7 @@ describe('WorkoutModePageLogicLayer', () => {
           confirmationText: 'Finish',
           cancellationText: 'Cancel',
           description:
-            'Finish saves this session to history. Discard deletes this active session without saving. Cancel keeps the workout open.',
+            'Finish saves the workout to your history. Discard deletes it without saving. Cancel takes you back to the workout.',
         }),
       );
       expect(finishSession).toHaveBeenCalledWith('sess-1');
@@ -240,7 +240,7 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Finish workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith('Failed to finish workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to finish the workout');
     });
   });
 

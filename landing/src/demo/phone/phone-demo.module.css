@@ -52,3 +52,8 @@
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* Its place is kept: the heading beside the phone would move when it comes */
+.notYet {
+  visibility: hidden;
+}

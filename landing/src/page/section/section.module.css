@@ -33,6 +33,7 @@
   line-height: var(--line-height-none);
   letter-spacing: -0.01em;
   text-wrap: balance;
+  scroll-margin-block-start: var(--space-12); /* a link to the section shows the line of the temperature too */
 
   @container (min-width: 48em) {
     --section-heading-size: clamp(2.75rem, 5cqi, 3.75rem);
