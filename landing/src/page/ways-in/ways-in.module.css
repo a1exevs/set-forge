@@ -1,0 +1,12 @@
+.guest,
+.member {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* The entry script marks the page of a signed-in visitor; without scripts everyone is a guest */
+:global(:where(:root[data-signed-in])) .guest,
+:global(:where(:root:not([data-signed-in]))) .member {
+  display: none;
+}

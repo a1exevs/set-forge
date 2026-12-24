@@ -1,0 +1,66 @@
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  padding-block: clamp(4rem, 12cqi, 8rem);
+
+  @container (min-width: 64em) {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+}
+
+.words {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.temperature {
+  composes: display from '../display.module.css';
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 60%;
+  line-height: var(--line-height-tight);
+}
+
+.heading {
+  composes: display from '../display.module.css';
+
+  --section-heading-size: clamp(2.125rem, 10cqi, 2.75rem);
+
+  font-size: var(--section-heading-size);
+  font-weight: var(--font-weight-black);
+  font-stretch: 90%;
+  line-height: var(--line-height-none);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+
+  @container (min-width: 48em) {
+    --section-heading-size: clamp(2.75rem, 5cqi, 3.75rem);
+
+    font-stretch: 120%;
+  }
+}
+
+.text {
+  max-width: var(--width-narrow);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* The heading is rolled out as its plate comes into view; the words are readable all the way */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .heading {
+      transform-origin: left;
+      animation: roll linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: scale(0.8, 1.12);
+  }
+}

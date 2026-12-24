@@ -1,0 +1,4 @@
+/* The display type of the page: one variable family, squeezed or rolled out by `font-stretch` */
+.display {
+  font-family: var(--flex-latin, sans-serif), var(--flex-cyrillic, sans-serif), sans-serif;
+}

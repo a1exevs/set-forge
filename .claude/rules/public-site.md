@@ -34,6 +34,18 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 `landing/src/texts/<language>.ts`, typed by the English one: a language that misses a text does not compile. No i18next:
 the page is built once per language. A component takes its texts as a prop.
 
+## Look
+
+- The page is metal led through a forge: a section is a `Plate` whose `metal` is its temperature, and the color of the
+  metal is the only decoration. Cold metal follows the theme of the device, hot and quenched metal keeps its color.
+- A plate re-points the colors of the kit (`landing/src/page/plate/plate.module.css`), so a control or a card on it
+  takes no color of its own.
+- Display type is one variable family (`landing/src/page/display.module.css`): `font-stretch` squeezes or rolls it out.
+  A font of the page has Latin and Cyrillic and is served from `landing/src/fonts/` with its license.
+- A line of the rolled heading fills its column by the `fit` next to its text; a changed text is measured again.
+- Motion stands under `prefers-reduced-motion: no-preference` and starts from a readable state: without it the page is
+  finished, not switched off.
+
 ## Styles and code
 
 [styling-guidelines](styling-guidelines.md), [design-tokens](design-tokens.md),
@@ -47,6 +59,7 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | No import of the app | `npm run landing:lint` · ESLint `@typescript-eslint/no-restricted-imports` · `landing/eslint.config.ts` |
 | Types, styles, literal texts, unused code | `npm run landing:lint` · `landing/tsconfig.json` · `client/stylelint.config.mjs` · `landing/knip.jsonc` |
 | Title, description, preview, language versions, links to the forms, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
+| Contrast of the text in both themes, no sideways scroll | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
 | The addresses in nginx answer | CI job `production-stack` (`.github/workflows/production-images.yml`) |
 | The addresses in nginx and in the Vite servers are the same; server components by default | ❌ review |

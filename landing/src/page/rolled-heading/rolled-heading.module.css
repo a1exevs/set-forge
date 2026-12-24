@@ -1,0 +1,60 @@
+/* Every line fills the column: its size is the width of the column over the width of the line in its own em */
+.heading {
+  composes: display from '../display.module.css';
+  padding-block: var(--space-8) var(--space-6);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+}
+
+.line {
+  /* The side bearing of the first letter, which grows with the letter */
+  --rolled-heading-bearing: -0.04em;
+  --rolled-heading-size: calc(100cqi / var(--rolled-heading-fit, 10));
+
+  display: block;
+  width: fit-content;
+  margin-inline-start: var(--rolled-heading-bearing);
+  font-size: var(--rolled-heading-size);
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.billet {
+  font-stretch: 25%;
+
+  /* Russian capitals have feet below the line (Д, Ц, Щ) */
+  &:lang(ru) {
+    --rolled-heading-feet: 0.1em;
+
+    padding-block-end: var(--rolled-heading-feet);
+  }
+}
+
+.sheet {
+  font-stretch: 151%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One strike when the page opens: the billet settles, the sheet spreads under it */
+  .billet {
+    transform-origin: bottom;
+    animation: settle 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  .sheet {
+    transform-origin: left;
+    animation: spread 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scaleY(1.18);
+  }
+}
+
+@keyframes spread {
+  from {
+    transform: scaleX(0.72);
+  }
+}
