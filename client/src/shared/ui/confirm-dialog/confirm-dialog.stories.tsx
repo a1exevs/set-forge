@@ -103,6 +103,7 @@ export const InProgress: Story = {
       confirmationText="Delete"
       cancellationText="Cancel"
       hideCancelButton={false}
+      isAlternateDestructive={false}
       confirmProgress="shown"
       alternateProgress="locked"
       cancelProgress="locked"

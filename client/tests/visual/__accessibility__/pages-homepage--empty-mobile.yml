@@ -4,7 +4,8 @@
   - button "Import workout lists"
 - main:
   - paragraph: No workout lists yet
-  - paragraph: Create your first list to start tracking progress
+  - paragraph: Create your first list, or import one you have
+  - button "Import from a file"
 - link "Create workout list":
   - /url: /create
 - tablist "Main navigation":
