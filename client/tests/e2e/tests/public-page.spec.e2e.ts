@@ -8,8 +8,8 @@ test.describe('Public page', () => {
     await page.goto('/');
 
     await expect(page).toHaveURL('/en');
-    await expect(page.getByRole('link', { name: 'Go to the app' })).toBeHidden();
-    await page.getByRole('link', { name: 'Create account' }).click();
+    await expect(page.getByRole('link', { name: 'Go to the app' }).first()).toBeHidden();
+    await page.getByRole('link', { name: 'Create account' }).first().click();
     await expect(page).toHaveURL('/register');
 
     await page.goto('/');
@@ -27,7 +27,7 @@ test.describe('Public page', () => {
 
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Log in' })).toBeHidden();
-    await page.getByRole('link', { name: 'Go to the app' }).click();
+    await page.getByRole('link', { name: 'Go to the app' }).first().click();
 
     await expect(page).toHaveURL('/lists');
     await expect(page.getByText('Workout lists', { exact: true })).toBeVisible();
@@ -45,12 +45,12 @@ test.describe('Public page', () => {
     await expect(app).toHaveURL('/lists');
 
     // The open page follows the sign-in in the other tab
-    await expect(page.getByRole('link', { name: 'Go to the app' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Go to the app' }).first()).toBeVisible();
 
     // A session older than the mark: the page takes its user for a guest, the form does not
     await page.evaluate(() => localStorage.removeItem('signed-in'));
     await page.reload();
-    await page.getByRole('link', { name: 'Log in' }).click();
+    await page.getByRole('link', { name: 'Log in' }).first().click();
     await expect(page).toHaveURL('/lists');
   });
 
@@ -92,7 +92,7 @@ test.describe('Public page for a Russian browser without scripts', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Войти' })).toHaveAttribute('href', '/login');
-    await expect(page.getByRole('link', { name: 'Создать аккаунт' })).toHaveAttribute('href', '/register');
+    await expect(page.getByRole('link', { name: 'Создать аккаунт' }).first()).toHaveAttribute('href', '/register');
 
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL('/en');

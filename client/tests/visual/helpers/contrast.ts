@@ -6,10 +6,13 @@ type Theme = 'dark' | 'light';
 const THEMES: Theme[] = ['dark', 'light'];
 
 /** One `color-contrast` violation of axe, as a line of the test's message. */
-type Violation = { theme: Theme; target: string; summary: string };
+type Violation = { target: string; summary: string };
 
-async function contrastViolations(page: Page, theme: Theme): Promise<Violation[]> {
-  const nodes = await page.evaluate(async () => {
+/** The `color-contrast` violations of the page as it is shown. */
+export async function contrastViolations(page: Page): Promise<Violation[]> {
+  await page.addScriptTag({ content: axeSource });
+
+  return page.evaluate(async () => {
     type Node = { target: unknown[]; failureSummary?: string };
     type Axe = { run: (context: Document, options: object) => Promise<{ violations: { nodes: Node[] }[] }> };
     const axe = (window as { axe?: Axe }).axe;
@@ -22,8 +25,6 @@ async function contrastViolations(page: Page, theme: Theme): Promise<Violation[]
       failed.map(({ target, failureSummary }) => ({ target: target.join(' '), summary: failureSummary ?? '' })),
     );
   });
-
-  return nodes.map(node => ({ theme, ...node }));
 }
 
 /**
@@ -31,7 +32,6 @@ async function contrastViolations(page: Page, theme: Theme): Promise<Violation[]
  * Storybook channel, unless the story fixes its own theme (`globals.theme`) — its pair story covers the other one.
  */
 export async function readContrastViolations(page: Page, storyId: string): Promise<string[]> {
-  await page.addScriptTag({ content: axeSource });
   const pinned = await page.evaluate((id: string) => {
     type Preview = { currentRender?: { story?: { id?: string; storyGlobals?: { theme?: string } } } };
     const story = (window as { __STORYBOOK_PREVIEW__?: Preview }).__STORYBOOK_PREVIEW__?.currentRender?.story;
@@ -42,7 +42,11 @@ export async function readContrastViolations(page: Page, storyId: string): Promi
   }, storyId);
   const current = await page.evaluate(() => document.documentElement.dataset['theme']);
   const first = THEMES.find((theme: Theme) => theme === current) ?? 'dark';
-  const violations = await contrastViolations(page, first);
+  const read = async (theme: Theme): Promise<string[]> =>
+    (await contrastViolations(page)).map(
+      ({ target, summary }) => `${theme}: ${target} — ${summary.replace(/\s+/g, ' ')}`,
+    );
+  const violations = await read(first);
 
   if (!pinned) {
     const second = first === 'dark' ? 'light' : 'dark';
@@ -62,8 +66,8 @@ export async function readContrastViolations(page: Page, storyId: string): Promi
 
       return render?.phase === 'finished';
     });
-    violations.push(...(await contrastViolations(page, second)));
+    violations.push(...(await read(second)));
   }
 
-  return violations.map(({ theme, target, summary }) => `${theme}: ${target} — ${summary.replace(/\s+/g, ' ')}`);
+  return violations;
 }

@@ -6,4 +6,9 @@ import { ru } from './ru';
 /** English names the texts; a language that misses one does not compile. */
 export type Texts = typeof en;
 
+export type SectionTexts = Texts['program'];
+
+/** A line of the rolled heading; `fit` is its width in its own em, measured in the browser. */
+export type RolledLine = Texts['billet'];
+
 export const TEXTS: Record<Language, Texts> = { en, ru };

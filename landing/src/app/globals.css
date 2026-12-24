@@ -1,2 +1,11 @@
 @import '@set-forge/ui/styles/tokens.css';
 @import '@set-forge/ui/styles/base.css';
+
+:root {
+  --font-family-base: var(--onest-latin, sans-serif), var(--onest-cyrillic, sans-serif), sans-serif;
+
+  /* The last plate goes on under the page when it is pulled past its end */
+  --color-bg-page: #101416;
+
+  color-scheme: light dark;
+}

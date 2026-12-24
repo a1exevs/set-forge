@@ -1,5 +1,5 @@
 // Runs the design token checks of `token-checks.ts` and the contrast of the pairs of `contrast-pairs.ts` over the
-// stylesheets and TypeScript of the client and the kit.
+// stylesheets and TypeScript of the client, the public site and the kit.
 // Exit code 1 lists every violation.
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -10,7 +10,12 @@ import { checkContrast } from './contrast.ts';
 import { checkTokens, type SourceFile } from './token-checks.ts';
 
 const clientDir = join(import.meta.dirname, '..');
-const ROOTS = [join(clientDir, 'src'), join(clientDir, '.storybook'), join(clientDir, '..', 'packages', 'ui', 'src')];
+const ROOTS = [
+  join(clientDir, 'src'),
+  join(clientDir, '.storybook'),
+  join(clientDir, '..', 'packages', 'ui', 'src'),
+  join(clientDir, '..', 'landing', 'src'),
+];
 
 function listFiles(dir: string, extensions: RegExp): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {

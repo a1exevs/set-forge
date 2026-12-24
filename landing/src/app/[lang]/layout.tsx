@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { PropsWithChildren, ReactElement } from 'react';
 
 import { SITE_ORIGIN } from '../../config/site';
+import { FONT_VARIABLES } from '../../fonts/fonts';
 import { ENTRY_SCRIPT } from '../../lib/entry-script';
 import { TEXTS } from '../../texts/texts';
 import '../globals.css';
@@ -58,12 +59,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#111827', colorScheme: 'dark' };
+export const viewport: Viewport = {
+  // The steel plate, the first one (plate.module.css)
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#cfd4d7' },
+    { media: '(prefers-color-scheme: dark)', color: '#1f2629' },
+  ],
+  colorScheme: 'light dark',
+};
 
 export default async function LanguageLayout({ children, params }: PropsWithChildren<Params>): Promise<ReactElement> {
   return (
     // The entry script sets an attribute before React takes over
-    <html lang={await languageOf(params)} data-theme="dark" suppressHydrationWarning>
+    <html lang={await languageOf(params)} className={FONT_VARIABLES} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTRY_SCRIPT }} />
       </head>
