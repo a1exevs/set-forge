@@ -1,5 +1,5 @@
 import { Button } from '@set-forge/ui';
-import type { FC } from 'react';
+import type { FC, RefObject } from 'react';
 
 import classes from './figures-panel.module.css';
 import type { EngineeringTexts } from '../../texts/texts';
@@ -8,13 +8,14 @@ import Plate from '../plate/plate';
 type Figure = { name: string; value: string };
 
 type Props = {
+  panelRef: RefObject<HTMLDivElement | null>;
   texts: EngineeringTexts;
   figures: Figure[];
   onClose: () => void;
 };
 
-const FiguresPanel: FC<Props> = ({ texts, figures, onClose }) => (
-  <div className={classes.panel}>
+const FiguresPanel: FC<Props> = ({ panelRef, texts, figures, onClose }) => (
+  <div ref={panelRef} className={classes.panel}>
     <Plate metal="scale" labelledBy="figures">
       <div className={classes.layout}>
         <h2 id="figures" className={classes.heading}>

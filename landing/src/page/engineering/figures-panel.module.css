@@ -1,8 +1,10 @@
-/* Sticks to the bottom in the flow after the page, so it never covers its end */
+/* Sticks to the bottom in the flow after the page, so it never covers its end; on a low screen it only ends the page */
 .panel {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
+  @media (min-height: 40em) {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
 }
 
 .layout {

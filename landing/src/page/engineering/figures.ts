@@ -14,6 +14,8 @@ type EventEntry = PerformanceEntry & { interactionId?: number };
 
 const RESPONSE_THRESHOLD_MS = 16;
 
+const supports = (type: string): boolean => PerformanceObserver.supportedEntryTypes.includes(type);
+
 const scriptBytes = (): number =>
   performance
     .getEntriesByType('resource')
@@ -21,13 +23,31 @@ const scriptBytes = (): number =>
     .filter(({ name }) => new URL(name).pathname.endsWith('.js'))
     .reduce((total, { decodedBodySize }) => total + decodedBodySize, 0);
 
+let slowestResponse: number | null = null;
+let onResponse: (() => void) | null = null;
+let isWatching = false;
+
+/** Watches the responses from now to the end of the visit: the browser keeps only the slow ones for a later look. */
+export function watchResponses(): void {
+  if (isWatching || !supports('event')) {
+    return;
+  }
+  isWatching = true;
+  new PerformanceObserver(list => {
+    const responses = (list.getEntries() as EventEntry[]).filter(({ interactionId }) => interactionId);
+    if (responses.length > 0) {
+      slowestResponse = Math.max(slowestResponse ?? 0, ...responses.map(({ duration }) => duration));
+      onResponse?.();
+    }
+  }).observe({ type: 'event', buffered: true, durationThreshold: RESPONSE_THRESHOLD_MS } as PerformanceObserverInit);
+}
+
 /** Reports the figures of this visit and every change of them; a figure the browser does not measure stays null. */
 export function observeFigures(onChange: (figures: Figures) => void): () => void {
-  const supports = (type: string): boolean => PerformanceObserver.supportedEntryTypes.includes(type);
   let figures: Figures = {
     content: null,
     shift: supports('layout-shift') ? 0 : null,
-    response: null,
+    response: slowestResponse,
     scripts: scriptBytes(),
   };
   const update = (changed: Partial<Figures>): void => {
@@ -53,13 +73,11 @@ export function observeFigures(onChange: (figures: Figures) => void): () => void
           .reduce((total, { value }) => total + value, figures.shift ?? 0),
       }),
     ),
-    observe({ type: 'event', durationThreshold: RESPONSE_THRESHOLD_MS } as PerformanceObserverInit, entries => {
-      const responses = (entries as EventEntry[]).filter(({ interactionId }) => interactionId);
-      if (responses.length > 0) {
-        update({ response: Math.max(figures.response ?? 0, ...responses.map(({ duration }) => duration)) });
-      }
-    }),
   ];
+  onResponse = (): void => update({ response: slowestResponse });
   onChange(figures);
-  return () => stops.forEach(stop => stop());
+  return () => {
+    onResponse = null;
+    stops.forEach(stop => stop());
+  };
 }

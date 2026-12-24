@@ -40,6 +40,55 @@ test.describe('Under the hood of the public page', () => {
     await expect(toggle).toBeFocused();
   });
 
+  test('the engineering view keeps its button and the focus in sight and remembers the slowest response', async ({
+    page,
+  }) => {
+    await openPage(page);
+    const toggle = page.getByRole('button', { name: 'Engineering view' });
+    const figures = page.getByRole('region', { name: 'Measured in this visit' });
+    // A slow answer before the figures are on the screen
+    await toggle.evaluate(button =>
+      button.addEventListener(
+        'keydown',
+        () => {
+          let now = performance.now();
+          const end = now + 90;
+          while (now < end) {
+            now = performance.now();
+          }
+        },
+        { once: true },
+      ),
+    );
+    await toggle.press('Shift');
+    await toggle.press('a');
+
+    await toggle.click();
+    await expect(figures).toBeVisible();
+    await expect(toggle).toBeInViewport({ ratio: 1 });
+    const slowest = async (): Promise<number> =>
+      parseInt((await figures.getByText('Slowest response').locator('xpath=../dd').textContent()) ?? '', 10);
+    await expect.poll(slowest).toBeGreaterThanOrEqual(80);
+    await toggle.click();
+    await toggle.click();
+    await expect.poll(slowest).toBeGreaterThanOrEqual(80);
+
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole('link', { name: 'Русский' }).focus();
+    for (let step = 0; step < 30; step++) {
+      await page.keyboard.press('Tab');
+      const covered = await page.evaluate(() => {
+        const panel = document.querySelector('section[aria-labelledby="figures"]');
+        const focused = document.activeElement;
+        if (!panel || !focused || panel.contains(focused)) {
+          return null;
+        }
+        return focused.getBoundingClientRect().bottom > panel.getBoundingClientRect().top ? focused.outerHTML : null;
+      });
+      expect(covered).toBeNull();
+    }
+  });
+
   // @invariant workout-session/recap-window
   for (const [date, shown] of [
     ['2026-12-14T12:00:00', 0],
