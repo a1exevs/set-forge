@@ -1,9 +1,8 @@
+import { Select } from '@set-forge/ui';
 import { Globe } from 'lucide-react';
 import { FC } from 'react';
 
 import { isLanguage, type Language, LANGUAGES } from '@shared/lib';
-
-import Select from '../select/select';
 
 type Props = {
   value: Language;

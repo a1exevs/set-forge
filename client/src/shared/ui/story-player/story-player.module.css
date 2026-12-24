@@ -114,5 +114,5 @@
 }
 
 .position {
-  composes: visuallyHidden from '../styles/visually-hidden.module.css';
+  composes: visuallyHidden from '@set-forge/ui/styles/visually-hidden.module.css';
 }

@@ -2,6 +2,7 @@
 description: Styling — CSS modules next to components, camelCase classes, composes, responsive by viewport and container, no inline styles
 paths:
   - "client/**"
+  - "packages/ui/**"
 ---
 
 # Styling Guidelines
@@ -29,19 +30,19 @@ targets support the feature natively.
 
 ## Shared blocks: `composes`
 
-A block repeated in several modules is a class in a module of `client/src/shared/ui/styles/`, taken with `composes`
+A block repeated in several modules is a class in a module of `packages/ui/src/styles/`, taken with `composes`
 (the element gets both classes, the rules exist once):
 
 ```css
 .input {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
   padding: var(--space-2);
 }
 ```
 
 - `composes` is the first declaration of a rule whose selector is a single class.
-- From inside `shared/ui` the path is relative (`'../styles/field.module.css'`); from other layers
-  `@shared/ui/styles/…`.
+- From inside the kit the path is relative (`'../../styles/field.module.css'`); from the client
+  `@set-forge/ui/styles/…`.
 - A parameter is a custom property set next to it (`--loading-screen-fade-bottom` for `loadingScreen`).
 - A block applied under a condition (a media query, a state) cannot be composed — it is written out there.
 - A component that renders the parts of a shared block takes their classes from its module
@@ -49,7 +50,7 @@ A block repeated in several modules is a class in a module of `client/src/shared
 
 ## Closed components
 
-A component of `shared/ui` takes no `className` and no `style`: its look comes from its props and its own
+A component of the kit or `shared/ui` takes no `className` and no `style`: its look comes from its props and its own
 properties, so a caller never out-ranks it and a change of the kit is seen in the kit. A look a caller needs takes
 the first step that fits:
 
@@ -122,7 +123,7 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 | A screen height in `vh` is followed by its `dvh` | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | An adaptive component queries a container on its own `.root`; a hover effect asks for hover, not width | ❌ review |
 | At most `0,2,0`, no `!important`, overrides in source order | `npm run client:lint` · stylelint `selector-max-specificity` · stylelint `no-descending-specificity` · stylelint `declaration-no-important` |
-| No `className` / `style` on `Button` and `IconButton` | `npm run client:test:unit` · `client/src/shared/ui/button/specs/button.spec.unit.tsx` · `client/src/shared/ui/icon-button/specs/icon-button.spec.unit.tsx` |
+| No `className` / `style` on `Button` and `IconButton` | `npm run client:test:unit` · `packages/ui/src/controls/button/specs/button.spec.unit.tsx` · `packages/ui/src/controls/icon-button/specs/icon-button.spec.unit.tsx` |
 | A component property read only by its folder, once; every property set is read | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | No `className` on the rest of `shared/ui`; a look change by the first step that fits | ❌ review |
 | `style` only via `cssVars()` in `ui` segments | `npm run client:lint` · ESLint `no-restricted-syntax` · `client/linter/rules/ui-segment-rule.ts` |

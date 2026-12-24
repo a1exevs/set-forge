@@ -1,4 +1,4 @@
-@import '../../shared/ui/styles/tokens.css';
+@import '@set-forge/ui/styles/tokens.css';
 
 * {
   margin: 0;

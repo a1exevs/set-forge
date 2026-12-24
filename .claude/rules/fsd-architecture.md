@@ -2,6 +2,7 @@
 description: Feature-Sliced Design (React) — layers, slices, segments, where code goes, public API, @x, import rules
 paths:
   - "client/**"
+  - "packages/ui/**"
 ---
 
 # Feature-Sliced Design
@@ -52,7 +53,8 @@ Our examples:
 |---|---|---|
 | `HomePage` (data / logic / presentation layers) | `pages/home/ui` | a screen |
 | `WorkoutPhase`, `AuthTab` | `pages/<slice>/model` | page-local types, out of components |
-| `isExerciseComplete`, `isSessionFullyComplete`, `countCompletedExercises` | `entities/workout-session-exercise/model`, `entities/workout-session/model` | a business rule used by several pages and the entity card — one definition in the entity |
+| `isExerciseComplete` | `packages/ui/src/workout` (§10) | a rule of the exercise card, which both sites draw |
+| `isSessionFullyComplete`, `countCompletedExercises` | `entities/workout-session/model` | a business rule used by several pages — one definition in the entity |
 | history date/duration formatters, confetti | `pages/history/lib`, `pages/workout-mode/lib` | helpers of one page |
 | privacy / terms texts | `pages/<slice>/config` | constants |
 | `WorkoutListForm`, `MainTabsBar`, `DocumentReconsentGate` | `widgets/*/ui` | big blocks over several entities |
@@ -60,9 +62,10 @@ Our examples:
 | `useMainTabSwipe` (swipe between the main tabs) | `widgets/main-tabs-bar/model` | shared by the three tab pages; their logic layers call it |
 | `WorkoutList`, `useWorkoutListsQuery`, query keys | `entities/workout-list/model` | domain types and server state |
 | `fetchWorkoutLists` | `entities/workout-list/api` | requests — internal to the model, never exported |
-| `WorkoutExerciseCard` | `entities/workout-exercise/ui` | entity UI, reused by several pages |
+| `WorkoutExerciseCard` | `packages/ui/src/workout` (§10) | entity UI, reused by both sites |
 | `apiRequest`, access token | `shared/api` | transport, knows nothing about workouts |
-| `Button`, `Select`, `NotFoundMessage`, `Toaster` | `shared/ui` | UI kit |
+| `Button`, `Select`, tokens | `packages/ui` (§10) | drawn by the app and the public site |
+| `NotFoundMessage`, `Toaster` | `shared/ui` | UI kit that needs the router or a store |
 | `useConfirm`, `toastError`, `formatDate`, `useThemeStore` | `shared/lib` | generic helpers and hooks |
 | screen widths | `shared/config` | constants |
 | `useT`, the language store, the language list | `shared/lib/i18n` | the mechanism knows no texts, so it is domain-agnostic |
@@ -172,8 +175,8 @@ export { useWorkoutListsQuery, useWorkoutQuery } from './model/use-workout-queri
 export type { WorkoutList, UpdateWorkoutListDto } from './model/workout-list';
 
 // src/shared/ui/index.ts
-export { default as Button } from './button/button';
-export { default as Select, type SelectOption } from './select/select';
+export { default as MenuButton } from './menu-button/menu-button';
+export { default as Toaster } from './toaster/toaster-data-layer';
 ```
 
 ## 6. Cross-imports between entities (`@x`)
@@ -184,16 +187,16 @@ a narrow public API that slice A publishes **for** slice B, read "A crossed with
 
 ```
 entities/workout-exercise/@x/workout-list.ts              ← what workout-list may use from workout-exercise
-entities/workout-exercise/@x/workout-session-exercise.ts
+entities/workout-exercise/@x/workout-session.ts
 entities/workout-session-exercise/@x/workout-session.ts
 ```
 
 ```typescript
 // src/entities/workout-exercise/@x/workout-list.ts
-export type { UpdateExerciseDto, WorkoutExercise } from '../model/workout-exercise';
+export type { UpdateExerciseDto } from '../model/workout-exercise';
 
 // src/entities/workout-list/model/workout-list.ts
-import type { WorkoutExercise } from '@entities/workout-exercise/@x/workout-list';
+import type { UpdateExerciseDto } from '@entities/workout-exercise/@x/workout-list';
 ```
 
 - Only in `entities`; a file is named after its consumer, which must be another existing entity.
@@ -213,7 +216,7 @@ alias across slices.**
 | `shared` segment → another `shared` segment | ✅ | alias to the segment | `import { useConfirm } from '@shared/lib';` (in `shared/ui`) |
 | slice → slice of a **lower** layer | ✅ | alias to its `index.ts` | `import { useCurrentUserQuery } from '@entities/session';` |
 | slice → `shared` segment | ✅ | alias to the segment | `import { Button } from '@shared/ui';` |
-| entity → entity | ✅ | the `@x` file for it (§6) | `import { muscleGroupLabels } from '@entities/workout-exercise/@x/workout-session-exercise';` |
+| entity → entity | ✅ | the `@x` file for it (§6) | `import type { MuscleGroup } from '@entities/workout-exercise/@x/workout-session';` |
 | segment → segment of `app` | ✅ | relative, to the file | `import { router } from '../router/router';` (in `app/entrypoint`) |
 | slice → another slice of the **same** layer | ❌ | — compose them one layer up | |
 | anything → **upper** layer | ❌ | — | |
@@ -261,6 +264,29 @@ internals (`jest.mock('src/entities/session/model/bootstrap-session')`), and pre
 4. Imports: relative inside the slice, `@layer/slice` / `@shared/segment` across, `@x` between entities (§6, §7).
 5. `npm run client:lint` green.
 
+## 10. The kit shared with the public site
+
+`packages/ui` (`@set-forge/ui`) holds what both the app and the public site draw. Both compile its sources: there is
+no build of its own.
+
+| Folder | Holds |
+|---|---|
+| `styles/` | the design tokens and the modules taken with `composes` |
+| `lib/` | helpers without a component, the entry `@set-forge/ui/lib` |
+| `controls/` | controls that know no workout |
+| `workout/` | the exercise and workout record: types, rules, cards |
+
+- **It knows no site**: no router, store, server state or dictionary. The language and the texts come as `language`
+  and `t`. A component that needs more stays in `shared/ui` or its slice.
+- The direction inside: `workout → controls → lib`; `styles` is read by every component.
+- In the app it is seen through `@shared/ui`, `@shared/lib` and the entity that owns the concept, never imported by
+  a page, widget or feature: a slice has one place to look. The shared blocks of `styles/` are the exception, taken
+  by their path in `composes`.
+- A module with a hook starts with `'use client'`: the public site renders on the server.
+- Stories and specs sit next to the component and run in the harness of the client, under the titles of their FSD
+  layer (`Shared/…` for controls, `Entities/…` for workout).
+- A component moves here when the public site needs it, not in advance.
+
 ## Current structure
 
 ```
@@ -277,15 +303,15 @@ src/
 ├── features/           logout
 ├── entities/
 │   ├── session/                 index.ts, api/, model/ (queries, keys, bootstrap-session, validation)
-│   ├── workout-exercise/        index.ts, @x/ (workout-list, workout-session-exercise), model/, ui/
+│   ├── workout-exercise/        index.ts, @x/ (workout-list, workout-session), model/
 │   ├── workout-list/            index.ts, api/, model/
 │   ├── workout-session/         index.ts, api/, model/
-│   └── workout-session-exercise/ index.ts, @x/ (workout-session), model/, ui/
+│   └── workout-session-exercise/ index.ts, @x/ (workout-session), model/
 └── shared/
     ├── api/            index.ts, http-client, access-token-store, refresh-access-token, …
     ├── config/         index.ts, screen-widths
-    ├── lib/            index.ts, confirm/, i18n/, swipe/, theme/, toast, i18n/ (language, `useT`, `formatDate`), numeric-input, …
-    └── ui/             index.ts, button/, select/, language-select/, transition/, not-found-message/, styles/, …
+    ├── lib/            index.ts, confirm/, i18n/, swipe/, theme/, toast, i18n/ (language, `useT`), …
+    └── ui/             index.ts, menu-button/, language-select/, not-found-message/, toaster/, …
 ```
 
 ## Enforcement
@@ -313,4 +339,7 @@ script types → ESLint → Steiger → dictionary checks → knip. The domain d
 | Requests (`api/`) are not exported from a slice's `index.ts` | ❌ review |
 | Pages first | `npm run client:lint` · Steiger `fsd/insignificant-slice` (warning only) |
 | `shared` knows nothing about the domain | ❌ review (upward imports are caught, domain concepts are not) |
+| The kit imports no site and keeps its direction; slices reach it through `shared` and entities | `npm run client:lint` · ESLint `no-restricted-imports` · `packages/ui/eslint.config.ts` · `client/linter/rules/fsd-imports-rule.ts` |
+| The folders of the kit | `npm run client:lint` · `client/scripts/check-structure.ts` |
+| `'use client'` on a kit module with a hook | ❌ review |
 | Which layer new code belongs to (§2) | ❌ review — a design decision |

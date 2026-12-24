@@ -51,8 +51,8 @@ export default {
       true,
       {
         importFrom: [
-          fromHere('./src/shared/ui/styles/tokens.css'),
-          fromHere('./src/shared/ui/styles/forge-palette.module.css'),
+          fromHere('../packages/ui/src/styles/tokens.css'),
+          fromHere('../packages/ui/src/styles/forge-palette.module.css'),
         ],
       },
     ],

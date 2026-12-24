@@ -28,7 +28,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 }) => {
   const confirmDialog = useConfirm();
   const { run, progressOf } = useProgress<'start'>();
-  const { t } = useT();
+  const { t, language } = useT();
   const loadingPhase = useLoadingPhase(workoutList === undefined);
   const [justCompleted, setJustCompleted] = useState<string | null>(null);
   const lastTapRef = useRef<Record<string, number>>({});
@@ -195,6 +195,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   return (
     <WorkoutModePage
       t={t}
+      language={language}
       loadingPhase={loadingPhase}
       phase={phase}
       workoutList={workoutList ?? null}

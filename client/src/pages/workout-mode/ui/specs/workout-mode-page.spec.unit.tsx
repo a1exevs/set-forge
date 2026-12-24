@@ -58,6 +58,7 @@ const SESSION: WorkoutSession = {
 
 const baseProps = {
   t,
+  language: 'en' as const,
   loadingPhase: 'content' as const,
   justCompleted: null,
   isFinished: false,

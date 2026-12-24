@@ -4,7 +4,7 @@
 }
 
 .container {
-  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
   padding: var(--space-4);
   padding-bottom: var(--space-12);
 }
@@ -89,7 +89,7 @@
 }
 
 .input {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
 }
 
 .input,
@@ -116,13 +116,13 @@
 }
 
 .textarea {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
   resize: vertical;
   min-height: 3.75rem;
 }
 
 .inputSmall {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
   text-align: center;
   padding: var(--space-2);
 }
@@ -176,7 +176,7 @@
 
 /* Only the handle starts a drag on a touch screen; a swipe anywhere else scrolls the form */
 .dragHandle {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,7 +209,7 @@
 }
 
 .removeButton {
-  composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+  composes: fieldDisabled from '@set-forge/ui/styles/field.module.css';
   background: transparent;
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
@@ -273,5 +273,5 @@
 
 /* Loading: the skeleton fills the first screen and never scrolls */
 .containerLoading {
-  composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
+  composes: loadingScreen from '@set-forge/ui/styles/loading-screen.module.css';
 }

@@ -2,6 +2,7 @@
 description: React component typing — FC<Props>, named props types, typed inline JSX callbacks
 paths:
   - "client/**"
+  - "packages/ui/**"
 ---
 
 # Component Typing

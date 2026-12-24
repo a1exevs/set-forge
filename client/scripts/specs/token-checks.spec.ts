@@ -77,7 +77,10 @@ describe('checkTokens', () => {
   it('7. finds a viewport query below the pages and lets the dialog read it', () => {
     match(check([module('.card { @media (--viewport-md) { gap: 0; } }')]).join('\n'), /reads the viewport/);
     const viewport = { path: `${TOKENS_DIR}viewport.css`, source: '@custom-media --viewport-md (min-width: 48em);' };
-    const dialog = module('.d { @media (--viewport-md) { gap: 0; } }', 'src/shared/ui/dialog/d.module.css');
+    const dialog = module(
+      '.d { @media (--viewport-md) { gap: 0; } }',
+      '../packages/ui/src/controls/dialog/d.module.css',
+    );
     deepStrictEqual(check([viewport, dialog]), []);
     const typo = module('.p { @media (--viewport-mdd) { gap: 0; } }', 'src/pages/p/ui/p.module.css');
     match(check([viewport, typo]).join('\n'), /--viewport-mdd is no breakpoint/);
@@ -107,7 +110,7 @@ describe('checkTokens', () => {
   describe('10. component properties', () => {
     const button = module(
       '.button { color: var(--button-text, var(--color-text-default)); }',
-      'src/shared/ui/button/button.module.css',
+      '../packages/ui/src/controls/button/button.module.css',
     );
 
     it('lets a caller set a property its component reads', () => {
@@ -133,11 +136,14 @@ describe('checkTokens', () => {
     it('finds a property read twice unless its folder sets it', () => {
       const twice = module(
         '.button { color: var(--button-text, var(--color-text-default)); } .b { fill: var(--button-text, var(--color-text-default)); }',
-        'src/shared/ui/button/button.module.css',
+        '../packages/ui/src/controls/button/button.module.css',
       );
       match(check([twice]).join('\n'), /--button-text is read 2 times/);
       deepStrictEqual(
-        check([twice], [{ path: 'src/shared/ui/button/button.tsx', source: "cssVars({ '--button-text': x })" }]),
+        check(
+          [twice],
+          [{ path: '../packages/ui/src/controls/button/button.tsx', source: "cssVars({ '--button-text': x })" }],
+        ),
         [],
       );
     });

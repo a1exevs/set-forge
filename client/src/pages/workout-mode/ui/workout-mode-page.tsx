@@ -6,7 +6,7 @@ import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exe
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
-import { cssVars, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
+import { cssVars, type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
 import { Button, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
@@ -15,6 +15,7 @@ import type { WorkoutPhase } from '../model/workout-phase';
 
 type Props = {
   t: Translate;
+  language: Language;
   loadingPhase: LoadingPhase;
   phase: WorkoutPhase;
   workoutList: WorkoutList | null;
@@ -32,6 +33,7 @@ type Props = {
 
 const WorkoutModePage: FC<Props> = ({
   t,
+  language,
   loadingPhase,
   phase,
   workoutList,
@@ -98,7 +100,7 @@ const WorkoutModePage: FC<Props> = ({
             </div>
             <div className={`${classes.exerciseList} ${classes.previewExerciseList}`}>
               {workoutList.exercises.map((exercise: WorkoutExercise) => (
-                <WorkoutExerciseCard key={exercise.id} exercise={exercise} />
+                <WorkoutExerciseCard key={exercise.id} t={t} language={language} exercise={exercise} />
               ))}
             </div>
           </div>
@@ -109,6 +111,8 @@ const WorkoutModePage: FC<Props> = ({
                 {session.exercises.map((exercise: WorkoutSessionExercise) => (
                   <WorkoutSessionExerciseCard
                     key={exercise.id}
+                    t={t}
+                    language={language}
                     exercise={exercise}
                     justCompleted={justCompleted === exercise.id}
                     isFinished={isFinished}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // `src/index.ts` is the public API: what only the public site uses is no leftover.
+  "entry": ["src/index.ts", "src/lib/index.ts", "src/**/*.spec.unit.{ts,tsx}", "src/**/*.stories.tsx"],
+  "project": ["src/**/*.{ts,tsx}"],
+  // What the client provides: its harness (Storybook helpers, the test translate function, its router) and its linter.
+  "ignoreDependencies": [
+    "@tanstack/react-router",
+    "storybook-dir",
+    "tests",
+    "@eslint/js",
+    "eslint",
+    "eslint-config-prettier",
+    "eslint-plugin-storybook",
+    "typescript-eslint"
+  ],
+  "ignoreBinaries": ["eslint", "knip"],
+}

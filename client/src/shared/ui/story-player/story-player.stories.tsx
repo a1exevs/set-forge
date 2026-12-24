@@ -1,3 +1,4 @@
+import { Button } from '@set-forge/ui';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from '@storybook/test';
 import type { ReactElement } from 'react';
@@ -6,7 +7,6 @@ import { withFrame } from 'storybook-dir/showcase';
 
 import StoryPlayer from './story-player-logic-layer';
 import classes from './story-player.stories.module.css';
-import Button from '../button/button';
 
 const SLIDES = ['One', 'Two', 'Three', 'Four'];
 

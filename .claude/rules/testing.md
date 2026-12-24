@@ -2,6 +2,7 @@
 description: Testing — the test levels and what each one sees, the lowest level that proves a behavior, where tests live, which checks run in an iteration and which once before review
 paths:
   - "client/src/**/specs/**"
+  - "packages/ui/src/**/specs/**"
   - "client/tests/**"
   - "server/src/**/*.spec.ts"
   - "server/test/**"

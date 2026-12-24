@@ -3,6 +3,7 @@ description: Design tokens — the token files, palette and semantic levels, nam
 paths:
   - "client/src/**/*.css"
   - "client/.storybook/**/*.css"
+  - "packages/ui/src/**/*.css"
   - "client/scripts/check-tokens.ts"
   - "client/stylelint.config.mjs"
   - "client/vite.config.ts"
@@ -11,7 +12,7 @@ paths:
 # Design Tokens
 
 Every value of the interface that repeats or follows a theme is a token: a custom property of
-`client/src/shared/ui/styles/tokens/`, gathered by `tokens.css` and imported once by `app/styles/global.css`. A
+`packages/ui/src/styles/tokens/`, gathered by `tokens.css` and imported once by `app/styles/global.css`. A
 stylesheet reads tokens; a literal lives only where a custom property is defined.
 
 ## Files
@@ -74,7 +75,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
-- A component of `shared/ui` reads its own properties: [styling-guidelines](styling-guidelines.md) § Closed
+- A component of the kit reads its own properties: [styling-guidelines](styling-guidelines.md) § Closed
   components.
 
 ## Literals

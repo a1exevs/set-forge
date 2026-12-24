@@ -1,5 +1,5 @@
 .page {
-  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
   display: flex;
   justify-content: center;
   padding: var(--space-8) var(--space-4);

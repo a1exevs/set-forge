@@ -14,6 +14,7 @@ Workspaces:
 |--------|------|----------------------|
 | **@set-forge/client** | [`client/`](client/) | React / Vite web app |
 | **@set-forge/server** | [`server/`](server/) | Nest API / backend   |
+| **@set-forge/ui** | [`packages/ui/`](packages/ui/) | The interface kit: design tokens, controls and workout cards, compiled from source by the sites that draw them |
 | **@set-forge/eslint-config** | [`packages/eslint-config/`](packages/eslint-config/) | ESLint rules shared by the client, the server and the root |
 
 Shared release notes: [`RELEASE-NOTES.md`](RELEASE-NOTES.md) (repository root).
@@ -61,8 +62,8 @@ Run from the **repository root**. Names mirror `package.json` workspaces and sha
 | `npm run setup:env` / `npm run setup:env -- --fix` | Create the missing dev env files (`.env`, `server/.development.env`, `server/.e2e.env`) from their examples and check (or sync) the MySQL credentials between the root `.env` and `server/.development.env` ([`scripts/setup-env.ts`](scripts/setup-env.ts)) |
 | `npm run setup:env -- --prod` / `-- --prod --fix` | Same for the prod stack: `.env` + `server/.production.env` (see [`DEPLOY-SELECTEL.md`](DEPLOY-SELECTEL.md#8-configure-environment-variables)) |
 | `npm run prepare` | Husky install (runs automatically after `npm install` unless `HUSKY=0`) |
-| `npm run format:root` / `npm run format:root:check` | Prettier for `scripts/**/*.ts`, `packages/**/*.ts` and the root `eslint.config.ts` (root `.prettierrc.cjs`) |
-| `npm run lint:root` / `npm run lint:scripts` / `npm run lint:packages` / `npm run lint:config` / `npm run lint:eslint` / `npm run lint:docs` | Repo-wide checks (what CI runs): the repo scripts type-check (`scripts/tsconfig.json`), the packages type-check (`packages/eslint-config/tsconfig.json`), the root ESLint config type-checks (`tsconfig.json`), ESLint over `scripts/`, `packages/`, `lint-staged.config.cjs` and `eslint.config.ts`, domain docs in `docs/domains` are thin and point at real code |
+| `npm run format:root` / `npm run format:root:check` | Prettier for `scripts/**/*.ts`, `packages/eslint-config/**/*.ts` and the root `eslint.config.ts` (root `.prettierrc.cjs`) |
+| `npm run lint:root` / `npm run lint:scripts` / `npm run lint:packages` / `npm run lint:config` / `npm run lint:eslint` / `npm run lint:docs` | Repo-wide checks (what CI runs): the repo scripts type-check (`scripts/tsconfig.json`), the packages type-check (`packages/eslint-config/tsconfig.json`), the root ESLint config type-checks (`tsconfig.json`), ESLint over `scripts/`, `packages/eslint-config/`, `lint-staged.config.cjs` and `eslint.config.ts`, domain docs in `docs/domains` are thin and point at real code |
 | `npm run eslint-config:test` | Tests of the shared ESLint rules (`packages/eslint-config`, `node --test`) |
 | `npm run lint:eslint:fix` | ESLint autofix for the same root files |
 | `npm run version:patch` / `npm run version:minor` / `npm run version:major` | Bump version via `scripts/increase-version.ts` |
