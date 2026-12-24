@@ -6,6 +6,10 @@
   --color-success: var(--palette-green-600);
   --color-warning: var(--palette-amber-500);
 
+  /* Hover darkens a fill instead of fading it: a translucent fill loses AA under its text */
+  --color-primary-hover: var(--palette-accent-700);
+  --color-danger-hover: var(--palette-red-700);
+
   /* The primary at 10%: `color-mix` is newer than the build targets */
   --color-primary-subtle: rgb(37 99 235 / 10%);
 

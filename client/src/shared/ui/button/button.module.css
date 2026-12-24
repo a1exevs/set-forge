@@ -31,7 +31,7 @@
     color: var(--button-primary-text, var(--color-bg-page));
 
     &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
-      opacity: var(--button-primary-hover-opacity, 0.9);
+      background-color: var(--button-primary-hover-bg, var(--color-primary-hover));
       box-shadow: var(--shadow-md);
     }
   }
@@ -52,7 +52,7 @@
     color: var(--color-on-danger);
 
     &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
-      opacity: 0.9;
+      background-color: var(--color-danger-hover);
       box-shadow: var(--shadow-md);
     }
   }

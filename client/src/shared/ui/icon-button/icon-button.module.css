@@ -68,7 +68,7 @@
     box-shadow: var(--shadow-lg);
 
     &:where([data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true'])) {
-      opacity: 0.9;
+      background-color: var(--color-primary-hover);
       box-shadow: var(--shadow-lg);
     }
   }

@@ -28,6 +28,9 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { foreground: '--color-text-danger', background: '--color-bg-control', level: 4.5 },
   { foreground: '--color-bg-page', background: '--color-primary', level: 4.5 },
   { foreground: '--color-on-danger', background: '--color-danger', level: 4.5 },
+  // The same buttons under the pointer
+  { foreground: '--color-bg-page', background: '--color-primary-hover', level: 4.5 },
+  { foreground: '--color-on-danger', background: '--color-danger-hover', level: 4.5 },
   ...on(CONTROL_EDGES, SURFACES, 3),
   { foreground: '--color-success', background: '--color-bg-raised', level: 3 },
 ];

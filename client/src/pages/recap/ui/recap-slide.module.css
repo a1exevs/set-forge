@@ -660,13 +660,13 @@
   display: flex;
   gap: var(--space-2);
 
-  /* The forge's colours for Save and Share; Share keeps its opacity on hover, for AA on the light ember */
+  /* The forge's colors for Save and Share; Share keeps its fill on hover, for AA on the light ember */
   --button-secondary-bg: transparent;
   --button-secondary-border: var(--forge-coal-edge);
   --button-secondary-text: var(--forge-text);
   --button-primary-bg: var(--forge-ember);
   --button-primary-text: var(--forge-bg);
-  --button-primary-hover-opacity: 1;
+  --button-primary-hover-bg: var(--forge-ember);
 
   > :where(*) {
     flex: 1;
