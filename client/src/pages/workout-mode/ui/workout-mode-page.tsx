@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { CircleCheck } from 'lucide-react';
-import { FC, PointerEvent } from 'react';
+import { FC, PointerEvent, Ref } from 'react';
 
 import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exercise';
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
-import { HOME_PATH } from '@shared/config';
+import { HISTORY_PATH, HOME_PATH } from '@shared/config';
 import { type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
-import { Button, HeatBar, NotFoundMessage } from '@shared/ui';
+import { Button, ButtonLink, HeatBar, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
 import classes from './workout-mode-page.module.css';
@@ -26,6 +26,8 @@ type Props = {
   completedExercises: number;
   overallProgress: number;
   startProgress: Progress;
+  /** The end of the workout, brought into view when it comes. */
+  finishedRef: Ref<HTMLDivElement>;
   onTap: (exerciseId: string) => void;
   /** Where a set is struck: the sparks fly from there. */
   onPointerDown: (event: PointerEvent) => void;
@@ -46,6 +48,7 @@ const WorkoutModePage: FC<Props> = ({
   completedExercises,
   overallProgress,
   startProgress,
+  finishedRef,
   onTap,
   onPointerDown,
   onKeyDown,
@@ -85,7 +88,7 @@ const WorkoutModePage: FC<Props> = ({
             <span>{t('workoutMode.progress', { completed: completedExercises, count: totalExercises })}</span>
             <span>{Math.round(overallProgress)}%</span>
           </div>
-          <HeatBar size="sm" progress={overallProgress} />
+          <HeatBar size="sm" progress={overallProgress} isOver={isFinished} />
         </div>
       </header>
 
@@ -122,7 +125,7 @@ const WorkoutModePage: FC<Props> = ({
                 ))}
               </div>
 
-              <div className={classes.actionBar}>
+              <div ref={finishedRef} className={classes.actionBar}>
                 <div className={classes.action}>
                   {!isFinished && (
                     <Button size="lg" fullWidth onClick={onFinish}>
@@ -137,6 +140,11 @@ const WorkoutModePage: FC<Props> = ({
                       </>
                     )}
                   </p>
+                  {isFinished && (
+                    <ButtonLink as={Link} to={HISTORY_PATH} size="lg" fullWidth>
+                      {t('workoutMode.toHistory')}
+                    </ButtonLink>
+                  )}
                 </div>
               </div>
             </>

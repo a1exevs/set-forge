@@ -13,7 +13,6 @@
 
   &:active:where(:not(.completed)) {
     transform: scale(0.98);
-    border-color: var(--color-primary);
 
     @media (prefers-reduced-motion: reduce) {
       transform: none;
@@ -111,8 +110,11 @@
 /* The lift follows a pointer that hovers; a tap on a touch screen would leave it stuck */
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
-    &:hover:where(:not(.completed)) {
+    &:hover:where(:not(.completed):not(.inWork)) {
       border-color: var(--color-primary);
+    }
+
+    &:hover:where(:not(.completed)) {
       transform: translateY(-0.125rem);
       box-shadow: var(--shadow-md);
     }

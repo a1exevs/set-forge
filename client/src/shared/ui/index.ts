@@ -2,6 +2,7 @@
 export {
   BrandWordmark,
   Button,
+  ButtonLink,
   Dialog,
   ForgeAnvil,
   HeatBar,

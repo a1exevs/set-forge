@@ -1,7 +1,12 @@
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 
 import type { WorkoutList } from '@entities/workout-list';
-import { countCompletedExercises, isSessionFullyComplete, type WorkoutSession } from '@entities/workout-session';
+import {
+  countCompletedExercises,
+  getSessionProgress,
+  isSessionFullyComplete,
+  type WorkoutSession,
+} from '@entities/workout-session';
 import { hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
 import {
@@ -43,6 +48,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const { onPointerDown, onKeyDown, throwSparks } = useStrike('ember');
   const lastTapRef = useRef<Record<string, number>>({});
   const celebratedRef = useRef(false);
+  const finishedRef = useRef<HTMLDivElement>(null);
+  const [hasJustFinished, setHasJustFinished] = useState(false);
   /** First observation of this sessionId — used only for the resync-all-complete-on-entry edge. */
   const entryHandledForSessionRef = useRef<string | null>(null);
 
@@ -56,6 +63,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       return;
     }
     celebratedRef.current = true;
+    setHasJustFinished(true);
     if (!reducedMotion) {
       strikeFinishedWorkout();
     }
@@ -123,6 +131,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       description: t('workoutMode.finishDialog.description'),
       confirmationText: t('workoutMode.finishDialog.finish'),
       alternateText: t('workoutMode.finishDialog.discard'),
+      isAlternateDestructive: true,
       cancellationText: t('common.cancel'),
       onConfirm: async (): Promise<void> => {
         try {
@@ -159,7 +168,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
     const totalExercises = session.exercises.length;
     const completedExercises = countCompletedExercises(session);
-    const overallProgress = totalExercises > 0 ? (completedExercises / totalExercises) * 100 : 0;
+    // By sets, not by finished exercises: the bar answers every strike
+    const overallProgress = getSessionProgress(session);
 
     return { totalExercises, completedExercises, overallProgress };
   };
@@ -170,8 +180,16 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
   useEffect((): void => {
     celebratedRef.current = false;
+    setHasJustFinished(false);
     entryHandledForSessionRef.current = null;
   }, [sessionId]);
+
+  // What to do next comes after the last card, often under the fold
+  useEffect((): void => {
+    if (hasJustFinished && isFinished) {
+      finishedRef.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }, [hasJustFinished, isFinished, reducedMotion]);
 
   // Resync edge only: first time we see this session, if it is already fully complete while still
   // active, finish once + sparks. Normal last-set completion is handled by progress auto-finish.
@@ -211,6 +229,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       completedExercises={completedExercises}
       overallProgress={overallProgress}
       startProgress={startProgress}
+      finishedRef={finishedRef}
       onTap={handleTap}
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}

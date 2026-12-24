@@ -419,7 +419,8 @@
       "finishFailed": "Failed to finish workout session",
       "progressFailed": "Failed to update session progress",
       "startFailed": "Failed to start workout session"
-    }
+    },
+    "toHistory": "View history"
   },
   "workoutSession": {
     "card": {

@@ -10,4 +10,10 @@ describe('HeatBar', () => {
     expect(metalOf(99)).not.toHaveClass('cooled');
     expect(metalOf(100)).toHaveClass('cooled');
   });
+
+  it('cools down when the work is over before its end', () => {
+    const { container } = render(<HeatBar progress={40} isOver />);
+
+    expect(container.firstElementChild?.firstElementChild).toHaveClass('cooled');
+  });
 });

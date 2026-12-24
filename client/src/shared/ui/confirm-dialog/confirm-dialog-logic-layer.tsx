@@ -30,6 +30,7 @@ const ConfirmDialogLogicLayer: FC<Props> = ({ open, options, onAnswer, progressO
       confirmationText={options?.confirmationText ?? ''}
       cancellationText={options?.cancellationText ?? ''}
       alternateText={options?.alternateText}
+      isAlternateDestructive={options?.isAlternateDestructive ?? false}
       hideCancelButton={hideCancelButton}
       confirmProgress={progressOf('confirm')}
       alternateProgress={progressOf('alternate')}

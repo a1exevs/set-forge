@@ -87,6 +87,7 @@ export const ThreeAnswers: Story = {
     description: 'Two exercises still have sets left.',
     confirmationText: 'Finish',
     alternateText: 'Discard',
+    isAlternateDestructive: true,
     cancellationText: 'Keep going',
   }),
   play: openDialog,

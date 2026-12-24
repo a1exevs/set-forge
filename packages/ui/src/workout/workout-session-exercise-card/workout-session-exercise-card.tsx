@@ -76,7 +76,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         </div>
       </div>
 
-      <HeatBar progress={progress} />
+      <HeatBar progress={progress} isOver={isFinished} />
 
       {!isCompleted && !isFinished && <p className={classes.hint}>{t('workoutSession.card.hint')}</p>}
     </div>
