@@ -2,7 +2,6 @@ export {
   cssVars,
   formatDate,
   formatNumber,
-  isDoubleTap,
   isLanguage,
   type Language,
   LANGUAGES,

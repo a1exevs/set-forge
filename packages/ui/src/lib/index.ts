@@ -1,5 +1,4 @@
 export { cssVars } from './css-vars';
-export { isDoubleTap } from './double-tap';
 export { formatDate, formatNumber } from './format';
 export { DEFAULT_LANGUAGE, isLanguage, type Language, LANGUAGES } from './languages';
 export { moveItem } from './move-item';

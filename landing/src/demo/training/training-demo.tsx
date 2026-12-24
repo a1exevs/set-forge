@@ -16,7 +16,7 @@ type Props = {
   progress: SetsProgress;
   progressText: string;
   isFinished: boolean;
-  onTap: (id: string) => void;
+  onLogSet: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
   onRestart: () => void;
@@ -33,7 +33,7 @@ const TrainingDemo: FC<Props> = ({
   progress,
   progressText,
   isFinished,
-  onTap,
+  onLogSet,
   onPointerDown,
   onKeyDown,
   onRestart,
@@ -46,8 +46,9 @@ const TrainingDemo: FC<Props> = ({
           {liftedText}
         </span>{' '}
         {texts.lifted}
+        <span className={classes.progress}>. {progressText}</span>
       </p>
-      <SetsRing progress={progress} label={progressText} />
+      <SetsRing progress={progress} />
     </div>
     <div
       ref={cardsRef}
@@ -65,7 +66,7 @@ const TrainingDemo: FC<Props> = ({
           language={language}
           exercise={exercise}
           isFinished={isFinished}
-          onTap={onTap}
+          onLogSet={onLogSet}
         />
       ))}
     </div>

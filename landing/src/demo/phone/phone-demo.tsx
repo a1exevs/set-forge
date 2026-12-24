@@ -14,7 +14,7 @@ type Props = {
   /** The share of the logged sets, 0 to 1: the phone heats up with the workout and cools when it is over. */
   heat: number;
   isFinished: boolean;
-  onTap: (id: string) => void;
+  onLogSet: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
 };
@@ -27,7 +27,7 @@ const PhoneDemo: FC<Props> = ({
   liftedText,
   heat,
   isFinished,
-  onTap,
+  onLogSet,
   onPointerDown,
   onKeyDown,
 }) => (
@@ -51,7 +51,7 @@ const PhoneDemo: FC<Props> = ({
           language={language}
           exercise={exercise}
           isFinished={isFinished}
-          onTap={onTap}
+          onLogSet={onLogSet}
         />
       ))}
       {isFinished && <ButtonLink href="#record">{texts.toRecord}</ButtonLink>}

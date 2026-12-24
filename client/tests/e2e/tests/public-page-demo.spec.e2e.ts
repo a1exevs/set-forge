@@ -15,7 +15,6 @@ const logSet = async (exercise: Locator): Promise<void> => {
 
 const logSetByKeyboard = async (exercise: Locator): Promise<void> => {
   await exercise.press('Enter');
-  await exercise.press('Enter', { delay: 20 });
 };
 
 /** The demo is readable at once and answers when its script, loaded after the page, has come. */
@@ -37,7 +36,7 @@ test.describe('Demo of the public page', () => {
 
     await logSet(card(page, 'Bench press'));
     await expect(card(page, 'Bench press')).toContainText('1 / 3');
-    await expect(training(page).getByRole('status').first()).toHaveText(/^560 kg lifted$/);
+    await expect(training(page).getByRole('status').first()).toHaveText(/^560 kg lifted\. Sets done: 1 of 8$/);
     await logSet(card(page, 'Bench press'));
     await logSet(card(page, 'Bench press'));
     for (let set = 0; set < 3; set += 1) {
@@ -47,14 +46,14 @@ test.describe('Demo of the public page', () => {
       await logSet(card(page, 'Biceps curl'));
     }
 
-    await expect(training(page).getByRole('status').first()).toHaveText(/^3,516 kg lifted$/);
+    await expect(training(page).getByRole('status').first()).toHaveText(/^3,516 kg lifted\. Sets done: 8 of 8$/);
     const record = section(page, 'Cooled down, written down');
     await record.getByRole('button', { name: /Upper body/ }).click();
     await expect(record.getByText('70 kg × 8 reps')).toBeVisible();
 
     await training(page).getByRole('button', { name: 'Train again' }).click();
     await expect(training(page).getByRole('group', { name: 'Upper body' })).toBeFocused();
-    await expect(training(page).getByRole('status').first()).toHaveText(/^0 kg lifted$/);
+    await expect(training(page).getByRole('status').first()).toHaveText(/^0 kg lifted\. Sets done: 0 of 8$/);
     await expect(record.getByRole('button', { name: /Upper body/ })).toBeVisible();
   });
 
@@ -67,7 +66,7 @@ test.describe('Demo of the public page', () => {
 
     await expect(phone).toContainText('500 kg lifted');
     await expect(card(page, 'Bench press')).toContainText('1 / 3');
-    await expect(training(page).getByRole('img', { name: 'Sets done: 1 of 8' })).toBeVisible();
+    await expect(training(page).getByRole('status').first()).toContainText('Sets done: 1 of 8');
   });
 
   test('waits for its script instead of losing what is typed before it', async ({ page }) => {

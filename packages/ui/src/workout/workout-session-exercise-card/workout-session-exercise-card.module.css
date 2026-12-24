@@ -77,13 +77,15 @@
 }
 
 .exerciseDetails {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap; /* enlarged text has no room for three in a row */
   gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 
 .detail {
+  flex: 1 1 0;
+  min-width: min-content;
   text-align: center;
 }
 

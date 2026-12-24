@@ -16,6 +16,11 @@
   gap: var(--space-2);
   min-height: var(--size-touch-target);
 
+  /* The colors of the system take the background away */
+  @media (forced-colors: active) {
+    border: var(--border-width-thin) solid ButtonText;
+  }
+
   &[data-disabled],
   &:disabled {
     opacity: 0.5;

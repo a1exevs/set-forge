@@ -1,6 +1,7 @@
-import { FC, KeyboardEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent, useId, useRef } from 'react';
 
 import WorkoutSessionExerciseCard from './workout-session-exercise-card';
+import { isDoubleTap } from '../../lib/double-tap';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
 import { getExerciseProgress, isExerciseComplete } from '../exercise-progress';
@@ -12,21 +13,38 @@ type Props = {
   language: Language;
   exercise: WorkoutSessionExercise;
   isFinished: boolean;
-  onTap: (exerciseId: string) => void;
+  onLogSet: (exerciseId: string) => void;
 };
 
-const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise, isFinished, onTap }) => {
+const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise, isFinished, onLogSet }) => {
   const progress = getExerciseProgress(exercise);
   const isCompleted = isExerciseComplete(exercise);
 
-  const handleActivate = (): void => {
-    onTap(exercise.id);
+  const detailsId = useId();
+  const lastTapRef = useRef<number | undefined>(undefined);
+
+  const handleClick = (event: MouseEvent): void => {
+    // A click with no pointer behind it is a screen reader or voice control: it cannot make two in time
+    if (event.detail === 0) {
+      onLogSet(exercise.id);
+      return;
+    }
+    const now = Date.now();
+    if (isDoubleTap(lastTapRef.current, now)) {
+      lastTapRef.current = undefined;
+      onLogSet(exercise.id);
+    } else {
+      lastTapRef.current = now;
+    }
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      handleActivate();
+      // A held key repeats itself, and a logged set cannot be taken back
+      if (!event.repeat) {
+        onLogSet(exercise.id);
+      }
     }
   };
 
@@ -39,7 +57,8 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise
       isFinished={isFinished}
       isCompleted={isCompleted}
       progress={progress}
-      onActivate={handleActivate}
+      detailsId={detailsId}
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
     />
   );

@@ -192,3 +192,7 @@
 .containerLoading {
   composes: loadingScreen from '@set-forge/ui/styles/loading-screen.module.css';
 }
+
+.logged {
+  composes: visuallyHidden from '@set-forge/ui/styles/visually-hidden.module.css';
+}

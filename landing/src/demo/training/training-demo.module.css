@@ -4,6 +4,21 @@
   gap: var(--space-4);
 }
 
+.training {
+  --training-total-size: clamp(4rem, 16cqi, 8rem);
+}
+
+/* A card focused from below stops under the total, which sticks over it */
+.cards > * {
+  @media (min-height: 40em) {
+    scroll-margin-block-start: calc(var(--training-total-size) + var(--space-16));
+  }
+}
+
+.progress {
+  composes: visuallyHidden from '@set-forge/ui/styles/visually-hidden.module.css';
+}
+
 .head {
   display: flex;
   align-items: center;
@@ -28,9 +43,6 @@
 
 .number {
   composes: display from '../../page/display.module.css';
-
-  --training-total-size: clamp(4rem, 16cqi, 8rem);
-
   display: block;
   font-size: var(--training-total-size);
   font-weight: var(--font-weight-black);

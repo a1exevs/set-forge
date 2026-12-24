@@ -9,7 +9,7 @@ import { useSetLog } from '../use-set-log';
 
 const PhoneDemoLogicLayer: FC = () => {
   const { state, t, language, texts } = useDemo();
-  const { onTap, onPointerDown, onKeyDown } = useSetLog('ember');
+  const { onLogSet, onPointerDown, onKeyDown } = useSetLog('ember');
   const { done, count } = setsProgress(state.workout);
 
   return (
@@ -22,7 +22,7 @@ const PhoneDemoLogicLayer: FC = () => {
         liftedText={`${formatNumber(liftedTotal(state.workout), language)} ${texts.lifted}`}
         heat={state.finishedAt === null ? done / count : 0}
         isFinished={state.finishedAt !== null}
-        onTap={onTap}
+        onLogSet={onLogSet}
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}
       />

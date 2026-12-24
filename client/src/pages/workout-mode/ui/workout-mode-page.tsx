@@ -30,7 +30,9 @@ type Props = {
   titleRef: Ref<HTMLHeadingElement>;
   /** The end of the workout, brought into view when it comes. */
   finishedRef: Ref<HTMLDivElement>;
-  onTap: (exerciseId: string) => void;
+  /** The exercise of the last logged set with its count, said to those who do not see the card. */
+  loggedText: string;
+  onLogSet: (exerciseId: string) => void;
   /** Where a set is struck: the sparks fly from there. */
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
@@ -52,7 +54,8 @@ const WorkoutModePage: FC<Props> = ({
   startProgress,
   titleRef,
   finishedRef,
-  onTap,
+  loggedText,
+  onLogSet,
   onPointerDown,
   onKeyDown,
   onStart,
@@ -125,10 +128,14 @@ const WorkoutModePage: FC<Props> = ({
                     language={language}
                     exercise={exercise}
                     isFinished={isFinished}
-                    onTap={onTap}
+                    onLogSet={onLogSet}
                   />
                 ))}
               </div>
+
+              <p className={classes.logged} role="status">
+                {loggedText}
+              </p>
 
               <div ref={finishedRef} className={classes.actionBar}>
                 <div className={classes.action}>

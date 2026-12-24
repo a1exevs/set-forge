@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { FC, KeyboardEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent } from 'react';
 
 import classes from './workout-session-exercise-card.module.css';
 import HeatBar from '../../controls/heat-bar/heat-bar';
@@ -17,7 +17,9 @@ type Props = {
   isFinished: boolean;
   isCompleted: boolean;
   progress: number;
-  onActivate: () => void;
+  /** Ties the weight, the reps and the hint to the name of the button. */
+  detailsId: string;
+  onClick: (event: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 };
 
@@ -29,7 +31,8 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   isFinished,
   isCompleted,
   progress,
-  onActivate,
+  detailsId,
+  onClick,
   onKeyDown,
 }) => {
   const heat = isCompleted ? classes.completed : exercise.completedSets > 0 && !isFinished ? classes.inWork : '';
@@ -44,7 +47,9 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         completed: exercise.completedSets,
         count: exercise.sets,
       })}
-      onClick={onActivate}
+      aria-describedby={detailsId}
+      aria-disabled={isCompleted || isFinished || undefined}
+      onClick={onClick}
       onKeyDown={onKeyDown}
     >
       <div className={classes.exerciseHeader}>
@@ -57,7 +62,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         </span>
       </div>
 
-      <div className={classes.exerciseDetails}>
+      <div id={detailsId} className={classes.exerciseDetails}>
         <div className={classes.detail}>
           <span className={classes.detailLabel}>{t('exercise.weight')}</span>
           <span className={classes.detailValue}>

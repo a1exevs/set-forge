@@ -34,7 +34,7 @@ const meta = {
   args: {
     exercise: IN_PROGRESS_EXERCISE,
     isFinished: false,
-    onTap: (): void => undefined,
+    onLogSet: (): void => undefined,
   },
 } satisfies Meta<typeof LocalizedWorkoutSessionExerciseCard>;
 

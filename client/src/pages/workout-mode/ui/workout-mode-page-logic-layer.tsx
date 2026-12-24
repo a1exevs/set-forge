@@ -10,7 +10,6 @@ import {
 import { hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
 import {
-  isDoubleTap,
   toastError,
   useConfirm,
   useLoadingPhase,
@@ -46,10 +45,10 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const loadingPhase = useLoadingPhase(workoutList === undefined);
   const reducedMotion = usePrefersReducedMotion();
   const { onPointerDown, onKeyDown, throwSparks } = useStrike('ember');
-  const lastTapRef = useRef<Record<string, number>>({});
   const celebratedRef = useRef(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const finishedRef = useRef<HTMLDivElement>(null);
+  const [lastLoggedId, setLastLoggedId] = useState<string | null>(null);
   const [hasJustFinished, setHasJustFinished] = useState(false);
   /** First observation of this sessionId — used only for the resync-all-complete-on-entry edge. */
   const entryHandledForSessionRef = useRef<string | null>(null);
@@ -91,7 +90,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     }
   };
 
-  const handleExerciseClick = (exerciseId: string): void => {
+  const handleLogSet = (exerciseId: string): void => {
     if (!session || isFinished) {
       return;
     }
@@ -106,6 +105,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     }
 
     throwSparks();
+    setLastLoggedId(exerciseId);
 
     // Server auto-finishes on last set; do not call finishSession here (races with progress).
     void (async (): Promise<void> => {
@@ -118,17 +118,6 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
         toastError(apiErrorText(error, t) ?? t('workoutMode.toasts.progressFailed'));
       }
     })();
-  };
-
-  const handleTap = (exerciseId: string): void => {
-    const now = Date.now();
-
-    if (isDoubleTap(lastTapRef.current[exerciseId], now)) {
-      handleExerciseClick(exerciseId);
-      lastTapRef.current[exerciseId] = 0;
-    } else {
-      lastTapRef.current[exerciseId] = now;
-    }
   };
 
   const handleFinish = async (): Promise<void> => {
@@ -189,11 +178,21 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
   const { totalExercises, completedExercises, overallProgress } = calculateProgress();
 
+  const lastLogged = session?.exercises.find(({ id }) => id === lastLoggedId);
+  const loggedText = lastLogged
+    ? t('workoutSession.card.label', {
+        name: lastLogged.name,
+        completed: lastLogged.completedSets,
+        count: lastLogged.sets,
+      })
+    : '';
+
   const sessionId = session?.id ?? null;
 
   useEffect((): void => {
     celebratedRef.current = false;
     setHasJustFinished(false);
+    setLastLoggedId(null);
     entryHandledForSessionRef.current = null;
   }, [sessionId]);
 
@@ -244,7 +243,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       startProgress={startProgress}
       titleRef={titleRef}
       finishedRef={finishedRef}
-      onTap={handleTap}
+      loggedText={loggedText}
+      onLogSet={handleLogSet}
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
       onStart={handleStart}
