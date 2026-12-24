@@ -125,5 +125,28 @@ describe('Session bootstrap in the router', () => {
       expect(router.state.location.pathname).toBe('/lists');
       expect(bootstrapSessionAndPrimeCache).not.toHaveBeenCalled();
     });
+
+    it('sends a user whose session is alive home from an auth page opened first', async () => {
+      const queryClient = createTestQueryClient();
+      const router = createTestRouter('/login', queryClient);
+      renderApp(router, queryClient);
+
+      await screen.findByText('Workout lists');
+      expect(router.state.location.pathname).toBe('/lists');
+      expect(bootstrapSessionAndPrimeCache).toHaveBeenCalledTimes(1);
+    });
+
+    it('verifies the session of a guest once, also between the auth pages', async () => {
+      bootstrapSessionAndPrimeCache.mockResolvedValueOnce(null);
+      const queryClient = createTestQueryClient();
+      const router = createTestRouter('/login', queryClient);
+      renderApp(router, queryClient);
+
+      await screen.findByRole('heading', { name: 'Set Forge' });
+      await act(() => router.navigate({ to: '/register' }));
+
+      expect(router.state.location.pathname).toBe('/register');
+      expect(bootstrapSessionAndPrimeCache).toHaveBeenCalledTimes(1);
+    });
   });
 });

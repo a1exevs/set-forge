@@ -4,7 +4,8 @@ import { APP_PATHS } from '../config/app-paths';
 
 /**
  * Runs in the head, before the first paint: the installed app opened at the site root goes on to its home, and a
- * signed-in visitor sees the way into the app without a flicker (session/public-page).
+ * signed-in visitor sees the way into the app without a flicker, also after signing in or out in another tab
+ * (session/public-page).
  */
 export const ENTRY_SCRIPT = `(function () {
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
@@ -18,4 +19,5 @@ export const ENTRY_SCRIPT = `(function () {
   }
   mark();
   addEventListener('pageshow', mark);
+  addEventListener('storage', mark);
 })();`;

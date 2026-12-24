@@ -69,8 +69,8 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 
 ### Opening the app
 
-The root route bootstraps the auth session once per app open, on the first protected route, and retries once; no
-user → clear every cached query and redirect to `/login?redirect=<path>`.
+The root route bootstraps the auth session once per app open, on the first route that asks who is there
+(protected or guest-only), and retries once; no user on a protected route → clear every cached query and redirect to `/login?redirect=<path>`.
 From then on every navigation reads the cached user and a screen starts loading its own data at once; hovering,
 touching or focusing a link sends nothing. The next bootstrap happens on the next app open, or after the
 session-expired handler cleared the cache. Signed-in users are sent home (`/lists`) from the auth pages; the legal pages are open
@@ -79,8 +79,9 @@ to everyone without a bootstrap.
 ### Opening the site
 
 The site root redirects to the public page of the browser's language. Before the first paint the page reads the
-signed-in mark and shows the matching way in; without scripts everyone is a guest. A mark that outlived its session
-(it ended on the server) leads to the app, which finds that out and asks to sign in. The language chosen on the public
+signed-in mark and shows the matching way in, following a sign-in or logout in another tab; without scripts everyone is a guest. A mark
+that outlived its session (it ended on the server) leads to the app, which finds that out and asks to sign in; a
+session without its mark is found by the sign-in form, which leads to the app. The language chosen on the public
 page is its address; the app detects its own on its first open.
 
 ### Sign in / register

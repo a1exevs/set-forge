@@ -36,15 +36,15 @@ export async function servePublicSite(
   response: ServerResponse,
   next: () => void,
 ): Promise<void> {
-  const pathname = (request.url ?? '/').split('?')[0] ?? '/';
+  const { pathname, search } = new URL(request.url ?? '/', 'http://localhost');
   if (pathname === '/') {
     const language = siteLanguage(request.headers['accept-language']);
-    response.writeHead(302, { Location: `/${language}`, Vary: 'Accept-Language' }).end();
+    response.writeHead(302, { Location: `/${language}${search}`, Vary: 'Accept-Language' }).end();
     return;
   }
 
   if (/^\/(?:en|ru)\/$/.test(pathname)) {
-    response.writeHead(301, { Location: pathname.slice(0, -1) }).end();
+    response.writeHead(301, { Location: `${pathname.slice(0, -1)}${search}` }).end();
     return;
   }
 
