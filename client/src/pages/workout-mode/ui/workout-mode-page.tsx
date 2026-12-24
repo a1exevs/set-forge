@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { CircleCheck } from 'lucide-react';
 import { FC } from 'react';
 
 import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exercise';
@@ -89,8 +90,8 @@ const WorkoutModePage: FC<Props> = ({
           <div className={classes.previewStart}>
             <p className={classes.previewHint}>{t('workoutMode.previewHint')}</p>
             <div className={classes.actionBar}>
-              <div className={classes.startAction}>
-                <Button variant="accent" fullWidth progress={startProgress} onClick={onStart}>
+              <div className={classes.action}>
+                <Button size="lg" fullWidth progress={startProgress} onClick={onStart}>
                   {t('workoutMode.start')}
                 </Button>
               </div>
@@ -117,9 +118,21 @@ const WorkoutModePage: FC<Props> = ({
               </div>
 
               <div className={classes.actionBar}>
-                <button type="button" className={classes.actionButton} onClick={onFinish} disabled={isFinished}>
-                  {isFinished ? t('workoutMode.completed') : t('workoutMode.finish')}
-                </button>
+                <div className={classes.action}>
+                  {!isFinished && (
+                    <Button size="lg" fullWidth onClick={onFinish}>
+                      {t('workoutMode.finish')}
+                    </Button>
+                  )}
+                  <p className={classes.finished} role="status">
+                    {isFinished && (
+                      <>
+                        <CircleCheck aria-hidden />
+                        {t('workoutMode.completed')}
+                      </>
+                    )}
+                  </p>
+                </div>
               </div>
             </>
           )

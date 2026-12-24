@@ -10,7 +10,7 @@ import progressClasses from '../styles/action-progress.module.css';
 /** Closed to outside classes and inline styles: the look comes from the props and the `--button-*` properties. */
 type Props = PropsWithChildren<
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> & {
-    variant?: 'primary' | 'secondary' | 'danger' | 'accent';
+    variant?: 'primary' | 'secondary' | 'danger';
     size?: 'sm' | 'md' | 'lg';
     /** Takes the whole width of its parent. */
     fullWidth?: boolean;

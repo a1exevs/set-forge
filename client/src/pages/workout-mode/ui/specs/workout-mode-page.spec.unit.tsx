@@ -119,6 +119,13 @@ describe('WorkoutModePage', () => {
     expect(screen.queryByRole('button', { name: 'Start workout' })).not.toBeInTheDocument();
   });
 
+  it('shows a status instead of Finish workout once the workout is finished', () => {
+    render(<WorkoutModePage {...baseProps} phase="training" workoutList={WORKOUT_LIST} session={SESSION} isFinished />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('Workout completed');
+    expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
+  });
+
   it('calls onStart when Start workout is clicked', async () => {
     const user = userEvent.setup();
     const onStart = jest.fn();

@@ -51,44 +51,32 @@
   margin-top: var(--space-8);
 }
 
-.actionButton {
-  width: 100%;
-  max-width: var(--width-narrow);
-  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
-  border: none;
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-6);
-  color: var(--color-text-default);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  transition: all var(--duration-base) var(--ease-standard);
-  min-height: var(--size-control-lg);
-
-  &:hover:where(:not(:disabled)) {
-    filter: brightness(1.08);
-  }
-
-  &:active:where(:not(:disabled)) {
-    transform: scale(0.99);
-  }
-
-  &:disabled {
-    background: var(--color-bg-raised);
-    border: var(--border-width-thin) solid var(--color-success);
-    color: var(--color-text-success);
-    cursor: default;
-  }
-}
-
-/* Start workout: the accent `Button` in the place and size of the action bar */
-.startAction {
+/* The action of the screen: a large `Button` in the width of the action bar */
+.action {
   --button-radius: var(--radius-lg);
-  --button-min-height: var(--size-control-lg);
 
   display: flex;
   width: 100%;
   max-width: var(--width-narrow);
+}
+
+/* The workout is over: a message in the place of the action, as high as it was so nothing below moves */
+.finished {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-lg);
+  margin: 0;
+  color: var(--color-text-success);
+  font-weight: var(--font-weight-semibold);
+
+  /* A live region announces changes, not what it was born with: it waits empty, with no size */
+  &:empty {
+    flex: 0;
+    min-height: 0;
+  }
 }
 
 .header h1 {
