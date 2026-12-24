@@ -60,18 +60,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  // The steel plate, the first one (plate.module.css)
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#cfd4d7' },
-    { media: '(prefers-color-scheme: dark)', color: '#1f2629' },
-  ],
-  colorScheme: 'light dark',
+  // The page of the app in its first theme (client/index.html)
+  themeColor: '#111827',
 };
 
 export default async function LanguageLayout({ children, params }: PropsWithChildren<Params>): Promise<ReactElement> {
   return (
     // The entry script sets an attribute before React takes over
-    <html lang={await languageOf(params)} className={FONT_VARIABLES} suppressHydrationWarning>
+    <html lang={await languageOf(params)} data-theme="dark" className={FONT_VARIABLES} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTRY_SCRIPT }} />
       </head>

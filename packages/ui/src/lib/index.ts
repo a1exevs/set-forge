@@ -6,5 +6,6 @@ export { moveItem } from './move-item';
 export { type NumericVariant } from './numeric-input';
 export type { Progress } from './progress';
 export { SIGNED_IN_MARK_KEY } from './signed-in-mark';
+export { THEME_STORAGE_KEY } from './theme-storage';
 export type { Translate } from './translate';
 export { usePrefersReducedMotion } from './use-prefers-reduced-motion';

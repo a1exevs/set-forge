@@ -1,3 +1,4 @@
+import { BrandWordmark } from '@set-forge/ui';
 import { type Language, LANGUAGES } from '@set-forge/ui/lib';
 import type { FC } from 'react';
 
@@ -14,9 +15,9 @@ type Props = {
 };
 
 const Hero: FC<Props> = ({ language, texts }) => (
-  <Plate metal="steel" labelledBy="hero">
+  <Plate metal="cold" labelledBy="hero">
     <header className={classes.header}>
-      <span className={classes.brand}>{texts.brand}</span>
+      <BrandWordmark title={texts.brand} />
       <nav className={classes.languages} aria-label={texts.languages}>
         {LANGUAGES.map(({ code, name }: (typeof LANGUAGES)[number]) => (
           <a

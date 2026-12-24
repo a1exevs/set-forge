@@ -10,7 +10,7 @@ type Props = {
 };
 
 const SiteFooter: FC<Props> = ({ texts }) => (
-  <Plate as="footer" metal="scale">
+  <Plate as="footer" metal="surface">
     <div className={classes.links}>
       <a href={APP_PATHS.privacy}>{texts.privacy}</a>
       <a href={APP_PATHS.terms}>{texts.terms}</a>

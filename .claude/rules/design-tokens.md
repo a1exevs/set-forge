@@ -94,10 +94,10 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 ## Copies
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
-`client/index.html`, `theme_color` and `background_color` in `client/public/manifest.json`; the forge palette is
-repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-primary-subtle` repeats the RGB of
-`--palette-accent-400` and `-600` in the theme files; the steel of `landing/src/page/plate/plate.module.css` is
-`themeColor` in `landing/src/app/[lang]/layout.tsx`. A change of the value changes them too.
+`client/index.html`, `themeColor` in `landing/src/app/[lang]/layout.tsx`, `theme_color` and `background_color` in
+`client/public/manifest.json`; the forge palette is repeated as fallbacks in
+`client/src/pages/recap/lib/recap-poster.ts`; `--color-primary-subtle` repeats the RGB of `--palette-accent-400` and
+`-600` in the theme files. A change of the value changes them too.
 
 ## Related
 

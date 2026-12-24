@@ -1,3 +1,4 @@
+import { THEME_STORAGE_KEY } from '@set-forge/ui/lib';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
@@ -30,7 +31,7 @@ const useThemeStoreBase = create<ThemeState>()(
           },
         }),
         {
-          name: 'theme-storage',
+          name: THEME_STORAGE_KEY,
           onRehydrateStorage: () => state => {
             if (state) {
               applyThemeToDocument(state.theme);

@@ -53,10 +53,11 @@ the page is built once per language. A component takes its texts as a prop.
 
 ## Look
 
-- The page is metal led through a forge: a section is a `Plate` whose `metal` is its temperature, and the color of the
-  metal is the only decoration. Cold metal follows the theme of the device, hot and quenched metal keeps its color.
-- A plate re-points the colors of the kit (`landing/src/page/plate/plate.module.css`), so a control or a card on it
-  takes no color of its own.
+- The page is the app seen from outside: its logo, colors, corners, buttons, text type and theme are the app's own
+  tokens. `landing/src/lib/entry-script.ts` sets the theme chosen in the app before the first paint, dark without one.
+- The forge is the accent: a section is a `Plate` (`landing/src/page/plate/plate.module.css`), cold by default. Only
+  the training section is hot and only the last call is blue; such a plate re-points the colors of the kit, so a
+  control or a card on it takes no color of its own.
 - Display type is one variable family (`landing/src/page/display.module.css`): `font-stretch` squeezes or rolls it out.
   A font of the page has Latin and Cyrillic and is served from `landing/src/fonts/` with its license.
 - A line of the rolled heading fills its column by the `fit` next to its text; a changed text is measured again.
@@ -76,7 +77,7 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | No import of the app | `npm run landing:lint` · ESLint `@typescript-eslint/no-restricted-imports` · `landing/eslint.config.ts` |
 | Types, styles, literal texts, unused code | `npm run landing:lint` · `landing/tsconfig.json` · `client/stylelint.config.mjs` · `landing/knip.jsonc` |
 | Title, description, preview, language versions, links to the forms, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
-| Contrast of the text in both themes, no sideways scroll | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
+| Contrast of the text in both themes, no sideways scroll, the look of the sign-in form | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
 | The demo by mouse and keyboard, the saved file imported by the app | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-demo.spec.e2e.ts` |
 | The source of an outlined part exists | `npm run client:test:unit` · `landing/src/config/specs/part-sources.spec.unit.ts` |

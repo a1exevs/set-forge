@@ -4,8 +4,8 @@ import classes from './plate.module.css';
 
 type Props = PropsWithChildren<{
   as?: 'section' | 'footer';
-  /** The temperature of the metal, which is its color. */
-  metal: 'steel' | 'cold' | 'hot' | 'quenched' | 'blue' | 'scale';
+  /** `cold` and `surface` are the colors of the app, `hot` and `blue` have their own in both themes. */
+  metal: 'cold' | 'hot' | 'blue' | 'surface';
   /** The id of the heading that names the plate. */
   labelledBy?: string;
 }>;
