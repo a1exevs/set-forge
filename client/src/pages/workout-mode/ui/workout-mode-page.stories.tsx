@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react';
 import { fn } from '@storybook/test';
+import type { JSX } from 'react';
 
 import { mockWorkoutList } from 'storybook-dir/fixtures/workout-lists';
 import { mockActiveWorkoutSession } from 'storybook-dir/fixtures/workout-sessions';
@@ -21,7 +22,7 @@ const WorkoutModePageSkeleton = withTranslate(WorkoutModePageSkeletonPresentatio
 
 const renderWorkoutModePage = (session: WorkoutSession | null) => (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => (
       <WorkoutModePageLogicLayer
         workoutList={mockWorkoutList}
@@ -36,6 +37,7 @@ const renderWorkoutModePage = (session: WorkoutSession | null) => (): ReturnType
 
 const renderPreview = renderWorkoutModePage(null);
 const renderTraining = renderWorkoutModePage(mockActiveWorkoutSession);
+const renderFinished = renderWorkoutModePage({ ...mockActiveWorkoutSession, status: 'completed' });
 
 const meta = {
   title: 'Pages/WorkoutModePage',
@@ -62,9 +64,14 @@ export const TrainingTablet = buildTabletStoryObj<typeof meta>({ render: renderT
 /** Training on a phone: progress and the set counter under the thumb. */
 export const TrainingMobile = buildMobileStoryObj<typeof meta>({ render: renderTraining });
 
+/** Finished: a message stands where Finish workout was, at the height of the button. */
+export const FinishedDesktop = buildDesktopStoryObj<typeof meta>({ render: renderFinished });
+/** Finished on a phone. */
+export const FinishedMobile = buildMobileStoryObj<typeof meta>({ render: renderFinished });
+
 const renderLoading = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => <WorkoutModePageSkeleton />,
   });
 

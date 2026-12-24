@@ -1,0 +1,40 @@
+.container {
+  background-color: var(--color-bg-page);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  min-width: 18.75rem;
+  max-width: var(--width-dialog);
+}
+
+.title {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-text-default);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.description {
+  margin: 0 0 var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
+
+  &.singleButton {
+    justify-content: flex-end;
+  }
+
+  &.multiButton {
+    justify-content: stretch;
+
+    > * {
+      flex: 1 1 auto;
+      min-width: fit-content;
+    }
+  }
+}

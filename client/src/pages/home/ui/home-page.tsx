@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { Download, Plus, Upload } from 'lucide-react';
-import { ChangeEvent, FC, RefObject } from 'react';
+import { ChangeEvent, FC, JSX, RefObject } from 'react';
 
 import type { WorkoutList } from '@entities/workout-list';
 import type { LoadingPhase, Progress, Translate } from '@shared/lib';
@@ -8,12 +8,12 @@ import { BrandWordmark, IconButton, MenuButton } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HomePageSkeleton from './home-page-skeleton';
-import classes from './home-page.module.scss';
+import classes from './home-page.module.css';
 import RecapBanner from './recap-banner';
 
 type Props = {
   t: Translate;
-  swipeRef: RefObject<HTMLDivElement>;
+  swipeRef: RefObject<HTMLDivElement | null>;
   workoutLists: WorkoutList[];
   loadingPhase: LoadingPhase;
   onEdit: (id: string) => void;
@@ -22,8 +22,8 @@ type Props = {
   onExport: () => void | Promise<void>;
   onImportClick: () => void;
   onImportFile: (event: ChangeEvent<HTMLInputElement>) => void | Promise<void>;
-  importInputRef: RefObject<HTMLInputElement>;
-  mainRef: RefObject<HTMLElement>;
+  importInputRef: RefObject<HTMLInputElement | null>;
+  mainRef: RefObject<HTMLElement | null>;
   formatDate: (iso: string) => string;
   /** The ready recap's banner: its year and whether it unfolds; `null` when there is none to show. */
   recapBanner: { year: number; animate: boolean } | null;
@@ -155,18 +155,19 @@ const HomePage: FC<Props> = ({
         {renderLists()}
       </main>
 
-      <IconButton
-        as={Link}
-        to="/create"
-        className={classes.createFab}
-        variant="primary"
-        shape="circle"
-        size="lg"
-        aria-label={t('home.createList')}
-        title={t('home.createList')}
-      >
-        <Plus size={24} strokeWidth={2} aria-hidden />
-      </IconButton>
+      <div className={classes.createFab}>
+        <IconButton
+          as={Link}
+          to="/create"
+          variant="primary"
+          shape="circle"
+          size="lg"
+          aria-label={t('home.createList')}
+          title={t('home.createList')}
+        >
+          <Plus size={24} strokeWidth={2} aria-hidden />
+        </IconButton>
+      </div>
 
       <MainTabsBar />
     </div>

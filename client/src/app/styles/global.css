@@ -1,0 +1,14 @@
+@import '@set-forge/ui/styles/tokens.css';
+@import '@set-forge/ui/styles/base.css';
+
+/* The page colour lives on html alone: a body or page painted the same colour would hide the snow layer under them */
+body {
+  background-color: transparent;
+}
+
+:where(#root) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}

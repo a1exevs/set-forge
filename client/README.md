@@ -10,7 +10,7 @@ Workout planning and strength tracking web app (React, Vite, TanStack Router, FS
   <img src="public/logo-og.png" alt="Set Forge" width="712" />
 </p>
 
-![React](https://img.shields.io/badge/React-18.3-61dafb?logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6.0-646cff?logo=vite&logoColor=white)
 ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5.62-FF4154)
@@ -21,7 +21,7 @@ Workout planning and strength tracking web app (React, Vite, TanStack Router, FS
 
 ## Description
 
-Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.
+Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.
 
 **State:** server data via TanStack Query; client-only UI state (e.g. theme) via Zustand where needed.
 
@@ -70,7 +70,8 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 | File | Used for |
 |------|----------|
 | [`logo.svg`](public/logo.svg) | Header wordmark (`/logo.svg` on the home page); also drives OG assets |
-| [`favicon.svg`](public/favicon.svg) | Dumbbell icon — all favicon / PWA PNG sizes |
+| [`favicon.svg`](public/favicon.svg) | Anvil with two sparks — the logo mark and the icons of the installed app |
+| [`favicon-tab.svg`](public/favicon-tab.svg) | The same mark with a bigger anvil and sparks for the smallest sizes — the browser tab |
 
 [`manifest.json`](public/manifest.json) is **not** generated — update it by hand (app name, theme colors, icon paths).
 
@@ -78,7 +79,8 @@ From the **repository root**, use the `client:*` aliases (see [root README](../R
 
 | File | From |
 |------|------|
-| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `favicon-180x180.png`, `favicon-192x192.png`, `favicon-512x512.png` | `favicon.svg` |
+| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` | `favicon-tab.svg` |
+| `favicon-180x180.png`, `favicon-192x192.png`, `favicon-512x512.png` | `favicon.svg` |
 | `favicon.ico` | PNG 16 / 32 / 48 |
 | `logo-og.svg`, `logo-og.png` | `logo.svg` (1200×630, vertical padding for `og:image` in [`index.html`](index.html)) |
 

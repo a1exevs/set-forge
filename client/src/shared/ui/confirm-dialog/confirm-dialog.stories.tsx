@@ -1,3 +1,4 @@
+import { Button } from '@set-forge/ui';
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn, userEvent, within } from '@storybook/test';
 import { FC, ReactElement, useState } from 'react';
@@ -8,7 +9,6 @@ import { type ConfirmOptions, useConfirm } from '@shared/lib';
 
 import ConfirmDialog from './confirm-dialog';
 import ConfirmDialogProvider from './confirm-dialog-provider';
-import Button from '../button/button';
 
 const OPEN_LABEL = 'Open confirm dialog';
 

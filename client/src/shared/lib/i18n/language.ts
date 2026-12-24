@@ -1,4 +1,4 @@
-import type { Language } from './languages';
+import type { Language } from '@set-forge/ui/lib';
 
 export type LanguageState = {
   language: Language;

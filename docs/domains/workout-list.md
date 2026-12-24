@@ -47,7 +47,7 @@ active workout session asks about resync — see
 
 | Part | Code |
 |---|---|
-| Client entities | `client/src/entities/workout-list` · `client/src/entities/workout-exercise` |
+| Client entities | `client/src/entities/workout-list` · `client/src/entities/workout-exercise` · `packages/ui/src/workout` |
 | Screens | `client/src/pages/home` · `client/src/pages/create-workout` · `client/src/pages/edit-workout` |
 | Form | `client/src/widgets/workout-list-form` |
 | Server module (endpoints, rules) | `server/src/workout-lists` |

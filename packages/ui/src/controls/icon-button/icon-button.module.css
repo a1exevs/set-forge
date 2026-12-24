@@ -1,0 +1,105 @@
+/*
+ * Closed to outside classes; a caller adjusts the look through the `--icon-button-*` properties read below, each read
+ * once with its default, so an area that re-points a semantic token still reaches the button.
+ */
+.iconButton {
+  composes: actionProgress from '../../styles/action-progress.module.css';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+
+  svg {
+    display: block;
+  }
+
+  /* `aria-disabled` keeps the focus, so a control at an end of its range stays reachable; in flight it is progress */
+  &:where([aria-disabled='true']:not([data-progress])) {
+    opacity: var(--icon-button-inactive-opacity, 0.5);
+    cursor: not-allowed;
+  }
+
+  &[data-disabled],
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &[data-active]:where(:not([data-disabled]):not(:disabled):not([aria-disabled='true'])) {
+    transform: scale(0.97);
+  }
+
+  /* Color / surface */
+  &.ghost,
+  &.inherit {
+    padding: var(--space-1);
+    background-color: transparent;
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true'])) {
+      background-color: var(--color-bg-hover);
+    }
+  }
+
+  &.ghost {
+    --icon-button-ghost-ink: var(--icon-button-ghost-color, var(--color-text-default));
+
+    color: var(--icon-button-ghost-ink);
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true'])) {
+      color: var(--icon-button-ghost-hover-color, var(--icon-button-ghost-ink));
+    }
+  }
+
+  &.inherit {
+    color: inherit;
+  }
+
+  &.primary {
+    background-color: var(--color-primary);
+    color: var(--color-bg-page);
+    box-shadow: var(--shadow-lg);
+
+    &:where([data-hover]:not([data-disabled]):not(:disabled):not([aria-disabled='true'])) {
+      background-color: var(--color-primary-hover);
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  /* Shape */
+  &.square {
+    border-radius: var(--radius-md);
+  }
+
+  &.square:where(.sm) {
+    border-radius: var(--radius-sm);
+  }
+
+  &.circle {
+    border-radius: var(--radius-full);
+  }
+
+  /* Size */
+  &.sm {
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    padding: 0;
+  }
+
+  &.md {
+    min-width: var(--size-touch-target);
+    min-height: var(--size-touch-target);
+  }
+
+  &.lg {
+    min-width: var(--size-fab);
+    min-height: var(--size-fab);
+  }
+}

@@ -3,14 +3,14 @@ import { FC, RefObject } from 'react';
 import type { Progress } from '@shared/lib';
 import { Button } from '@shared/ui';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import type { RecapSummary, RecapSummaryItem } from '../lib/recap-summary';
 
 type Props = {
   eyebrow: string;
   summary: RecapSummary;
   /** The card element, for the caller to read from. */
-  cardRef: RefObject<HTMLDivElement>;
+  cardRef: RefObject<HTMLDivElement | null>;
   saveLabel: string;
   /** `null` where the device cannot share files: Share is hidden and Save stays. */
   shareLabel: string | null;
@@ -48,11 +48,11 @@ const RecapSummarySlide: FC<Props> = ({
     </div>
     <div className={classes.spacer} />
     <div className={classes.actions}>
-      <Button className={classes.saveButton} variant="secondary" progress={saveProgress} onClick={onSave}>
+      <Button variant="secondary" progress={saveProgress} onClick={onSave}>
         {saveLabel}
       </Button>
       {shareLabel && (
-        <Button className={classes.shareButton} progress={shareProgress} onClick={onShare}>
+        <Button progress={shareProgress} onClick={onShare}>
           {shareLabel}
         </Button>
       )}

@@ -11,7 +11,7 @@ import AppToaster from './app-toaster';
 import { queryClient } from '../api/query-client';
 import { dictionaries } from '../i18n/dictionaries';
 import { router } from '../router/router';
-import '../styles/global.scss';
+import '../styles/global.css';
 
 initI18n(dictionaries);
 

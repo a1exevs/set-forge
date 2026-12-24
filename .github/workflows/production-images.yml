@@ -32,9 +32,13 @@ jobs:
       - name: Start the API and the client
         run: docker compose --profile prod up -d --wait --wait-timeout 180 server-prod client-prod
 
-      - name: Check the app and the API through nginx
+      - name: Check the public site, the app and the API through nginx
         run: |
-          docker compose --profile prod exec -T client-prod wget -q -O /dev/null http://127.0.0.1/
+          page() { docker compose --profile prod exec -T client-prod wget -q -O - "$@"; }
+          page http://127.0.0.1/ | grep -q '<html lang="en"'
+          page --header 'Accept-Language: ru-RU,ru;q=0.9,en;q=0.8' http://127.0.0.1/ | grep -q '<html lang="ru"'
+          page http://127.0.0.1/sitemap.xml | grep -q '<urlset'
+          page http://127.0.0.1/lists | grep -q 'id="root"'
           docker compose --profile prod exec -T client-prod wget -q -O - http://127.0.0.1/api/1.0/health
 
       - name: Logs of the stack

@@ -1,19 +1,22 @@
 import { Link } from '@tanstack/react-router';
+import { CircleCheck } from 'lucide-react';
 import { FC } from 'react';
 
 import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exercise';
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
-import { cssVars, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
+import { HOME_PATH } from '@shared/config';
+import { cssVars, type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
 import { Button, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
-import classes from './workout-mode-page.module.scss';
+import classes from './workout-mode-page.module.css';
 import type { WorkoutPhase } from '../model/workout-phase';
 
 type Props = {
   t: Translate;
+  language: Language;
   loadingPhase: LoadingPhase;
   phase: WorkoutPhase;
   workoutList: WorkoutList | null;
@@ -31,6 +34,7 @@ type Props = {
 
 const WorkoutModePage: FC<Props> = ({
   t,
+  language,
   loadingPhase,
   phase,
   workoutList,
@@ -68,7 +72,7 @@ const WorkoutModePage: FC<Props> = ({
     <div className={classes.container}>
       <header className={classes.header}>
         <div className={classes.headerTop}>
-          <Link to="/" className={classes.backButton}>
+          <Link to={HOME_PATH} className={classes.backButton}>
             ← {t('common.back')}
           </Link>
         </div>
@@ -89,13 +93,15 @@ const WorkoutModePage: FC<Props> = ({
           <div className={classes.previewStart}>
             <p className={classes.previewHint}>{t('workoutMode.previewHint')}</p>
             <div className={classes.actionBar}>
-              <Button variant="accent" className={classes.startButton} progress={startProgress} onClick={onStart}>
-                {t('workoutMode.start')}
-              </Button>
+              <div className={classes.action}>
+                <Button size="lg" fullWidth progress={startProgress} onClick={onStart}>
+                  {t('workoutMode.start')}
+                </Button>
+              </div>
             </div>
             <div className={`${classes.exerciseList} ${classes.previewExerciseList}`}>
               {workoutList.exercises.map((exercise: WorkoutExercise) => (
-                <WorkoutExerciseCard key={exercise.id} exercise={exercise} />
+                <WorkoutExerciseCard key={exercise.id} t={t} language={language} exercise={exercise} />
               ))}
             </div>
           </div>
@@ -106,6 +112,8 @@ const WorkoutModePage: FC<Props> = ({
                 {session.exercises.map((exercise: WorkoutSessionExercise) => (
                   <WorkoutSessionExerciseCard
                     key={exercise.id}
+                    t={t}
+                    language={language}
                     exercise={exercise}
                     justCompleted={justCompleted === exercise.id}
                     isFinished={isFinished}
@@ -115,9 +123,21 @@ const WorkoutModePage: FC<Props> = ({
               </div>
 
               <div className={classes.actionBar}>
-                <button type="button" className={classes.actionButton} onClick={onFinish} disabled={isFinished}>
-                  {isFinished ? t('workoutMode.completed') : t('workoutMode.finish')}
-                </button>
+                <div className={classes.action}>
+                  {!isFinished && (
+                    <Button size="lg" fullWidth onClick={onFinish}>
+                      {t('workoutMode.finish')}
+                    </Button>
+                  )}
+                  <p className={classes.finished} role="status">
+                    {isFinished && (
+                      <>
+                        <CircleCheck size={20} aria-hidden />
+                        {t('workoutMode.completed')}
+                      </>
+                    )}
+                  </p>
+                </div>
               </div>
             </>
           )

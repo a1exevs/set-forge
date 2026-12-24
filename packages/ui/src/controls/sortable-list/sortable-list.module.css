@@ -1,0 +1,19 @@
+/* A column of items; a caller sets the space between them with `--sortable-list-gap` */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sortable-list-gap, var(--space-2));
+}
+
+.item {
+  position: relative;
+  transform: var(--sortable-transform, none);
+  transition: var(--sortable-transition, none);
+}
+
+/* The dragged item rides above its neighbours */
+.dragging {
+  z-index: 1;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+}

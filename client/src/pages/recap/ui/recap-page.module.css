@@ -1,0 +1,77 @@
+/* The recap draws its own forge world in both themes: dark by night, light by day. */
+.page {
+  composes: forgePalette from '@set-forge/ui/styles/forge-palette.module.css';
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--forge-bg);
+  color: var(--forge-text);
+}
+
+/* A phone-sized frame on wide screens, the whole screen on a phone */
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--forge-surface);
+
+  @media (--viewport-md) {
+    width: min(26rem, 100%);
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 1.75rem;
+    box-shadow:
+      0 0 0 var(--border-width-thin) var(--forge-coal),
+      0 1.875rem 5rem -1.875rem var(--forge-glow);
+  }
+}
+
+.message {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.messageTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+  text-wrap: balance;
+}
+
+.messageHint {
+  color: var(--forge-muted);
+  text-wrap: balance;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+}
+
+.skeleton {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-6) var(--space-6);
+}
+
+.sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

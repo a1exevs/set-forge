@@ -11,6 +11,7 @@
 //   7. tests live in `specs/` folders (Jest picks them up there), and `specs/` holds only tests and their helpers;
 //   8. kebab-case file and folder names (TanStack route files `__root.tsx` / `$id.tsx` excepted);
 //   9. no `export *` anywhere in src; no `eslint-disable` of FSD boundary rules, no blanket `eslint-disable`.
+// The kit (`packages/ui/src`) holds its own fixed folders and follows 6–9.
 // Exit code 1 lists every violation.
 
 import { type Dirent, existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -25,6 +26,9 @@ type SegmentPolicy = {
 
 const clientDir = join(import.meta.dirname, '..');
 const srcDir = join(clientDir, 'src');
+/** The kit shared with the public site: no FSD layers, the same names, specs and source rules. */
+const kitDir = join(clientDir, '..', 'packages', 'ui', 'src');
+const KIT_FOLDERS = new Set(['controls', 'lib', 'styles', 'workout']);
 
 const SLICE_SEGMENTS = new Set(['ui', 'model', 'api', 'lib', 'config']);
 const SHARED_SEGMENTS = new Set(['ui', 'model', 'api', 'lib', 'config']);
@@ -51,7 +55,7 @@ const BANNED_FILE =
 const SPEC_FILE = /\.spec\.unit\.tsx?$/;
 const SPEC_HELPERS = new Set(['test-utils.tsx', 'test-utils.ts']);
 
-/** kebab-case segments separated by dots: `home-page.tsx`, `button.module.scss`, `button.spec.unit.tsx`. */
+/** kebab-case segments separated by dots: `home-page.tsx`, `button.module.css`, `button.spec.unit.tsx`. */
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/;
 /** TanStack Router file routes: `__root.tsx`, `$id.tsx`. */
 const ROUTE_FILE = /^(__root|\$[a-z][a-zA-Z0-9]*)\.tsx$/;
@@ -166,8 +170,17 @@ function checkFsd(): void {
   }
 }
 
-function checkNamesByPurpose(): void {
-  walkFiles(srcDir, (path, entry, isDir) => {
+function checkKit(): void {
+  for (const entry of entries(kitDir)) {
+    const allowed = entry.isDirectory() ? KIT_FOLDERS.has(entry.name) : entry.name === 'index.ts';
+    if (!allowed) {
+      problems.push(`${rel(join(kitDir, entry.name))}: the kit holds index.ts and ${[...KIT_FOLDERS].join(', ')} only`);
+    }
+  }
+}
+
+function checkNamesByPurpose(root: string): void {
+  walkFiles(root, (path, entry, isDir) => {
     if (isDir && BANNED_FOLDERS.has(entry.name)) {
       problems.push(`${rel(path)}: "${entry.name}/" names the essence, not the purpose — see fsd-architecture §4`);
     }
@@ -177,8 +190,8 @@ function checkNamesByPurpose(): void {
   });
 }
 
-function checkSpecs(): void {
-  walkFiles(srcDir, (path, entry, isDir) => {
+function checkSpecs(root: string): void {
+  walkFiles(root, (path, entry, isDir) => {
     const inSpecs = rel(path).split('/').slice(0, -1).includes('specs');
     if (!isDir && SPEC_FILE.test(entry.name) && !inSpecs) {
       problems.push(`${rel(path)}: tests live in a specs/ folder next to the code they test`);
@@ -200,8 +213,8 @@ const FSD_RULES = [
 ];
 const DISABLE_DIRECTIVE = /eslint-disable(?:-next-line|-line)?(?<rules>[^\n*]*)/g;
 
-function checkSources(): void {
-  walkFiles(srcDir, (path, entry, isDir) => {
+function checkSources(root: string): void {
+  walkFiles(root, (path, entry, isDir) => {
     if (isDir || !/\.tsx?$/.test(entry.name) || entry.name === 'route-tree.gen.ts') {
       return;
     }
@@ -238,10 +251,13 @@ function checkKebab(dir: string): void {
 }
 
 checkFsd();
-checkNamesByPurpose();
-checkSpecs();
-checkSources();
-for (const dir of KEBAB_ROOTS.map(name => join(clientDir, name)).filter(existsSync)) {
+checkKit();
+for (const root of [srcDir, kitDir]) {
+  checkNamesByPurpose(root);
+  checkSpecs(root);
+  checkSources(root);
+}
+for (const dir of [...KEBAB_ROOTS.map(name => join(clientDir, name)).filter(existsSync), kitDir]) {
   checkKebab(dir);
 }
 

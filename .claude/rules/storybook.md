@@ -3,6 +3,7 @@ description: Storybook — one stories file next to every component, titles by F
 paths:
   - "client/src/**/ui/**"
   - "client/src/**/*.stories.tsx"
+  - "packages/ui/src/**"
   - "client/.storybook/**"
 ---
 
@@ -56,11 +57,11 @@ export const Variant: Story = {
   from `@storybook/test`, so the references show the open state, not the trigger.
 - Local state goes into a small `FC` demo (`StatefulSelect`) rendered by the story; the meta of such a component is
   annotated `Meta<typeof X>` instead of `satisfies`, so stories without `args` type-check.
-- No inline `style`: the `showcase` wrappers, or a `<component>.stories.module.scss` for classes the story itself
+- No inline `style`: the `showcase` wrappers, or a `<component>.stories.module.css` for classes the story itself
   needs (transition classes, a demo box).
 - One viewport (the default) for `shared` components.
 - The Accessibility panel (`@storybook/addon-a11y`, axe) is green on every story: a violation is fixed in the
-  component, not hidden in the story.
+  component, not hidden in the story. The visual check holds its `color-contrast` rule (§ Visual check).
 
 ## Pages, widgets, entities
 
@@ -89,7 +90,9 @@ quoted space does not survive npm on Windows.
 
 - The tree is what guards the markup: a role, a name or a state that changes with no visible change fails the
   check, so a state worth guarding is a story — there are no hand-written snapshot tests.
-
+- Then axe runs its `color-contrast` rule on the story in both themes: the second theme is set in place, unless the
+  story fixes its own (`globals.theme`) — its pair story covers the other one. A violation fails the story with the
+  element, its colors and their ratio.
 - A matrix story covers all its variants in one image, and `play` decides what the image shows.
 - The page takes the size of the story's `viewport.defaultViewport` (what the `build*StoryObj` helpers set), else
   `DEFAULT_VIEWPORT` of `client/tests/visual/helpers/stories.ts`; the image is the full page, portals included.
@@ -97,6 +100,8 @@ quoted space does not survive npm on Windows.
   frame; `mask: ['<selector>']` paints over an element that is random by design; `disableSnapshot: true` for a
   story that cannot hold still at all.
 - Nothing in a story depends on time, randomness or the network: fixtures and `fn()` only.
+- A reference holds one state; that two states keep the screen in place (a skeleton and what it stands for, a control
+  and its replacement) is a measurement of both stories in `client/tests/visual/tests/layout.spec.visual.ts`.
 
 ## Enforcement
 
@@ -108,7 +113,9 @@ quoted space does not survive npm on Windows.
 | JSDoc on every story not built by a `build<Viewport>StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Stories compile and render | `npm run client:build-storybook` |
 | Every story matches its reference image and accessibility tree, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
+| The measured pairs of states keep the screen in place | `npm run client:test:visual` · `client/tests/visual/tests/layout.spec.visual.ts` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
-| The Accessibility panel is green on every story | ❌ review |
-| No inline `style`; wrappers from `client/.storybook/showcase.tsx` or a `*.stories.module.scss` | ❌ review |
+| Every story meets WCAG 2 AA contrast in both themes, except text on a gradient or an image | `npm run client:test:visual` · `client/tests/visual/helpers/contrast.ts` |
+| The Accessibility panel is green on every story (the rules other than contrast) | ❌ review |
+| No inline `style`; wrappers from `client/.storybook/showcase.tsx` or a `*.stories.module.css` | ❌ review |

@@ -4,7 +4,9 @@ ENV HUSKY=0
 COPY package.json package-lock.json ./
 COPY server/package.json ./server/package.json
 COPY client/package.json ./client/package.json
+COPY landing/package.json ./landing/package.json
 COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
+COPY packages/ui/package.json ./packages/ui/package.json
 RUN npm ci --workspace @set-forge/server --include-workspace-root
 
 FROM deps AS build

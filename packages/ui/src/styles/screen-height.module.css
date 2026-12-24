@@ -1,0 +1,5 @@
+/* At least the visible screen: `dvh` follows a phone browser's toolbar, `vh` is the fallback without `dvh` */
+.screenHeight {
+  min-height: 100vh;
+  min-height: 100dvh;
+}

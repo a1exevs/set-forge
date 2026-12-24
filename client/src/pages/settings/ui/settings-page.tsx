@@ -4,7 +4,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { BrandWordmark, LanguageSelect } from '@shared/ui';
 
-import classes from './settings-page.module.scss';
+import classes from './settings-page.module.css';
 
 type Props = {
   t: Translate;
@@ -28,7 +28,9 @@ const SettingsPage: FC<Props> = ({ t, onBack }) => {
           <span className={classes.rowLabel} aria-hidden>
             {t('language.label')}
           </span>
-          <LanguageSelect ariaLabel={t('language.label')} className={classes.rowControl} />
+          <div className={classes.rowControl}>
+            <LanguageSelect ariaLabel={t('language.label')} />
+          </div>
         </section>
       </main>
     </div>

@@ -1,9 +1,8 @@
+import { Select } from '@set-forge/ui';
 import { Globe } from 'lucide-react';
 import { FC } from 'react';
 
 import { isLanguage, type Language, LANGUAGES } from '@shared/lib';
-
-import Select from '../select/select';
 
 type Props = {
   value: Language;
@@ -12,11 +11,10 @@ type Props = {
   ariaLabel: string;
   /** `field` for a settings row; `compact` (a globe and the language) for a footer or a page corner. */
   variant?: 'field' | 'compact';
-  className?: string;
 };
 
 /** One control for every place with a language choice: lists every supported language, each named in itself. */
-const LanguageSelect: FC<Props> = ({ value, onChange, ariaLabel, variant = 'field', className }) => (
+const LanguageSelect: FC<Props> = ({ value, onChange, ariaLabel, variant = 'field' }) => (
   <Select
     value={value}
     // Each name is in its own language, so it carries that language for screen readers.
@@ -33,7 +31,6 @@ const LanguageSelect: FC<Props> = ({ value, onChange, ariaLabel, variant = 'fiel
     ariaLabel={ariaLabel}
     appearance={variant}
     icon={variant === 'compact' ? <Globe size={16} strokeWidth={1.75} aria-hidden /> : undefined}
-    className={className}
   />
 );
 

@@ -1,0 +1,69 @@
+/* A plate of the page: cold, it is the app itself, in the theme of the app */
+.plate {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-page);
+
+  /* A word wider than the column, as with enlarged text, breaks instead of leaving the plate */
+  overflow-wrap: anywhere;
+
+  &:not(:first-child) {
+    border-block-start: var(--border-width-thin) solid var(--color-border-default);
+  }
+}
+
+.column {
+  container-type: inline-size;
+  width: min(100% - 2 * var(--space-6), 75rem);
+  margin-inline: auto;
+}
+
+/* Metal with a color of its own, the same in both themes: it re-points the colors of the kit for everything on it */
+.heated {
+  --color-bg-page: var(--plate-metal);
+  --color-bg-surface: var(--plate-raised);
+  --color-bg-raised: var(--plate-raised);
+  --color-bg-control: var(--plate-raised);
+  --color-bg-hover: var(--plate-hover);
+  --color-text-default: var(--plate-ink);
+  --color-text-muted: var(--plate-muted);
+  --color-text-subtle: var(--plate-muted);
+  --color-text-primary: var(--plate-ink);
+  --color-text-success: var(--plate-ink);
+  --color-text-danger: var(--plate-danger, var(--plate-ink));
+  --color-border-default: var(--plate-line);
+  --color-border-hover: var(--plate-ink);
+  --color-border-danger: var(--plate-danger, var(--plate-ink));
+  --color-primary: var(--plate-ink);
+  --color-primary-hover: var(--plate-muted);
+  --color-success: var(--plate-ink);
+  --color-progress-track: var(--plate-line);
+  --color-progress-from: var(--plate-ink);
+  --color-progress-to: var(--plate-ink);
+}
+
+.hot {
+  composes: heated;
+
+  --plate-metal: #f4581c;
+  --plate-raised: #ff7c47;
+  --plate-hover: #ff976c;
+  --plate-line: #c23c08;
+  --plate-ink: #170904;
+  --plate-muted: #260e05;
+}
+
+/* The accent of the brand, as steel turns blue */
+.blue {
+  composes: heated;
+
+  --plate-metal: #1e40af;
+  --plate-raised: #1e3a8a;
+  --plate-hover: #1d4ed8;
+  --plate-line: #60a5fa;
+  --plate-ink: #fff;
+  --plate-muted: #dbeafe;
+}
+
+.surface {
+  background-color: var(--color-bg-surface);
+}

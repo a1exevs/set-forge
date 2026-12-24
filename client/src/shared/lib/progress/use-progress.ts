@@ -1,6 +1,7 @@
+import type { Progress } from '@set-forge/ui/lib';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { type Progress, PROGRESS_MIN_VISIBLE_MS, PROGRESS_SHOW_AFTER_MS } from './progress';
+import { PROGRESS_MIN_VISIBLE_MS, PROGRESS_SHOW_AFTER_MS } from './progress';
 
 type ProgressControl<K extends string> = {
   /**

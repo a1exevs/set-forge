@@ -1,0 +1,98 @@
+/* Unfolds its height and fades in when it comes after the lists, so they slide down instead of jumping */
+.reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-bottom: var(--space-4);
+
+  > * {
+    min-height: 0;
+  }
+
+  &[data-animate] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: recap-banner-reveal var(--duration-slow) var(--ease-out) both;
+    }
+  }
+}
+
+@keyframes recap-banner-reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-bottom: 0;
+  }
+}
+
+.banner {
+  composes: forgePalette from '@set-forge/ui/styles/forge-palette.module.css';
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--forge-frost) 60%, transparent);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(100% 120% at 0% 100%, color-mix(in srgb, var(--forge-frost) 30%, transparent), transparent 60%),
+    var(--forge-surface);
+  color: var(--forge-text);
+}
+
+.close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: flex;
+  color: var(--forge-muted);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-right: var(--space-8);
+}
+
+.anvil {
+  display: block;
+  flex-shrink: 0;
+  width: 4.5rem;
+}
+
+.text {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forge-heat);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.open {
+  display: block;
+  margin-top: var(--space-4);
+  padding: var(--space-2);
+  border: var(--border-width-thick) solid var(--forge-frost-text);
+  border-radius: var(--radius-lg);
+  color: var(--forge-frost-text);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--duration-base) var(--ease-standard);
+
+  &:hover {
+    background-color: var(--forge-note-bg);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-thick) solid var(--forge-frost-text);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

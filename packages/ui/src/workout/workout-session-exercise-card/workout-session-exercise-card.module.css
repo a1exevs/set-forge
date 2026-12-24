@@ -1,0 +1,168 @@
+.exerciseCard {
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thick) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-standard);
+  user-select: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:active {
+    transform: scale(0.98);
+    border-color: var(--color-primary);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
+  }
+
+  &.completed {
+    /* Hex: a modern `rgb()` would move the gradient to oklab */
+    --exercise-card-tint: #34d3990d;
+
+    border-color: var(--color-success);
+    background: linear-gradient(135deg, var(--color-bg-raised), var(--exercise-card-tint));
+  }
+}
+
+.exerciseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  min-height: var(--size-touch-target);
+}
+
+.exerciseInfo {
+  flex: 1;
+}
+
+.exerciseName {
+  display: block;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-default);
+  margin-bottom: var(--space-1);
+}
+
+.muscleBadge {
+  display: inline-block;
+  background-color: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.checkmark {
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-success);
+  font-weight: var(--font-weight-bold);
+}
+
+.checkEnter {
+  transition: all var(--duration-slow) var(--ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.checkEnterFrom {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.checkEnterTo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkLeave {
+  transition: all var(--duration-slow) var(--ease-in);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.checkLeaveFrom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkLeaveTo {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.exerciseDetails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.detail {
+  text-align: center;
+}
+
+.detailLabel {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-1);
+}
+
+.detailValue {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+}
+
+.progressBarContainer {
+  height: 0.75rem;
+  background-color: var(--color-progress-track);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.progressBar {
+  width: var(--progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
+  border-radius: var(--radius-lg);
+  transition: width var(--duration-slow) var(--ease-standard);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.progressCompleted {
+    background: var(--color-success);
+  }
+}
+
+.hint {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+  margin: 0;
+}
+
+/* The lift follows a pointer that hovers; a tap on a touch screen would leave it stuck */
+@media (hover: hover) and (pointer: fine) {
+  .exerciseCard {
+    &:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-0.125rem);
+      box-shadow: var(--shadow-md);
+    }
+  }
+}

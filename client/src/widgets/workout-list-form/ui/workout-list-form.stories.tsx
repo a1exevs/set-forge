@@ -12,6 +12,7 @@ import {
 import { ConfirmDialogProvider } from '@shared/ui';
 
 import WorkoutListForm from './workout-list-form-logic-layer';
+import classes from './workout-list-form.stories.module.css';
 
 const meta = {
   title: 'Widgets/WorkoutListForm',
@@ -151,4 +152,9 @@ export const ServerErrorsDesktop = buildDesktopStoryObj<typeof meta>({
 /** The same on a phone, where the error lines wrap under narrow fields. */
 export const ServerErrorsMobile = buildMobileStoryObj<typeof meta>({
   render: () => renderWithProvider(serverErrorArgs),
+});
+
+/** A desktop screen with the form in a column as narrow as a phone: it lays out as on a phone, by its container. */
+export const EditModeNarrowColumnDesktop = buildDesktopStoryObj<typeof meta>({
+  render: () => <div className={classes.narrowColumn}>{renderWithProvider(editModeArgs)}</div>,
 });

@@ -1,7 +1,22 @@
+import postcssGlobalData from '@csstools/postcss-global-data';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
-import { defineConfig, loadEnv } from 'vite';
+import postcssCustomMedia from 'postcss-custom-media';
+import postcssNesting from 'postcss-nesting';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+
+import { servePublicSite } from './scripts/public-site';
+
+const publicSite: Plugin = {
+  name: 'set-forge:public-site',
+  configureServer: server => {
+    server.middlewares.use(servePublicSite);
+  },
+  configurePreviewServer: server => {
+    server.middlewares.use(servePublicSite);
+  },
+};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -45,6 +60,7 @@ export default defineConfig(({ mode }) => {
         generatedRouteTree: './src/app/router/route-tree.gen.ts',
       }),
       react(),
+      publicSite,
     ],
     resolve: {
       alias: {
@@ -55,17 +71,19 @@ export default defineConfig(({ mode }) => {
         '@shared': resolve(__dirname, './src/shared'),
       },
     },
+    build: {
+      // The first versions with container queries (2022 – early 2023): @container is never lowered.
+      target: ['es2022', 'chrome105', 'edge105', 'safari16', 'firefox110'],
+    },
     css: {
-      preprocessorOptions: {
-        scss: {
-          // Every stylesheet gets the tokens and the mixins of shared/ui/styles without an @use of its own.
-          additionalData: ['variables', 'mixins']
-            .map(
-              (name: string): string =>
-                `@use "${resolve(__dirname, `./src/shared/ui/styles/${name}.scss`).replace(/\\/g, '/')}" as *;`,
-            )
-            .join(' '),
-        },
+      // Native nesting and @custom-media, lowered for the build targets; drop each plugin once the targets have it.
+      // The breakpoints are global: every module is processed on its own and sees no other file.
+      postcss: {
+        plugins: [
+          postcssNesting(),
+          postcssGlobalData({ files: [resolve(__dirname, '../packages/ui/src/styles/tokens/viewport.css')] }),
+          postcssCustomMedia(),
+        ],
       },
     },
   };

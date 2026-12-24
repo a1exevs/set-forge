@@ -58,6 +58,7 @@ const SESSION: WorkoutSession = {
 
 const baseProps = {
   t,
+  language: 'en' as const,
   loadingPhase: 'content' as const,
   justCompleted: null,
   isFinished: false,
@@ -117,6 +118,20 @@ describe('WorkoutModePage', () => {
     expect(screen.getByText('Bench Press')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Finish workout' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Start workout' })).not.toBeInTheDocument();
+  });
+
+  it('puts the finished message into the status region that was there during the training', () => {
+    const training = { ...baseProps, phase: 'training' as const, workoutList: WORKOUT_LIST, session: SESSION };
+    const { rerender } = render(<WorkoutModePage {...training} />);
+    // A screen reader announces a change of a live region, not a region that appears with its text
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+
+    rerender(<WorkoutModePage {...training} isFinished />);
+
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status).toHaveTextContent('Workout completed');
+    expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
   });
 
   it('calls onStart when Start workout is clicked', async () => {

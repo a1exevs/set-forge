@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { cssVars, type Snowflake } from '@shared/lib';
 
-import classes from './snowfall.module.scss';
+import classes from './snowfall.module.css';
 
 type Props = {
   flakes: Snowflake[];

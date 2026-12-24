@@ -1,0 +1,126 @@
+.container {
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
+  padding: var(--space-4);
+  padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-4));
+}
+
+.header {
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--width-content);
+  margin: 0 auto;
+  gap: var(--space-2);
+}
+
+.main {
+  max-width: var(--width-content);
+  margin: 0 auto;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-4);
+}
+
+.email {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  display: flex;
+
+  > * {
+    min-width: 10rem;
+  }
+}
+
+.dangerZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: var(--border-width-thin) solid var(--color-border-default);
+}
+
+.dangerHint {
+  max-width: 28rem;
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.legal {
+  margin-top: var(--space-12);
+}
+
+@media (--viewport-md) {
+  .container {
+    padding: var(--space-8);
+    padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
+  }
+}
+
+/* Unfolds when the recap answers after the profile is on screen, the same way the Home banner does */
+.recapReveal {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  > * {
+    min-height: 0;
+  }
+
+  &[data-animate] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: profile-recap-reveal var(--duration-slow) var(--ease-out) both;
+    }
+  }
+}
+
+@keyframes profile-recap-reveal {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.recapRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition: background-color var(--duration-base) var(--ease-standard);
+
+  &:hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+.recapAnvil {
+  display: block;
+  flex-shrink: 0;
+  width: 2.25rem;
+}
+
+.recapLabel {
+  flex: 1;
+  font-weight: var(--font-weight-semibold);
+}

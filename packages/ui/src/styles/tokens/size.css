@@ -1,0 +1,16 @@
+/* Sizes by meaning: controls, fixed bars and content columns */
+:root {
+  /* A comfortable touch target (WCAG 2.5.5 AAA, Apple HIG); AA 2.5.8 needs 24px */
+  --size-touch-target: 44px;
+  --size-control-sm: 36px;
+  --size-control-lg: 52px;
+  --size-fab: 56px;
+  --size-tabs-bar: 3.5rem;
+
+  /* Content columns */
+  --width-content: 50rem;
+  --width-prose: 45rem;
+  --width-form: 37.5rem;
+  --width-dialog: 31.25rem;
+  --width-narrow: 25rem;
+}

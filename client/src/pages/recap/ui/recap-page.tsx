@@ -9,7 +9,7 @@ import RecapChronotypeSlide from './recap-chronotype-slide';
 import RecapCoverSlide from './recap-cover-slide';
 import RecapFavouriteSlide from './recap-favourite-slide';
 import RecapMusclesSlide from './recap-muscles-slide';
-import classes from './recap-page.module.scss';
+import classes from './recap-page.module.css';
 import RecapProgressSlide from './recap-progress-slide';
 import RecapRankSlide from './recap-rank-slide';
 import RecapSparks from './recap-sparks-logic-layer';
@@ -59,9 +59,11 @@ const RecapPage: FC<Props> = ({
 }) => {
   const renderMessage = (title: string, hint: string): ReactNode => (
     <>
-      <IconButton className={classes.close} aria-label={t('recap.close')} onClick={onClose}>
-        <X size={20} aria-hidden="true" />
-      </IconButton>
+      <div className={classes.close}>
+        <IconButton variant="inherit" aria-label={t('recap.close')} onClick={onClose}>
+          <X size={20} aria-hidden="true" />
+        </IconButton>
+      </div>
       <div className={classes.message}>
         <h1 className={classes.messageTitle}>{title}</h1>
         <p className={classes.messageHint}>{hint}</p>

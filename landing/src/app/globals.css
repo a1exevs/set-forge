@@ -1,0 +1,18 @@
+@import '@set-forge/ui/styles/tokens.css';
+@import '@set-forge/ui/styles/base.css';
+
+/* The theme of the app, set by the entry script; dark unless the visitor chose the light one there */
+:root {
+  color-scheme: dark;
+
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+}
+
+/* Under the sticky panel of the engineering view (figures-panel.module.css) nothing gets the focus unseen */
+@media (min-height: 40em) {
+  :root[data-engineering] {
+    scroll-padding-block-end: calc(var(--figures-panel-height, 0rem) + var(--space-4));
+  }
+}

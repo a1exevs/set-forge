@@ -1,0 +1,74 @@
+.container {
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
+  padding: var(--space-4);
+  padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-4));
+}
+
+.header {
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--width-content);
+  margin: 0 auto;
+  gap: var(--space-2);
+}
+
+.count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+.main {
+  max-width: var(--width-content);
+  margin: 0 auto;
+}
+
+.empty,
+.stateMessage {
+  text-align: center;
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text-muted);
+
+  p {
+    margin-bottom: var(--space-2);
+  }
+}
+
+.emptyHint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sentinel {
+  height: 0.0625rem;
+}
+
+/* The rows of the next page continue the list at its own spacing */
+.nextPageSkeleton {
+  margin-top: var(--space-4);
+}
+
+@media (--viewport-md) {
+  .container {
+    padding: var(--space-8);
+    padding-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0) + var(--space-8));
+  }
+}
+
+/* Loading: the skeleton fills the first screen and never scrolls */
+.containerLoading {
+  composes: loadingScreen from '@set-forge/ui/styles/loading-screen.module.css';
+
+  --loading-screen-fade-bottom: calc(var(--size-tabs-bar) + env(safe-area-inset-bottom, 0));
+}

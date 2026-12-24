@@ -7,12 +7,12 @@ describe('resolveRedirectTarget', () => {
   });
 
   it('falls back to home without a target', () => {
-    expect(resolveRedirectTarget(undefined)).toBe('/');
-    expect(resolveRedirectTarget('')).toBe('/');
+    expect(resolveRedirectTarget(undefined)).toBe('/lists');
+    expect(resolveRedirectTarget('')).toBe('/lists');
   });
 
   it('rejects targets outside the app', () => {
-    expect(resolveRedirectTarget('https://evil.example')).toBe('/');
-    expect(resolveRedirectTarget('//evil.example')).toBe('/');
+    expect(resolveRedirectTarget('https://evil.example')).toBe('/lists');
+    expect(resolveRedirectTarget('//evil.example')).toBe('/lists');
   });
 });

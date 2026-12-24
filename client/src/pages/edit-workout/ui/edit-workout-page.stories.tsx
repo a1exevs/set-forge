@@ -1,4 +1,5 @@
 import type { Meta } from '@storybook/react';
+import type { JSX } from 'react';
 
 import { mockWorkoutList } from 'storybook-dir/fixtures/workout-lists';
 import {

@@ -1,20 +1,18 @@
-import { ChevronDown } from 'lucide-react';
-import { FC, RefObject } from 'react';
+import { FC, JSX, RefObject } from 'react';
 
-import type { MuscleGroup } from '@entities/workout-exercise';
 import type { WorkoutSession } from '@entities/workout-session';
-import { isExerciseComplete, type WorkoutSessionExercise } from '@entities/workout-session-exercise';
-import { formatNumber, type Language, type LoadingPhase, type Translate } from '@shared/lib';
+import { WorkoutRecord } from '@entities/workout-session-exercise';
+import type { Language, LoadingPhase, Translate } from '@shared/lib';
 import { BrandWordmark } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HistoryPageSkeleton from './history-page-skeleton';
-import classes from './history-page.module.scss';
+import classes from './history-page.module.css';
 
 type Props = {
   t: Translate;
   language: Language;
-  swipeRef: RefObject<HTMLDivElement>;
+  swipeRef: RefObject<HTMLDivElement | null>;
   sessions: WorkoutSession[];
   total: number;
   loadingPhase: LoadingPhase;
@@ -23,10 +21,9 @@ type Props = {
   showNextPageSkeleton: boolean;
   expandedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
-  sentinelRef: RefObject<HTMLDivElement>;
+  sentinelRef: RefObject<HTMLDivElement | null>;
   formatSessionDate: (iso: string | null) => string;
   formatSummary: (session: WorkoutSession) => string;
-  formatMuscleGroup: (group: MuscleGroup) => string;
 };
 
 const HistoryPage: FC<Props> = ({
@@ -43,7 +40,6 @@ const HistoryPage: FC<Props> = ({
   sentinelRef,
   formatSessionDate,
   formatSummary,
-  formatMuscleGroup,
 }) => {
   const renderBody = (): JSX.Element | null => {
     if (loadingPhase === 'skeleton') {
@@ -74,66 +70,19 @@ const HistoryPage: FC<Props> = ({
     return (
       <>
         <div className={classes.list}>
-          {sessions.map((session: WorkoutSession) => {
-            const isOpen = Boolean(expandedIds[session.id]);
-
-            return (
-              <div key={session.id} className={classes.card}>
-                <button
-                  type="button"
-                  className={classes.cardButton}
-                  aria-expanded={isOpen}
-                  onClick={(): void => onToggle(session.id)}
-                >
-                  <div className={classes.cardInfo}>
-                    <h2 className={classes.cardTitle}>{session.workoutListName}</h2>
-                    <div className={classes.cardMeta}>
-                      <span>{formatSessionDate(session.finishedAt ?? session.startedAt)}</span>
-                      <span>{formatSummary(session)}</span>
-                    </div>
-                  </div>
-                  <ChevronDown
-                    className={isOpen ? `${classes.chevron} ${classes.chevronOpen}` : classes.chevron}
-                    size={20}
-                    strokeWidth={1.75}
-                    aria-hidden
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className={classes.details}>
-                    {session.exercises.map((exercise: WorkoutSessionExercise) => {
-                      const done = isExerciseComplete(exercise);
-
-                      return (
-                        <div key={exercise.id} className={classes.exerciseRow}>
-                          <div className={classes.exerciseMain}>
-                            <div className={classes.exerciseName}>
-                              {exercise.name}
-                              <span className={classes.muscleBadge}>{formatMuscleGroup(exercise.muscleGroup)}</span>
-                            </div>
-                            <div className={classes.exerciseSub}>
-                              {t('history.exerciseLine', {
-                                weight: formatNumber(exercise.weight, language),
-                                count: exercise.reps,
-                              })}
-                            </div>
-                          </div>
-                          <span
-                            className={
-                              done ? `${classes.exerciseSets} ${classes.exerciseSetsDone}` : classes.exerciseSets
-                            }
-                          >
-                            {exercise.completedSets}/{exercise.sets}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {sessions.map((session: WorkoutSession) => (
+            <WorkoutRecord
+              key={session.id}
+              t={t}
+              language={language}
+              title={session.workoutListName}
+              dateText={formatSessionDate(session.finishedAt ?? session.startedAt)}
+              summaryText={formatSummary(session)}
+              exercises={session.exercises}
+              isOpen={Boolean(expandedIds[session.id])}
+              onToggle={(): void => onToggle(session.id)}
+            />
+          ))}
         </div>
 
         <div ref={sentinelRef} className={classes.sentinel} aria-hidden />

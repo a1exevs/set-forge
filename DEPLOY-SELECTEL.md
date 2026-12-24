@@ -317,7 +317,7 @@ This builds images and starts four containers:
 |-----------|------|
 | `mysql` | Database (no public port) |
 | `server-prod` | Nest API (internal network) |
-| `client-prod` | nginx: SPA + `/api/` proxy |
+| `client-prod` | nginx: public site at `/`, SPA, `/api/` proxy |
 | `caddy` | HTTPS on ports 80/443 |
 
 The first run may take several minutes (image build). Watch the logs:
@@ -852,7 +852,7 @@ Internet
 [Caddy :443/:80]  ← TLS, SITE_ADDRESS
    │
    ▼
-[client-prod nginx :80]  ← SPA + /api/ → server-prod
+[client-prod nginx :80]  ← public site + SPA + /api/ → server-prod
    │
    ├──► [server-prod :5000]  ← Nest API
    │         │
