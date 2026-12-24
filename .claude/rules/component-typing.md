@@ -3,6 +3,7 @@ description: React component typing — FC<Props>, named props types, typed inli
 paths:
   - "client/**"
   - "packages/ui/**"
+  - "landing/**"
 ---
 
 # Component Typing

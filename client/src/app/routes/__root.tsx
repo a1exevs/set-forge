@@ -3,6 +3,7 @@ import { createRootRouteWithContext, Outlet, redirect } from '@tanstack/react-ro
 import type { JSX } from 'react';
 
 import { bootstrapSessionAndPrimeCache, getCachedCurrentUser } from '@entities/session';
+import { HOME_PATH } from '@shared/config';
 import { createSingleFlight } from '@shared/lib';
 import { DocumentReconsentGate } from '@widgets/document-reconsent';
 import { HolidaySnow } from '@widgets/holiday-snow';
@@ -52,7 +53,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     if (GUEST_ONLY_PATHS.has(path)) {
       if (getCachedCurrentUser(context.queryClient)) {
-        throw redirect({ to: '/' });
+        throw redirect({ to: HOME_PATH });
       }
       return;
     }

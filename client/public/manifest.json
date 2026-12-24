@@ -1,7 +1,7 @@
 {
   "short_name": "Set Forge",
   "name": "Set Forge — Workout Planner & Strength Training Tracker",
-  "description": "Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.",
+  "description": "Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.",
   "version": "0.9.1",
   "icons": [
     {
@@ -20,7 +20,8 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "id": "/",
+  "start_url": "/lists",
   "display": "standalone",
   "theme_color": "#111827",
   "background_color": "#111827"

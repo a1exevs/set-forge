@@ -22,7 +22,7 @@ const WorkoutModePageSkeleton = withTranslate(WorkoutModePageSkeletonPresentatio
 
 const renderWorkoutModePage = (session: WorkoutSession | null) => (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => (
       <WorkoutModePageLogicLayer
         workoutList={mockWorkoutList}
@@ -71,7 +71,7 @@ export const FinishedMobile = buildMobileStoryObj<typeof meta>({ render: renderF
 
 const renderLoading = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => <WorkoutModePageSkeleton />,
   });
 

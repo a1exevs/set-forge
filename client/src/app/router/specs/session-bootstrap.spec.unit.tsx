@@ -47,7 +47,7 @@ describe('Session bootstrap in the router', () => {
   // @invariant session/bootstrap-once
   it('verifies the session once per app open — navigation and link intent never bootstrap again', async () => {
     const queryClient = createTestQueryClient();
-    const router = createTestRouter('/', queryClient);
+    const router = createTestRouter('/lists', queryClient);
     renderApp(router, queryClient);
 
     await screen.findByText('Workout lists');
@@ -72,7 +72,7 @@ describe('Session bootstrap in the router', () => {
     await screen.findByRole('button', { name: 'Log out' });
     await act(() => router.navigate({ to: '/create' }));
     await screen.findByText('New Workout List');
-    await act(() => router.navigate({ to: '/' }));
+    await act(() => router.navigate({ to: '/lists' }));
     await screen.findByText('Workout lists');
 
     expect(bootstrapSessionAndPrimeCache).toHaveBeenCalledTimes(1);
@@ -122,7 +122,7 @@ describe('Session bootstrap in the router', () => {
       renderApp(router, queryClient);
 
       await screen.findByText('Workout lists');
-      expect(router.state.location.pathname).toBe('/');
+      expect(router.state.location.pathname).toBe('/lists');
       expect(bootstrapSessionAndPrimeCache).not.toHaveBeenCalled();
     });
   });

@@ -5,7 +5,7 @@ import { renderWithRouter } from 'storybook-dir/render-with-router';
 
 import MainTabsBar from './main-tabs-bar-logic-layer';
 
-const MAIN_TAB_PATHS = ['/', '/history', '/profile'];
+const MAIN_TAB_PATHS = ['/lists', '/history', '/profile'];
 
 const renderMainTabsBar = (initialEntry: string): ReactElement =>
   renderWithRouter({
@@ -25,7 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 /** The bar reads the active tab from the router: home. */
 export const HomeActive: Story = {
-  render: (): ReactElement => renderMainTabsBar('/'),
+  render: (): ReactElement => renderMainTabsBar('/lists'),
 };
 
 /** The router is on `/history`: the history tab is active. */

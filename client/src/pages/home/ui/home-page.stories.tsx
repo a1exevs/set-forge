@@ -28,7 +28,7 @@ const renderHomePage =
   ({ recapYear, recapAvailable, workoutLists = mockWorkoutLists }: RecapState = NO_RECAP) =>
   (): ReturnType<typeof renderWithPageRouter> =>
     renderWithPageRouter({
-      initialEntries: ['/'],
+      initialEntries: ['/lists'],
       component: (): JSX.Element => (
         <HomePageLogicLayer
           workoutLists={workoutLists}
@@ -66,7 +66,7 @@ export const Mobile = buildMobileStoryObj<typeof meta>({ render: renderHomePage(
 
 const renderHomePageLoading = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => (
       <HomePage
         swipeRef={createRef<HTMLDivElement>()}

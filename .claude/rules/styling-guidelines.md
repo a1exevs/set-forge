@@ -3,14 +3,16 @@ description: Styling — CSS modules next to components, camelCase classes, comp
 paths:
   - "client/**"
   - "packages/ui/**"
+  - "landing/**"
 ---
 
 # Styling Guidelines
 
 Styles are plain CSS: component styles are CSS modules next to the component, global styles live in
-`client/src/app/styles/global.css`. No preprocessor — what CSS lacks for us (nesting on older targets,
-`@custom-media`) PostCSS lowers at build (`css.postcss` in `client/vite.config.ts`); each plugin goes once the build
-targets support the feature natively.
+`packages/ui/src/styles/base.css`, the app's own in `client/src/app/styles/global.css`. No preprocessor — what
+CSS lacks for us (nesting on older targets, `@custom-media`) PostCSS lowers at build (`css.postcss` in
+`client/vite.config.ts`, `landing/postcss.config.mjs`); each plugin goes once the build targets support the feature
+natively.
 
 ## CSS modules
 

@@ -1,6 +1,6 @@
 - banner:
   - link "← Back":
-    - /url: /
+    - /url: /lists
   - heading "Push Day" [level=1]
   - text: 1 / 2 exercises 50%
 - main:

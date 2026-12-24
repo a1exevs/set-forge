@@ -1,5 +1,6 @@
 export { default as BrandWordmark } from './controls/brand-wordmark/brand-wordmark';
 export { default as Button } from './controls/button/button';
+export { default as ButtonLink } from './controls/button-link/button-link';
 export { default as Dialog } from './controls/dialog/dialog';
 export { default as ForgeAnvil } from './controls/forge-anvil/forge-anvil';
 export { default as IconButton } from './controls/icon-button/icon-button';

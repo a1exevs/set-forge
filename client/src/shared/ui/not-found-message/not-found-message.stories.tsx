@@ -22,7 +22,7 @@ const meta = {
   },
   render: (args): ReactElement =>
     renderWithRouter({
-      paths: [args.backToLink ?? '/'],
+      paths: [args.backToLink ?? '/lists'],
       component: (): ReactElement => <NotFoundMessage {...args} />,
     }),
 } satisfies Meta<typeof NotFoundMessage>;

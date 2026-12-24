@@ -25,7 +25,7 @@ const meta = {
     onClose: fn(),
   },
   render: (args): ReturnType<typeof renderWithPageRouter> =>
-    renderWithPageRouter({ initialEntries: ['/'], component: (): ReactElement => <RecapBanner {...args} /> }),
+    renderWithPageRouter({ initialEntries: ['/lists'], component: (): ReactElement => <RecapBanner {...args} /> }),
   parameters: {
     docs: {
       description: {

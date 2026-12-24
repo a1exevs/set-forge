@@ -28,7 +28,7 @@ jest.mock('@tanstack/react-router', () => ({
     </a>
   ),
   useRouterState: ({ select }: { select: (state: { location: { pathname: string } }) => string }): string =>
-    select({ location: { pathname: '/' } }),
+    select({ location: { pathname: '/lists' } }),
   useNavigate: () => jest.fn(),
 }));
 

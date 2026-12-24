@@ -2,6 +2,7 @@ const { isAbsolute, join, relative, sep } = require("node:path");
 
 const clientDir = join(__dirname, "client");
 const serverDir = join(__dirname, "server");
+const landingDir = join(__dirname, "landing");
 const kitDir = join(__dirname, "packages", "ui");
 
 /**
@@ -89,9 +90,19 @@ function kitTsTasks(files) {
  * @param {string[]} files
  * @returns {string[]}
  */
-function kitCssTasks(files) {
+function sharedCssTasks(files) {
   const quoted = files.map((f) => JSON.stringify(f)).join(" ");
   return [`prettier --write ${quoted}`, `stylelint --config client/stylelint.config.mjs --fix ${quoted}`];
+}
+
+/**
+ * @param {string[]} files
+ * @returns {string[]}
+ */
+function landingTsTasks(files) {
+  const quoted = files.map((f) => JSON.stringify(f)).join(" ");
+  const rel = files.map((f) => quoteFileArg(relative(landingDir, f).split(sep).join("/"))).join(" ");
+  return [`prettier --write ${quoted}`, `npm exec -w @set-forge/landing -- eslint --config eslint.config.ts --fix ${rel}`];
 }
 
 function serverTsTasks(files) {
@@ -109,7 +120,9 @@ module.exports = {
   "client/**/*.{ts,tsx}": clientTsTasks,
   "client/{src,.storybook}/**/*.css": clientCssTasks,
   "packages/ui/**/*.{ts,tsx}": kitTsTasks,
-  "packages/ui/src/**/*.css": kitCssTasks,
+  "packages/ui/src/**/*.css": sharedCssTasks,
+  "landing/{src,scripts}/**/*.{ts,tsx}": landingTsTasks,
+  "landing/src/**/*.css": sharedCssTasks,
   "{scripts/**/*.ts,packages/eslint-config/**/*.ts,eslint.config.ts}": ["prettier --write", "eslint --fix"],
   "lint-staged.config.cjs": ["eslint --fix"],
   "server/{src,test}/**/*.ts": serverTsTasks,

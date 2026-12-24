@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { FC, useState } from 'react';
 
 import type { CreateWorkoutListDto } from '@entities/workout-list';
+import { HOME_PATH } from '@shared/config';
 import { toastError, toastSuccess, useProgress, useT } from '@shared/lib';
 import { formServerErrors, WorkoutListForm } from '@widgets/workout-list-form';
 
@@ -19,7 +20,7 @@ const CreateWorkoutPageLogicLayer: FC<Props> = ({ onCreate }) => {
     try {
       if (await run('save', () => onCreate(dto))) {
         toastSuccess(t('workoutList.toasts.created'));
-        navigate({ to: '/' });
+        navigate({ to: HOME_PATH });
       }
     } catch (error: unknown) {
       // The form shows what it has a field for; the rest, or a failure without errors, goes to the toast.
@@ -40,7 +41,7 @@ const CreateWorkoutPageLogicLayer: FC<Props> = ({ onCreate }) => {
       serverFieldErrors={serverFieldErrors}
       onSubmit={(dto: CreateWorkoutListDto): void => void onSubmit(dto)}
       onCancel={(): void => {
-        navigate({ to: '/' });
+        navigate({ to: HOME_PATH });
       }}
     />
   );

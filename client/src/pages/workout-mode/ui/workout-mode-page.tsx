@@ -6,6 +6,7 @@ import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exe
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
+import { HOME_PATH } from '@shared/config';
 import { cssVars, type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
 import { Button, NotFoundMessage } from '@shared/ui';
 
@@ -71,7 +72,7 @@ const WorkoutModePage: FC<Props> = ({
     <div className={classes.container}>
       <header className={classes.header}>
         <div className={classes.headerTop}>
-          <Link to="/" className={classes.backButton}>
+          <Link to={HOME_PATH} className={classes.backButton}>
             ← {t('common.back')}
           </Link>
         </div>

@@ -21,7 +21,7 @@ Workout planning and strength tracking web app (React, Vite, TanStack Router, FS
 
 ## Description
 
-Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.
+Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.
 
 **State:** server data via TanStack Query; client-only UI state (e.g. theme) via Zustand where needed.
 
