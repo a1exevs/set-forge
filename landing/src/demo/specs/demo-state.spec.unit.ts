@@ -33,7 +33,7 @@ describe('the demo workout', () => {
 
     const finished = reduceDemo(almost, log('row', 180_000));
     expect(finished.finishedAt).toBe(180_000);
-    expect(minutesOf(finished)).toBe(3);
-    expect(reduceDemo(finished, { type: 'restart' })).toEqual(startDemo(program));
+    expect(finished.history.map(minutesOf)).toEqual([3]);
+    expect(reduceDemo(finished, { type: 'restart' })).toEqual({ ...startDemo(program), history: finished.history });
   });
 });

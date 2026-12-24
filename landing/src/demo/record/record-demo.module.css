@@ -1,3 +1,8 @@
+.records {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .waiting {
   padding: var(--space-8) var(--space-6);
   border: var(--border-width-thick) dashed var(--color-border-default);

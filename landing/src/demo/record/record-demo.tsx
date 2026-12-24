@@ -1,37 +1,26 @@
-import { WorkoutRecord, type WorkoutSessionExercise } from '@set-forge/ui';
-import type { Language, Translate } from '@set-forge/ui/lib';
 import type { FC } from 'react';
 
 import classes from './record-demo.module.css';
+import RecordItem from './record-item-logic-layer';
 import type { DemoTexts } from '../../texts/texts';
+import type { FinishedWorkout } from '../demo-state';
 
 type Props = {
-  t: Translate;
-  language: Language;
   texts: DemoTexts;
-  /** The day of the workout, or null until it is finished. */
-  dateText: string | null;
-  summaryText: string;
-  workout: WorkoutSessionExercise[];
-  isOpen: boolean;
-  onToggle: () => void;
+  /** The finished workouts, the latest first. */
+  records: FinishedWorkout[];
 };
 
-const RecordDemo: FC<Props> = ({ t, language, texts, dateText, summaryText, workout, isOpen, onToggle }) =>
-  dateText === null ? (
+const RecordDemo: FC<Props> = ({ texts, records }) =>
+  records.length === 0 ? (
     <p className={classes.waiting}>{texts.recordWaits}</p>
   ) : (
-    <div className={classes.record}>
-      <WorkoutRecord
-        t={t}
-        language={language}
-        title={texts.programName}
-        dateText={dateText}
-        summaryText={summaryText}
-        exercises={workout}
-        isOpen={isOpen}
-        onToggle={onToggle}
-      />
+    <div className={classes.records}>
+      {records.map((record: FinishedWorkout) => (
+        <div key={record.finishedAt} className={classes.record}>
+          <RecordItem record={record} />
+        </div>
+      ))}
     </div>
   );
 

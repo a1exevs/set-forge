@@ -10,11 +10,16 @@
 }
 
 .total {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   padding: var(--space-2) 0;
   background-color: var(--color-bg-page);
+
+  /* A phone held sideways has no height to spare */
+  @media (min-height: 40em) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
   font-size: var(--font-size-xl);
   overflow-wrap: anywhere;
 }

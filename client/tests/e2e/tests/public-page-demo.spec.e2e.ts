@@ -37,7 +37,7 @@ test.describe('Demo of the public page', () => {
 
     await logSet(card(page, 'Bench press'));
     await expect(card(page, 'Bench press')).toContainText('1 / 3');
-    await expect(training(page).getByRole('status')).toHaveText(/^560 kg lifted$/);
+    await expect(training(page).getByRole('status').first()).toHaveText(/^560 kg lifted$/);
     await logSet(card(page, 'Bench press'));
     await logSet(card(page, 'Bench press'));
     for (let set = 0; set < 3; set += 1) {
@@ -47,10 +47,23 @@ test.describe('Demo of the public page', () => {
       await logSet(card(page, 'Biceps curl'));
     }
 
-    await expect(training(page).getByRole('status')).toHaveText(/^3,516 kg lifted$/);
+    await expect(training(page).getByRole('status').first()).toHaveText(/^3,516 kg lifted$/);
     const record = section(page, 'Cooled down, written down');
     await record.getByRole('button', { name: /Upper body/ }).click();
     await expect(record.getByText('70 kg × 8 reps')).toBeVisible();
+
+    await training(page).getByRole('button', { name: 'Train again' }).click();
+    await expect(training(page).getByRole('group', { name: 'Upper body' })).toBeFocused();
+    await expect(training(page).getByRole('status').first()).toHaveText(/^0 kg lifted$/);
+    await expect(record.getByRole('button', { name: /Upper body/ })).toBeVisible();
+  });
+
+  test('waits for its script instead of losing what is typed before it', async ({ page }) => {
+    await page.route('**/_next/**/*.js', route => route.abort());
+    await page.goto('/en');
+    const weight = page.locator('section', { hasText: 'Put your workout together' }).locator('input').first();
+    await expect(weight).toHaveValue('62.5');
+    expect(await weight.evaluate(input => input.closest('[inert]') !== null)).toBe(true);
   });
 
   test('works from the keyboard with reduced motion', async ({ page }) => {
@@ -69,6 +82,10 @@ test.describe('Demo of the public page', () => {
     await logSetByKeyboard(card(page, 'Biceps curl'));
     await expect(card(page, 'Biceps curl')).toContainText('1 / 2');
     await expect(page.locator('canvas')).toHaveCount(0);
+    const moving = await card(page, 'Biceps curl').evaluate(element =>
+      element.getAnimations({ subtree: true }).map(animation => animation.playState),
+    );
+    expect(moving).toEqual([]);
   });
 
   // @invariant workout-list/export-import

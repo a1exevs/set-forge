@@ -1,12 +1,20 @@
 import { hasRemainingSets, isExerciseComplete, type WorkoutExercise, type WorkoutSessionExercise } from '@set-forge/ui';
 import { moveItem } from '@set-forge/ui/lib';
 
+export type FinishedWorkout = {
+  exercises: WorkoutSessionExercise[];
+  startedAt: number;
+  finishedAt: number;
+};
+
 export type DemoState = {
   program: WorkoutExercise[];
   /** The workout by the program: it follows the program until its first set is logged. */
   workout: WorkoutSessionExercise[];
   startedAt: number | null;
   finishedAt: number | null;
+  /** The finished workouts of this visit, the latest first. */
+  history: FinishedWorkout[];
 };
 
 export type ExerciseNumbers = Pick<WorkoutExercise, 'weight' | 'reps' | 'sets'>;
@@ -25,10 +33,16 @@ export const startDemo = (program: WorkoutExercise[]): DemoState => ({
   workout: workoutBy(program),
   startedAt: null,
   finishedAt: null,
+  history: [],
 });
 
 const withProgram = (state: DemoState, program: WorkoutExercise[]): DemoState =>
-  state.startedAt === null ? startDemo(program) : { ...state, program };
+  state.startedAt === null ? { ...state, program, workout: workoutBy(program) } : { ...state, program };
+
+function finish(state: DemoState & { startedAt: number }, at: number): DemoState {
+  const { workout, startedAt, history } = state;
+  return { ...state, finishedAt: at, history: [{ exercises: workout, startedAt, finishedAt: at }, ...history] };
+}
 
 function logSet(state: DemoState, id: string, at: number): DemoState {
   const exercise = state.workout.find(candidate => candidate.id === id);
@@ -38,12 +52,8 @@ function logSet(state: DemoState, id: string, at: number): DemoState {
   const workout = state.workout.map(candidate =>
     candidate === exercise ? { ...exercise, completedSets: exercise.completedSets + 1 } : candidate,
   );
-  return {
-    ...state,
-    workout,
-    startedAt: state.startedAt ?? at,
-    finishedAt: workout.every(isExerciseComplete) ? at : null,
-  };
+  const started = { ...state, workout, startedAt: state.startedAt ?? at };
+  return workout.every(isExerciseComplete) ? finish(started, at) : started;
 }
 
 export function reduceDemo(state: DemoState, action: DemoAction): DemoState {
@@ -58,7 +68,7 @@ export function reduceDemo(state: DemoState, action: DemoAction): DemoState {
     case 'logSet':
       return logSet(state, action.id, action.at);
     case 'restart':
-      return startDemo(state.program);
+      return { ...startDemo(state.program), history: state.history };
   }
 }
 
@@ -67,5 +77,5 @@ export const liftedTotal = (workout: WorkoutSessionExercise[]): number =>
   workout.reduce((total, { weight, reps, completedSets }) => total + weight * reps * completedSets, 0);
 
 /** Whole minutes of the workout, at least one. */
-export const minutesOf = ({ startedAt, finishedAt }: DemoState): number =>
-  Math.max(1, Math.round(((finishedAt ?? 0) - (startedAt ?? 0)) / 60_000));
+export const minutesOf = ({ startedAt, finishedAt }: FinishedWorkout): number =>
+  Math.max(1, Math.round((finishedAt - startedAt) / 60_000));

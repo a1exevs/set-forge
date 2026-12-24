@@ -6,12 +6,14 @@ import TrainingDemo from './training-demo';
 import { strike } from '../../lib/sparks';
 import { useDemo } from '../demo-provider';
 import { liftedTotal } from '../demo-state';
+import LiveArea from '../live-area/live-area';
 
 const CHECK_SHOWN_MS = 1000;
 
 const TrainingDemoLogicLayer: FC = () => {
   const { state, dispatch, t, language, texts } = useDemo();
   const reducedMotion = usePrefersReducedMotion();
+  const cards = useRef<HTMLDivElement>(null);
   const lastTaps = useRef(new Map<string, number>());
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const [justCompleted, setJustCompleted] = useState<string | null>(null);
@@ -46,23 +48,29 @@ const TrainingDemoLogicLayer: FC = () => {
   };
 
   return (
-    <TrainingDemo
-      t={t}
-      language={language}
-      texts={texts}
-      workout={state.workout}
-      liftedText={formatNumber(liftedTotal(state.workout), language)}
-      justCompleted={justCompleted}
-      isFinished={state.finishedAt !== null}
-      onTap={handleTap}
-      onPointerDown={({ clientX, clientY }: PointerEvent): void => {
-        lastPointer.current = { x: clientX, y: clientY };
-      }}
-      onKeyDown={(): void => {
-        lastPointer.current = null;
-      }}
-      onRestart={(): void => dispatch({ type: 'restart' })}
-    />
+    <LiveArea>
+      <TrainingDemo
+        t={t}
+        language={language}
+        texts={texts}
+        workout={state.workout}
+        liftedText={formatNumber(liftedTotal(state.workout), language)}
+        justCompleted={justCompleted}
+        isFinished={state.finishedAt !== null}
+        onTap={handleTap}
+        onPointerDown={({ clientX, clientY }: PointerEvent): void => {
+          lastPointer.current = { x: clientX, y: clientY };
+        }}
+        onKeyDown={(): void => {
+          lastPointer.current = null;
+        }}
+        onRestart={(): void => {
+          dispatch({ type: 'restart' });
+          cards.current?.focus();
+        }}
+        cardsRef={cards}
+      />
+    </LiveArea>
   );
 };
 

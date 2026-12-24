@@ -16,6 +16,8 @@ type Props = {
 };
 
 const MINIMUM: ExerciseNumbers = { weight: 0, reps: 1, sets: 1 };
+/** Nobody lifts more: a slip of the finger never gets into the program or its file. */
+const MAXIMUM = 9999;
 
 const ProgramRowLogicLayer: FC<Props> = ({ t, exercise, index, isLast, handle, onStep, onChange }) => {
   // What is typed, valid or not; the program takes only a valid number
@@ -25,7 +27,7 @@ const ProgramRowLogicLayer: FC<Props> = ({ t, exercise, index, isLast, handle, o
     sets: exercise.sets,
   });
   const isValid = (field: keyof ExerciseNumbers, value: number | null): value is number =>
-    value !== null && value >= MINIMUM[field];
+    value !== null && value >= MINIMUM[field] && value <= MAXIMUM;
 
   return (
     <ProgramRow

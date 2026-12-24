@@ -1,6 +1,6 @@
 import { Button, ButtonLink, type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@set-forge/ui';
 import type { Language, Translate } from '@set-forge/ui/lib';
-import type { FC, PointerEvent } from 'react';
+import type { FC, PointerEvent, Ref } from 'react';
 
 import classes from './training-demo.module.css';
 import type { DemoTexts } from '../../texts/texts';
@@ -17,6 +17,8 @@ type Props = {
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
   onRestart: () => void;
+  /** Takes the focus when a new workout starts and the pressed button is gone. */
+  cardsRef: Ref<HTMLDivElement>;
 };
 
 const TrainingDemo: FC<Props> = ({
@@ -31,6 +33,7 @@ const TrainingDemo: FC<Props> = ({
   onPointerDown,
   onKeyDown,
   onRestart,
+  cardsRef,
 }) => (
   <div className={classes.training}>
     <p className={classes.total} role="status">
@@ -39,7 +42,15 @@ const TrainingDemo: FC<Props> = ({
       </span>{' '}
       {texts.lifted}
     </p>
-    <div className={classes.cards} onPointerDownCapture={onPointerDown} onKeyDownCapture={onKeyDown}>
+    <div
+      ref={cardsRef}
+      className={classes.cards}
+      tabIndex={-1}
+      role="group"
+      aria-label={texts.programName}
+      onPointerDownCapture={onPointerDown}
+      onKeyDownCapture={onKeyDown}
+    >
       {workout.map((exercise: WorkoutSessionExercise) => (
         <WorkoutSessionExerciseCard
           key={exercise.id}
@@ -52,15 +63,19 @@ const TrainingDemo: FC<Props> = ({
         />
       ))}
     </div>
-    {isFinished && (
-      <div className={classes.finished}>
-        <p className={classes.done}>{texts.finished}</p>
-        <ButtonLink href="#record">{texts.toRecord}</ButtonLink>
-        <Button variant="secondary" onClick={onRestart}>
-          {texts.again}
-        </Button>
-      </div>
-    )}
+    <div className={classes.finished}>
+      <p className={classes.done} role="status">
+        {isFinished && texts.finished}
+      </p>
+      {isFinished && (
+        <>
+          <ButtonLink href="#record">{texts.toRecord}</ButtonLink>
+          <Button variant="secondary" onClick={onRestart}>
+            {texts.again}
+          </Button>
+        </>
+      )}
+    </div>
   </div>
 );
 
