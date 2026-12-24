@@ -61,6 +61,32 @@ test.describe('Look of the public page', () => {
     }
   });
 
+  test('the text of a hovered button meets AA on the plates with a color of their own', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/en');
+    // A transition would let axe read a color halfway to the hovered one
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+    const training = page.getByRole('region', { name: 'Strike by strike' });
+    for (const [name, sets] of [
+      [/Bench press/, 3],
+      [/Bent-over row/, 3],
+      [/Biceps curl/, 2],
+    ] as const) {
+      for (let set = 0; set < sets; set++) {
+        await training.getByRole('button', { name }).dblclick({ delay: 20 });
+      }
+    }
+
+    for (const name of ['Train again', 'Save as a file']) {
+      const button = page.getByRole('button', { name });
+      const colorOf = (): Promise<string> => button.evaluate(element => getComputedStyle(element).backgroundColor);
+      const atRest = await colorOf();
+      await button.hover();
+      await expect.poll(colorOf, name).not.toBe(atRest);
+      expect(await contrastViolations(page), name).toEqual([]);
+    }
+  });
+
   for (const language of ['en', 'ru']) {
     for (const theme of ['light', 'dark'] as const) {
       test(`${language}, ${theme}: the text meets AA and nothing is cut off`, async ({ page }) => {

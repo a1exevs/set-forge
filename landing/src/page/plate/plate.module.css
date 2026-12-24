@@ -23,7 +23,7 @@
   --color-bg-surface: var(--plate-raised);
   --color-bg-raised: var(--plate-raised);
   --color-bg-control: var(--plate-raised);
-  --color-bg-hover: var(--plate-line);
+  --color-bg-hover: var(--plate-hover);
   --color-text-default: var(--plate-ink);
   --color-text-muted: var(--plate-muted);
   --color-text-subtle: var(--plate-muted);
@@ -46,6 +46,7 @@
 
   --plate-metal: #f4581c;
   --plate-raised: #ff7c47;
+  --plate-hover: #ff976c;
   --plate-line: #c23c08;
   --plate-ink: #170904;
   --plate-muted: #260e05;
@@ -57,6 +58,7 @@
 
   --plate-metal: #1e40af;
   --plate-raised: #1e3a8a;
+  --plate-hover: #1d4ed8;
   --plate-line: #60a5fa;
   --plate-ink: #fff;
   --plate-muted: #dbeafe;
