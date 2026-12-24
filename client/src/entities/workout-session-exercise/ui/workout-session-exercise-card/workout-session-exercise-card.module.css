@@ -129,11 +129,20 @@
   }
 }
 
-.hint {
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
   text-align: center;
   font-size: var(--font-size-xs);
   color: var(--color-text-subtle);
   margin: 0;
+
+  &.statusCompleted {
+    color: var(--color-text-success);
+    font-weight: var(--font-weight-semibold);
+  }
 }
 
 /* The lift follows a pointer that hovers; a tap on a touch screen would leave it stuck */
