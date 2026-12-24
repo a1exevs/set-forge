@@ -32,6 +32,8 @@ type Props = {
   finishedRef: Ref<HTMLDivElement>;
   /** The exercise of the last logged set with its count, said to those who do not see the card. */
   loggedText: string;
+  /** The exercise the next set most likely goes to. */
+  inTurnId: string | null;
   onLogSet: (exerciseId: string) => void;
   /** Where a set is struck: the sparks fly from there. */
   onPointerDown: (event: PointerEvent) => void;
@@ -55,6 +57,7 @@ const WorkoutModePage: FC<Props> = ({
   titleRef,
   finishedRef,
   loggedText,
+  inTurnId,
   onLogSet,
   onPointerDown,
   onKeyDown,
@@ -91,6 +94,8 @@ const WorkoutModePage: FC<Props> = ({
         <h1 ref={titleRef} tabIndex={-1}>
           {listName}
         </h1>
+      </header>
+      <div className={classes.progressBar}>
         <div className={classes.overallProgress}>
           <div className={classes.progressInfo}>
             <span>{t('workoutMode.progress', { completed: completedExercises, count: totalExercises })}</span>
@@ -98,7 +103,7 @@ const WorkoutModePage: FC<Props> = ({
           </div>
           <HeatBar size="sm" progress={overallProgress} isOver={isFinished} />
         </div>
-      </header>
+      </div>
 
       <main className={classes.main}>
         {phase === 'preview' ? (
@@ -128,6 +133,7 @@ const WorkoutModePage: FC<Props> = ({
                     language={language}
                     exercise={exercise}
                     isFinished={isFinished}
+                    isInTurn={exercise.id === inTurnId}
                     onLogSet={onLogSet}
                   />
                 ))}

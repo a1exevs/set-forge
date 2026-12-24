@@ -1,6 +1,7 @@
 .ring {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 5rem;
   aspect-ratio: 1;
 

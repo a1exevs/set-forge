@@ -13,10 +13,19 @@ type Props = {
   language: Language;
   exercise: WorkoutSessionExercise;
   isFinished: boolean;
+  /** Whether the next set most likely goes here: the hint is drawn on this card only. */
+  isInTurn?: boolean;
   onLogSet: (exerciseId: string) => void;
 };
 
-const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise, isFinished, onLogSet }) => {
+const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
+  t,
+  language,
+  exercise,
+  isFinished,
+  isInTurn = true,
+  onLogSet,
+}) => {
   const progress = getExerciseProgress(exercise);
   const isCompleted = isExerciseComplete(exercise);
 
@@ -55,6 +64,7 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise
       exercise={exercise}
       muscleGroupText={muscleGroupLabel(exercise.muscleGroup, t)}
       isFinished={isFinished}
+      isInTurn={isInTurn}
       isCompleted={isCompleted}
       progress={progress}
       detailsId={detailsId}

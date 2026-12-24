@@ -1,5 +1,5 @@
 import { Button, ButtonLink, type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@set-forge/ui';
-import type { Language, Translate } from '@set-forge/ui/lib';
+import { cssVars, type Language, type Translate } from '@set-forge/ui/lib';
 import type { FC, PointerEvent, Ref } from 'react';
 
 import SetsRing from './sets-ring';
@@ -16,6 +16,8 @@ type Props = {
   progress: SetsProgress;
   progressText: string;
   isFinished: boolean;
+  /** The exercise the next set most likely goes to. */
+  inTurnId: string | null;
   onLogSet: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
@@ -33,6 +35,7 @@ const TrainingDemo: FC<Props> = ({
   progress,
   progressText,
   isFinished,
+  inTurnId,
   onLogSet,
   onPointerDown,
   onKeyDown,
@@ -41,7 +44,7 @@ const TrainingDemo: FC<Props> = ({
 }) => (
   <div className={classes.training}>
     <div className={classes.head}>
-      <p className={classes.total} role="status">
+      <p className={classes.total} role="status" style={cssVars({ '--training-total-length': liftedText.length })}>
         <span key={liftedText} className={classes.number}>
           {liftedText}
         </span>{' '}
@@ -66,6 +69,7 @@ const TrainingDemo: FC<Props> = ({
           language={language}
           exercise={exercise}
           isFinished={isFinished}
+          isInTurn={exercise.id === inTurnId}
           onLogSet={onLogSet}
         />
       ))}

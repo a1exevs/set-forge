@@ -1,4 +1,4 @@
-import { ButtonLink } from '@set-forge/ui';
+import { ButtonLink, ColdAnvil } from '@set-forge/ui';
 import type { FC, Ref } from 'react';
 
 import classes from './record-demo.module.css';
@@ -20,7 +20,12 @@ type Props = {
 
 const RecordDemo: FC<Props> = ({ texts, records, seenAt, latestRef, recapText }) => (
   <div className={classes.records}>
-    {records.length === 0 && <p className={classes.waiting}>{texts.recordWaits}</p>}
+    {records.length === 0 && (
+      <div className={classes.waiting}>
+        <ColdAnvil />
+        <p>{texts.recordWaits}</p>
+      </div>
+    )}
     {records.map((record: FinishedWorkout, index: number) => (
       <div
         key={record.finishedAt}

@@ -7,7 +7,7 @@ import {
   isSessionFullyComplete,
   type WorkoutSession,
 } from '@entities/workout-session';
-import { hasRemainingSets } from '@entities/workout-session-exercise';
+import { getExerciseInTurn, hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
 import {
   toastError,
@@ -244,6 +244,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       titleRef={titleRef}
       finishedRef={finishedRef}
       loggedText={loggedText}
+      inTurnId={session ? getExerciseInTurn(session.exercises) : null}
       onLogSet={handleLogSet}
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}

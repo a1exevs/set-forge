@@ -1,0 +1,17 @@
+/* What lies on a heated plate and not in its color: the metal in the fire, which heats up and cools as in the app */
+.appColors {
+  --color-bg-raised: var(--app-bg-raised);
+  --color-text-default: var(--app-text-default);
+  --color-text-subtle: var(--app-text-subtle);
+  --color-text-primary: var(--app-text-primary);
+  --color-text-success: var(--app-text-success);
+  --color-primary: var(--app-primary);
+  --color-primary-subtle: var(--app-primary-subtle);
+  --color-border-default: var(--app-border-default);
+  --color-border-heat: var(--app-border-heat);
+  --color-progress-track: var(--app-progress-track);
+  --color-progress-from: var(--app-progress-from);
+  --color-progress-via: var(--app-progress-via);
+  --color-progress-to: var(--app-progress-to);
+  --color-progress-done: var(--app-progress-done);
+}

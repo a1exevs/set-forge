@@ -1,3 +1,4 @@
+import { getExerciseInTurn } from '@set-forge/ui';
 import { formatNumber, usePrefersReducedMotion } from '@set-forge/ui/lib';
 import { type FC, useRef } from 'react';
 
@@ -26,6 +27,7 @@ const TrainingDemoLogicLayer: FC = () => {
         progress={progress}
         progressText={setsDoneText(texts.setsDone, progress)}
         isFinished={state.finishedAt !== null}
+        inTurnId={getExerciseInTurn(state.workout)}
         onLogSet={onLogSet}
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}

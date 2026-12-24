@@ -66,6 +66,7 @@ const baseProps = {
   overallProgress: 0,
   startProgress: 'idle' as const,
   loggedText: '',
+  inTurnId: null,
   onLogSet: jest.fn(),
   titleRef: null,
   finishedRef: null,

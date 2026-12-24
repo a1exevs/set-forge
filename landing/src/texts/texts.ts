@@ -16,7 +16,12 @@ export type Texts = Omit<typeof en, 'exercises' | 'spare'> & {
 export type DemoTexts = Texts['demo'];
 export type EngineeringTexts = Texts['engineering'];
 
-export type SectionTexts = Texts['program'];
+export type SectionTexts = {
+  /** The state of the metal, on the sections that are a step of the forging. */
+  temperature?: string;
+  heading: string;
+  text?: string;
+};
 
 /** A line of the rolled heading; `fit` is its width in its own em, measured in the browser. */
 export type RolledLine = Texts['billet'];

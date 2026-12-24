@@ -41,6 +41,8 @@
 
 .exerciseInfo {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .exerciseName {
@@ -81,7 +83,7 @@
 .exerciseDetails {
   display: flex;
   flex-wrap: wrap; /* enlarged text has no room for three in a row */
-  gap: var(--space-4);
+  gap: var(--space-4) var(--space-2);
   margin-bottom: var(--space-4);
 }
 
@@ -100,6 +102,7 @@
 
 .detailValue {
   display: block;
+  white-space: nowrap;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-default);
@@ -114,6 +117,11 @@
   &.statusCompleted {
     color: var(--color-text-success);
     font-weight: var(--font-weight-semibold);
+  }
+
+  /* Said once on the screen, on the card in turn; the description of the button reads it from every card */
+  &.statusUnseen {
+    visibility: hidden;
   }
 }
 

@@ -29,9 +29,7 @@
   font-size: var(--font-size-lg);
   color: var(--color-text-default);
   margin-bottom: var(--space-1);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .meta {

@@ -50,6 +50,22 @@ describe('WorkoutSessionExerciseCard', () => {
       expect(screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' })).toBeInTheDocument();
     });
 
+    it('hides the hint of a card out of turn from the eye and keeps it in the description of the button', () => {
+      render(
+        <WorkoutSessionExerciseCard
+          t={t}
+          language="en"
+          exercise={EXERCISE}
+          isFinished={false}
+          isInTurn={false}
+          onLogSet={jest.fn()}
+        />,
+      );
+
+      expect(screen.getByText('Double tap to log a set')).toHaveClass('statusUnseen');
+      expect(screen.getByRole('button')).toHaveAccessibleDescription(/Double tap to log a set/);
+    });
+
     it('shows double-tap hint when incomplete and not finished', () => {
       render(
         <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={jest.fn()} />,

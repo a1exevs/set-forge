@@ -1,3 +1,4 @@
+import { getExerciseInTurn } from '@set-forge/ui';
 import { formatNumber } from '@set-forge/ui/lib';
 import type { FC } from 'react';
 
@@ -22,6 +23,7 @@ const PhoneDemoLogicLayer: FC = () => {
         liftedText={`${formatNumber(liftedTotal(state.workout), language)} ${texts.lifted}`}
         heat={state.finishedAt === null ? done / count : 0}
         isFinished={state.finishedAt !== null}
+        inTurnId={getExerciseInTurn(state.workout)}
         onLogSet={onLogSet}
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}

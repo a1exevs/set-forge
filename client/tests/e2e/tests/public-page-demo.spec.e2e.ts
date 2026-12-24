@@ -34,11 +34,11 @@ test.describe('Demo of the public page', () => {
       'Biceps curl',
     ]);
 
+    // The page opens with two sets of the bench press done
+    await expect(card(page, 'Bench press')).toContainText('2 / 3');
     await logSet(card(page, 'Bench press'));
-    await expect(card(page, 'Bench press')).toContainText('1 / 3');
-    await expect(training(page).getByRole('status').first()).toHaveText(/^560 kg lifted\. Sets done: 1 of 8$/);
-    await logSet(card(page, 'Bench press'));
-    await logSet(card(page, 'Bench press'));
+    await expect(card(page, 'Bench press')).toContainText('3 / 3');
+    await expect(training(page).getByRole('status').first()).toHaveText(/^1,680 kg lifted\. Sets done: 3 of 8$/);
     for (let set = 0; set < 3; set += 1) {
       await logSet(card(page, 'Bent-over row'));
     }
@@ -64,9 +64,9 @@ test.describe('Demo of the public page', () => {
 
     await logSet(phone.getByRole('button', { name: /Bench press/ }));
 
-    await expect(phone).toContainText('500 kg lifted');
-    await expect(card(page, 'Bench press')).toContainText('1 / 3');
-    await expect(training(page).getByRole('status').first()).toContainText('Sets done: 1 of 8');
+    await expect(phone).toContainText('1,500 kg lifted');
+    await expect(card(page, 'Bench press')).toContainText('3 / 3');
+    await expect(training(page).getByRole('status').first()).toContainText('Sets done: 3 of 8');
   });
 
   test('waits for its script instead of losing what is typed before it', async ({ page }) => {

@@ -15,6 +15,7 @@ type Props = {
   /** The muscle group in the chosen language. */
   muscleGroupText: string;
   isFinished: boolean;
+  isInTurn: boolean;
   isCompleted: boolean;
   progress: number;
   /** Ties the weight, the reps and the hint to the name of the button. */
@@ -29,6 +30,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   exercise,
   muscleGroupText,
   isFinished,
+  isInTurn,
   isCompleted,
   progress,
   detailsId,
@@ -42,6 +44,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
     : isFinished
       ? t('workoutSession.card.notFinished')
       : t('workoutSession.card.hint');
+  const statusLook = isCompleted ? classes.statusCompleted : isClosed || isInTurn ? '' : classes.statusUnseen;
 
   return (
     <div
@@ -90,7 +93,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
       <HeatBar progress={progress} isOver={isFinished} />
 
       {/* A line in every state: the cards below would jump if it came and went */}
-      <p id={`${detailsId}-status`} className={`${classes.status} ${isCompleted ? classes.statusCompleted : ''}`}>
+      <p id={`${detailsId}-status`} className={`${classes.status} ${statusLook}`}>
         {status}
       </p>
     </div>

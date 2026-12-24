@@ -39,9 +39,8 @@ export const en = {
     { id: 'press', name: 'Overhead press', muscleGroup: 'shoulders', weight: 30, reps: 8, sets: 3 },
   ] satisfies WorkoutExercise[],
   hood: {
-    temperature: 'Turned over',
     heading: 'Look under the hood',
-    text: 'The page is static, and its cards and buttons are the ones the app runs on. Switch the view on: every part shows what it is made of and leads to its source, and you see how fast the page was for you.',
+    text: 'For developers: every part of the page shows what it is made of and leads to its source.',
   },
   engineering: {
     toggle: 'Engineering view',
@@ -84,7 +83,6 @@ export const en = {
     saved: 'File saved. Once you have an account, choose Import from a file in the app.',
   },
   features: {
-    temperature: 'On the rack',
     heading: 'Every tool within reach',
     text: 'All of this already works in the app.',
   },
@@ -108,11 +106,7 @@ export const en = {
     },
     devices: { name: 'Phone and computer', text: 'One account, up to five devices at a time. In English and Russian.' },
   },
-  questions: {
-    temperature: 'By the anvil',
-    heading: 'Questions before the first strike',
-    text: 'Short answers to what people want to know before they sign up.',
-  },
+  questions: { heading: 'Questions' },
   answers: [
     { question: 'How much does it cost?', answer: 'Nothing. There is no paid plan and there are no ads.' },
     {

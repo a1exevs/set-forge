@@ -3,6 +3,7 @@ export {
   BrandWordmark,
   Button,
   ButtonLink,
+  ColdAnvil,
   Dialog,
   ForgeAnvil,
   HeatBar,
@@ -14,7 +15,6 @@ export {
   type SortableHandle,
   SortableList,
 } from '@set-forge/ui';
-export { default as ColdAnvil } from './cold-anvil/cold-anvil';
 export { default as ConfirmDialogProvider } from './confirm-dialog/confirm-dialog-provider';
 export { default as LanguageSelect } from './language-select/language-select-data-layer';
 export { default as MenuButton } from './menu-button/menu-button';

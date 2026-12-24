@@ -1,6 +1,7 @@
 export { default as BrandWordmark } from './controls/brand-wordmark/brand-wordmark';
 export { default as Button } from './controls/button/button';
 export { default as ButtonLink } from './controls/button-link/button-link';
+export { default as ColdAnvil } from './controls/cold-anvil/cold-anvil';
 export { default as Dialog } from './controls/dialog/dialog';
 export { default as ForgeAnvil } from './controls/forge-anvil/forge-anvil';
 export { default as HeatBar } from './controls/heat-bar/heat-bar';
@@ -11,7 +12,7 @@ export { default as Skeleton } from './controls/skeleton/skeleton';
 export { type SortableHandle } from './controls/sortable-list/sortable-item';
 export { default as SortableList } from './controls/sortable-list/sortable-list-logic-layer';
 export { default as Transition } from './controls/transition/transition';
-export { hasRemainingSets, isExerciseComplete } from './workout/exercise-progress';
+export { getExerciseInTurn, hasRemainingSets, isExerciseComplete } from './workout/exercise-progress';
 export { muscleGroupLabel, muscleGroups } from './workout/muscle-group';
 export type { MuscleGroup, WorkoutExercise } from './workout/workout-exercise';
 export { default as WorkoutExerciseCard } from './workout/workout-exercise-card/workout-exercise-card';

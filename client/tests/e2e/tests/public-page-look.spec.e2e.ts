@@ -71,7 +71,7 @@ test.describe('Look of the public page', () => {
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
     const training = page.getByRole('region', { name: 'Strike by strike' });
     for (const [name, sets] of [
-      [/Bench press/, 3],
+      [/Bench press/, 1],
       [/Bent-over row/, 3],
       [/Biceps curl/, 2],
     ] as const) {

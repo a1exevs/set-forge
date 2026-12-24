@@ -60,6 +60,21 @@
   }
 }
 
+/* One quiet row: the words and the button at their end */
+.aside {
+  gap: var(--space-6);
+  padding-block: var(--space-12);
+
+  @container (min-width: 48em) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  & .heading {
+    font-size: var(--font-size-2xl);
+  }
+}
+
 /* The heading is rolled out as its plate comes into view; the words are readable all the way */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
