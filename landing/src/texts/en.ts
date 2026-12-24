@@ -7,7 +7,9 @@ export const en = {
   brand: 'Set Forge',
   billet: { text: 'Forged', fit: 3.55 },
   sheet: { text: 'set by set', fit: 6.15 },
-  lead: 'Put a workout together from exercises, log every set as you train, and keep what you have done.',
+  lead: 'Set Forge is a workout log in your browser. Put a workout together, log every set, and keep your history.',
+  tryHere: 'Try it here',
+  free: 'Free, no ads, nothing to install.',
   program: {
     temperature: '20 °C',
     heading: 'Put your workout together',
@@ -75,9 +77,11 @@ export const en = {
     finished: 'That was the last set.',
     toRecord: 'See the record',
     again: 'Train again',
+    keep: 'Create an account to keep a history',
     recordWaits: 'Nothing here yet. Log every set above, and the workout will land here.',
     recap: '{{year}} recap in the app: open until 15 January',
     save: 'Save as a file',
+    saved: 'File saved. Once you have an account, choose Import from a file in the app.',
   },
   features: {
     temperature: 'On the rack',

@@ -8,15 +8,15 @@ type SectionPlace = {
   feature?: Feature;
 };
 
-/** The sections after the opening one, in the order metal goes through a forge. */
+/** The sections after the opening one, in the order metal goes through a forge; the page ends on the way in. */
 const SECTIONS: SectionPlace[] = [
   { id: 'program' },
   { id: 'training' },
   { id: 'record' },
   { id: 'features' },
+  { id: 'hood' },
   { id: 'questions' },
   { id: 'stamp' },
-  { id: 'hood' },
 ];
 
 /** The sections whose features the product has. */

@@ -36,6 +36,7 @@
   --color-border-heat: var(--plate-ink);
   --color-border-danger: var(--plate-danger, var(--plate-ink));
   --color-primary: var(--plate-ink);
+  --color-primary-subtle: var(--plate-hover);
   --color-primary-hover: var(--plate-muted);
   --color-success: var(--plate-ink);
   --color-progress-track: var(--plate-line);

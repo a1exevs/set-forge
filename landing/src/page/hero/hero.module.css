@@ -35,6 +35,11 @@
   font-size: var(--font-size-xl);
 }
 
+/* What a visitor asks before the button is pressed stands right under it */
+.terms {
+  color: var(--color-text-muted);
+}
+
 /* The page on a phone is a phone already: there the same workout waits in its own section */
 .phone {
   display: none;

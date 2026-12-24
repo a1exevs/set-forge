@@ -1,3 +1,4 @@
+import { ButtonLink } from '@set-forge/ui';
 import type { FC, Ref } from 'react';
 
 import classes from './record-demo.module.css';
@@ -29,10 +30,17 @@ const RecordDemo: FC<Props> = ({ texts, records, seenAt, latestRef, recapText })
         <RecordItem record={record} />
       </div>
     ))}
+    {records.length > 0 && (
+      <div className={classes.guest}>
+        <ButtonLink href={APP_PATHS.signUp}>{texts.keep}</ButtonLink>
+      </div>
+    )}
     {recapText !== null && (
-      <a className={classes.recap} href={APP_PATHS.recap}>
-        {recapText}
-      </a>
+      <div className={classes.member}>
+        <a className={classes.recap} href={APP_PATHS.recap}>
+          {recapText}
+        </a>
+      </div>
     )}
   </div>
 );

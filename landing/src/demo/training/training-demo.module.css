@@ -24,7 +24,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) 0 var(--space-4);
+  margin-inline: calc(-1 * var(--space-2)); /* covers the focus ring of the card under it, too */
+  padding: var(--space-2) var(--space-2) var(--space-4);
   background-color: var(--color-bg-page);
 
   /* A phone held sideways has no height to spare */

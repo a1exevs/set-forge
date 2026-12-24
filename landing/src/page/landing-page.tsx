@@ -55,7 +55,7 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
       );
     case 'questions':
       return (
-        <Section key={id} id={id} metal="cold" texts={texts.questions}>
+        <Section key={id} id={id} metal="surface" texts={texts.questions}>
           <Questions answers={texts.answers} />
         </Section>
       );

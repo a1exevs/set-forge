@@ -98,8 +98,10 @@ test.describe('Under the hood of the public page', () => {
   ] as const) {
     test(`the line about the year recap on ${date.slice(0, 10)}: ${shown}`, async ({ page }) => {
       await page.clock.setFixedTime(new Date(date));
+      // A recap is for those who have an account
+      await page.addInitScript(() => localStorage.setItem('signed-in', '1'));
       await openPage(page);
-      await expect(page.getByRole('link', { name: /Your 2026 in workouts/ })).toHaveCount(shown);
+      await expect(page.getByRole('link', { name: /recap in the app/ })).toHaveCount(shown);
     });
   }
 });

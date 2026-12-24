@@ -1,3 +1,4 @@
+import { ButtonLink } from '@set-forge/ui';
 import type { Language } from '@set-forge/ui/lib';
 import type { FC } from 'react';
 
@@ -27,7 +28,12 @@ const Hero: FC<Props> = ({ language, texts }) => (
         </Part>
         <div className={classes.foot}>
           <p className={classes.lead}>{texts.lead}</p>
-          <WaysIn texts={texts} />
+          <WaysIn texts={texts}>
+            <ButtonLink href="#program" variant="secondary" size="lg">
+              {texts.tryHere}
+            </ButtonLink>
+          </WaysIn>
+          <p className={classes.terms}>{texts.free}</p>
         </div>
       </div>
       <div className={classes.phone}>

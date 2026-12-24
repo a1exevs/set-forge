@@ -23,6 +23,7 @@
     },
     "hidePassword": "Hide password",
     "password": "Password",
+    "registerSubtitle": "Create an account to keep your workouts and their history",
     "showPassword": "Show password",
     "submit": {
       "login": "Log in",
@@ -121,7 +122,7 @@
       "title": "Delete workout list?"
     },
     "empty": "No workout lists yet",
-    "emptyHint": "Create your first list to start tracking progress",
+    "emptyHint": "Create your first list, or import one you have",
     "exercisesBadge": "{{number}} ex.",
     "exportLists": "Export workout lists",
     "importDialog": {
@@ -130,6 +131,7 @@
       "import": "Import",
       "title": "Import workout lists?"
     },
+    "importFromFile": "Import from a file",
     "importLists": "Import workout lists",
     "lastUsed": "Last used: {{date}}",
     "listActions": "Workout list actions",

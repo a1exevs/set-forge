@@ -15,12 +15,13 @@ test.describe('Header of the public page', () => {
     expect(top).toBeGreaterThanOrEqual(bottom);
   });
 
-  test('keeps the sign-in at hand on a phone and shows no phone there', async ({ page }) => {
+  test('keeps both ways in at hand on a phone and shows no phone there', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/en');
     await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
 
     await expect(page.getByRole('banner').getByRole('link', { name: 'Log in' })).toBeInViewport();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Create account' })).toBeInViewport();
     await expect(page.getByRole('group', { name: 'The workout as the app shows it' })).toBeHidden();
   });
 });

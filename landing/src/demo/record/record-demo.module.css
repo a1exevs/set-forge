@@ -3,8 +3,16 @@
   gap: var(--space-4);
 }
 
+/* The moment the demo pays off: a guest is asked in, and a recap is only for those who have an account */
+.guest {
+  composes: guest from '../../page/ways-in/ways-in.module.css';
+}
+
+.member {
+  composes: member from '../../page/ways-in/ways-in.module.css';
+}
+
 .recap {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch-target);

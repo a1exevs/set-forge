@@ -3,7 +3,7 @@
 }
 
 .header {
-  background: linear-gradient(135deg, var(--color-bg-surface), var(--color-bg-control));
+  background-color: var(--color-bg-surface); /* flat: the track of the bar would melt into a gradient */
   padding: var(--space-6) var(--space-4);
   border-bottom: var(--border-width-thin) solid var(--color-border-default);
 }
