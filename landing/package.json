@@ -19,6 +19,7 @@
   "dependencies": {
     "@set-forge/ui": "*",
     "next": "16.5.3",
+    "lucide-react": "1.28.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

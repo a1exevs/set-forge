@@ -1,0 +1,31 @@
+.waiting {
+  padding: var(--space-8) var(--space-6);
+  border: var(--border-width-thick) dashed var(--color-border-default);
+  color: var(--color-text-muted);
+}
+
+/* The workout goes into the water hot and comes out the color of the plate */
+.record {
+  position: relative;
+
+  &::after {
+    --record-heat: #f4581c;
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--record-heat);
+    opacity: 0;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: quench 1.4s ease-out;
+    }
+  }
+}
+
+@keyframes quench {
+  from {
+    opacity: 1;
+  }
+}

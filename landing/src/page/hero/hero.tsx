@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import classes from './hero.module.css';
 import type { Texts } from '../../texts/texts';
 import Plate from '../plate/plate';
-import RolledHeading from '../rolled-heading/rolled-heading';
+import RolledHeading from '../rolled-heading/rolled-heading-logic-layer';
 import WaysIn from '../ways-in/ways-in';
 
 type Props = {

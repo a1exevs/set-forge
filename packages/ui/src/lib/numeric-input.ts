@@ -24,7 +24,8 @@ export const decimalDraftMatchesValue = (val: number | null, draft: string): boo
 };
 
 export const sanitizeDecimalInput = (raw: string): string => {
-  let next = raw.replace(/[^\d.]/g, '');
+  // A Russian keyboard types the decimal comma
+  let next = raw.replaceAll(',', '.').replace(/[^\d.]/g, '');
   const firstDot = next.indexOf('.');
   if (firstDot !== -1) {
     next = next.slice(0, firstDot + 1) + next.slice(firstDot + 1).replace(/\./g, '');

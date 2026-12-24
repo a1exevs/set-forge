@@ -1,3 +1,20 @@
+/* The heat of a strike cools through the colors of steel; registered, so the browser can animate them */
+@property --rolled-heading-core {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --rolled-heading-rim {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.root {
+  position: relative;
+}
+
 /* Every line fills the column: its size is the width of the column over the width of the line in its own em */
 .heading {
   composes: display from '../display.module.css';
@@ -44,6 +61,49 @@
   .sheet {
     transform-origin: left;
     animation: spread 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  }
+}
+
+/* The same letters over the heading, painted only where the metal is hot */
+.heat {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background-image: radial-gradient(
+    circle at var(--rolled-heading-heat-x, 50%) var(--rolled-heading-heat-y, 50%),
+    var(--rolled-heading-core),
+    var(--rolled-heading-rim) 14cqi,
+    transparent 30cqi
+  );
+  background-clip: text;
+  pointer-events: none;
+  animation: cool 2.4s ease-out forwards;
+
+  & .billet,
+  & .sheet {
+    animation: none;
+  }
+}
+
+@keyframes cool {
+  0% {
+    --rolled-heading-core: #fff1c2;
+    --rolled-heading-rim: #f4581c;
+  }
+
+  25% {
+    --rolled-heading-core: #ffb02e;
+    --rolled-heading-rim: #c93a0a;
+  }
+
+  60% {
+    --rolled-heading-core: #d9430f;
+    --rolled-heading-rim: #6e180499;
+  }
+
+  100% {
+    --rolled-heading-core: #6e180400;
+    --rolled-heading-rim: #6e180400;
   }
 }
 
