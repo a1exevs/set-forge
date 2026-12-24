@@ -22,14 +22,14 @@ const shownOnPage = (app: typeof enApp | typeof ruApp): KitTexts => {
   const { card } = app.workoutSession;
   const { duration, ...history } = app.history;
   const summary = Object.fromEntries(Object.entries(history).filter(([key]) => /^(summary|exerciseLine)_/.test(key)));
-  const { dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors } = app.workoutListForm;
+  const { removeExercise, dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors } = app.workoutListForm;
 
   return flatten({
     exercise: app.exercise,
     muscleGroups: app.muscleGroups,
     workoutSession: { card },
     history: { ...summary, duration: { minutes: duration.minutes } },
-    workoutListForm: { dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors },
+    workoutListForm: { removeExercise, dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors },
   });
 };
 

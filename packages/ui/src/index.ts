@@ -18,3 +18,4 @@ export { default as WorkoutRecord } from './workout/workout-record/workout-recor
 export { default as WorkoutRecordSkeleton } from './workout/workout-record/workout-record-skeleton';
 export type { WorkoutSessionExercise } from './workout/workout-session-exercise';
 export { default as WorkoutSessionExerciseCard } from './workout/workout-session-exercise-card/workout-session-exercise-card-logic-layer';
+export { resolveRecapYear } from './workout/recap-window';

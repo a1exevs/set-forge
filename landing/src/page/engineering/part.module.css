@@ -1,0 +1,27 @@
+.part {
+  min-width: 0;
+}
+
+.note {
+  display: none;
+}
+
+.source {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* The engineering view marks the page with an attribute: switched off, nothing of it is drawn */
+:global(:where(:root[data-engineering])) .part {
+  outline: var(--border-width-thick) dashed var(--color-text-default);
+  outline-offset: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+:global(:where(:root[data-engineering])) .note {
+  display: block;
+  margin-block-end: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-default);
+}

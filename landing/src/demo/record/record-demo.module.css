@@ -3,6 +3,16 @@
   gap: var(--space-4);
 }
 
+.recap {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-text-default);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .waiting {
   padding: var(--space-8) var(--space-6);
   border: var(--border-width-thick) dashed var(--color-border-default);

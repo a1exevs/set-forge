@@ -1,6 +1,6 @@
 import { type Feature, FEATURES } from './features';
 
-export type SectionId = 'program' | 'training' | 'record' | 'stamp';
+export type SectionId = 'program' | 'training' | 'record' | 'stamp' | 'hood';
 
 type SectionPlace = {
   id: SectionId;
@@ -9,7 +9,13 @@ type SectionPlace = {
 };
 
 /** The sections after the opening one, in the order metal goes through a forge. */
-const SECTIONS: SectionPlace[] = [{ id: 'program' }, { id: 'training' }, { id: 'record' }, { id: 'stamp' }];
+const SECTIONS: SectionPlace[] = [
+  { id: 'program' },
+  { id: 'training' },
+  { id: 'record' },
+  { id: 'stamp' },
+  { id: 'hood' },
+];
 
 /** The sections whose features the product has. */
 export const shownSections = (sections = SECTIONS, features: Record<Feature, boolean> = FEATURES): SectionId[] =>

@@ -1,6 +1,8 @@
 import type { Language } from '@set-forge/ui/lib';
 import type { FC, ReactElement } from 'react';
 
+import { LazyEngineeringView } from './engineering/lazy-engineering-view';
+import Part from './engineering/part';
 import Hero from './hero/hero';
 import Section from './section/section';
 import SiteFooter from './site-footer/site-footer';
@@ -16,42 +18,64 @@ type Props = {
   texts: Texts;
 };
 
-const section = (id: SectionId, texts: Texts): ReactElement => {
+const section = (id: SectionId, language: Language, texts: Texts): ReactElement => {
   switch (id) {
     case 'program':
       return (
         <Section key={id} id={id} metal="cold" texts={texts.program}>
-          <ProgramDemo />
+          <Part id="program" texts={texts.engineering}>
+            <ProgramDemo />
+          </Part>
         </Section>
       );
     case 'training':
       return (
         <Section key={id} id={id} metal="hot" texts={texts.training}>
-          <TrainingDemo />
+          <Part id="training" texts={texts.engineering}>
+            <TrainingDemo />
+          </Part>
         </Section>
       );
     case 'record':
       return (
         <Section key={id} id={id} metal="quenched" texts={texts.record}>
-          <RecordDemo />
+          <Part id="record" texts={texts.engineering}>
+            <RecordDemo />
+          </Part>
         </Section>
       );
     case 'stamp':
       return (
         <Section key={id} id={id} metal="blue" texts={texts.stamp}>
-          <WaysIn texts={texts}>
-            <SaveProgram />
-          </WaysIn>
+          <Part id="save" texts={texts.engineering}>
+            <WaysIn texts={texts}>
+              <SaveProgram />
+            </WaysIn>
+          </Part>
+        </Section>
+      );
+    case 'hood':
+      return (
+        <Section key={id} id={id} metal="steel" texts={texts.hood}>
+          <Part id="hood" texts={texts.engineering}>
+            <LazyEngineeringView language={language} texts={texts.engineering} />
+          </Part>
         </Section>
       );
   }
 };
 
 const LandingPage: FC<Props> = ({ language, texts }) => (
-  <DemoProvider language={language} texts={texts.demo} kitTexts={KIT_TEXTS[language]} program={texts.exercises}>
+  <DemoProvider
+    language={language}
+    texts={texts.demo}
+    kitTexts={KIT_TEXTS[language]}
+    program={texts.exercises}
+    spare={texts.spare}
+  >
     <main>
       <Hero language={language} texts={texts} />
-      {shownSections().map((id: SectionId) => section(id, texts))}
+      {shownSections().map((id: SectionId) => section(id, language, texts))}
     </main>
     <SiteFooter texts={texts} />
   </DemoProvider>
