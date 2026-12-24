@@ -99,6 +99,8 @@ quoted space does not survive npm on Windows.
   frame; `mask: ['<selector>']` paints over an element that is random by design; `disableSnapshot: true` for a
   story that cannot hold still at all.
 - Nothing in a story depends on time, randomness or the network: fixtures and `fn()` only.
+- A reference holds one state; that two states keep the screen in place (a skeleton and what it stands for, a control
+  and its replacement) is a measurement of both stories in `client/tests/visual/tests/layout.spec.visual.ts`.
 
 ## Enforcement
 
@@ -110,6 +112,7 @@ quoted space does not survive npm on Windows.
 | JSDoc on every story not built by a `build<Viewport>StoryObj` helper | `npm run client:lint` · `client/scripts/check-stories.ts` |
 | Stories compile and render | `npm run client:build-storybook` |
 | Every story matches its reference image and accessibility tree, the same in every run | `npm run client:test:visual` · `client/tests/visual/tests/stories.spec.visual.ts` |
+| The measured pairs of states keep the screen in place | `npm run client:test:visual` · `client/tests/visual/tests/layout.spec.visual.ts` |
 | `Default` + one story per axis / state, matrices in `Row` / `Grid` | ❌ review |
 | User-driven states reached through `play` | ❌ review |
 | Every story meets WCAG 2 AA contrast in both themes, except text on a gradient or an image | `npm run client:test:visual` · `client/tests/visual/helpers/contrast.ts` |

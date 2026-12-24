@@ -119,10 +119,17 @@ describe('WorkoutModePage', () => {
     expect(screen.queryByRole('button', { name: 'Start workout' })).not.toBeInTheDocument();
   });
 
-  it('shows a status instead of Finish workout once the workout is finished', () => {
-    render(<WorkoutModePage {...baseProps} phase="training" workoutList={WORKOUT_LIST} session={SESSION} isFinished />);
+  it('puts the finished message into the status region that was there during the training', () => {
+    const training = { ...baseProps, phase: 'training' as const, workoutList: WORKOUT_LIST, session: SESSION };
+    const { rerender } = render(<WorkoutModePage {...training} />);
+    // A screen reader announces a change of a live region, not a region that appears with its text
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
 
-    expect(screen.getByRole('status')).toHaveTextContent('Workout completed');
+    rerender(<WorkoutModePage {...training} isFinished />);
+
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status).toHaveTextContent('Workout completed');
     expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
   });
 

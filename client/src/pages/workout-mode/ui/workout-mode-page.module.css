@@ -60,7 +60,7 @@
   max-width: var(--width-narrow);
 }
 
-/* The workout is over: a message in the place of the action, as high as it was so nothing below moves */
+/* The workout is over: a message in the box of the large `Button` it replaces, so the action bar keeps its height */
 .finished {
   flex: 1;
   display: flex;
@@ -69,13 +69,17 @@
   gap: var(--space-2);
   min-height: var(--size-control-lg);
   margin: 0;
+  padding: var(--space-4) var(--space-6);
   color: var(--color-text-success);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
   font-weight: var(--font-weight-semibold);
 
   /* A live region announces changes, not what it was born with: it waits empty, with no size */
   &:empty {
     flex: 0;
     min-height: 0;
+    padding: 0;
   }
 }
 

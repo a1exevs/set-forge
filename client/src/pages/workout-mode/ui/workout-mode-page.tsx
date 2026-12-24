@@ -127,7 +127,7 @@ const WorkoutModePage: FC<Props> = ({
                   <p className={classes.finished} role="status">
                     {isFinished && (
                       <>
-                        <CircleCheck aria-hidden />
+                        <CircleCheck size={20} aria-hidden />
                         {t('workoutMode.completed')}
                       </>
                     )}
