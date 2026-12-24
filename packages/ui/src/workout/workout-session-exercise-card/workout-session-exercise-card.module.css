@@ -6,6 +6,7 @@
   cursor: pointer;
   transition: all var(--duration-base) var(--ease-standard);
   user-select: none;
+  touch-action: manipulation; /* a double tap logs a set: it must not zoom the page */
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;

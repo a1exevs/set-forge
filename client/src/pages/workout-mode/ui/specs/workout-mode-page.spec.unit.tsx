@@ -66,6 +66,7 @@ const baseProps = {
   overallProgress: 0,
   startProgress: 'idle' as const,
   onTap: jest.fn(),
+  titleRef: null,
   finishedRef: null,
   onPointerDown: jest.fn(),
   onKeyDown: jest.fn(),

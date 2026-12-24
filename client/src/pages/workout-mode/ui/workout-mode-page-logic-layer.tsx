@@ -48,6 +48,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const { onPointerDown, onKeyDown, throwSparks } = useStrike('ember');
   const lastTapRef = useRef<Record<string, number>>({});
   const celebratedRef = useRef(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const finishedRef = useRef<HTMLDivElement>(null);
   const [hasJustFinished, setHasJustFinished] = useState(false);
   /** First observation of this sessionId — used only for the resync-all-complete-on-entry edge. */
@@ -69,6 +70,14 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     }
   };
 
+  /** The pressed button goes with its phase: reading starts again from the name of the list, in sight. */
+  const returnToTitle = (): void => {
+    requestAnimationFrame((): void => {
+      titleRef.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    });
+  };
+
   const handleStart = async (): Promise<void> => {
     if (!workoutList || session != null) {
       return;
@@ -76,6 +85,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
     try {
       await run('start', () => startSession(workoutList.id));
+      returnToTitle();
     } catch (error: unknown) {
       toastError(apiErrorText(error, t) ?? t('workoutMode.toasts.startFailed'));
     }
@@ -154,6 +164,9 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     if (result === 'confirm') {
       celebrateOnce();
     }
+    if (result === 'alternate') {
+      returnToTitle();
+    }
   };
 
   const calculateProgress = (): { totalExercises: number; completedExercises: number; overallProgress: number } => {
@@ -229,6 +242,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       completedExercises={completedExercises}
       overallProgress={overallProgress}
       startProgress={startProgress}
+      titleRef={titleRef}
       finishedRef={finishedRef}
       onTap={handleTap}
       onPointerDown={onPointerDown}

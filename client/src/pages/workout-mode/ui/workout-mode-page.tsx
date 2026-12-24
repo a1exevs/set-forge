@@ -26,6 +26,8 @@ type Props = {
   completedExercises: number;
   overallProgress: number;
   startProgress: Progress;
+  /** Takes the focus when a workout starts or is dropped. */
+  titleRef: Ref<HTMLHeadingElement>;
   /** The end of the workout, brought into view when it comes. */
   finishedRef: Ref<HTMLDivElement>;
   onTap: (exerciseId: string) => void;
@@ -48,6 +50,7 @@ const WorkoutModePage: FC<Props> = ({
   completedExercises,
   overallProgress,
   startProgress,
+  titleRef,
   finishedRef,
   onTap,
   onPointerDown,
@@ -82,7 +85,9 @@ const WorkoutModePage: FC<Props> = ({
             ← {t('common.back')}
           </Link>
         </div>
-        <h1>{listName}</h1>
+        <h1 ref={titleRef} tabIndex={-1}>
+          {listName}
+        </h1>
         <div className={classes.overallProgress}>
           <div className={classes.progressInfo}>
             <span>{t('workoutMode.progress', { completed: completedExercises, count: totalExercises })}</span>
