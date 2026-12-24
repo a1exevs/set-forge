@@ -77,12 +77,12 @@ const TrainingDemo: FC<Props> = ({
         {isFinished && texts.finished}
       </p>
       {isFinished && (
-        <>
+        <div className={classes.next}>
           <ButtonLink href="#record">{texts.toRecord}</ButtonLink>
           <Button variant="secondary" onClick={onRestart}>
             {texts.again}
           </Button>
-        </>
+        </div>
       )}
     </div>
   </div>

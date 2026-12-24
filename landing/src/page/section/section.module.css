@@ -47,6 +47,18 @@
   color: var(--color-text-muted);
 }
 
+.call {
+  gap: var(--space-8);
+
+  @container (min-width: 64em) {
+    grid-template-columns: 1fr;
+  }
+
+  & .text {
+    max-width: var(--width-form);
+  }
+}
+
 /* The heading is rolled out as its plate comes into view; the words are readable all the way */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

@@ -6,6 +6,17 @@
   gap: var(--space-4);
 }
 
+/* One under the other on a narrow page, the buttons are of one width */
+.root > *,
+.guest > *,
+.member > * {
+  flex-grow: 1;
+
+  @container (min-width: 37.5em) {
+    flex-grow: 0;
+  }
+}
+
 /* The entry script marks the page of a signed-in visitor; without scripts everyone is a guest */
 :global(:where(:root[data-signed-in])) .guest,
 :global(:where(:root:not([data-signed-in]))) .member {

@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) 0;
+  padding: var(--space-2) 0 var(--space-4);
   background-color: var(--color-bg-page);
 
   /* A phone held sideways has no height to spare */
@@ -50,10 +50,18 @@
 }
 
 .finished {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
   gap: var(--space-4);
+}
+
+/* The two ways on stand side by side, or one under the other at one width where there is no room */
+.next {
+  display: grid;
+  gap: var(--space-4);
+
+  @container (min-width: 37.5em) {
+    grid-template-columns: repeat(2, max-content);
+  }
 }
 
 .done {
