@@ -9,7 +9,10 @@ export type UseTabSwipeNavigationOptions = {
   activePath: string;
 };
 
-export function useTabSwipeNavigation({ tabs, activePath }: UseTabSwipeNavigationOptions): RefObject<HTMLDivElement> {
+export function useTabSwipeNavigation({
+  tabs,
+  activePath,
+}: UseTabSwipeNavigationOptions): RefObject<HTMLDivElement | null> {
   const navigate = useNavigate();
 
   const onSwipeLeft = useCallback((): void => {

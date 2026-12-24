@@ -5,8 +5,8 @@ import classes from './story-player.module.css';
 import IconButton from '../icon-button/icon-button';
 
 type Props = {
-  playerRef: RefObject<HTMLElement>;
-  slideRef: RefObject<HTMLDivElement>;
+  playerRef: RefObject<HTMLElement | null>;
+  slideRef: RefObject<HTMLDivElement | null>;
   slide: ReactNode;
   current: number;
   total: number;

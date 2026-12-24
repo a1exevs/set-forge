@@ -12,7 +12,7 @@ export function useHorizontalSwipe({
   onSwipeRight,
   minDistance = 60,
   maxVerticalDeviation = 40,
-}: UseHorizontalSwipeOptions): RefObject<HTMLDivElement> {
+}: UseHorizontalSwipeOptions): RefObject<HTMLDivElement | null> {
   const ref = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 

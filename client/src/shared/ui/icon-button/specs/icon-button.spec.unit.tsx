@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 import IconButton from '../icon-button';
 

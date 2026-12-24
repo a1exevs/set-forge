@@ -1,5 +1,5 @@
 import { DialogBackdrop, DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { FC, MutableRefObject, ReactNode, RefObject } from 'react';
+import { FC, ReactNode, RefObject } from 'react';
 
 import { cssVars } from '@shared/lib';
 
@@ -11,7 +11,7 @@ type Props = {
   children: ReactNode;
   backdropColor?: string;
   disableAnimation?: boolean;
-  initialFocus?: RefObject<HTMLElement | null> | MutableRefObject<HTMLElement | null>;
+  initialFocus?: RefObject<HTMLElement | null>;
   ariaLabel?: string;
   ariaDescribedBy?: string;
 };

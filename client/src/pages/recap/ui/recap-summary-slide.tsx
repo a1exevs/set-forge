@@ -10,7 +10,7 @@ type Props = {
   eyebrow: string;
   summary: RecapSummary;
   /** The card element, for the caller to read from. */
-  cardRef: RefObject<HTMLDivElement>;
+  cardRef: RefObject<HTMLDivElement | null>;
   saveLabel: string;
   /** `null` where the device cannot share files: Share is hidden and Save stays. */
   shareLabel: string | null;
