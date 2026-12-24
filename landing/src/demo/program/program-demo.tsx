@@ -1,7 +1,9 @@
-import { type SortableHandle, SortableList, type WorkoutExercise } from '@set-forge/ui';
+import { Button, type SortableHandle, SortableList, type WorkoutExercise } from '@set-forge/ui';
 import type { Translate } from '@set-forge/ui/lib';
+import { Plus } from 'lucide-react';
 import type { FC, ReactNode } from 'react';
 
+import { addButtonId, PROGRAM_STATUS_ID } from './element-ids';
 import classes from './program-demo.module.css';
 import ProgramRow from './program-row-logic-layer';
 import type { DemoTexts } from '../../texts/texts';
@@ -11,14 +13,30 @@ type Props = {
   t: Translate;
   texts: DemoTexts;
   program: WorkoutExercise[];
-  /** A set is logged already: a change waits for the next workout. */
-  isTraining: boolean;
+  spare: WorkoutExercise[];
+  /** Whether the running workout has another program (`behind`) or this one; `idle` while none is running. */
+  status: 'idle' | 'behind' | 'followed';
   onMove: (from: number, to: number) => void;
   onStep: (from: number, to: number, button: HTMLElement) => void;
+  onRemove: (id: string) => void;
+  onAdd: (id: string) => void;
+  onReforge: () => void;
   onChange: (id: string, numbers: Partial<ExerciseNumbers>) => void;
 };
 
-const ProgramDemo: FC<Props> = ({ t, texts, program, isTraining, onMove, onStep, onChange }) => (
+const ProgramDemo: FC<Props> = ({
+  t,
+  texts,
+  program,
+  spare,
+  status,
+  onMove,
+  onStep,
+  onRemove,
+  onAdd,
+  onReforge,
+  onChange,
+}) => (
   <div className={classes.program}>
     <h3 className={classes.name}>{texts.programName}</h3>
     <SortableList
@@ -32,14 +50,32 @@ const ProgramDemo: FC<Props> = ({ t, texts, program, isTraining, onMove, onStep,
             exercise={exercise}
             index={index}
             isLast={index === program.length - 1}
+            isOnly={program.length === 1}
             handle={handle}
             onStep={onStep}
+            onRemove={onRemove}
             onChange={onChange}
           />
         ) : null;
       }}
     />
-    {isTraining && <p className={classes.note}>{texts.programWaits}</p>}
+    {spare.length > 0 && (
+      <div className={classes.spare}>
+        {spare.map(({ id, name }: WorkoutExercise) => (
+          <Button key={id} id={addButtonId(id)} variant="secondary" onClick={(): void => onAdd(id)}>
+            <Plus aria-hidden />
+            {name}
+          </Button>
+        ))}
+      </div>
+    )}
+    <div className={classes.status}>
+      <p id={PROGRAM_STATUS_ID} className={classes.note} role="status" tabIndex={-1}>
+        {status === 'behind' && texts.programBehind}
+        {status === 'followed' && texts.programFollowed}
+      </p>
+      {status === 'behind' && <Button onClick={onReforge}>{texts.reforge}</Button>}
+    </div>
   </div>
 );
 

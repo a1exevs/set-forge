@@ -3,6 +3,7 @@ import type { FC } from 'react';
 
 import classes from './hero.module.css';
 import type { Texts } from '../../texts/texts';
+import Part from '../engineering/part';
 import Plate from '../plate/plate';
 import RolledHeading from '../rolled-heading/rolled-heading-logic-layer';
 import WaysIn from '../ways-in/ways-in';
@@ -31,7 +32,9 @@ const Hero: FC<Props> = ({ language, texts }) => (
         ))}
       </nav>
     </header>
-    <RolledHeading id="hero" billet={texts.billet} sheet={texts.sheet} />
+    <Part id="heading" texts={texts.engineering}>
+      <RolledHeading id="hero" billet={texts.billet} sheet={texts.sheet} />
+    </Part>
     <div className={classes.foot}>
       <p className={classes.lead}>{texts.lead}</p>
       <WaysIn texts={texts} withSignIn />

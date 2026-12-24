@@ -1,8 +1,9 @@
 import { IconButton, muscleGroupLabel, NumericField, type SortableHandle, type WorkoutExercise } from '@set-forge/ui';
 import type { Translate } from '@set-forge/ui/lib';
-import { ChevronDown, ChevronUp, GripVertical } from 'lucide-react';
+import { ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
 import type { FC, MouseEvent } from 'react';
 
+import { removeButtonId } from './element-ids';
 import classes from './program-demo.module.css';
 import type { ExerciseNumbers } from '../demo-state';
 
@@ -17,11 +18,26 @@ type Props = NumberFieldsProps & {
   exercise: WorkoutExercise;
   index: number;
   isLast: boolean;
+  /** The last exercise left stays in the program. */
+  isOnly: boolean;
   handle: SortableHandle;
   onStep: (from: number, to: number, button: HTMLElement) => void;
+  onRemove: (id: string) => void;
 };
 
-const ProgramRow: FC<Props> = ({ t, exercise, index, isLast, handle, values, errors, onNumberChange, onStep }) => (
+const ProgramRow: FC<Props> = ({
+  t,
+  exercise,
+  index,
+  isLast,
+  isOnly,
+  handle,
+  values,
+  errors,
+  onNumberChange,
+  onStep,
+  onRemove,
+}) => (
   <div className={classes.row} role="group" aria-label={exercise.name}>
     <div className={classes.head}>
       <button
@@ -51,6 +67,14 @@ const ProgramRow: FC<Props> = ({ t, exercise, index, isLast, handle, values, err
         onClick={(event: MouseEvent<HTMLButtonElement>): void => onStep(index, index + 1, event.currentTarget)}
       >
         <ChevronDown aria-hidden />
+      </IconButton>
+      <IconButton
+        id={removeButtonId(exercise.id)}
+        aria-label={t('workoutListForm.removeExercise')}
+        aria-disabled={isOnly}
+        onClick={(): void => onRemove(exercise.id)}
+      >
+        <X aria-hidden />
       </IconButton>
     </div>
     <div className={classes.numbers}>

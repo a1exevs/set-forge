@@ -1,12 +1,23 @@
 import type { WorkoutExercise } from '@set-forge/ui';
 
-import { type DemoAction, type DemoState, liftedTotal, minutesOf, reduceDemo, startDemo } from '../demo-state';
+import {
+  type DemoAction,
+  type DemoState,
+  isWorkoutBehind,
+  liftedTotal,
+  minutesOf,
+  reduceDemo,
+  startDemo,
+} from '../demo-state';
 
 const program: WorkoutExercise[] = [
   { id: 'bench', name: 'Bench Press', muscleGroup: 'chest', weight: 60, reps: 10, sets: 1 },
   { id: 'row', name: 'Barbell Row', muscleGroup: 'back', weight: 50, reps: 8, sets: 2 },
 ];
-const run = (...actions: DemoAction[]): DemoState => actions.reduce(reduceDemo, startDemo(program));
+const spare: WorkoutExercise[] = [
+  { id: 'press', name: 'Press', muscleGroup: 'shoulders', weight: 30, reps: 8, sets: 3 },
+];
+const run = (...actions: DemoAction[]): DemoState => actions.reduce(reduceDemo, startDemo({ program, spare }));
 const log = (id: string, at = 0): DemoAction => ({ type: 'logSet', id, at });
 
 describe('the demo workout', () => {
@@ -34,6 +45,42 @@ describe('the demo workout', () => {
     const finished = reduceDemo(almost, log('row', 180_000));
     expect(finished.finishedAt).toBe(180_000);
     expect(finished.history.map(minutesOf)).toEqual([3]);
-    expect(reduceDemo(finished, { type: 'restart' })).toEqual({ ...startDemo(program), history: finished.history });
+    expect(reduceDemo(finished, { type: 'restart' })).toEqual({
+      ...startDemo({ program, spare }),
+      history: finished.history,
+    });
+  });
+
+  it('keeps at least one exercise in the program and remembers the ones taken out', () => {
+    const state = run({ type: 'add', id: 'press' }, { type: 'remove', id: 'bench' }, { type: 'remove', id: 'row' });
+    expect(state.program.map(({ id }) => id)).toEqual(['press']);
+    expect(state.spare.map(({ id }) => id)).toEqual(['bench', 'row']);
+    expect(reduceDemo(state, { type: 'remove', id: 'press' })).toBe(state);
+  });
+
+  // The rule of the app: workout-session/resync-keeps-progress
+  it('re-forges a running workout, keeping the sets of the exercises that stay', () => {
+    const changed = run(
+      log('row', 0),
+      log('row', 1),
+      { type: 'change', id: 'row', numbers: { sets: 1 } },
+      { type: 'add', id: 'press' },
+      { type: 'remove', id: 'bench' },
+    );
+    expect(isWorkoutBehind(changed)).toBe(true);
+
+    const reforged = reduceDemo(changed, { type: 'reforge', at: 2 });
+    expect(reforged.workout.map(({ id, completedSets }) => [id, completedSets])).toEqual([
+      ['row', 1],
+      ['press', 0],
+    ]);
+    expect(isWorkoutBehind(reforged)).toBe(false);
+    expect(reforged.finishedAt).toBeNull();
+  });
+
+  it('ends a workout that has no sets left after the change', () => {
+    const state = run(log('bench'), { type: 'remove', id: 'row' }, { type: 'reforge', at: 5 });
+    expect(state.finishedAt).toBe(5);
+    expect(state.history).toHaveLength(1);
   });
 });

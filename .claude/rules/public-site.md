@@ -44,6 +44,13 @@ the page is built once per language. A component takes its texts as a prop.
   (`landing/src/config/features.ts`) are read at build by server components only: switched off, the feature is neither
   in the HTML nor in the scripts.
 
+## Engineering view
+
+- A part a developer may ask about stands in a `Part` (`landing/src/page/engineering/part.tsx`): its note and the link
+  to its source are in the HTML and drawn only under the `data-engineering` attribute of the page.
+- The sources are paths of this repository in `landing/src/config/part-sources.ts`: a moved folder moves there too.
+- The figures are measured in the visitor's browser and stay there.
+
 ## Look
 
 - The page is metal led through a forge: a section is a `Plate` whose `metal` is its temperature, and the color of the
@@ -72,5 +79,7 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | Contrast of the text in both themes, no sideways scroll | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
 | The demo by mouse and keyboard, the saved file imported by the app | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-demo.spec.e2e.ts` |
+| The source of an outlined part exists | `npm run client:test:unit` · `landing/src/config/specs/part-sources.spec.unit.ts` |
+| The engineering view, the running workout updated by its program, the seasonal line | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-engineering.spec.e2e.ts` |
 | The addresses in nginx answer | CI job `production-stack` (`.github/workflows/production-images.yml`) |
 | The addresses in nginx and in the Vite servers are the same; server components by default | ❌ review |

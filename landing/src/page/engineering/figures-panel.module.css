@@ -1,0 +1,46 @@
+/* Sticks to the bottom in the flow after the page, so it never covers its end */
+.panel {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding-block: var(--space-4);
+
+  @container (min-width: 64em) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+.heading {
+  font-size: var(--font-size-sm);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2) var(--space-6);
+  width: 100%;
+  margin: 0;
+
+  @container (min-width: 48em) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.name {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.value {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

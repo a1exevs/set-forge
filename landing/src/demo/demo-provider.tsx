@@ -32,11 +32,12 @@ type Props = PropsWithChildren<{
   texts: DemoTexts;
   kitTexts: KitTexts;
   program: WorkoutExercise[];
+  spare: WorkoutExercise[];
 }>;
 
 /** One program for the whole page: built in one section, trained in the next, saved in the last. */
-const DemoProvider: FC<Props> = ({ language, texts, kitTexts, program, children }) => {
-  const [state, dispatch] = useReducer(reduceDemo, program, startDemo);
+const DemoProvider: FC<Props> = ({ language, texts, kitTexts, program, spare, children }) => {
+  const [state, dispatch] = useReducer(reduceDemo, { program, spare }, startDemo);
   const demo = useMemo(
     () => ({ state, dispatch, t: createTranslate(language, kitTexts), language, texts }),
     [state, language, kitTexts, texts],
