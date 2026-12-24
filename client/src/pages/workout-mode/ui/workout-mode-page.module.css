@@ -61,6 +61,9 @@
   display: flex;
   justify-content: center;
   margin-top: var(--space-8);
+  scroll-margin-block-end: calc(
+    var(--space-6) + env(safe-area-inset-bottom, 0)
+  ); /* off the edge when brought into view */
 }
 
 /* The action of the screen: a large `Button` in the width of the action bar */

@@ -8,7 +8,7 @@
   --color-primary: var(--app-primary);
   --color-primary-subtle: var(--app-primary-subtle);
   --color-border-default: var(--app-border-default);
-  --color-border-heat: var(--app-border-heat);
+  --color-border-heat: var(--app-progress-via); /* the orange edge of the app is the color of the plate */
   --color-progress-track: var(--app-progress-track);
   --color-progress-from: var(--app-progress-from);
   --color-progress-via: var(--app-progress-via);
