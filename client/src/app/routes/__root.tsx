@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet, redirect } from '@tanstack/react-router';
+import type { JSX } from 'react';
 
 import { bootstrapSessionAndPrimeCache, getCachedCurrentUser } from '@entities/session';
 import { createSingleFlight } from '@shared/lib';

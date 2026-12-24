@@ -1,6 +1,6 @@
 import { MenuButton as HeadlessMenuButton, Menu, MenuItem, MenuItems } from '@headlessui/react';
 import { EllipsisVertical } from 'lucide-react';
-import { FC } from 'react';
+import { FC, JSX } from 'react';
 
 import classes from './menu-button.module.css';
 

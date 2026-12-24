@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react';
 import { fn } from '@storybook/test';
+import type { JSX } from 'react';
 
 import { mockEmptyYearRecap, mockFullYearRecap, mockStarterYearRecap } from 'storybook-dir/fixtures/year-recaps';
 import {

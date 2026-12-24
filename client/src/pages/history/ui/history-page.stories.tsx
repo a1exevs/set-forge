@@ -1,6 +1,6 @@
 import type { Meta } from '@storybook/react';
 import { fn, userEvent, within } from '@storybook/test';
-import { createRef } from 'react';
+import { createRef, JSX } from 'react';
 
 import { mockWorkoutSessions } from 'storybook-dir/fixtures/workout-sessions';
 import {

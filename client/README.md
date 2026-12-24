@@ -10,7 +10,7 @@ Workout planning and strength tracking web app (React, Vite, TanStack Router, FS
   <img src="public/logo-og.png" alt="Set Forge" width="712" />
 </p>
 
-![React](https://img.shields.io/badge/React-18.3-61dafb?logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6.0-646cff?logo=vite&logoColor=white)
 ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5.62-FF4154)

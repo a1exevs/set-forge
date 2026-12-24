@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { FC, RefObject } from 'react';
+import { FC, JSX, RefObject } from 'react';
 
 import type { MuscleGroup } from '@entities/workout-exercise';
 import type { WorkoutSession } from '@entities/workout-session';
@@ -14,7 +14,7 @@ import classes from './history-page.module.css';
 type Props = {
   t: Translate;
   language: Language;
-  swipeRef: RefObject<HTMLDivElement>;
+  swipeRef: RefObject<HTMLDivElement | null>;
   sessions: WorkoutSession[];
   total: number;
   loadingPhase: LoadingPhase;
@@ -23,7 +23,7 @@ type Props = {
   showNextPageSkeleton: boolean;
   expandedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
-  sentinelRef: RefObject<HTMLDivElement>;
+  sentinelRef: RefObject<HTMLDivElement | null>;
   formatSessionDate: (iso: string | null) => string;
   formatSummary: (session: WorkoutSession) => string;
   formatMuscleGroup: (group: MuscleGroup) => string;
