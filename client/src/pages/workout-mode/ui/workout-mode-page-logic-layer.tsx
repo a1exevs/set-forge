@@ -1,13 +1,22 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useRef } from 'react';
 
 import type { WorkoutList } from '@entities/workout-list';
 import { countCompletedExercises, isSessionFullyComplete, type WorkoutSession } from '@entities/workout-session';
 import { hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
-import { isDoubleTap, toastError, useConfirm, useLoadingPhase, useProgress, useT } from '@shared/lib';
+import {
+  isDoubleTap,
+  toastError,
+  useConfirm,
+  useLoadingPhase,
+  usePrefersReducedMotion,
+  useProgress,
+  useStrike,
+  useT,
+} from '@shared/lib';
 
 import WorkoutModePage from './workout-mode-page';
-import { fireWorkoutCompleteConfetti } from '../lib/fire-workout-complete-confetti';
+import { strikeFinishedWorkout } from '../lib/strike-finished-workout';
 
 type Props = {
   workoutList: WorkoutList | null | undefined;
@@ -30,9 +39,10 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const { run, progressOf } = useProgress<'start'>();
   const { t, language } = useT();
   const loadingPhase = useLoadingPhase(workoutList === undefined);
-  const [justCompleted, setJustCompleted] = useState<string | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const { onPointerDown, onKeyDown, throwSparks } = useStrike('ember');
   const lastTapRef = useRef<Record<string, number>>({});
-  const confettiFiredRef = useRef(false);
+  const celebratedRef = useRef(false);
   /** First observation of this sessionId — used only for the resync-all-complete-on-entry edge. */
   const entryHandledForSessionRef = useRef<string | null>(null);
 
@@ -42,11 +52,13 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const isFinished = session?.status === 'completed';
 
   const celebrateOnce = (): void => {
-    if (confettiFiredRef.current) {
+    if (celebratedRef.current) {
       return;
     }
-    confettiFiredRef.current = true;
-    fireWorkoutCompleteConfetti();
+    celebratedRef.current = true;
+    if (!reducedMotion) {
+      strikeFinishedWorkout();
+    }
   };
 
   const handleStart = async (): Promise<void> => {
@@ -75,10 +87,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       return;
     }
 
-    if (exercise.completedSets + 1 === exercise.sets) {
-      setJustCompleted(exerciseId);
-      setTimeout((): void => setJustCompleted(null), 1000);
-    }
+    throwSparks();
 
     // Server auto-finishes on last set; do not call finishSession here (races with progress).
     void (async (): Promise<void> => {
@@ -160,12 +169,12 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const sessionId = session?.id ?? null;
 
   useEffect((): void => {
-    confettiFiredRef.current = false;
+    celebratedRef.current = false;
     entryHandledForSessionRef.current = null;
   }, [sessionId]);
 
   // Resync edge only: first time we see this session, if it is already fully complete while still
-  // active, finish once + confetti. Normal last-set completion is handled by progress auto-finish.
+  // active, finish once + sparks. Normal last-set completion is handled by progress auto-finish.
   useEffect((): void => {
     if (!session || phase !== 'training') {
       return;
@@ -197,13 +206,14 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       phase={phase}
       workoutList={workoutList ?? null}
       session={session}
-      justCompleted={justCompleted}
       isFinished={isFinished}
       totalExercises={totalExercises}
       completedExercises={completedExercises}
       overallProgress={overallProgress}
       startProgress={startProgress}
       onTap={handleTap}
+      onPointerDown={onPointerDown}
+      onKeyDown={onKeyDown}
       onStart={handleStart}
       onFinish={handleFinish}
     />

@@ -1,6 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import confetti from 'canvas-confetti';
 
 import { answerWith } from 'tests/common/answer-confirm';
 
@@ -13,14 +12,14 @@ import WorkoutModePageLogicLayer from '../workout-mode-page-logic-layer';
 
 const confirmDialogMock = jest.fn();
 const toastErrorMock = jest.fn();
+const strikeMock = jest.fn();
 
 jest.mock('@shared/lib', () => ({
   ...jest.requireActual('@shared/lib'),
   useConfirm: () => confirmDialogMock,
   toastError: (...args: unknown[]): void => toastErrorMock(...args),
+  strike: (...args: unknown[]): void => strikeMock(...args),
 }));
-
-jest.mock('canvas-confetti', () => jest.fn());
 
 jest.mock('@tanstack/react-router', () => ({
   Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a>,
@@ -311,7 +310,7 @@ describe('WorkoutModePageLogicLayer', () => {
     await waitFor((): void => {
       expect(finishSession).toHaveBeenCalledTimes(1);
       expect(finishSession).toHaveBeenCalledWith('sess-1');
-      expect(confetti).toHaveBeenCalled();
+      expect(strikeMock).toHaveBeenCalled();
     });
   });
 

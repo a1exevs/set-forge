@@ -43,7 +43,7 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 
 1. Opening a list shows a preview; a workout session is created only on **Start workout**, never on mount.
 2. A double tap on an exercise logs a set optimistically; requests are serialized and the server finishes the workout
-   session on the last set (confetti on the client).
+   session on the last set (sparks on the client).
 3. Early finish asks: **Finish** (save to history), **Discard** (drop, back to preview) or **Cancel**; the dialog
    stays open until Finish or Discard answers, and on an error.
 4. Coming back to a list with an active workout session resumes training; after completion a new start creates a new

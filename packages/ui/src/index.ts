@@ -3,6 +3,7 @@ export { default as Button } from './controls/button/button';
 export { default as ButtonLink } from './controls/button-link/button-link';
 export { default as Dialog } from './controls/dialog/dialog';
 export { default as ForgeAnvil } from './controls/forge-anvil/forge-anvil';
+export { default as HeatBar } from './controls/heat-bar/heat-bar';
 export { default as IconButton } from './controls/icon-button/icon-button';
 export { default as NumericField } from './controls/numeric-field/numeric-field-logic-layer';
 export { default as Select, type SelectOption } from './controls/select/select';

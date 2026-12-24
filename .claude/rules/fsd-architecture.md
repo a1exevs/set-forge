@@ -55,7 +55,7 @@ Our examples:
 | `WorkoutPhase`, `AuthTab` | `pages/<slice>/model` | page-local types, out of components |
 | `isExerciseComplete` | `packages/ui/src/workout` (§10) | a rule of the exercise card, which both sites draw |
 | `isSessionFullyComplete`, `countCompletedExercises` | `entities/workout-session/model` | a business rule used by several pages — one definition in the entity |
-| history date/duration formatters, confetti | `pages/history/lib`, `pages/workout-mode/lib` | helpers of one page |
+| history date/duration formatters, the sparks of a finished workout | `pages/history/lib`, `pages/workout-mode/lib` | helpers of one page |
 | privacy / terms texts | `pages/<slice>/config` | constants |
 | `WorkoutListForm`, `MainTabsBar`, `DocumentReconsentGate` | `widgets/*/ui` | big blocks over several entities |
 | `MAIN_TAB_ROUTES`, `muscleGroupOptions` | `widgets/*/config` | constants of a widget |

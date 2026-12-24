@@ -1,6 +1,6 @@
 'use client';
 
-import { usePrefersReducedMotion } from '@set-forge/ui/lib';
+import { strike, usePrefersReducedMotion } from '@set-forge/ui/lib';
 import { type ComponentProps, type FC, type PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import RolledHeading, { type Heat } from './rolled-heading';
@@ -20,9 +20,7 @@ const RolledHeadingLogicLayer: FC<Props> = ({ id, billet, sheet }) => {
     nextId.current += 1;
     const heat = { id: nextId.current, x, y };
     setHeats(previous => [...previous, heat].slice(-HEATS_AT_ONCE));
-    void import('../../lib/sparks').then(({ strike }): void =>
-      strike({ x: box.left + (box.width * x) / 100, y: box.top + (box.height * y) / 100 }, 'ember'),
-    );
+    strike({ x: box.left + (box.width * x) / 100, y: box.top + (box.height * y) / 100 }, 'ember');
   }, []);
 
   useEffect(() => {

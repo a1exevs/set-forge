@@ -11,19 +11,11 @@ type Props = {
   t: Translate;
   language: Language;
   exercise: WorkoutSessionExercise;
-  justCompleted: boolean;
   isFinished: boolean;
   onTap: (exerciseId: string) => void;
 };
 
-const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
-  t,
-  language,
-  exercise,
-  justCompleted,
-  isFinished,
-  onTap,
-}) => {
+const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({ t, language, exercise, isFinished, onTap }) => {
   const progress = getExerciseProgress(exercise);
   const isCompleted = isExerciseComplete(exercise);
 
@@ -44,7 +36,6 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
       language={language}
       exercise={exercise}
       muscleGroupText={muscleGroupLabel(exercise.muscleGroup, t)}
-      justCompleted={justCompleted}
       isFinished={isFinished}
       isCompleted={isCompleted}
       progress={progress}

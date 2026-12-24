@@ -8,8 +8,10 @@ export {
   LANGUAGES,
   moveItem,
   type Progress,
+  strike,
   type Translate,
   usePrefersReducedMotion,
+  useStrike,
 } from '@set-forge/ui/lib';
 export { ConfirmContext, type ConfirmOptions, type ConfirmResult } from './confirm/confirm-context';
 export { useConfirm } from './confirm/use-confirm';

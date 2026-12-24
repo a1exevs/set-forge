@@ -1,8 +1,8 @@
+import { Check } from 'lucide-react';
 import { FC, KeyboardEvent } from 'react';
 
 import classes from './workout-session-exercise-card.module.css';
-import Transition from '../../controls/transition/transition';
-import { cssVars } from '../../lib/css-vars';
+import HeatBar from '../../controls/heat-bar/heat-bar';
 import { formatNumber } from '../../lib/format';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
@@ -14,7 +14,6 @@ type Props = {
   exercise: WorkoutSessionExercise;
   /** The muscle group in the chosen language. */
   muscleGroupText: string;
-  justCompleted: boolean;
   isFinished: boolean;
   isCompleted: boolean;
   progress: number;
@@ -27,16 +26,17 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   language,
   exercise,
   muscleGroupText,
-  justCompleted,
   isFinished,
   isCompleted,
   progress,
   onActivate,
   onKeyDown,
 }) => {
+  const heat = isCompleted ? classes.completed : exercise.completedSets > 0 && !isFinished ? classes.inWork : '';
+
   return (
     <div
-      className={`${classes.exerciseCard} ${isCompleted ? classes.completed : ''}`}
+      className={`${classes.exerciseCard} ${heat}`}
       role="button"
       tabIndex={0}
       aria-label={t('workoutSession.card.label', {
@@ -52,17 +52,9 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
           <span className={classes.exerciseName}>{exercise.name}</span>
           <span className={classes.muscleBadge}>{muscleGroupText}</span>
         </div>
-        <Transition
-          show={justCompleted}
-          enter={classes.checkEnter}
-          enterFrom={classes.checkEnterFrom}
-          enterTo={classes.checkEnterTo}
-          leave={classes.checkLeave}
-          leaveFrom={classes.checkLeaveFrom}
-          leaveTo={classes.checkLeaveTo}
-        >
-          <span className={classes.checkmark}>✓</span>
-        </Transition>
+        <span className={`${classes.checkmark} ${isCompleted ? classes.shown : ''}`} aria-hidden="true">
+          <Check size={24} strokeWidth={3} />
+        </span>
       </div>
 
       <div className={classes.exerciseDetails}>
@@ -84,12 +76,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         </div>
       </div>
 
-      <div className={classes.progressBarContainer} aria-hidden="true">
-        <div
-          className={`${classes.progressBar} ${isCompleted ? classes.progressCompleted : ''}`}
-          style={cssVars({ '--progress': `${progress}%` })}
-        />
-      </div>
+      <HeatBar progress={progress} />
 
       {!isCompleted && !isFinished && <p className={classes.hint}>{t('workoutSession.card.hint')}</p>}
     </div>

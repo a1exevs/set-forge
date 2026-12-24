@@ -13,7 +13,6 @@ type Props = {
   liftedText: string;
   /** The share of the logged sets, 0 to 1: the phone heats up with the workout. */
   heat: number;
-  justCompleted: string | null;
   isFinished: boolean;
   onTap: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
@@ -27,7 +26,6 @@ const PhoneDemo: FC<Props> = ({
   workout,
   liftedText,
   heat,
-  justCompleted,
   isFinished,
   onTap,
   onPointerDown,
@@ -52,7 +50,6 @@ const PhoneDemo: FC<Props> = ({
           t={t}
           language={language}
           exercise={exercise}
-          justCompleted={justCompleted === exercise.id}
           isFinished={isFinished}
           onTap={onTap}
         />

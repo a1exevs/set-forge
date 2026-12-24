@@ -15,7 +15,6 @@ type Props = {
   liftedText: string;
   progress: SetsProgress;
   progressText: string;
-  justCompleted: string | null;
   isFinished: boolean;
   onTap: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
@@ -33,7 +32,6 @@ const TrainingDemo: FC<Props> = ({
   liftedText,
   progress,
   progressText,
-  justCompleted,
   isFinished,
   onTap,
   onPointerDown,
@@ -66,7 +64,6 @@ const TrainingDemo: FC<Props> = ({
           t={t}
           language={language}
           exercise={exercise}
-          justCompleted={justCompleted === exercise.id}
           isFinished={isFinished}
           onTap={onTap}
         />

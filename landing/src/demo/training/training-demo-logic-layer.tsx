@@ -10,7 +10,7 @@ import { useSetLog } from '../use-set-log';
 
 const TrainingDemoLogicLayer: FC = () => {
   const { state, dispatch, t, language, texts } = useDemo();
-  const { justCompleted, onTap, onPointerDown, onKeyDown } = useSetLog();
+  const { onTap, onPointerDown, onKeyDown } = useSetLog('scale');
   const cards = useRef<HTMLDivElement>(null);
   const progress = setsProgress(state.workout);
 
@@ -24,7 +24,6 @@ const TrainingDemoLogicLayer: FC = () => {
         liftedText={formatNumber(liftedTotal(state.workout), language)}
         progress={progress}
         progressText={setsDoneText(texts.setsDone, progress)}
-        justCompleted={justCompleted}
         isFinished={state.finishedAt !== null}
         onTap={onTap}
         onPointerDown={onPointerDown}

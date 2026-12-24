@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { CircleCheck } from 'lucide-react';
-import { FC } from 'react';
+import { FC, PointerEvent } from 'react';
 
 import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exercise';
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
 import { HOME_PATH } from '@shared/config';
-import { cssVars, type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
-import { Button, NotFoundMessage } from '@shared/ui';
+import { type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
+import { Button, HeatBar, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
 import classes from './workout-mode-page.module.css';
@@ -21,13 +21,15 @@ type Props = {
   phase: WorkoutPhase;
   workoutList: WorkoutList | null;
   session: WorkoutSession | null;
-  justCompleted: string | null;
   isFinished: boolean;
   totalExercises: number;
   completedExercises: number;
   overallProgress: number;
   startProgress: Progress;
   onTap: (exerciseId: string) => void;
+  /** Where a set is struck: the sparks fly from there. */
+  onPointerDown: (event: PointerEvent) => void;
+  onKeyDown: () => void;
   onStart: () => void;
   onFinish: () => void;
 };
@@ -39,13 +41,14 @@ const WorkoutModePage: FC<Props> = ({
   phase,
   workoutList,
   session,
-  justCompleted,
   isFinished,
   totalExercises,
   completedExercises,
   overallProgress,
   startProgress,
   onTap,
+  onPointerDown,
+  onKeyDown,
   onStart,
   onFinish,
 }) => {
@@ -82,9 +85,7 @@ const WorkoutModePage: FC<Props> = ({
             <span>{t('workoutMode.progress', { completed: completedExercises, count: totalExercises })}</span>
             <span>{Math.round(overallProgress)}%</span>
           </div>
-          <div className={classes.progressBarWrapper}>
-            <div className={classes.progressBarFill} style={cssVars({ '--progress': `${overallProgress}%` })} />
-          </div>
+          <HeatBar size="sm" progress={overallProgress} />
         </div>
       </header>
 
@@ -108,14 +109,13 @@ const WorkoutModePage: FC<Props> = ({
         ) : (
           session && (
             <>
-              <div className={classes.exerciseList}>
+              <div className={classes.exerciseList} onPointerDownCapture={onPointerDown} onKeyDownCapture={onKeyDown}>
                 {session.exercises.map((exercise: WorkoutSessionExercise) => (
                   <WorkoutSessionExerciseCard
                     key={exercise.id}
                     t={t}
                     language={language}
                     exercise={exercise}
-                    justCompleted={justCompleted === exercise.id}
                     isFinished={isFinished}
                     onTap={onTap}
                   />

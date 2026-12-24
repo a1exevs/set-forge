@@ -1,0 +1,6 @@
+.anvil {
+  display: block;
+  width: 6rem;
+  margin: 0 auto var(--space-6);
+  fill: var(--color-border-hover);
+}

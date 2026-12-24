@@ -32,13 +32,16 @@
   --color-text-danger: var(--plate-danger, var(--plate-ink));
   --color-border-default: var(--plate-line);
   --color-border-hover: var(--plate-ink);
+  --color-border-heat: var(--plate-ink);
   --color-border-danger: var(--plate-danger, var(--plate-ink));
   --color-primary: var(--plate-ink);
   --color-primary-hover: var(--plate-muted);
   --color-success: var(--plate-ink);
   --color-progress-track: var(--plate-line);
   --color-progress-from: var(--plate-ink);
+  --color-progress-via: var(--plate-ink);
   --color-progress-to: var(--plate-ink);
+  --color-progress-done: var(--plate-ink);
 }
 
 .hot {
