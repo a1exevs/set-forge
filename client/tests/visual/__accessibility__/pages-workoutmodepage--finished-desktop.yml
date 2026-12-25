@@ -2,8 +2,15 @@
   - link "← Back":
     - /url: /lists
   - heading "Push Day" [level=1]
-  - text: 1 / 2 exercises 50%
+- text: 1 / 2 exercises 67%
 - main:
-  - 'button "Bench Press: 3 of 3 sets"': Bench Press Chest Weight 60 kg Reps 10 Sets 3 / 3
-  - 'button "Overhead Press: 1 of 3 sets"': Overhead Press Shoulders Weight 35 kg Reps 8 Sets 1 / 3
+  - 'button "Bench Press: 3 of 3 sets" [disabled]':
+    - text: Bench Press Chest Weight 60 kg Reps 10 Sets 3 / 3
+    - paragraph: Completed
+  - 'button "Overhead Press: 1 of 3 sets" [disabled]':
+    - text: Overhead Press Shoulders Weight 35 kg Reps 8 Sets 1 / 3
+    - paragraph: Not finished
+  - status
   - status: Workout completed
+  - link "View history":
+    - /url: /history

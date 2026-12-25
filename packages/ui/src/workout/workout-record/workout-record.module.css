@@ -29,9 +29,7 @@
   font-size: var(--font-size-lg);
   color: var(--color-text-default);
   margin-bottom: var(--space-1);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .meta {
@@ -86,7 +84,7 @@
 }
 
 .muscleBadge {
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-control);
   color: var(--color-text-muted);
   padding: var(--space-0-5) var(--space-1);
   border-radius: var(--radius-sm);

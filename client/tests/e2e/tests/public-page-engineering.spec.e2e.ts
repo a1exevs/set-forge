@@ -15,7 +15,7 @@ test.describe('Under the hood of the public page', () => {
     await program.getByRole('group', { name: 'Bench press' }).getByRole('button', { name: 'Remove exercise' }).click();
     await expect(program.getByRole('button', { name: 'Bench press' })).toBeFocused();
     await program.getByRole('button', { name: 'Overhead press' }).click();
-    await program.getByRole('button', { name: 'Update the workout' }).click();
+    await program.getByRole('button', { name: 'Update workout' }).click();
 
     await expect(training.getByRole('button', { name: /Bent-over row/ })).toContainText('1 / 3');
     await expect(training.getByRole('button', { name: /Overhead press/ })).toContainText('0 / 3');
@@ -74,7 +74,7 @@ test.describe('Under the hood of the public page', () => {
     await expect.poll(slowest).toBeGreaterThanOrEqual(80);
 
     await page.evaluate(() => scrollTo(0, 0));
-    await page.getByRole('link', { name: 'Русский' }).focus();
+    await page.locator('summary').filter({ hasText: 'English', visible: true }).focus();
     for (let step = 0; step < 30; step++) {
       await page.keyboard.press('Tab');
       const covered = await page.evaluate(() => {
@@ -98,8 +98,10 @@ test.describe('Under the hood of the public page', () => {
   ] as const) {
     test(`the line about the year recap on ${date.slice(0, 10)}: ${shown}`, async ({ page }) => {
       await page.clock.setFixedTime(new Date(date));
+      // A recap is for those who have an account
+      await page.addInitScript(() => localStorage.setItem('signed-in', '1'));
       await openPage(page);
-      await expect(page.getByRole('link', { name: /Your 2026 in workouts/ })).toHaveCount(shown);
+      await expect(page.getByRole('link', { name: /recap in the app/ })).toHaveCount(shown);
     });
   }
 });

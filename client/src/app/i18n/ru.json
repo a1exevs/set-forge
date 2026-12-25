@@ -23,6 +23,7 @@
     },
     "hidePassword": "Скрыть пароль",
     "password": "Пароль",
+    "registerSubtitle": "Создайте аккаунт, чтобы хранить тренировки и их историю",
     "showPassword": "Показать пароль",
     "submit": {
       "login": "Войти",
@@ -127,7 +128,7 @@
       "title": "Удалить список тренировок?"
     },
     "empty": "Пока нет списков тренировок",
-    "emptyHint": "Создайте первый список, чтобы отслеживать прогресс",
+    "emptyHint": "Создайте первый список или импортируйте готовый",
     "exercisesBadge": "{{number}} упр.",
     "exportLists": "Экспортировать списки",
     "importDialog": {
@@ -138,6 +139,7 @@
       "import": "Импортировать",
       "title": "Импортировать списки тренировок?"
     },
+    "importFromFile": "Импортировать из файла",
     "importLists": "Импортировать списки",
     "lastUsed": "Использован: {{date}}",
     "listActions": "Действия со списком",
@@ -461,15 +463,18 @@
       "finishFailed": "Не удалось завершить тренировку",
       "progressFailed": "Не удалось сохранить прогресс тренировки",
       "startFailed": "Не удалось начать тренировку"
-    }
+    },
+    "toHistory": "Открыть историю"
   },
   "workoutSession": {
     "card": {
-      "hint": "Дважды коснитесь, чтобы отметить подход",
+      "completed": "Выполнено",
+      "hint": "Двойное касание отмечает подход",
       "label_one": "{{name}}: {{completed}} из {{count}} подхода",
       "label_few": "{{name}}: {{completed}} из {{count}} подходов",
       "label_many": "{{name}}: {{completed}} из {{count}} подходов",
-      "label_other": "{{name}}: {{completed}} из {{count}} подхода"
+      "label_other": "{{name}}: {{completed}} из {{count}} подхода",
+      "notFinished": "Не закончено"
     }
   }
 }

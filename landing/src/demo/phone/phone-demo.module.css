@@ -7,8 +7,8 @@
   position: relative;
   padding: var(--space-2);
   background-color: var(--color-bg-control);
+  outline: var(--border-width-thin) solid var(--color-border-hover);
   border-radius: var(--phone-demo-radius);
-  touch-action: manipulation;
 
   &::before {
     content: '';
@@ -31,7 +31,7 @@
 
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-6) var(--space-2) var(--space-6);
+  padding: var(--space-4) var(--space-2);
   background-color: var(--color-bg-page);
   border-radius: var(--phone-demo-screen-radius);
 }
@@ -52,4 +52,9 @@
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Its place is kept: the heading beside the phone would move when it comes */
+.notYet {
+  visibility: hidden;
 }

@@ -1,0 +1,67 @@
+.track {
+  background-color: var(--color-progress-track);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  @media (forced-colors: active) {
+    border: var(--border-width-thin) solid CanvasText;
+  }
+
+  &.sm {
+    height: 0.5rem;
+  }
+
+  &.md {
+    height: 0.75rem;
+  }
+}
+
+/* The scale of heat lies along the whole track, and the progress uncovers it: the tip is as hot as the work is far */
+.metal {
+  --heat-bar-covered: calc(100% - var(--heat-bar-progress, 0%));
+
+  position: relative;
+  height: 100%;
+  background-image: linear-gradient(
+    90deg,
+    var(--color-progress-from),
+    var(--color-progress-via) 65%,
+    var(--color-progress-to)
+  );
+  clip-path: inset(0 var(--heat-bar-covered) 0 0 round var(--radius-lg));
+  transition: clip-path var(--duration-slow) var(--ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  /* The system leaves two colors: the length alone tells the progress */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-progress-done);
+    opacity: 0;
+
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+}
+
+/* Done: a moment of full heat, then the metal cools down */
+.cooled::after {
+  --heat-bar-cooling: 0.9s;
+
+  opacity: 1;
+  transition: opacity var(--heat-bar-cooling) var(--ease-out) var(--duration-slow);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

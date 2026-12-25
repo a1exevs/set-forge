@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { t, tRu } from 'tests/common/translate';
 
@@ -25,14 +25,7 @@ describe('WorkoutSessionExerciseCard', () => {
   describe('rendering', () => {
     it('renders exercise name and muscle group', () => {
       render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
-          isFinished={false}
-          onTap={jest.fn()}
-        />,
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={jest.fn()} />,
       );
 
       expect(screen.getByText('Bench Press')).toBeInTheDocument();
@@ -41,14 +34,7 @@ describe('WorkoutSessionExerciseCard', () => {
 
     it('renders weight, reps, and completed sets', () => {
       render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
-          isFinished={false}
-          onTap={jest.fn()}
-        />,
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={jest.fn()} />,
       );
 
       expect(screen.getByText('60 kg')).toBeInTheDocument();
@@ -58,124 +44,146 @@ describe('WorkoutSessionExerciseCard', () => {
 
     it('exposes an accessible button with set progress in the label', () => {
       render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
-          isFinished={false}
-          onTap={jest.fn()}
-        />,
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={jest.fn()} />,
       );
 
       expect(screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' })).toBeInTheDocument();
     });
 
-    it('shows double-tap hint when incomplete and not finished', () => {
+    it('hides the hint of a card out of turn from the eye and keeps it in the description of the button', () => {
       render(
         <WorkoutSessionExerciseCard
           t={t}
           language="en"
           exercise={EXERCISE}
-          justCompleted={false}
           isFinished={false}
-          onTap={jest.fn()}
+          isInTurn={false}
+          onLogSet={jest.fn()}
         />,
       );
 
-      expect(screen.getByText('Double tap to mark a set')).toBeInTheDocument();
+      expect(screen.getByText('Double tap to log a set')).toHaveClass('statusUnseen');
+      expect(screen.getByRole('button')).toHaveAccessibleDescription(/Double tap to log a set/);
     });
 
-    it('hides double-tap hint when exercise is completed', () => {
+    it('shows double-tap hint when incomplete and not finished', () => {
+      render(
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={jest.fn()} />,
+      );
+
+      expect(screen.getByText('Double tap to log a set')).toBeInTheDocument();
+    });
+
+    it('says the exercise is completed instead of the hint', () => {
       render(
         <WorkoutSessionExerciseCard
           t={t}
           language="en"
           exercise={COMPLETED_EXERCISE}
-          justCompleted={false}
           isFinished={false}
-          onTap={jest.fn()}
+          onLogSet={jest.fn()}
         />,
       );
 
-      expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
+      expect(screen.getByText('Completed')).toBeInTheDocument();
+      expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
     });
 
-    it('hides double-tap hint when workout is finished', () => {
+    it('says the exercise is not finished once the workout is over', () => {
       render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
-          isFinished={true}
-          onTap={jest.fn()}
-        />,
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={true} onLogSet={jest.fn()} />,
       );
 
-      expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
+      expect(screen.getByText('Not finished')).toBeInTheDocument();
+      expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
     });
 
-    it('shows checkmark when justCompleted', () => {
-      render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={true}
-          isFinished={false}
-          onTap={jest.fn()}
-        />,
-      );
+    it('tells by more than its color which exercise is in work and which is done', () => {
+      const cardOf = (exercise: WorkoutSessionExercise): HTMLElement => {
+        const { unmount } = render(
+          <WorkoutSessionExerciseCard
+            t={t}
+            language="en"
+            exercise={exercise}
+            isFinished={false}
+            onLogSet={jest.fn()}
+          />,
+        );
+        const card = screen.getByRole('button');
+        unmount();
+        return card;
+      };
 
-      expect(screen.getByText('✓')).toBeInTheDocument();
+      expect(cardOf({ ...EXERCISE, completedSets: 0 })).not.toHaveClass('inWork');
+      expect(cardOf(EXERCISE)).toHaveClass('inWork');
+      expect(cardOf(EXERCISE).querySelector('.shown')).toBeNull();
+      expect(cardOf(COMPLETED_EXERCISE)).not.toHaveClass('inWork');
+      expect(cardOf(COMPLETED_EXERCISE).querySelector('.shown')).not.toBeNull();
     });
   });
 
   describe('interactions', () => {
-    it('calls onTap with exercise id when clicked', async () => {
-      const user = userEvent.setup();
-      const onTap = jest.fn();
-
+    const renderCard = (): { card: HTMLElement; onLogSet: jest.Mock } => {
+      const onLogSet = jest.fn();
       render(
-        <WorkoutSessionExerciseCard
-          t={t}
-          language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
-          isFinished={false}
-          onTap={onTap}
-        />,
+        <WorkoutSessionExerciseCard t={t} language="en" exercise={EXERCISE} isFinished={false} onLogSet={onLogSet} />,
       );
+      return { card: screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' }), onLogSet };
+    };
 
-      await user.click(screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' }));
+    it('logs a set by a double tap and not by a single one', () => {
+      jest.useFakeTimers();
+      const { card, onLogSet } = renderCard();
 
-      expect(onTap).toHaveBeenCalledTimes(1);
-      expect(onTap).toHaveBeenCalledWith('sx-1');
+      fireEvent.click(card, { detail: 1 });
+      jest.advanceTimersByTime(400);
+      fireEvent.click(card, { detail: 1 });
+      expect(onLogSet).not.toHaveBeenCalled();
+
+      jest.advanceTimersByTime(100);
+      fireEvent.click(card, { detail: 2 });
+      expect(onLogSet).toHaveBeenCalledTimes(1);
+      expect(onLogSet).toHaveBeenCalledWith('sx-1');
+      jest.useRealTimers();
     });
 
-    it('calls onTap when Enter or Space is pressed', async () => {
-      const user = userEvent.setup();
-      const onTap = jest.fn();
+    it('logs a set by one press of Enter or Space, and by one click of assistive technology', async () => {
+      const { card, onLogSet } = renderCard();
+
+      card.focus();
+      await userEvent.keyboard('{Enter}');
+      await userEvent.keyboard(' ');
+      expect(onLogSet).toHaveBeenCalledTimes(2);
+
+      fireEvent.click(card, { detail: 0 });
+      expect(onLogSet).toHaveBeenCalledTimes(3);
+    });
+
+    it('does not log sets while a key is held', () => {
+      const { card, onLogSet } = renderCard();
+
+      fireEvent.keyDown(card, { key: 'Enter' });
+      fireEvent.keyDown(card, { key: 'Enter', repeat: true });
+      fireEvent.keyDown(card, { key: 'Enter', repeat: true });
+
+      expect(onLogSet).toHaveBeenCalledTimes(1);
+    });
+
+    it('says the weight and the reps besides the name, and that a done exercise takes no more', () => {
+      const { card } = renderCard();
+      expect(card).toHaveAccessibleDescription(/60 kg.*10/);
+      expect(card).not.toHaveAttribute('aria-disabled');
 
       render(
         <WorkoutSessionExerciseCard
           t={t}
           language="en"
-          exercise={EXERCISE}
-          justCompleted={false}
+          exercise={COMPLETED_EXERCISE}
           isFinished={false}
-          onTap={onTap}
+          onLogSet={jest.fn()}
         />,
       );
-
-      const card = screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' });
-      card.focus();
-      await user.keyboard('{Enter}');
-      await user.keyboard(' ');
-
-      expect(onTap).toHaveBeenCalledTimes(2);
-      expect(onTap).toHaveBeenCalledWith('sx-1');
+      expect(screen.getByRole('button', { name: 'Bench Press: 3 of 3 sets' })).toHaveAttribute('aria-disabled', 'true');
     });
   });
 
@@ -195,9 +203,8 @@ describe('WorkoutSessionExerciseCard', () => {
         t={language === 'ru' ? tRu : t}
         language={language}
         exercise={{ ...EXERCISE, completedSets: 0, sets }}
-        justCompleted={false}
         isFinished={false}
-        onTap={jest.fn()}
+        onLogSet={jest.fn()}
       />,
     );
 

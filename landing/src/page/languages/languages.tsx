@@ -1,28 +1,41 @@
 import { type Language, LANGUAGES } from '@set-forge/ui/lib';
-import type { FC } from 'react';
+import { ChevronDown, Globe } from 'lucide-react';
+import type { FC, RefObject } from 'react';
 
 import classes from './languages.module.css';
 
 type Props = {
   language: Language;
   label: string;
+  listRef: RefObject<HTMLDetailsElement | null>;
 };
 
-/** The page in its other languages: plain links, each to its own address. */
-const Languages: FC<Props> = ({ language, label }) => (
-  <nav className={classes.languages} aria-label={label}>
-    {LANGUAGES.map(({ code, name }: (typeof LANGUAGES)[number]) => (
-      <a
-        key={code}
-        className={classes.language}
-        href={`/${code}`}
-        hrefLang={code}
-        lang={code}
-        aria-current={code === language ? 'page' : undefined}
-      >
-        {name}
-      </a>
-    ))}
+/** The language list of the app made of plain links, each to its own address: it opens without scripts. */
+const Languages: FC<Props> = ({ language, label, listRef }) => (
+  <nav aria-label={label}>
+    <details ref={listRef} className={classes.languages}>
+      <summary className={classes.current}>
+        <Globe size={16} strokeWidth={1.75} aria-hidden />
+        <span className={classes.label}>{label}</span>
+        {LANGUAGES.find(({ code }) => code === language)?.name}
+        <ChevronDown className={classes.mark} size={14} strokeWidth={1.75} aria-hidden />
+      </summary>
+      <ul className={classes.list}>
+        {LANGUAGES.map(({ code, name }: (typeof LANGUAGES)[number]) => (
+          <li key={code}>
+            <a
+              className={classes.language}
+              href={`/${code}`}
+              hrefLang={code}
+              lang={code}
+              aria-current={code === language ? 'page' : undefined}
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   </nav>
 );
 

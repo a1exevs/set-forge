@@ -1,19 +1,25 @@
 /* The way in and the sections stay at hand; a phone held sideways has no height to spare */
 .bar {
+  position: relative;
+  z-index: 2; /* the open list of languages lies over the page */
   border-block-end: var(--border-width-thin) solid var(--color-border-default);
 
   @media (min-height: 40em) {
     position: sticky;
     top: 0;
-    z-index: 2;
   }
 }
 
 .row {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
+  padding-block: var(--space-1); /* a button of two lines fits the height, too */
   min-height: var(--site-header-height);
+
+  @container (min-width: 37.5em) {
+    flex-wrap: wrap; /* enlarged text has no room for one row */
+  }
 }
 
 .menu {
@@ -40,11 +46,14 @@
 }
 
 .languages {
+  --languages-inset: auto 0;
+
   display: none;
   margin-inline-start: auto;
 
   @container (min-width: 37.5em) {
     display: block;
+    margin-inline-end: var(--space-2);
   }
 }
 
@@ -58,18 +67,35 @@
 
 .guest,
 .member {
-  flex-wrap: nowrap;
-  margin-inline-start: auto;
+  flex: 1;
+  justify-content: flex-end;
+  gap: var(--space-2);
+
+  /* As wide as the words where there is room; with less, a button takes two lines, and at last a row of its own */
+  & > * {
+    flex: 1 1 min-content;
+    max-width: max-content;
+  }
 
   @container (min-width: 37.5em) {
-    margin-inline-start: 0;
+    flex: none;
+    white-space: nowrap;
   }
 }
 
-.signUp {
+/* On a phone both ways in take the place of the name, which the words of the opening section say */
+.brand {
   display: none;
 
-  @container (min-width: 48em) {
+  @container (min-width: 37.5em) {
     display: block;
+  }
+}
+
+.mark {
+  flex-shrink: 0;
+
+  @container (min-width: 37.5em) {
+    display: none;
   }
 }

@@ -7,7 +7,7 @@ test.describe('Header of the public page', () => {
     const header = page.getByRole('banner');
     await header.getByRole('link', { name: 'Questions' }).click();
 
-    const heading = page.getByRole('heading', { name: 'Asked before the first strike' });
+    const heading = page.getByRole('heading', { name: 'Questions' });
     await expect(heading).toBeInViewport();
     await expect(header.getByRole('link', { name: 'Create account' })).toBeInViewport();
     const bottom = await header.evaluate(element => element.getBoundingClientRect().bottom);
@@ -15,14 +15,40 @@ test.describe('Header of the public page', () => {
     expect(top).toBeGreaterThanOrEqual(bottom);
   });
 
-  test('keeps the sign-in at hand on a phone and shows no phone there', async ({ page }) => {
+  test('keeps both ways in at hand on a phone and shows no phone there', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/en');
     await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
 
     await expect(page.getByRole('banner').getByRole('link', { name: 'Log in' })).toBeInViewport();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Create account' })).toBeInViewport();
     await expect(page.getByRole('group', { name: 'The workout as the app shows it' })).toBeHidden();
   });
+
+  for (const width of [320, 1280]) {
+    test(`lists the languages and closes the list from the keyboard and outside, ${width} wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/en');
+      const trigger = page.locator('summary').filter({ hasText: 'English', visible: true });
+      const russian = page.getByRole('link', { name: 'Русский' });
+      await expect(russian).toBeHidden();
+
+      await trigger.click();
+      await expect(russian).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Escape');
+      await expect(russian).toBeHidden();
+      await expect(trigger).toBeFocused();
+
+      await trigger.press('Enter');
+      await expect(russian).toBeVisible();
+      await page.mouse.click(width - 10, 600);
+      await expect(russian).toBeHidden();
+
+      await trigger.click();
+      await russian.click();
+      await expect(page).toHaveURL('/ru');
+    });
+  }
 });
 
 test.describe('Answers of the public page without scripts', () => {

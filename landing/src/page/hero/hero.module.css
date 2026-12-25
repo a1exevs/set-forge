@@ -13,7 +13,7 @@
     grid-template-columns: 1fr 20rem;
     gap: var(--space-16);
     align-items: center;
-    padding-block: var(--space-12);
+    padding-block: var(--space-8);
   }
 }
 
@@ -23,18 +23,21 @@
   min-width: 0;
 }
 
+/* One edge to read along: the words, then the way in under them */
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-6) var(--space-12);
+  display: grid;
+  gap: var(--space-6);
   padding-block-end: var(--space-16);
 }
 
 .lead {
   max-width: var(--width-narrow);
   font-size: var(--font-size-xl);
+}
+
+/* What a visitor asks before the button is pressed stands right under it */
+.terms {
+  color: var(--color-text-muted);
 }
 
 /* The page on a phone is a phone already: there the same workout waits in its own section */

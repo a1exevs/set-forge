@@ -2,8 +2,11 @@
 export {
   BrandWordmark,
   Button,
+  ButtonLink,
+  ColdAnvil,
   Dialog,
   ForgeAnvil,
+  HeatBar,
   IconButton,
   NumericField,
   Select,

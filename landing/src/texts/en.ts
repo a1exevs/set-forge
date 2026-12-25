@@ -7,7 +7,9 @@ export const en = {
   brand: 'Set Forge',
   billet: { text: 'Forged', fit: 3.55 },
   sheet: { text: 'set by set', fit: 6.15 },
-  lead: 'Put a workout together from exercises, count every set as you train, and keep what you have done.',
+  lead: 'Set Forge is a workout log in your browser. Put a workout together, log every set, and keep your history.',
+  tryHere: 'Try it here',
+  free: 'Free, no ads, nothing to install.',
   program: {
     temperature: '20 °C',
     heading: 'Put your workout together',
@@ -26,7 +28,7 @@ export const en = {
   stamp: {
     temperature: '300 °C, steel turns blue',
     heading: 'Take your workout with you',
-    text: 'Save it as a file now and import it once you have an account. Your workouts and history are then on every device.',
+    text: 'Save the list as a file now and import it once you have an account. Your workouts and history will be on both your phone and your computer.',
   },
   exercises: [
     { id: 'bench', name: 'Bench press', muscleGroup: 'chest', weight: 62.5, reps: 8, sets: 3 },
@@ -37,9 +39,8 @@ export const en = {
     { id: 'press', name: 'Overhead press', muscleGroup: 'shoulders', weight: 30, reps: 8, sets: 3 },
   ] satisfies WorkoutExercise[],
   hood: {
-    temperature: 'Turned over',
     heading: 'Look under the hood',
-    text: 'The page is static, and its cards and buttons are the ones the app runs on. Switch the view on: every part shows what it is made of and leads to its source, and you see how fast the page was for you.',
+    text: 'For developers: every part of the page shows what it is made of and leads to its source.',
   },
   engineering: {
     toggle: 'Engineering view',
@@ -66,52 +67,52 @@ export const en = {
   },
   demo: {
     programName: 'Upper body',
-    programBehind: 'The workout below still follows the old program.',
-    programFollowed: 'The workout below follows this program. Change it on the go: logged sets stay.',
-    reforge: 'Update the workout',
+    programBehind: 'The workout below still follows the old list.',
+    programFollowed: 'The workout below follows this list. Change it on the go: logged sets stay.',
+    reforge: 'Update workout',
     lifted: 'kg lifted',
     setsDone: 'Sets done: {{done}} of {{count}}',
     phone: 'The workout as the app shows it',
     finished: 'That was the last set.',
     toRecord: 'See the record',
     again: 'Train again',
+    keep: 'Create an account to keep a history',
     recordWaits: 'Nothing here yet. Log every set above, and the workout will land here.',
-    recap: 'Your {{year}} in workouts is ready until 15 January',
+    recap: '{{year}} recap in the app: open until 15 January',
     save: 'Save as a file',
+    saved: 'File saved. Once you have an account, choose Import from a file in the app.',
   },
   features: {
-    temperature: 'On the rack',
     heading: 'Every tool within reach',
     text: 'All of this already works in the app.',
   },
   tools: {
     program: {
-      name: 'Your own programs',
+      name: 'Your own workout lists',
       text: 'Any exercises with their weight, reps and sets, in the order you drag them to.',
     },
     log: {
       name: 'A set in one gesture',
       text: 'A double tap logs the set. Close the app mid-workout and come back to the same place.',
     },
-    change: { name: 'Changes on the go', text: 'Edit the program during a workout: the logged sets stay.' },
+    change: {
+      name: 'Changes on the go',
+      text: 'Edit the list during a workout, and the app offers to update it. The sets you logged are kept.',
+    },
     history: { name: 'History of every workout', text: 'What you did, when, and how long it took.' },
     file: {
-      name: 'Your data in a file',
-      text: 'Export all your programs and import them back, or hand one to a friend.',
+      name: 'Lists in a file',
+      text: 'Export all your workout lists to a file, import them back, or give the file to a friend.',
     },
-    devices: { name: 'Phone and computer', text: 'One account on up to five devices, in English and Russian.' },
+    devices: { name: 'Phone and computer', text: 'One account, up to five devices at a time. In English and Russian.' },
   },
-  questions: {
-    temperature: 'By the anvil',
-    heading: 'Asked before the first strike',
-    text: 'Short answers to what people want to know before they sign up.',
-  },
+  questions: { heading: 'Questions' },
   answers: [
     { question: 'How much does it cost?', answer: 'Nothing. There is no paid plan and there are no ads.' },
     {
       question: 'Can I try it without an account?',
       answer:
-        'Yes, right on this page: change the program, log the sets, save it as a file. An account keeps your programs and history on all your devices.',
+        'Yes, right on this page: change the exercises, log the sets, save the list as a file. With an account, your workout lists and history are on both your phone and your computer.',
     },
     {
       question: 'Do I have to install anything?',
@@ -119,13 +120,13 @@ export const en = {
         'No, it opens in the browser of a phone or a computer. Add it to the home screen and it starts like any other app. It needs the internet.',
     },
     {
-      question: 'Are there ready-made programs?',
-      answer: 'Not yet: you put your own together. A friend can send you theirs as a file, and you import it.',
+      question: 'Are there ready-made workouts?',
+      answer: 'No, you make your own workout lists. A friend can send you a file with theirs, and you import it.',
     },
     {
       question: 'What happens to my data if I leave?',
       answer:
-        'Export your programs to a file and delete the account in your profile: the programs and the history go with it.',
+        'Export your workout lists to a file and delete the account in your profile: the lists and the history go with it. The file does not include the history.',
     },
   ],
   menu: {

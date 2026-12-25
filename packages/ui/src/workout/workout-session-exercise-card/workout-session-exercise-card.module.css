@@ -6,26 +6,28 @@
   cursor: pointer;
   transition: all var(--duration-base) var(--ease-standard);
   user-select: none;
+  -webkit-tap-highlight-color: transparent; /* the press has its own answer, and the strike its own colors */
+  touch-action: manipulation; /* a double tap logs a set: it must not zoom the page */
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 
-  &:active {
+  &:active:where(:not(.closed)) {
     transform: scale(0.98);
-    border-color: var(--color-primary);
 
     @media (prefers-reduced-motion: reduce) {
       transform: none;
     }
   }
 
-  &.completed {
-    /* Hex: a modern `rgb()` would move the gradient to oklab */
-    --exercise-card-tint: #34d3990d;
+  /* In the fire: the exercise the work is on */
+  &.inWork {
+    border-color: var(--color-border-heat);
+  }
 
-    border-color: var(--color-success);
-    background: linear-gradient(135deg, var(--color-bg-raised), var(--exercise-card-tint));
+  &.closed {
+    cursor: default;
   }
 }
 
@@ -39,11 +41,14 @@
 
 .exerciseInfo {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .exerciseName {
   display: block;
   font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-default);
   margin-bottom: var(--space-1);
 }
@@ -59,55 +64,32 @@
 }
 
 .checkmark {
-  font-size: var(--font-size-2xl);
+  display: inline-flex;
   color: var(--color-text-success);
-  font-weight: var(--font-weight-bold);
-}
-
-.checkEnter {
+  opacity: 0;
+  transform: scale(0);
   transition: all var(--duration-slow) var(--ease-out);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-}
 
-.checkEnterFrom {
-  opacity: 0;
-  transform: scale(0);
-}
-
-.checkEnterTo {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.checkLeave {
-  transition: all var(--duration-slow) var(--ease-in);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+  &.shown {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.checkLeaveFrom {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.checkLeaveTo {
-  opacity: 0;
-  transform: scale(0);
-}
-
 .exerciseDetails {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
+  display: flex;
+  flex-wrap: wrap; /* enlarged text has no room for three in a row */
+  gap: var(--space-4) var(--space-2);
   margin-bottom: var(--space-4);
 }
 
 .detail {
+  flex: 1 1 0;
+  min-width: min-content;
   text-align: center;
 }
 
@@ -120,48 +102,37 @@
 
 .detailValue {
   display: block;
+  white-space: nowrap;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-default);
 }
 
-.progressBarContainer {
-  height: 0.75rem;
-  background-color: var(--color-progress-track);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-bottom: var(--space-2);
-}
-
-.progressBar {
-  width: var(--progress, 0%);
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
-  border-radius: var(--radius-lg);
-  transition: width var(--duration-slow) var(--ease-standard);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &.progressCompleted {
-    background: var(--color-success);
-  }
-}
-
-.hint {
+.status {
   text-align: center;
   font-size: var(--font-size-xs);
   color: var(--color-text-subtle);
-  margin: 0;
+  margin: var(--space-2) 0 0;
+
+  &.statusCompleted {
+    color: var(--color-text-success);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Said once on the screen, on the card in turn; the description of the button reads it from every card */
+  &.statusUnseen {
+    visibility: hidden;
+  }
 }
 
-/* The lift follows a pointer that hovers; a tap on a touch screen would leave it stuck */
+/* The card stays where it is: a lift would take it from under a pointer at its edge and make it shake */
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
-    &:hover {
+    &:hover:where(:not(.closed):not(.inWork)) {
       border-color: var(--color-primary);
-      transform: translateY(-0.125rem);
+    }
+
+    &:hover:where(:not(.closed)) {
       box-shadow: var(--shadow-md);
     }
   }

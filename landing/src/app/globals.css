@@ -6,6 +6,21 @@
   /* The sticky header of the page (site-header.module.css) */
   --site-header-height: 4.5rem;
 
+  /* The colors of the app before a plate re-points them (plate/app-colors.module.css) */
+  --app-bg-raised: var(--color-bg-raised);
+  --app-text-default: var(--color-text-default);
+  --app-text-subtle: var(--color-text-subtle);
+  --app-text-primary: var(--color-text-primary);
+  --app-text-success: var(--color-text-success);
+  --app-primary: var(--color-primary);
+  --app-primary-subtle: var(--color-primary-subtle);
+  --app-border-default: var(--color-border-default);
+  --app-progress-track: var(--color-progress-track);
+  --app-progress-from: var(--color-progress-from);
+  --app-progress-via: var(--color-progress-via);
+  --app-progress-to: var(--color-progress-to);
+  --app-progress-done: var(--color-progress-done);
+
   color-scheme: dark;
 
   &[data-theme='light'] {
