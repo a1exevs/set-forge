@@ -1,4 +1,7 @@
-- banner: History
+- banner:
+  - link "Back to Home":
+    - /url: /lists
+  - text: History
 - main:
   - status "Loading history"
 - tablist "Main navigation":

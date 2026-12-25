@@ -1,4 +1,7 @@
-- banner: History 3 workouts
+- banner:
+  - link "Back to Home":
+    - /url: /lists
+  - text: History 3 workouts
 - main:
   - 'button "Push Day Jun 5, 2026 1/2 exercises · 52 min Unfinished: bell · Silver"':
     - heading "Push Day" [level=2]
