@@ -15,6 +15,18 @@ test.describe('Header of the public page', () => {
     expect(top).toBeGreaterThanOrEqual(bottom);
   });
 
+  test('leads to a section while the scripts of the page are still coming', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.route('**/_next/**/*.js', async route => {
+      await new Promise(resolve => setTimeout(resolve, 300));
+      await route.continue();
+    });
+    await page.goto('/en', { waitUntil: 'commit' });
+    await page.getByRole('banner').getByRole('link', { name: 'Questions' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Questions' })).toBeInViewport();
+  });
+
   test('keeps both ways in at hand on a phone and shows no phone there', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/en');

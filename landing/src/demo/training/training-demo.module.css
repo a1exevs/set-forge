@@ -13,8 +13,9 @@
   composes: appColors from '../../page/plate/app-colors.module.css';
 }
 
-/* A card focused from below stops under the total, which sticks over it */
-.cards > * {
+/* What is focused or forged stops under the total, which sticks over it */
+.cards > *,
+.forging {
   @media (min-height: 40em) {
     scroll-margin-block-start: calc(var(--training-total-size) + var(--space-16));
   }
@@ -67,6 +68,12 @@
 .finished {
   display: grid;
   gap: var(--space-4);
+}
+
+/* Holds the place while the drawings come, so the scroll to it ends where it should */
+.forging {
+  display: grid;
+  min-height: 24rem;
 }
 
 /* The two ways on stand side by side, or one under the other at one width where there is no room */

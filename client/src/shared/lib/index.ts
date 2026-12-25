@@ -7,7 +7,6 @@ export {
   LANGUAGES,
   moveItem,
   type Progress,
-  strike,
   type Translate,
   usePrefersReducedMotion,
   useStrike,

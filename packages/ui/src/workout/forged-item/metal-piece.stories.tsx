@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-
 import { withFrame } from 'storybook-dir/showcase';
 
 import MetalPiece from './metal-piece-logic-layer';

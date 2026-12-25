@@ -13,13 +13,11 @@ import WorkoutModePageLogicLayer from '../workout-mode-page-logic-layer';
 
 const confirmDialogMock = jest.fn();
 const toastErrorMock = jest.fn();
-const strikeMock = jest.fn();
 
 jest.mock('@shared/lib', () => ({
   ...jest.requireActual('@shared/lib'),
   useConfirm: () => confirmDialogMock,
   toastError: (...args: unknown[]): void => toastErrorMock(...args),
-  strike: (...args: unknown[]): void => strikeMock(...args),
 }));
 
 jest.mock('@tanstack/react-router', () => ({
@@ -411,7 +409,6 @@ describe('WorkoutModePageLogicLayer', () => {
       expect(screen.queryByText('FOREVER', STAMP)).not.toBeInTheDocument();
       expect(await screen.findAllByText('FOREVER', STAMP, { timeout: 4000 })).not.toHaveLength(0);
       expect(screen.getByRole('heading', { name: TITLE })).toHaveFocus();
-      expect(strikeMock).toHaveBeenCalled();
       expect(screen.getByText('Sets: 3 · 1,800 kg · 45 min')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'View history' })).toHaveAttribute('href', '/history');
     });
@@ -464,12 +461,10 @@ describe('WorkoutModePageLogicLayer', () => {
         addEventListener: jest.fn(),
         removeEventListener: jest.fn(),
       })) as unknown as typeof window.matchMedia;
-      strikeMock.mockClear();
 
       await finishWith(FINISHED);
 
       expect(await screen.findByText('FOREVER', STAMP)).toBeInTheDocument();
-      expect(strikeMock).not.toHaveBeenCalled();
       window.matchMedia = matchMedia;
     });
 

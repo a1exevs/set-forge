@@ -31,8 +31,9 @@ const EngineeringViewLogicLayer: FC<Props> = ({ language, texts }) => {
     if (closedFromPanel.current) {
       closedFromPanel.current = false;
       toggle?.focus({ preventScroll: true });
-    } else {
-      // The notes push the page down: the pressed button stays under the finger
+    } else if (topOf() !== topBefore) {
+      // The notes push the page down: the pressed button stays under the finger. Even a scroll by nothing would stop
+      // the smooth one of a link pressed while this script was coming
       window.scrollBy({ top: topOf() - topBefore, behavior: 'instant' });
     }
     return (): void => document.documentElement.removeAttribute('data-engineering');

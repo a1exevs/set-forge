@@ -9,6 +9,9 @@ export type FinishedWorkout = {
 
 export type HeadStart = Partial<Record<string, number>>;
 
+/** Where on the page a set is logged. */
+export type DemoPlace = 'phone' | 'training';
+
 export type DemoState = {
   program: WorkoutExercise[];
   /** The exercises out of the program, ready to be put in. */
@@ -19,6 +22,8 @@ export type DemoState = {
   workout: WorkoutSessionExercise[];
   startedAt: number | null;
   finishedAt: number | null;
+  /** Where the last set was logged; null when the changed program has ended the workout. */
+  finishedIn: DemoPlace | null;
   /** The finished workouts of this visit, the latest first. */
   history: FinishedWorkout[];
 };
@@ -29,7 +34,7 @@ export type DemoAction =
   | { type: 'change'; id: string; numbers: Partial<ExerciseNumbers> }
   | { type: 'move'; from: number; to: number }
   | { type: 'remove' | 'add'; id: string }
-  | { type: 'logSet'; id: string; at: number }
+  | { type: 'logSet'; id: string; at: number; place: DemoPlace }
   | { type: 'reforge'; at: number }
   | { type: 'restart' };
 
@@ -50,6 +55,7 @@ export const startDemo = ({ program, spare, headStart = {} }: Start): DemoState 
   workout: workoutBy(program, headStart),
   startedAt: null,
   finishedAt: null,
+  finishedIn: null,
   history: [],
 });
 
@@ -71,9 +77,14 @@ function transfer(state: DemoState, id: string, to: 'program' | 'spare'): DemoSt
     : withProgram(state, [...program, exercise], without(spare));
 }
 
-function finish(state: DemoState & { startedAt: number }, at: number): DemoState {
+function finish(state: DemoState & { startedAt: number }, at: number, finishedIn: DemoPlace | null): DemoState {
   const { workout, startedAt, history } = state;
-  return { ...state, finishedAt: at, history: [{ exercises: workout, startedAt, finishedAt: at }, ...history] };
+  return {
+    ...state,
+    finishedAt: at,
+    finishedIn,
+    history: [{ exercises: workout, startedAt, finishedAt: at }, ...history],
+  };
 }
 
 /** The running workout by the changed program: an exercise that stays keeps its sets, up to the new number of them. */
@@ -85,11 +96,11 @@ function reforge(state: DemoState, at: number): DemoState {
   }));
   const reforged = { ...state, workout };
   return state.startedAt !== null && workout.every(isExerciseComplete)
-    ? finish({ ...reforged, startedAt: state.startedAt }, at)
+    ? finish({ ...reforged, startedAt: state.startedAt }, at, null)
     : reforged;
 }
 
-function logSet(state: DemoState, id: string, at: number): DemoState {
+function logSet(state: DemoState, id: string, at: number, place: DemoPlace): DemoState {
   const exercise = state.workout.find(candidate => candidate.id === id);
   if (!exercise || !hasRemainingSets(exercise)) {
     return state;
@@ -98,7 +109,7 @@ function logSet(state: DemoState, id: string, at: number): DemoState {
     candidate === exercise ? { ...exercise, completedSets: exercise.completedSets + 1 } : candidate,
   );
   const started = { ...state, workout, startedAt: state.startedAt ?? at };
-  return workout.every(isExerciseComplete) ? finish(started, at) : started;
+  return workout.every(isExerciseComplete) ? finish(started, at, place) : started;
 }
 
 export function reduceDemo(state: DemoState, action: DemoAction): DemoState {
@@ -117,7 +128,7 @@ export function reduceDemo(state: DemoState, action: DemoAction): DemoState {
     case 'reforge':
       return reforge(state, action.at);
     case 'logSet':
-      return logSet(state, action.id, action.at);
+      return logSet(state, action.id, action.at, action.place);
     case 'restart':
       return { ...startDemo({ program: state.program, spare: state.spare }), history: state.history };
   }

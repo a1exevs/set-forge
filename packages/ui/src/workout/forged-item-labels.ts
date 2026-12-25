@@ -1,8 +1,7 @@
 import { exhaustiveCheck } from '@alexevs/ts-guards';
 
-import type { Translate } from '@shared/lib';
-
-import type { ForgedItem, ForgedItemId, Metal, StampId } from '../config/forged-items';
+import type { ForgedItem, ForgedItemId, Metal, StampId } from './forged-items';
+import type { Translate } from '../lib/translate';
 
 const finishedTitle = (item: ForgedItemId, t: Translate): string => {
   switch (item) {

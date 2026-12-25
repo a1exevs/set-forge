@@ -1,3 +1,5 @@
+'use client';
+
 import { type ComponentProps, type FC, useId } from 'react';
 
 import MetalPiece from './metal-piece';

@@ -4,7 +4,7 @@
   --forging-muted: #cbd5e1;
   --forging-flash: #fff1c2;
   --forging-ground: #05070c;
-  --forging-item-size: max(6rem, min(34vh, 95vh - 24rem));
+  --forging-scene-item-size: max(6rem, min(34vh, 95vh - 24rem));
 
   display: grid;
   grid-template-columns: minmax(0, 24rem);
@@ -17,7 +17,7 @@
   text-align: center;
 
   @supports (height: 1dvh) {
-    --forging-item-size: max(6rem, min(34dvh, 95dvh - 24rem));
+    --forging-scene-item-size: max(6rem, min(34dvh, 95dvh - 24rem));
   }
 
   &:focus {
@@ -36,27 +36,6 @@
   }
 }
 
-.scene {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: var(--space-4);
-  width: 100%;
-}
-
-.item {
-  width: min(15rem, 80%, var(--forging-item-size));
-}
-
-.stampPlace {
-  width: min(12rem, 80%);
-  aspect-ratio: 2.4;
-}
-
-.stamp {
-  animation: stamp 0.14s cubic-bezier(0.6, 0, 1, 0.6) both;
-}
-
 .flash {
   position: fixed;
   inset: 0;
@@ -68,22 +47,6 @@
 
 .bright {
   animation-name: flash;
-}
-
-.rough {
-  animation: shake-rough 0.22s;
-}
-
-.closer {
-  animation: shake-closer 0.22s;
-}
-
-.forged {
-  animation: shake-forged 0.3s;
-}
-
-.stamped {
-  animation: shake-stamped 0.3s;
 }
 
 /* Keeps its place from the start, so nothing jumps when it comes */
@@ -126,13 +89,6 @@
   margin-top: var(--space-4);
 }
 
-@keyframes stamp {
-  from {
-    opacity: 0;
-    transform: scale(2.6);
-  }
-}
-
 @keyframes flash {
   from {
     opacity: 0.45;
@@ -149,46 +105,5 @@
   from {
     opacity: 0;
     transform: translateY(var(--space-2));
-  }
-}
-
-/* The same blow under four names: an animation starts over only when its name changes */
-@keyframes shake-rough {
-  30% {
-    transform: translateY(0.35rem);
-  }
-
-  60% {
-    transform: translateY(-0.2rem);
-  }
-}
-
-@keyframes shake-closer {
-  30% {
-    transform: translateY(0.35rem);
-  }
-
-  60% {
-    transform: translateY(-0.2rem);
-  }
-}
-
-@keyframes shake-forged {
-  25% {
-    transform: translateY(0.7rem);
-  }
-
-  55% {
-    transform: translateY(-0.35rem);
-  }
-}
-
-@keyframes shake-stamped {
-  25% {
-    transform: translateY(0.7rem);
-  }
-
-  55% {
-    transform: translateY(-0.35rem);
   }
 }
