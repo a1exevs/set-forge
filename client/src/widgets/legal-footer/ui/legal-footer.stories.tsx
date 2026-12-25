@@ -7,7 +7,6 @@ import {
   buildMobileStoryObj,
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
-import { renderWithRouter } from 'storybook-dir/render-with-router';
 
 import LegalFooter from './legal-footer-logic-layer';
 
@@ -18,9 +17,7 @@ const meta = {
 
 export default meta;
 
-// LegalFooter renders TanStack Router <Link>s to the legal pages, so it needs a router.
-const renderLegalFooter = (): ReactElement =>
-  renderWithRouter({ paths: ['/privacy', '/terms'], component: (): ReactElement => <LegalFooter /> });
+const renderLegalFooter = (): ReactElement => <LegalFooter />;
 
 /** The privacy and terms links at 4K. */
 export const Desktop4k = buildDesktop4KStoryObj<typeof meta>({ render: renderLegalFooter });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { initialScripts, pageProblems } from '../page-checks.ts';
+import { initialScripts, pageProblems, pageWords } from '../page-checks.ts';
 
 const TARGET = { language: 'en', languages: ['en', 'ru'], origin: 'https://site.test' };
 
@@ -26,6 +26,18 @@ describe('page checks', () => {
 
     assert.deepEqual(pageProblems(broken, TARGET), ['no an alternate ru', 'no a link to sign in']);
     assert.ok(pageProblems(PAGE, { ...TARGET, origin: 'https://other.test' }).includes('no a canonical address'));
+  });
+
+  it('holds a page under the language to its own address in every language', () => {
+    const problems = pageProblems(PAGE, { ...TARGET, path: '/terms' });
+
+    for (const missing of ['a canonical address', 'an alternate en', 'an alternate x-default', 'og:url']) {
+      assert.ok(problems.includes(`no ${missing}`), missing);
+    }
+  });
+
+  it('reads the words a crawler tells pages by', () => {
+    assert.deepEqual(pageWords(PAGE), { title: 'Set Forge', description: 'Plan' });
   });
 
   it('counts the scripts a modern browser loads', () => {

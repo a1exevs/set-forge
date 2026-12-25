@@ -14,8 +14,8 @@
 - button "Log in"
 - contentinfo:
   - link "Privacy Policy":
-    - /url: /privacy
+    - /url: /en/privacy
   - link "Terms of Use":
-    - /url: /terms
+    - /url: /en/terms
 - text: Language
 - button "Language English": English

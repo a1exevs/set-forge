@@ -88,12 +88,12 @@ const LandingPage: FC<Props> = ({ language, texts }) => (
     program={texts.exercises}
     spare={texts.spare}
   >
-    <SiteHeader language={language} texts={texts} />
+    <SiteHeader language={language} texts={texts} isHome />
     <main>
       <Hero language={language} texts={texts} />
       {shownSections().map((id: SectionId) => section(id, language, texts))}
     </main>
-    <SiteFooter texts={texts} />
+    <SiteFooter language={language} texts={texts} />
   </DemoProvider>
 );
 

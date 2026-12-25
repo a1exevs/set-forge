@@ -10,8 +10,6 @@ import { HolidaySnow } from '@widgets/holiday-snow';
 
 // Guest-only pages: a signed-in user has no reason to see the auth forms, so send them home.
 const GUEST_ONLY_PATHS = new Set(['/login', '/register']);
-// Always-public pages: readable by everyone (signed-in or not) with no redirect and no auth gate.
-const ALWAYS_PUBLIC_PATHS = new Set(['/privacy', '/terms']);
 
 const buildRedirectTarget = (pathname: string, search: unknown): string => {
   if (typeof search === 'string') {
@@ -53,12 +51,6 @@ const resolveSessionUser = (queryClient: QueryClient): SessionUser | Promise<Ses
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: async ({ context, location }) => {
     const path = location.pathname;
-
-    // Legal documents are open to everyone, without a bootstrap: a user with pending re-acceptance still reads them
-    // (session/route-guards, session/reconsent-gate).
-    if (ALWAYS_PUBLIC_PATHS.has(path)) {
-      return;
-    }
 
     if (GUEST_ONLY_PATHS.has(path)) {
       // The public page leads here by the device's mark, which may be missing while the session is alive

@@ -3,7 +3,8 @@ import { LogIn, UserPlus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ChangeEvent, FC, FormEvent } from 'react';
 
-import { type Progress, Trans, type Translate } from '@shared/lib';
+import { legalDocumentPath } from '@shared/config';
+import { type Language, type Progress, Trans, type Translate } from '@shared/lib';
 import { BrandWordmark, Button, LanguageSelect, PasswordField } from '@shared/ui';
 import { LegalFooter } from '@widgets/legal-footer';
 
@@ -12,6 +13,7 @@ import type { AuthTab } from '../model/auth-tab';
 
 type Props = {
   t: Translate;
+  language: Language;
   activeTab: AuthTab;
   email: string;
   password: string;
@@ -65,6 +67,7 @@ const TabLink: FC<TabLinkProps> = ({ to, active, children, icon, search }) => (
 
 const AuthPage: FC<Props> = ({
   t,
+  language,
   activeTab,
   email,
   password,
@@ -217,7 +220,12 @@ const AuthPage: FC<Props> = ({
                     i18nKey="consent.personalData"
                     components={{
                       policy: (
-                        <Link to="/privacy" className={classes.consentLink} target="_blank" rel="noopener noreferrer" />
+                        <a
+                          href={legalDocumentPath('privacy', language)}
+                          className={classes.consentLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
                       ),
                     }}
                   />
@@ -240,7 +248,12 @@ const AuthPage: FC<Props> = ({
                     i18nKey="consent.terms"
                     components={{
                       terms: (
-                        <Link to="/terms" className={classes.consentLink} target="_blank" rel="noopener noreferrer" />
+                        <a
+                          href={legalDocumentPath('terms', language)}
+                          className={classes.consentLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
                       ),
                     }}
                   />

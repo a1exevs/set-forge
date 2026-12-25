@@ -15,16 +15,16 @@
 - checkbox "I consent to the processing of my personal data as described in the Privacy Policy"
 - text: I consent to the processing of my personal data as described in the
 - link "Privacy Policy":
-  - /url: /privacy
+  - /url: /en/privacy
 - checkbox "I accept the Terms of Use"
 - text: I accept the
 - link "Terms of Use":
-  - /url: /terms
+  - /url: /en/terms
 - button "Create account"
 - contentinfo:
   - link "Privacy Policy":
-    - /url: /privacy
+    - /url: /en/privacy
   - link "Terms of Use":
-    - /url: /terms
+    - /url: /en/terms
 - text: Language
 - button "Language English": English

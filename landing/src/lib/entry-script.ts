@@ -1,14 +1,17 @@
-import { SIGNED_IN_MARK_KEY, THEME_STORAGE_KEY } from '@set-forge/ui/lib';
+import { LANGUAGES, SIGNED_IN_MARK_KEY, THEME_STORAGE_KEY } from '@set-forge/ui/lib';
 
 import { APP_PATHS } from '../config/app-paths';
 
+const HOMES = JSON.stringify(LANGUAGES.map(({ code }) => `/${code}`));
+
 /**
- * Runs in the head, before the first paint: the installed app opened at the site root goes on to its home, and a
- * signed-in visitor sees the way into the app without a flicker, also after signing in or out in another tab
- * (session/public-page).
+ * Runs in the head, before the first paint: the installed app opened at the site root goes on to its home (a legal
+ * document stays open there), and a signed-in visitor sees the way into the app without a flicker, also after signing in
+ * or out in another tab (session/public-page, session/legal-pages).
  */
 export const ENTRY_SCRIPT = `(function () {
-  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (installed && ${HOMES}.indexOf(location.pathname) !== -1) {
     location.replace('${APP_PATHS.home}');
     return;
   }

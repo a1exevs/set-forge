@@ -1,5 +1,5 @@
 ---
-description: The public site in landing/ - a static Next.js page next to the app, what it shares with it, its texts, addresses, scripts and budget
+description: The public site in landing/ - a static Next.js site next to the app, what it shares with it, its texts, addresses, scripts and budget
 paths:
   - "landing/**"
   - "client/nginx.conf"
@@ -8,8 +8,9 @@ paths:
 
 # Public Site
 
-`landing/` is the page at the site root: a Next.js site exported to plain files and served by the nginx that serves the
-app. What it promises to a visitor: [session](../../docs/domains/session.md) `session/public-page`.
+`landing/` is the page at the site root, the legal pages and the page for an unknown address: a Next.js site exported to
+plain files and served by the nginx that serves the app. What it promises to a visitor:
+[session](../../docs/domains/session.md) `session/public-page`, `session/legal-pages`, `session/unknown-address`.
 
 ## Two sites, one address
 
@@ -20,6 +21,7 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
   `landing/src/config/app-paths.ts`.
 - An address of the public site is named twice: in `client/nginx.conf` for production, in
   `client/scripts/public-site.ts` for the Vite servers (dev, e2e, the stand), which serve the built `landing/out`.
+- Any other address answers 404, so a new route of the app is named in the same two files too.
 - Favicons, the manifest and the preview image are the app's files in `client/public/`.
 
 ## Static first
@@ -29,6 +31,15 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 - Components are server components; `'use client'` stands on the smallest part that needs the browser. Anything heavy
   is loaded after the page.
 - `landing/src/lib/entry-script.ts` is the only inline script: it runs before the first paint.
+
+## Pages
+
+- A page lives under its language; its path is in `SITE_PATHS` (`landing/src/config/site.ts`), which gives it the site
+  map, the languages of the header and the build check. Its title, description and addresses come from
+  `landing/src/lib/page-metadata.ts`.
+- The texts of the legal pages live in `landing/src/legal/` and nowhere else; a change of them follows
+  [personal-data-compliance](personal-data-compliance.md).
+- The page for an unknown address has no address of its own and is closed to search engines.
 
 ## Header
 
@@ -86,7 +97,7 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 |---|---|
 | No import of the app | `npm run landing:lint` · ESLint `@typescript-eslint/no-restricted-imports` · `landing/eslint.config.ts` |
 | Types, styles, literal texts, unused code | `npm run landing:lint` · `landing/tsconfig.json` · `client/stylelint.config.mjs` · `landing/knip.jsonc` |
-| Title, description, preview, language versions, links to the forms, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
+| Title, description, preview, language versions, links to the forms, the text of the legal pages, the site map, the script budget | `npm run landing:check:build` · `landing/scripts/check-build.ts` · `landing/scripts/page-checks.ts` |
 | Contrast of the text in both themes, no sideways scroll, the look of the sign-in form | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-look.spec.e2e.ts` |
 | The page without scripts; the way in for a guest and a signed-in visitor | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page.spec.e2e.ts` |
 | The header on a phone and on a wide page, its links, the answers without scripts | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-header.spec.e2e.ts` |
@@ -95,4 +106,6 @@ Next.js names (`page.tsx`, `layout.tsx`) export functions; the folders under `sr
 | The engineering view, the running workout updated by its program, the seasonal line | `npm run client:test:e2e` · `client/tests/e2e/tests/public-page-engineering.spec.e2e.ts` |
 | The features and the answers are true of the app | ❌ review |
 | The addresses in nginx answer | CI job `production-stack` (`.github/workflows/production-images.yml`) |
-| The addresses in nginx and in the Vite servers are the same; server components by default | ❌ review |
+| The legal pages without scripts and from the app, the answer to an unknown address, their look | `npm run client:test:e2e` · `client/tests/e2e/tests/legal-pages.spec.e2e.ts` |
+| The routes of the app are named in nginx and in the Vite servers | `npm run client:test:unit` · `client/scripts/specs/public-site.spec.ts` |
+| The addresses of the public site in nginx and in the Vite servers are the same; server components by default | ❌ review |

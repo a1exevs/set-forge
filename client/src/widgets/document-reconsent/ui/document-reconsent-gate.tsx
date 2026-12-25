@@ -1,13 +1,14 @@
-import { Link } from '@tanstack/react-router';
 import { ChangeEvent, FC } from 'react';
 
-import { type Progress, Trans, type Translate } from '@shared/lib';
+import { legalDocumentPath } from '@shared/config';
+import { type Language, type Progress, Trans, type Translate } from '@shared/lib';
 import { Button, Dialog } from '@shared/ui';
 
 import classes from './document-reconsent-gate.module.css';
 
 type Props = {
   t: Translate;
+  language: Language;
   open: boolean;
   busy: boolean;
   isError: boolean;
@@ -23,6 +24,7 @@ type Props = {
 
 const DocumentReconsentGate: FC<Props> = ({
   t,
+  language,
   open,
   busy,
   isError,
@@ -55,7 +57,14 @@ const DocumentReconsentGate: FC<Props> = ({
               t={t}
               i18nKey="consent.personalData"
               components={{
-                policy: <Link to="/privacy" className={classes.link} target="_blank" rel="noopener noreferrer" />,
+                policy: (
+                  <a
+                    href={legalDocumentPath('privacy', language)}
+                    className={classes.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                ),
               }}
             />
           </span>
@@ -75,7 +84,14 @@ const DocumentReconsentGate: FC<Props> = ({
               t={t}
               i18nKey="consent.terms"
               components={{
-                terms: <Link to="/terms" className={classes.link} target="_blank" rel="noopener noreferrer" />,
+                terms: (
+                  <a
+                    href={legalDocumentPath('terms', language)}
+                    className={classes.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                ),
               }}
             />
           </span>

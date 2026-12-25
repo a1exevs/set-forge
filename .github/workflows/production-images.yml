@@ -39,6 +39,14 @@ jobs:
           page --header 'Accept-Language: ru-RU,ru;q=0.9,en;q=0.8' http://127.0.0.1/ | grep -q '<html lang="ru"'
           page http://127.0.0.1/sitemap.xml | grep -q '<urlset'
           page http://127.0.0.1/lists | grep -q 'id="root"'
+          page http://127.0.0.1/edit/7 | grep -q 'id="root"'
+          page http://127.0.0.1/privacy | grep -q '<link rel="canonical" href="[^"]*/en/privacy"'
+          page --header 'Accept-Language: ru' http://127.0.0.1/terms | grep -q '<link rel="canonical" href="[^"]*/ru/terms"'
+          page http://127.0.0.1/ru/terms | grep -q '<html lang="ru"'
+          for unknown in no-such-page en/no-such-page en/404 assets/no-such-file.js; do
+            answer=$(docker compose --profile prod exec -T client-prod wget -S -O /dev/null "http://127.0.0.1/$unknown" 2>&1 || true)
+            echo "$answer" | grep -q '404 Not Found' || { echo "/$unknown is not a 404: $answer"; exit 1; }
+          done
           docker compose --profile prod exec -T client-prod wget -q -O - http://127.0.0.1/api/1.0/health
 
       - name: Logs of the stack

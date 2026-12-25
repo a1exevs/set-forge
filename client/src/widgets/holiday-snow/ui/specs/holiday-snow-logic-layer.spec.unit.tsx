@@ -45,7 +45,7 @@ describe('HolidaySnow', () => {
     },
   );
 
-  it.each(['/recap', '/login', '/register', '/privacy', '/terms'])('keeps %s free of snow', (path: string) => {
+  it.each(['/recap', '/login', '/register'])('keeps %s free of snow', (path: string) => {
     mockPathname = path;
     expect(snows(true, IN_WINDOW)).toBe(false);
   });
