@@ -136,6 +136,26 @@
   stroke: none;
 }
 
+/* Work that was left: the shape is there, swollen and without its details, all of one metal */
+.drawing .unfinished {
+  stroke: var(--metal-paint, var(--metal-light));
+  stroke-linejoin: round;
+  stroke-width: 11;
+}
+
+.hot .unfinished {
+  stroke: currentColor;
+}
+
+.unfinished [data-part='grip'] {
+  fill: inherit;
+}
+
+.unfinished [data-part='relief'],
+.unfinished [data-part='hole'] {
+  display: none;
+}
+
 .words {
   font-weight: var(--font-weight-bold);
 }

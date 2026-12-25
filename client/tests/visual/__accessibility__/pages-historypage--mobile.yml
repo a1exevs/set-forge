@@ -1,8 +1,11 @@
-- banner: History 2 workouts
+- banner: History 3 workouts
 - main:
-  - 'button "Push Day Jun 5, 2026 1/2 exercises · 52 min Forged: anchor · Damascus steel"':
+  - 'button "Push Day Jun 5, 2026 1/2 exercises · 52 min Unfinished: bell · Silver"':
     - heading "Push Day" [level=2]
-    - text: "Jun 5, 2026 1/2 exercises · 52 min Forged: anchor · Damascus steel"
+    - text: "Jun 5, 2026 1/2 exercises · 52 min Unfinished: bell · Silver"
+  - button "Push Day Jun 4, 2026 0/2 exercises · 8 min Nothing forged":
+    - heading "Push Day" [level=2]
+    - text: Jun 4, 2026 0/2 exercises · 8 min Nothing forged
   - 'button "Leg Day Jun 3, 2026 1/1 exercise · 1 h 5 min Forged: goblet · Damascus steel"':
     - heading "Leg Day" [level=2]
     - text: "Jun 3, 2026 1/1 exercise · 1 h 5 min Forged: goblet · Damascus steel"

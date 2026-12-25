@@ -48,6 +48,18 @@ export const Metals: Story = {
   ),
 };
 
+/** Work left halfway: the shape without its details, the metals in turn. */
+export const Unfinished: Story = {
+  render: (): ReactElement => (
+    <div className={classes.grid}>
+      <ForgedItemPicture item="sword" metal="bronze" stage="ingot" />
+      {ITEM_IDS.map((item: ForgedItemId, index: number) => (
+        <ForgedItemPicture key={item} item={item} metal={METALS[index % METALS.length] as Metal} stage="unfinished" />
+      ))}
+    </div>
+  ),
+};
+
 /** From the ingot to the last strike. */
 export const Forging: Story = {
   render: (): ReactElement => (

@@ -23,8 +23,8 @@ type Props = {
   expandedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
   sentinelRef: RefObject<HTMLDivElement | null>;
-  /** What the workout has forged, if anything. */
-  getForged: (session: WorkoutSession) => ForgedItem | null;
+  /** What the workout has forged, null for nothing; not known yet — undefined. */
+  getForged: (session: WorkoutSession) => ForgedItem | null | undefined;
   formatSessionDate: (iso: string | null) => string;
   formatSummary: (session: WorkoutSession) => string;
 };
@@ -88,8 +88,20 @@ const HistoryPage: FC<Props> = ({
                 exercises={session.exercises}
                 isOpen={Boolean(expandedIds[session.id])}
                 onToggle={(): void => onToggle(session.id)}
-                emblem={forged && <ForgedItemPicture item={forged.item} metal={forged.metal} />}
-                emblemText={forged ? `${forgedItemTitle(forged.item, t)} · ${metalLabel(forged.metal, t)}` : undefined}
+                emblem={
+                  forged === undefined ? undefined : forged ? (
+                    <ForgedItemPicture item={forged.item} metal={forged.metal} stage={forged.stage} />
+                  ) : (
+                    <ColdAnvil />
+                  )
+                }
+                emblemText={
+                  forged === undefined
+                    ? undefined
+                    : forged
+                      ? `${forgedItemTitle(forged, t)} · ${metalLabel(forged.metal, t)}`
+                      : t('forgedItem.nothing')
+                }
               />
             );
           })}

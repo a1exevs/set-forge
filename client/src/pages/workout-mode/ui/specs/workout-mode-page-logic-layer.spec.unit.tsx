@@ -473,8 +473,22 @@ describe('WorkoutModePageLogicLayer', () => {
       window.matchMedia = matchMedia;
     });
 
+    it.each([
+      [1, 'Only an ingot'],
+      [2, 'Unfinished: goblet'],
+    ])('%i of 3 sets: stops without a stamp at "%s"', async (completedSets, title) => {
+      const exercises = SESSION.exercises.map(exercise => ({ ...exercise, sets: 3, completedSets }));
+      await finishWith({ ...FINISHED, exercises });
+
+      await waitFor((): void => expect(screen.getByRole('heading', { name: title })).toHaveFocus(), { timeout: 4000 });
+      expect(document.querySelector('svg text')).not.toBeInTheDocument();
+    });
+
     it('forges nothing without a logged set', async () => {
-      await finishWith({ ...SESSION, status: 'completed', finishedAt: FINISHED.finishedAt, historyNumber: 1 });
+      await finishWith({
+        ...FINISHED,
+        exercises: SESSION.exercises.map(exercise => ({ ...exercise, completedSets: 0 })),
+      });
 
       expect(await screen.findByText('Workout completed')).toBeInTheDocument();
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

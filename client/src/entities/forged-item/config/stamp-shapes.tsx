@@ -43,7 +43,7 @@ export const STAMP_SHAPES: Record<StampId, StampShape> = {
       </>
     ),
   },
-  steel: {
+  power: {
     y: 45,
     fontSize: 30,
     shape: (
@@ -65,7 +65,7 @@ export const STAMP_SHAPES: Record<StampId, StampShape> = {
       </>
     ),
   },
-  full: {
+  heat: {
     y: 50,
     fontSize: 20,
     shape: (

@@ -69,7 +69,7 @@ describe('HistoryPageLogicLayer', () => {
   });
 
   // @invariant workout-session/forged-item-of-its-own
-  it('shows what a workout has forged, and nothing for one without a logged set', () => {
+  it('shows what a workout has forged, how far it came, and says so when nothing was', () => {
     const finished = { ...SESSION, historyNumber: 1 };
     const props = { total: 1, userId: 7, isLoading: false, isError: false, isFetchingNextPage: false, hasMore: false };
     const exercise = { id: 'ex-1', sourceExerciseId: null, name: 'Squat', muscleGroup: 'legs' as const };
@@ -78,11 +78,17 @@ describe('HistoryPageLogicLayer', () => {
       exercises: [{ ...exercise, weight: 80, reps: 5, sets: 3, completedSets }],
     });
     const { rerender } = render(
-      <HistoryPageLogicLayer {...props} fetchNextPage={jest.fn()} sessions={[withSets(1)]} />,
+      <HistoryPageLogicLayer {...props} fetchNextPage={jest.fn()} sessions={[withSets(3)]} />,
     );
     expect(screen.getByText(/^Forged: goblet · /)).toBeInTheDocument();
 
+    rerender(<HistoryPageLogicLayer {...props} fetchNextPage={jest.fn()} sessions={[withSets(2)]} />);
+    expect(screen.getByText(/^Unfinished: goblet · /)).toBeInTheDocument();
+
+    rerender(<HistoryPageLogicLayer {...props} fetchNextPage={jest.fn()} sessions={[withSets(1)]} />);
+    expect(screen.getByText(/^Only an ingot · /)).toBeInTheDocument();
+
     rerender(<HistoryPageLogicLayer {...props} fetchNextPage={jest.fn()} sessions={[withSets(0)]} />);
-    expect(screen.queryByText(/^Forged/)).not.toBeInTheDocument();
+    expect(screen.getByText('Nothing forged')).toBeInTheDocument();
   });
 });

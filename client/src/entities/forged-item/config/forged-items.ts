@@ -25,9 +25,9 @@ export const STAMPS = [
   'forged',
   'hardened',
   'honest',
-  'steel',
+  'power',
   'brand',
-  'full',
+  'heat',
   'forever',
   'solid',
   'handmade',
@@ -38,7 +38,11 @@ export type ForgedItemId = (typeof ITEM_IDS)[number];
 export type Metal = (typeof METALS)[number];
 export type StampId = (typeof STAMPS)[number];
 
-export type ForgedItem = { item: ForgedItemId; metal: Metal; stamp: StampId };
+/** How far the work went: metal only, a shape without details, the item itself. */
+export type ForgedStage = 'ingot' | 'unfinished' | 'finished';
+
+/** Only finished work is stamped. */
+export type ForgedItem = { item: ForgedItemId; metal: Metal; stage: ForgedStage; stamp: StampId | null };
 
 /** How far the forging has come: hot from the ingot to the last strike, then the metal itself. */
 export type ForgingPhase = 'ingot' | 'rough' | 'closer' | 'cooling' | 'cold';

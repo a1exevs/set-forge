@@ -1,13 +1,9 @@
 import { getForgedItem } from '../forged-item';
 
 const WHOLE = [{ sets: 3, completedSets: 3 }];
-const CUT_SHORT = [
-  { sets: 3, completedSets: 3 },
-  { sets: 3, completedSets: 0 },
-];
 
-const forge = (historyNumber: number, userId = 7, exercises = WHOLE): NonNullable<ReturnType<typeof getForgedItem>> => {
-  const forged = getForgedItem({ userId, historyNumber, exercises });
+const forge = (historyNumber: number, userId = 7): NonNullable<ReturnType<typeof getForgedItem>> => {
+  const forged = getForgedItem({ userId, historyNumber, exercises: WHOLE });
   if (!forged) {
     throw new Error('Nothing forged');
   }
@@ -53,51 +49,67 @@ describe('getForgedItem', () => {
         {
           "item": "goblet",
           "metal": "damask",
+          "stage": "finished",
           "stamp": "forever",
         },
         {
           "item": "anchor",
           "metal": "damask",
+          "stage": "finished",
           "stamp": "brand",
         },
         {
           "item": "helmet",
           "metal": "iron",
+          "stage": "finished",
           "stamp": "hardened",
         },
         {
           "item": "goblet",
           "metal": "bronze",
-          "stamp": "brand",
+          "stage": "finished",
+          "stamp": "power",
         },
         {
           "item": "trident",
           "metal": "bronze",
+          "stage": "finished",
           "stamp": "hardened",
         },
         {
           "item": "hammer",
           "metal": "blued",
+          "stage": "finished",
           "stamp": "handmade",
         },
       ]
     `);
   });
 
-  it('stamps "100%" only on a whole workout and "Steel" only on steel', () => {
-    const all = numbers(1, 640);
-    const whole = all.map(number => forge(number));
-    const cutShort = all.map(number => forge(number, 7, CUT_SHORT));
-
-    expect(whole.some(({ stamp }) => stamp === 'full')).toBe(true);
-    expect(cutShort.some(({ stamp }) => stamp === 'full')).toBe(false);
-    expect(new Set(whole.filter(({ stamp }) => stamp === 'steel').map(({ metal }) => metal))).toEqual(
-      new Set(['steel', 'blued', 'damask']),
-    );
+  it('strikes every stamp', () => {
+    expect(new Set(numbers(1, 160).map(number => forge(number).stamp)).size).toBe(10);
   });
 
-  it('forges nothing without a logged set or a place in the history', () => {
-    expect(getForgedItem({ userId: 7, historyNumber: 3, exercises: [{ sets: 3, completedSets: 0 }] })).toBeNull();
+  // @invariant workout-session/forged-item-of-its-own
+  it.each([
+    [0, undefined],
+    [1, 'ingot'],
+    [3, 'ingot'],
+    [4, 'unfinished'],
+    [7, 'unfinished'],
+    [8, 'finished'],
+  ])('%i of 8 planned sets over two exercises: %s', (logged, stage) => {
+    const exercises = [
+      { sets: 4, completedSets: Math.min(logged, 4) },
+      { sets: 4, completedSets: Math.max(logged - 4, 0) },
+    ];
+    const forged = getForgedItem({ userId: 7, historyNumber: 3, exercises });
+
+    expect(forged?.stage).toBe(stage);
+    expect(Boolean(forged?.stamp)).toBe(stage === 'finished');
+  });
+
+  it('forges nothing without a place in the history', () => {
     expect(getForgedItem({ userId: 7, historyNumber: null, exercises: WHOLE })).toBeNull();
   });
 });

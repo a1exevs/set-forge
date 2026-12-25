@@ -3,6 +3,9 @@ import type { ReactElement } from 'react';
 import type { ForgedItemId } from './forged-items';
 import { Around, Tilted } from './shape-parts';
 
+/** What an item is forged from, in the same square. */
+export const INGOT_SHAPE: ReactElement = <rect x="22" y="58" width="116" height="46" rx="7" />;
+
 /** The drawings of the items in a square of 160; what has no class is plain metal. */
 export const ITEM_SHAPES: Record<ForgedItemId, ReactElement> = {
   sword: (

@@ -95,6 +95,7 @@
     "weightValue": "{{weight}} kg"
   },
   "forgedItem": {
+    "ingot": "Only an ingot",
     "metals": {
       "blued": "Blued steel",
       "bronze": "Bronze",
@@ -105,17 +106,18 @@
       "silver": "Silver",
       "steel": "Steel"
     },
+    "nothing": "Nothing forged",
     "stamps": {
       "brand": "SF",
       "done": "DONE",
       "forever": "FOREVER",
       "forged": "FORGED",
-      "full": "100%",
       "handmade": "HANDMADE",
       "hardened": "HARDENED",
+      "heat": "HEAT",
       "honest": "ON HONOR",
-      "solid": "SOLID",
-      "steel": "STEEL"
+      "power": "POWER",
+      "solid": "SOLID"
     },
     "titles": {
       "anchor": "Forged: anchor",
@@ -138,6 +140,28 @@
       "spear": "Forged: spear",
       "sword": "Forged: sword",
       "trident": "Forged: trident"
+    },
+    "unfinished": {
+      "anchor": "Unfinished: anchor",
+      "anvil": "Unfinished: anvil",
+      "axe": "Unfinished: axe",
+      "battleAxe": "Unfinished: battle axe",
+      "bell": "Unfinished: bell",
+      "dumbbell": "Unfinished: dumbbell",
+      "goblet": "Unfinished: goblet",
+      "hammer": "Unfinished: hammer",
+      "helmet": "Unfinished: helmet",
+      "horseshoe": "Unfinished: horseshoe",
+      "kettlebell": "Unfinished: kettlebell",
+      "key": "Unfinished: key",
+      "knife": "Unfinished: knife",
+      "mace": "Unfinished: mace",
+      "pickaxe": "Unfinished: pickaxe",
+      "sabre": "Unfinished: sabre",
+      "shield": "Unfinished: shield",
+      "spear": "Unfinished: spear",
+      "sword": "Unfinished: sword",
+      "trident": "Unfinished: trident"
     }
   },
   "history": {
@@ -458,7 +482,7 @@
       "title": "Finish workout?"
     },
     "forged": {
-      "close": "Back to the workout",
+      "close": "Close",
       "sets": "Sets: {{sets}}",
       "weight": "{{weight}} kg"
     },

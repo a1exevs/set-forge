@@ -20,17 +20,18 @@ import ForgingScreenLogicLayer from './forging-screen-logic-layer';
 
 const ForgingScreen = withTranslate(ForgingScreenPresentation);
 
-const FORGED: ForgedItem = { item: 'battleAxe', metal: 'damask', stamp: 'handmade' };
+const FORGED: ForgedItem = { item: 'battleAxe', metal: 'damask', stage: 'finished', stamp: 'handmade' };
 
 /** The result with nothing moving: what the visual check can compare. */
-const renderResult = (): ReturnType<typeof renderWithPageRouter> =>
+const renderResultOf = (forged: ForgedItem) => (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
     initialEntries: ['/lists'],
     component: (): ReactElement => (
       <ForgingScreen
-        forged={FORGED}
+        forged={forged}
         totalsText="21 · 7 480 · 52"
         step="done"
+        isOver
         detailsId="forged-details"
         sceneRef={{ current: null }}
         itemRef={{ current: null }}
@@ -42,6 +43,8 @@ const renderResult = (): ReturnType<typeof renderWithPageRouter> =>
       />
     ),
   });
+
+const renderResult = renderResultOf(FORGED);
 
 const meta = {
   title: 'Pages/ForgingScreen',
@@ -58,6 +61,15 @@ export const ResultDesktop = buildDesktopStoryObj<typeof meta>({ render: renderR
 export const ResultTablet = buildTabletStoryObj<typeof meta>({ render: renderResult });
 /** The result on a phone: the everyday form of the screen. */
 export const ResultMobile = buildMobileStoryObj<typeof meta>({ render: renderResult });
+
+/** Work left halfway: no stamp on it. */
+export const UnfinishedMobile = buildMobileStoryObj<typeof meta>({
+  render: renderResultOf({ ...FORGED, stage: 'unfinished', stamp: null }),
+});
+/** Less than half of the sets: an ingot. */
+export const IngotMobile = buildMobileStoryObj<typeof meta>({
+  render: renderResultOf({ ...FORGED, stage: 'ingot', stamp: null }),
+});
 
 /** The whole forging, from the ingot to the stamp. */
 export const Forging: StoryObj = {

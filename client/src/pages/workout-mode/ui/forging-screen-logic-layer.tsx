@@ -6,7 +6,7 @@ import { formatNumber, strike, usePrefersReducedMotion, useT } from '@shared/lib
 
 import ForgingScreen from './forging-screen';
 import { type ForgingStep, STRIKES } from '../config/forging';
-import { getLiftedWeight, getLoggedSets, isWholeWorkout } from '../lib/workout-totals';
+import { getLiftedWeight, getLoggedSets } from '../lib/workout-totals';
 
 type Props = {
   forged: ForgedItem;
@@ -23,16 +23,16 @@ const ForgingScreenLogicLayer: FC<Props> = ({ forged, session, onClose }) => {
   const itemRef = useRef<HTMLDivElement>(null);
   const stampRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const isWhole = isWholeWorkout(session.exercises);
-  const isOver = step === 'stamped' || step === 'done';
+  const strikes = STRIKES[forged.stage];
+  const isOver = step === 'done' || step === strikes.at(-1)?.step;
 
   useEffect(() => {
     if (isOver) {
       titleRef.current?.focus({ preventScroll: true });
       return undefined;
     }
-    const next = STRIKES[STRIKES.findIndex(each => each.step === step) + 1];
-    const last = STRIKES.find(each => each.step === step);
+    const next = strikes[strikes.findIndex(each => each.step === step) + 1];
+    const last = strikes.find(each => each.step === step);
     if (!next) {
       return undefined;
     }
@@ -41,15 +41,14 @@ const ForgingScreenLogicLayer: FC<Props> = ({ forged, session, onClose }) => {
         setStep(next.step);
         const place: RefObject<HTMLDivElement | null> = next.step === 'stamped' ? stampRef : itemRef;
         const box = place.current?.getBoundingClientRect();
-        const count = isWhole ? next.sparks : 1;
-        for (let index = 0; box && index < count; index++) {
-          strike({ x: box.left + (box.width * (index + 0.5)) / count, y: box.top + box.height / 2 }, 'ember');
+        for (let index = 0; box && index < next.sparks; index++) {
+          strike({ x: box.left + (box.width * (index + 0.5)) / next.sparks, y: box.top + box.height / 2 }, 'ember');
         }
       },
       next.afterMs - (last?.afterMs ?? 0),
     );
     return (): void => clearTimeout(timer);
-  }, [step, isOver, isWhole]);
+  }, [step, isOver, strikes]);
 
   const showResult = (): void => {
     if (!isOver) {
@@ -70,6 +69,7 @@ const ForgingScreenLogicLayer: FC<Props> = ({ forged, session, onClose }) => {
       forged={forged}
       totalsText={totals.filter(Boolean).join(' · ')}
       step={step}
+      isOver={isOver}
       detailsId={detailsId}
       sceneRef={sceneRef}
       itemRef={itemRef}

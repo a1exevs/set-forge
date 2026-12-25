@@ -70,8 +70,8 @@ const HistoryPageLogicLayer: FC<Props> = ({
       expandedIds={expandedIds}
       onToggle={handleToggle}
       sentinelRef={sentinelRef}
-      getForged={(session: WorkoutSession): ForgedItem | null =>
-        userId === null ? null : getForgedItem({ ...session, userId })
+      getForged={(session: WorkoutSession): ForgedItem | null | undefined =>
+        userId === null || !session.historyNumber ? undefined : getForgedItem({ ...session, userId })
       }
       formatSessionDate={(iso: string | null): string => formatSessionDate(iso, language)}
       formatSummary={(session: WorkoutSession): string => formatSummary(session, t)}

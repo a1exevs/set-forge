@@ -22,6 +22,8 @@ type Props = {
   /** The sets, the weight and the time of the workout. */
   totalsText: string;
   step: ForgingStep;
+  /** The last strike has fallen: the result is shown. */
+  isOver: boolean;
   /** The id of the lines under the title: read with it. */
   detailsId: string;
   sceneRef: RefObject<HTMLDivElement | null>;
@@ -38,9 +40,10 @@ type Props = {
 /** The end of a workout: its item is forged, stamped and shown with what was done. */
 const ForgingScreen: FC<Props> = ({
   t,
-  forged: { item, metal, stamp },
+  forged,
   totalsText,
   step,
+  isOver,
   detailsId,
   sceneRef,
   itemRef,
@@ -50,7 +53,7 @@ const ForgingScreen: FC<Props> = ({
   onDismiss,
   onClose,
 }) => {
-  const isOver = step === 'stamped' || step === 'done';
+  const { item, metal, stage, stamp } = forged;
   const isStruck = step !== 'ingot' && step !== 'done';
 
   return (
@@ -75,27 +78,34 @@ const ForgingScreen: FC<Props> = ({
       >
         {/* A new key on every strike starts its shake and flash over */}
         {isStruck && (
-          <div key={step} className={`${classes.flash} ${isOver || step === 'forged' ? classes.bright : ''}`} />
+          <div
+            key={step}
+            className={`${classes.flash} ${step === 'forged' || step === 'stamped' ? classes.bright : ''}`}
+          />
         )}
         <div className={`${classes.scene} ${isStruck ? classes[step] : ''}`}>
           <div ref={itemRef} className={classes.item}>
-            <ForgedItemPicture item={item} metal={metal} phase={FORGING_PHASES[step]} />
+            <ForgedItemPicture item={item} metal={metal} stage={stage} phase={FORGING_PHASES[step]} />
           </div>
-          <div ref={stampRef} className={classes.stampPlace}>
-            {isOver && (
-              <div className={step === 'stamped' ? classes.stamp : ''}>
-                <StampPicture t={t} stamp={stamp} metal={metal} isCooling={step === 'stamped'} />
-              </div>
-            )}
-          </div>
+          {stamp && (
+            <div ref={stampRef} className={classes.stampPlace}>
+              {isOver && (
+                <div className={step === 'stamped' ? classes.stamp : ''}>
+                  <StampPicture t={t} stamp={stamp} metal={metal} isCooling={step === 'stamped'} />
+                </div>
+              )}
+            </div>
+          )}
         </div>
-        <div className={`${classes.result} ${isOver ? classes.shown : ''} ${step === 'stamped' ? classes.rising : ''}`}>
+        <div
+          className={`${classes.result} ${isOver ? classes.shown : ''} ${isOver && step !== 'done' ? classes.rising : ''}`}
+        >
           <h2 ref={titleRef} className={classes.title} tabIndex={-1} aria-describedby={detailsId}>
-            {forgedItemTitle(item, t)}
+            {forgedItemTitle(forged, t)}
           </h2>
           <div id={detailsId}>
             <p className={classes.line}>{metalLabel(metal, t)}</p>
-            <p className={classes.hiddenWords}>{stampWords(stamp, t)}</p>
+            {stamp && <p className={classes.hiddenWords}>{stampWords(stamp, t)}</p>}
             <p className={classes.line}>{totalsText}</p>
           </div>
           <div className={classes.actions}>
