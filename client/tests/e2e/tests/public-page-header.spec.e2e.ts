@@ -24,6 +24,31 @@ test.describe('Header of the public page', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'Create account' })).toBeInViewport();
     await expect(page.getByRole('group', { name: 'The workout as the app shows it' })).toBeHidden();
   });
+
+  for (const width of [320, 1280]) {
+    test(`lists the languages and closes the list from the keyboard and outside, ${width} wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/en');
+      const trigger = page.locator('summary').filter({ hasText: 'English', visible: true });
+      const russian = page.getByRole('link', { name: 'Русский' });
+      await expect(russian).toBeHidden();
+
+      await trigger.click();
+      await expect(russian).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Escape');
+      await expect(russian).toBeHidden();
+      await expect(trigger).toBeFocused();
+
+      await trigger.press('Enter');
+      await expect(russian).toBeVisible();
+      await page.mouse.click(width - 10, 600);
+      await expect(russian).toBeHidden();
+
+      await trigger.click();
+      await russian.click();
+      await expect(page).toHaveURL('/ru');
+    });
+  }
 });
 
 test.describe('Answers of the public page without scripts', () => {

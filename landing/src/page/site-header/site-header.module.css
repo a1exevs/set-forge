@@ -1,11 +1,12 @@
 /* The way in and the sections stay at hand; a phone held sideways has no height to spare */
 .bar {
+  position: relative;
+  z-index: 2; /* the open list of languages lies over the page */
   border-block-end: var(--border-width-thin) solid var(--color-border-default);
 
   @media (min-height: 40em) {
     position: sticky;
     top: 0;
-    z-index: 2;
   }
 }
 
@@ -45,6 +46,8 @@
 }
 
 .languages {
+  --languages-inset: auto 0;
+
   display: none;
   margin-inline-start: auto;
 

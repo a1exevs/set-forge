@@ -6,7 +6,7 @@ import classes from './site-header.module.css';
 import { APP_PATHS } from '../../config/app-paths';
 import { MENU } from '../../config/menu';
 import type { Texts } from '../../texts/texts';
-import Languages from '../languages/languages';
+import Languages from '../languages/languages-logic-layer';
 import Plate from '../plate/plate';
 
 type Props = {

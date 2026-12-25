@@ -74,7 +74,7 @@ test.describe('Under the hood of the public page', () => {
     await expect.poll(slowest).toBeGreaterThanOrEqual(80);
 
     await page.evaluate(() => scrollTo(0, 0));
-    await page.getByRole('link', { name: 'Русский' }).focus();
+    await page.locator('summary').filter({ hasText: 'English', visible: true }).focus();
     for (let step = 0; step < 30; step++) {
       await page.keyboard.press('Tab');
       const covered = await page.evaluate(() => {

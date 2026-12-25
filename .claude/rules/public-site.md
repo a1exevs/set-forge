@@ -33,7 +33,8 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 ## Header
 
 The header (`landing/src/page/site-header/`) keeps both ways in at hand, on a phone in place of the brand's name, and
-leads to the sections of `landing/src/config/menu.ts`. Its height is `--site-header-height` in
+leads to the sections of `landing/src/config/menu.ts`. The languages (`landing/src/page/languages/`) are a list of links
+that opens without scripts, in the header or, on a phone, over the heading. Its height is `--site-header-height` in
 `landing/src/app/globals.css`: whatever sticks under it and the scroll to a section start from there.
 
 ## Texts

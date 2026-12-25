@@ -6,7 +6,7 @@ import classes from './hero.module.css';
 import { PhoneDemo } from '../../demo/demo-parts';
 import type { Texts } from '../../texts/texts';
 import Part from '../engineering/part';
-import Languages from '../languages/languages';
+import Languages from '../languages/languages-logic-layer';
 import Plate from '../plate/plate';
 import RolledHeading from '../rolled-heading/rolled-heading-logic-layer';
 import WaysIn from '../ways-in/ways-in';
