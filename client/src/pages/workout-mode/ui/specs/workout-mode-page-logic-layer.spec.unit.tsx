@@ -55,6 +55,7 @@ const SESSION: WorkoutSession = {
   status: 'active',
   startedAt: '2026-06-03T12:00:00.000Z',
   finishedAt: null,
+  historyNumber: null,
   exercises: [
     {
       id: 'sx-1',
@@ -97,6 +98,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={undefined}
         session={null}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -122,6 +124,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
+        userId={7}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -144,6 +147,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
+        userId={7}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -174,6 +178,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
+        userId={7}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -197,6 +202,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -230,6 +236,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -253,6 +260,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -277,6 +285,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -300,6 +309,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={COMPLETE_ACTIVE_SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -310,7 +320,6 @@ describe('WorkoutModePageLogicLayer', () => {
     await waitFor((): void => {
       expect(finishSession).toHaveBeenCalledTimes(1);
       expect(finishSession).toHaveBeenCalledWith('sess-1');
-      expect(strikeMock).toHaveBeenCalled();
     });
   });
 
@@ -321,6 +330,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={SESSION}
+        userId={7}
         startSession={jest.fn()}
         incrementProgress={jest.fn()}
         finishSession={finishSession}
@@ -343,6 +353,7 @@ describe('WorkoutModePageLogicLayer', () => {
       <WorkoutModePageLogicLayer
         workoutList={WORKOUT_LIST}
         session={null}
+        userId={7}
         startSession={startSession}
         incrementProgress={jest.fn()}
         finishSession={jest.fn()}
@@ -356,5 +367,112 @@ describe('WorkoutModePageLogicLayer', () => {
     expect(startSession).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Start workout' })).toHaveAttribute('aria-busy', 'true');
     expect(screen.queryByText('Starting…')).not.toBeInTheDocument();
+  });
+
+  describe('the end of a workout', () => {
+    const FINISHED: WorkoutSession = {
+      ...COMPLETE_ACTIVE_SESSION,
+      status: 'completed',
+      finishedAt: '2026-06-03T12:45:00.000Z',
+      historyNumber: 1,
+    };
+    const TITLE = 'Forged: goblet';
+    const STAMP = { selector: 'svg text' };
+
+    // jsdom has no scrolling
+    beforeAll((): void => {
+      Element.prototype.scrollIntoView = jest.fn();
+    });
+
+    const finishWith = async (finished: WorkoutSession): Promise<ReturnType<typeof userEvent.setup>> => {
+      const user = userEvent.setup();
+      confirmDialogMock.mockResolvedValue('confirm');
+      const page = (session: WorkoutSession): React.ReactElement => (
+        <WorkoutModePageLogicLayer
+          workoutList={WORKOUT_LIST}
+          session={session}
+          userId={7}
+          startSession={jest.fn()}
+          incrementProgress={jest.fn()}
+          finishSession={jest.fn()}
+          discardSession={jest.fn()}
+        />
+      );
+      const { rerender } = render(page(SESSION));
+      await user.click(screen.getByRole('button', { name: 'Finish workout' }));
+      rerender(page(finished));
+      return user;
+    };
+
+    it('forges the item of the workout with sparks and tells what was done', async () => {
+      await finishWith(FINISHED);
+
+      expect(screen.queryByText('FOREVER', STAMP)).not.toBeInTheDocument();
+      expect(await screen.findAllByText('FOREVER', STAMP, { timeout: 4000 })).not.toHaveLength(0);
+      expect(screen.getByRole('heading', { name: TITLE })).toHaveFocus();
+      expect(strikeMock).toHaveBeenCalled();
+      expect(screen.getByText('Sets: 3 · 1,800 kg · 45 min')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'View history' })).toHaveAttribute('href', '/history');
+    });
+
+    it('shows the result at once by a key and closes by Escape', async () => {
+      const user = await finishWith(FINISHED);
+      await screen.findByRole('dialog', { name: 'Workout completed' });
+
+      await user.keyboard('{Escape}');
+      expect(screen.getByRole('heading', { name: TITLE })).toBeInTheDocument();
+      await user.keyboard('{Escape}');
+
+      await waitFor((): void => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(screen.getByText('Workout completed')).toBeInTheDocument();
+    });
+
+    it.each([
+      ['the last set', { ...COMPLETE_ACTIVE_SESSION, exercises: SESSION.exercises }],
+      ['the entry of an already complete workout', COMPLETE_ACTIVE_SESSION],
+    ])('is forged after %s too', async (_: string, active: WorkoutSession) => {
+      const user = userEvent.setup();
+      const page = (session: WorkoutSession): React.ReactElement => (
+        <WorkoutModePageLogicLayer
+          workoutList={WORKOUT_LIST}
+          session={session}
+          userId={7}
+          startSession={jest.fn()}
+          incrementProgress={jest.fn().mockResolvedValue(FINISHED)}
+          finishSession={jest.fn().mockResolvedValue(undefined)}
+          discardSession={jest.fn()}
+        />
+      );
+      const { rerender } = render(page(active));
+      if (active !== COMPLETE_ACTIVE_SESSION) {
+        await user.dblClick(screen.getByRole('button', { name: /^Bench Press/ }));
+      }
+      rerender(page(FINISHED));
+
+      expect(await screen.findByRole('dialog', { name: 'Workout completed' })).toBeInTheDocument();
+    });
+
+    it('starts from the result without sparks under reduced motion', async () => {
+      const matchMedia = window.matchMedia;
+      window.matchMedia = ((query: string) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })) as unknown as typeof window.matchMedia;
+      strikeMock.mockClear();
+
+      await finishWith(FINISHED);
+
+      expect(await screen.findByText('FOREVER', STAMP)).toBeInTheDocument();
+      expect(strikeMock).not.toHaveBeenCalled();
+      window.matchMedia = matchMedia;
+    });
+
+    it('forges nothing without a logged set', async () => {
+      await finishWith({ ...SESSION, status: 'completed', finishedAt: FINISHED.finishedAt, historyNumber: 1 });
+
+      expect(await screen.findByText('Workout completed')).toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 });

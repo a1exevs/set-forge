@@ -14,6 +14,8 @@ snapshot of its exercises that counts completed sets. Finished workout sessions 
 - **Resync** — re-snapshot an active workout session from its list after the list was edited, keeping progress where
   the exercise still exists.
 - **Discard** — drop an active workout session without saving it to history.
+- **Forged item** — what a completed workout session leaves: an item in a metal with a stamp. 20 items in 8 metals make
+  160 different ones.
 - **Year recap** — the figures of one calendar year of history, counted in the time zone of the user's device.
 
 ## Invariants
@@ -35,6 +37,8 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 | recap-coldest-zone | The coldest zone of a year recap is every strength group with the fewest sets, not one of them picked by order; when every group has as many sets, none is the coldest |
 | recap-hottest-zone | The hottest zone of a year recap is every strength group with the most sets, and groups with as many sets are heated alike; when every group has as many sets, the recap says the load was even |
 | recap-window | The year recap is open from 15 December to 15 January by the device's date; in December it covers the running year, in January the whole previous one |
+| forged-item-of-its-own | The forged item follows from the user and the place of the workout session in the history, so it is the same on every device and for old ones too; without a logged set nothing is forged, though the place is taken |
+| forged-items-without-repeats | Every 20 workout sessions in a row, counted from the first, forge all 20 items; 160 forge no item twice in the same metal, then it starts over |
 | optimistic-no-rewind | A slow progress response never rewinds optimistic progress — ❌ review (the merge keeps the higher `completedSets`, no test) |
 
 ## Flows
@@ -43,11 +47,19 @@ Each id is proven by the tests tagged `// @invariant workout-session/<id>`; `npm
 
 1. Opening a list shows a preview; a workout session is created only on **Start workout**, never on mount.
 2. A double tap on an exercise logs a set optimistically; requests are serialized and the server finishes the workout
-   session on the last set (sparks on the client).
+   session on the last set.
 3. Early finish asks: **Finish** (save to history), **Discard** (drop, back to preview) or **Cancel**; the dialog
    stays open until Finish or Discard answers, and on an error.
 4. Coming back to a list with an active workout session resumes training; after completion a new start creates a new
    workout session.
+
+### The forged item
+
+1. Once the server has answered that the workout session is completed, its item is forged on the screen: an ingot,
+   three strikes, a stamp, then the name, the metal, the logged sets, the lifted weight and the time.
+2. A touch or a key shows the result at once; reduced motion starts from the result.
+3. Sets left out give fewer sparks and never the stamp "100%"; the stamp "Steel" is only for the steels.
+4. The history shows the item of every workout session.
 
 ### Editing a list during a workout session
 
@@ -77,7 +89,7 @@ an error.
 
 | Part | Code |
 |---|---|
-| Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` · `packages/ui/src/workout` |
+| Client entities | `client/src/entities/forged-item` · `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` · `packages/ui/src/workout` |
 | Screens | `client/src/pages/workout-mode` · `client/src/pages/history` · `client/src/pages/recap` |
 | Widgets | `client/src/widgets/holiday-snow` |
 | Server module (endpoints, rules) | `server/src/workout-sessions` |

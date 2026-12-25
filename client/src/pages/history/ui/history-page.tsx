@@ -1,5 +1,6 @@
 import { FC, JSX, RefObject } from 'react';
 
+import { type ForgedItem, ForgedItemPicture, forgedItemTitle, metalLabel } from '@entities/forged-item';
 import type { WorkoutSession } from '@entities/workout-session';
 import { WorkoutRecord } from '@entities/workout-session-exercise';
 import type { Language, LoadingPhase, Translate } from '@shared/lib';
@@ -22,6 +23,8 @@ type Props = {
   expandedIds: Record<string, boolean>;
   onToggle: (id: string) => void;
   sentinelRef: RefObject<HTMLDivElement | null>;
+  /** What the workout has forged, if anything. */
+  getForged: (session: WorkoutSession) => ForgedItem | null;
   formatSessionDate: (iso: string | null) => string;
   formatSummary: (session: WorkoutSession) => string;
 };
@@ -38,6 +41,7 @@ const HistoryPage: FC<Props> = ({
   expandedIds,
   onToggle,
   sentinelRef,
+  getForged,
   formatSessionDate,
   formatSummary,
 }) => {
@@ -71,19 +75,24 @@ const HistoryPage: FC<Props> = ({
     return (
       <>
         <div className={classes.list}>
-          {sessions.map((session: WorkoutSession) => (
-            <WorkoutRecord
-              key={session.id}
-              t={t}
-              language={language}
-              title={session.workoutListName}
-              dateText={formatSessionDate(session.finishedAt ?? session.startedAt)}
-              summaryText={formatSummary(session)}
-              exercises={session.exercises}
-              isOpen={Boolean(expandedIds[session.id])}
-              onToggle={(): void => onToggle(session.id)}
-            />
-          ))}
+          {sessions.map((session: WorkoutSession) => {
+            const forged = getForged(session);
+            return (
+              <WorkoutRecord
+                key={session.id}
+                t={t}
+                language={language}
+                title={session.workoutListName}
+                dateText={formatSessionDate(session.finishedAt ?? session.startedAt)}
+                summaryText={formatSummary(session)}
+                exercises={session.exercises}
+                isOpen={Boolean(expandedIds[session.id])}
+                onToggle={(): void => onToggle(session.id)}
+                emblem={forged && <ForgedItemPicture item={forged.item} metal={forged.metal} />}
+                emblemText={forged ? `${forgedItemTitle(forged.item, t)} · ${metalLabel(forged.metal, t)}` : undefined}
+              />
+            );
+          })}
         </div>
 
         <div ref={sentinelRef} className={classes.sentinel} aria-hidden />

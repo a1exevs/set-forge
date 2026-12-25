@@ -1,5 +1,6 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 
+import { type ForgedItem, getForgedItem } from '@entities/forged-item';
 import type { WorkoutSession } from '@entities/workout-session';
 import { useLoadingPhase, useT } from '@shared/lib';
 import { useMainTabSwipe } from '@widgets/main-tabs-bar';
@@ -10,6 +11,7 @@ import { formatSessionDate, formatSummary } from '../lib/history-formatters';
 type Props = {
   sessions: WorkoutSession[];
   total: number;
+  userId: number | null;
   isLoading: boolean;
   isError: boolean;
   isFetchingNextPage: boolean;
@@ -20,6 +22,7 @@ type Props = {
 const HistoryPageLogicLayer: FC<Props> = ({
   sessions,
   total,
+  userId,
   isLoading,
   isError,
   isFetchingNextPage,
@@ -67,6 +70,9 @@ const HistoryPageLogicLayer: FC<Props> = ({
       expandedIds={expandedIds}
       onToggle={handleToggle}
       sentinelRef={sentinelRef}
+      getForged={(session: WorkoutSession): ForgedItem | null =>
+        userId === null ? null : getForgedItem({ ...session, userId })
+      }
       formatSessionDate={(iso: string | null): string => formatSessionDate(iso, language)}
       formatSummary={(session: WorkoutSession): string => formatSummary(session, t)}
     />

@@ -1,5 +1,6 @@
 import { FC } from 'react';
 
+import { useCurrentUserQuery } from '@entities/session';
 import { useWorkoutQuery } from '@entities/workout-list';
 import {
   useActiveWorkoutSessionQuery,
@@ -17,6 +18,7 @@ type Props = {
 };
 
 const WorkoutModePageDataLayer: FC<Props> = ({ id }) => {
+  const { data: user } = useCurrentUserQuery(true);
   const { data: workoutList, isLoading: isListLoading } = useWorkoutQuery(id);
   const { data: activeSession, isLoading: isSessionLoading } = useActiveWorkoutSessionQuery(id);
   const startWorkoutSessionMutation = useStartWorkoutSessionMutation();
@@ -38,6 +40,7 @@ const WorkoutModePageDataLayer: FC<Props> = ({ id }) => {
     <WorkoutModePageLogicLayer
       workoutList={isLoading ? undefined : (workoutList ?? null)}
       session={session}
+      userId={user?.id ?? null}
       startSession={async (workoutListId: string): Promise<void> => {
         await startWorkoutSessionMutation.mutateAsync(workoutListId);
       }}

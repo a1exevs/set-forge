@@ -94,6 +94,52 @@
     "weight": "Weight",
     "weightValue": "{{weight}} kg"
   },
+  "forgedItem": {
+    "metals": {
+      "blued": "Blued steel",
+      "bronze": "Bronze",
+      "damask": "Damascus steel",
+      "gold": "Gold",
+      "iron": "Iron",
+      "meteoric": "Meteoric iron",
+      "silver": "Silver",
+      "steel": "Steel"
+    },
+    "stamps": {
+      "brand": "SF",
+      "done": "DONE",
+      "forever": "FOREVER",
+      "forged": "FORGED",
+      "full": "100%",
+      "handmade": "HANDMADE",
+      "hardened": "HARDENED",
+      "honest": "ON HONOR",
+      "solid": "SOLID",
+      "steel": "STEEL"
+    },
+    "titles": {
+      "anchor": "Forged: anchor",
+      "anvil": "Forged: anvil",
+      "axe": "Forged: axe",
+      "battleAxe": "Forged: battle axe",
+      "bell": "Forged: bell",
+      "dumbbell": "Forged: dumbbell",
+      "goblet": "Forged: goblet",
+      "hammer": "Forged: hammer",
+      "helmet": "Forged: helmet",
+      "horseshoe": "Forged: horseshoe",
+      "kettlebell": "Forged: kettlebell",
+      "key": "Forged: key",
+      "knife": "Forged: knife",
+      "mace": "Forged: mace",
+      "pickaxe": "Forged: pickaxe",
+      "sabre": "Forged: sabre",
+      "shield": "Forged: shield",
+      "spear": "Forged: spear",
+      "sword": "Forged: sword",
+      "trident": "Forged: trident"
+    }
+  },
   "history": {
     "count_one": "{{count}} workout",
     "count_other": "{{count}} workouts",
@@ -410,6 +456,11 @@
       "discard": "Discard",
       "finish": "Finish",
       "title": "Finish workout?"
+    },
+    "forged": {
+      "close": "Back to the workout",
+      "sets": "Sets: {{sets}}",
+      "weight": "{{weight}} kg"
     },
     "loading": "Loading workout",
     "previewHint": "Ready to train? Tap Start workout only when you are about to begin — the timer starts then, so your workout duration in history stays accurate.",

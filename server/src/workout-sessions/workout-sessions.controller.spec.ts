@@ -17,6 +17,7 @@ const buildSession = (overrides: Partial<WorkoutSessionResponse.Dto> = {}): Work
     status: SESSION_STATUS.ACTIVE,
     startedAt: '2026-06-03T12:00:00.000Z',
     finishedAt: null,
+    historyNumber: null,
     exercises: [
       {
         id: 'sess-ex-1',

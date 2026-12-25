@@ -1,0 +1,192 @@
+/* The metals of the forged items: art with its own colors, drawn for a dark ground in both themes */
+.piece {
+  --metal-hot: #ffb02e;
+  --metal-white-hot: #fff1c2;
+  --metal-red-hot: #f4581c;
+  --metal-glow: rgb(244 88 28 / 80%);
+  --metal-grip: #7c4a2a;
+
+  display: grid;
+  width: 100%;
+}
+
+.iron {
+  --metal-dark: #5a5f66;
+  --metal-light: #8d9299;
+  --metal-relief: #34383e;
+  --metal-ink: #0d1014;
+}
+
+.steel {
+  --metal-dark: #8496ad;
+  --metal-light: #cfd9e6;
+  --metal-relief: #475569;
+  --metal-ink: #111827;
+}
+
+.blued {
+  --metal-dark: #26345a;
+  --metal-light: #5068a0;
+  --metal-relief: #9cb0de;
+  --metal-ink: #eef3ff;
+}
+
+.bronze {
+  --metal-dark: #74532f;
+  --metal-light: #b08a5c;
+  --metal-relief: #40301c;
+  --metal-ink: #1a1208;
+}
+
+.silver {
+  --metal-dark: #8f99a6;
+  --metal-light: #f1f4f8;
+  --metal-relief: #5f6875;
+  --metal-ink: #1f2937;
+}
+
+.damask {
+  --metal-dark: #6f7a8b;
+  --metal-light: #cfd7e2;
+  --metal-relief: #2b3340;
+  --metal-ink: #0b0f16;
+}
+
+.gold {
+  --metal-dark: #9c7c2b;
+  --metal-light: #e6cf74;
+  --metal-relief: #5c4714;
+  --metal-ink: #241a04;
+}
+
+.meteoric {
+  --metal-dark: #4d5561;
+  --metal-light: #a9b4c4;
+  --metal-relief: #1d232c;
+  --metal-ink: #05080c;
+}
+
+/* Both layers of a cooling piece lie in one cell */
+.drawing {
+  grid-area: 1 / 1;
+  width: 100%;
+  overflow: visible;
+}
+
+.painted {
+  fill: var(--metal-paint, var(--metal-light));
+  stroke: none;
+}
+
+.hot {
+  color: var(--metal-hot);
+  fill: currentColor;
+  filter: drop-shadow(0 0 1.5rem var(--metal-glow));
+}
+
+/* Before the last strike the piece is its own shape swollen: every strike brings it closer to the drawing */
+.rough {
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 26;
+}
+
+.closer {
+  stroke-width: 11;
+}
+
+.drawing [data-part='bar'] {
+  fill: none;
+  stroke: var(--metal-paint, var(--metal-light));
+}
+
+.hot [data-part='bar'] {
+  stroke: currentColor;
+}
+
+.drawing [data-part='relief'] {
+  fill: none;
+  stroke: var(--metal-relief);
+  stroke-width: 3;
+}
+
+.hot [data-part='relief'] {
+  display: none;
+}
+
+.drawing [data-part='hole'] {
+  fill: var(--metal-relief);
+}
+
+.hot [data-part='hole'] {
+  display: none;
+}
+
+/* The grip is hot with the rest and turns to wood when the piece is cold */
+.drawing [data-part='grip'] {
+  fill: var(--metal-grip);
+}
+
+.hot [data-part='grip'] {
+  fill: currentColor;
+}
+
+.drawing [data-part='ink'] {
+  fill: var(--metal-ink);
+  stroke: none;
+}
+
+.words {
+  font-weight: var(--font-weight-bold);
+}
+
+.ground {
+  fill: var(--metal-dark);
+}
+
+.vein {
+  fill: none;
+  stroke: var(--metal-light);
+}
+
+.shade {
+  fill: none;
+  stroke: var(--metal-relief);
+}
+
+.dark {
+  stop-color: var(--metal-dark);
+}
+
+.light {
+  stop-color: var(--metal-light);
+}
+
+.cooling {
+  animation: cool 1.8s ease-out both;
+}
+
+.appearing {
+  animation: appear 0.9s ease-in 0.8s both;
+}
+
+@keyframes cool {
+  0% {
+    color: var(--metal-white-hot);
+  }
+
+  35% {
+    color: var(--metal-red-hot);
+  }
+
+  100% {
+    color: var(--metal-dark);
+    filter: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

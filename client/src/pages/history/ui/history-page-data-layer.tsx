@@ -16,6 +16,7 @@ const HistoryPageDataLayer: FC = () => {
     <HistoryPageLogicLayer
       sessions={sessions}
       total={total}
+      userId={user?.id ?? null}
       isLoading={query.isLoading}
       isError={query.isError}
       isFetchingNextPage={query.isFetchingNextPage}
