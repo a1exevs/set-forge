@@ -1,5 +1,6 @@
 import { FC, useEffect, useRef, useState } from 'react';
 
+import { getForgedItem } from '@entities/forged-item';
 import type { WorkoutList } from '@entities/workout-list';
 import {
   countCompletedExercises,
@@ -19,12 +20,13 @@ import {
   useT,
 } from '@shared/lib';
 
+import ForgingScreen from './forging-screen-logic-layer';
 import WorkoutModePage from './workout-mode-page';
-import { strikeFinishedWorkout } from '../lib/strike-finished-workout';
 
 type Props = {
   workoutList: WorkoutList | null | undefined;
   session: WorkoutSession | null;
+  userId: number | null;
   startSession: (workoutListId: string) => Promise<void>;
   incrementProgress: (sessionId: string, exerciseId: string) => Promise<WorkoutSession>;
   finishSession: (sessionId: string) => Promise<void>;
@@ -34,6 +36,7 @@ type Props = {
 const WorkoutModePageLogicLayer: FC<Props> = ({
   workoutList,
   session,
+  userId,
   startSession,
   incrementProgress,
   finishSession,
@@ -64,9 +67,6 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     }
     celebratedRef.current = true;
     setHasJustFinished(true);
-    if (!reducedMotion) {
-      strikeFinishedWorkout();
-    }
   };
 
   /** The pressed button goes with its phase: reading starts again from the name of the list, in sight. */
@@ -187,6 +187,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       })
     : '';
 
+  const forged = hasJustFinished && session && userId !== null ? getForgedItem({ ...session, userId }) : null;
+
   const sessionId = session?.id ?? null;
 
   useEffect((): void => {
@@ -204,53 +206,57 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   }, [hasJustFinished, isFinished, reducedMotion]);
 
   // Resync edge only: first time we see this session, if it is already fully complete while still
-  // active, finish once + sparks. Normal last-set completion is handled by progress auto-finish.
-  useEffect((): void => {
-    if (!session || phase !== 'training') {
-      return;
+  // active, finish once and forge its item. Normal last-set completion is handled by progress auto-finish.
+  useEffect(() => {
+    if (!session || phase !== 'training' || entryHandledForSessionRef.current === session.id) {
+      return undefined;
     }
-    if (entryHandledForSessionRef.current === session.id) {
-      return;
-    }
-    entryHandledForSessionRef.current = session.id;
-
-    if (session.status !== 'active' || !isSessionFullyComplete(session)) {
-      return;
-    }
-
-    void (async (): Promise<void> => {
-      try {
-        await finishSession(session.id);
-        celebrateOnce();
-      } catch {
-        entryHandledForSessionRef.current = null;
+    // After the mount has settled: a request of an effect that is run anew loses its answer (StrictMode)
+    const timer = setTimeout((): void => {
+      entryHandledForSessionRef.current = session.id;
+      if (session.status !== 'active' || !isSessionFullyComplete(session)) {
+        return;
       }
-    })();
+      void (async (): Promise<void> => {
+        try {
+          await finishSession(session.id);
+          celebrateOnce();
+        } catch {
+          entryHandledForSessionRef.current = null;
+        }
+      })();
+    });
+    return (): void => clearTimeout(timer);
   }, [session, phase, finishSession]);
 
   return (
-    <WorkoutModePage
-      t={t}
-      language={language}
-      loadingPhase={loadingPhase}
-      phase={phase}
-      workoutList={workoutList ?? null}
-      session={session}
-      isFinished={isFinished}
-      totalExercises={totalExercises}
-      completedExercises={completedExercises}
-      overallProgress={overallProgress}
-      startProgress={startProgress}
-      titleRef={titleRef}
-      finishedRef={finishedRef}
-      loggedText={loggedText}
-      inTurnId={session ? getExerciseInTurn(session.exercises) : null}
-      onLogSet={handleLogSet}
-      onPointerDown={onPointerDown}
-      onKeyDown={onKeyDown}
-      onStart={handleStart}
-      onFinish={handleFinish}
-    />
+    <>
+      <WorkoutModePage
+        t={t}
+        language={language}
+        loadingPhase={loadingPhase}
+        phase={phase}
+        workoutList={workoutList ?? null}
+        session={session}
+        isFinished={isFinished}
+        totalExercises={totalExercises}
+        completedExercises={completedExercises}
+        overallProgress={overallProgress}
+        startProgress={startProgress}
+        titleRef={titleRef}
+        finishedRef={finishedRef}
+        loggedText={loggedText}
+        inTurnId={session ? getExerciseInTurn(session.exercises) : null}
+        onLogSet={handleLogSet}
+        onPointerDown={onPointerDown}
+        onKeyDown={onKeyDown}
+        onStart={handleStart}
+        onFinish={handleFinish}
+      />
+      {forged && session && (
+        <ForgingScreen forged={forged} session={session} onClose={(): void => setHasJustFinished(false)} />
+      )}
+    </>
   );
 };
 

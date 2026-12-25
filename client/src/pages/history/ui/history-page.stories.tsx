@@ -11,6 +11,7 @@ import {
 } from 'storybook-dir/helpers';
 import { renderWithPageRouter } from 'storybook-dir/render-with-page-router';
 
+import { getForgedItem } from '@entities/forged-item';
 import type { WorkoutSession } from '@entities/workout-session';
 import { useT } from '@shared/lib';
 
@@ -25,6 +26,7 @@ const renderHistoryPage = (): ReturnType<typeof renderWithPageRouter> =>
       <HistoryPageLogicLayer
         sessions={mockWorkoutSessions}
         total={mockWorkoutSessions.length}
+        userId={7}
         isLoading={false}
         isError={false}
         isFetchingNextPage={false}
@@ -75,6 +77,9 @@ const renderHistoryPageIn =
             swipeRef={createRef<HTMLDivElement>()}
             sessions={sessions}
             total={sessions.length}
+            getForged={(session: WorkoutSession): ReturnType<typeof getForgedItem> =>
+              getForgedItem({ ...session, userId: 7 })
+            }
             loadingPhase={loadingPhase}
             isError={false}
             showNextPageSkeleton={showNextPageSkeleton}

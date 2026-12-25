@@ -1,0 +1,7 @@
+- dialog "Workout completed":
+  - heading "Only an ingot" [level=2]
+  - paragraph: Damascus steel
+  - paragraph: 21 · 7 480 · 52
+  - link "View history":
+    - /url: /history
+  - button "Close"

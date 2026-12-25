@@ -7,6 +7,7 @@ const mockWorkoutSession: WorkoutSession = {
   status: 'completed',
   startedAt: '2026-06-05T09:00:00.000Z',
   finishedAt: '2026-06-05T09:52:00.000Z',
+  historyNumber: 3,
   exercises: [
     {
       id: 'ex-1',
@@ -34,12 +35,21 @@ const mockWorkoutSession: WorkoutSession = {
 export const mockWorkoutSessions: WorkoutSession[] = [
   mockWorkoutSession,
   {
+    ...mockWorkoutSession,
+    id: 'sess-short',
+    startedAt: '2026-06-04T09:00:00.000Z',
+    finishedAt: '2026-06-04T09:08:00.000Z',
+    historyNumber: 2,
+    exercises: mockWorkoutSession.exercises.map(exercise => ({ ...exercise, completedSets: 0 })),
+  },
+  {
     id: 'sess-2',
     workoutListId: 'list-2',
     workoutListName: 'Leg Day',
     status: 'completed',
     startedAt: '2026-06-03T18:00:00.000Z',
     finishedAt: '2026-06-03T19:05:00.000Z',
+    historyNumber: 1,
     exercises: [
       {
         id: 'ex-3',
@@ -61,6 +71,7 @@ export const mockActiveWorkoutSession: WorkoutSession = {
   id: 'sess-active',
   status: 'active',
   finishedAt: null,
+  historyNumber: null,
   exercises: mockWorkoutSession.exercises.map((exercise, index) => ({
     ...exercise,
     completedSets: index === 0 ? exercise.sets : 1,

@@ -94,6 +94,76 @@
     "weight": "Weight",
     "weightValue": "{{weight}} kg"
   },
+  "forgedItem": {
+    "ingot": "Only an ingot",
+    "metals": {
+      "blued": "Blued steel",
+      "bronze": "Bronze",
+      "damask": "Damascus steel",
+      "gold": "Gold",
+      "iron": "Iron",
+      "meteoric": "Meteoric iron",
+      "silver": "Silver",
+      "steel": "Steel"
+    },
+    "nothing": "Nothing forged",
+    "stamps": {
+      "brand": "SF",
+      "done": "DONE",
+      "forever": "FOREVER",
+      "forged": "FORGED",
+      "handmade": "HANDMADE",
+      "hardened": "HARDENED",
+      "heat": "HEAT",
+      "honest": "ON HONOR",
+      "power": "POWER",
+      "solid": "SOLID"
+    },
+    "titles": {
+      "anchor": "Forged: anchor",
+      "anvil": "Forged: anvil",
+      "axe": "Forged: axe",
+      "battleAxe": "Forged: battle axe",
+      "bell": "Forged: bell",
+      "dumbbell": "Forged: dumbbell",
+      "goblet": "Forged: goblet",
+      "hammer": "Forged: hammer",
+      "helmet": "Forged: helmet",
+      "horseshoe": "Forged: horseshoe",
+      "kettlebell": "Forged: kettlebell",
+      "key": "Forged: key",
+      "knife": "Forged: knife",
+      "mace": "Forged: mace",
+      "pickaxe": "Forged: pickaxe",
+      "sabre": "Forged: sabre",
+      "shield": "Forged: shield",
+      "spear": "Forged: spear",
+      "sword": "Forged: sword",
+      "trident": "Forged: trident"
+    },
+    "unfinished": {
+      "anchor": "Unfinished: anchor",
+      "anvil": "Unfinished: anvil",
+      "axe": "Unfinished: axe",
+      "battleAxe": "Unfinished: battle axe",
+      "bell": "Unfinished: bell",
+      "dumbbell": "Unfinished: dumbbell",
+      "goblet": "Unfinished: goblet",
+      "hammer": "Unfinished: hammer",
+      "helmet": "Unfinished: helmet",
+      "horseshoe": "Unfinished: horseshoe",
+      "kettlebell": "Unfinished: kettlebell",
+      "key": "Unfinished: key",
+      "knife": "Unfinished: knife",
+      "mace": "Unfinished: mace",
+      "pickaxe": "Unfinished: pickaxe",
+      "sabre": "Unfinished: sabre",
+      "shield": "Unfinished: shield",
+      "spear": "Unfinished: spear",
+      "sword": "Unfinished: sword",
+      "trident": "Unfinished: trident"
+    }
+  },
   "history": {
     "count_one": "{{count}} workout",
     "count_other": "{{count}} workouts",
@@ -410,6 +480,11 @@
       "discard": "Discard",
       "finish": "Finish",
       "title": "Finish workout?"
+    },
+    "forged": {
+      "close": "Close",
+      "sets": "Sets: {{sets}}",
+      "weight": "{{weight}} kg"
     },
     "loading": "Loading workout",
     "previewHint": "Ready to train? Tap Start workout only when you are about to begin — the timer starts then, so your workout duration in history stays accurate.",

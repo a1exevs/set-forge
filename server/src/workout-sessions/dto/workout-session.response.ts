@@ -49,6 +49,13 @@ export namespace WorkoutSessionResponse {
     @ApiProperty({ example: '2026-06-03T13:00:00.000Z', nullable: true })
     readonly finishedAt: string | null;
 
+    @ApiProperty({
+      example: 12,
+      nullable: true,
+      description: 'Place among the completed sessions of the user, from 1; null while active',
+    })
+    readonly historyNumber: number | null;
+
     @ApiProperty({ type: [ExerciseDto] })
     readonly exercises: ExerciseDto[];
 
@@ -59,6 +66,7 @@ export namespace WorkoutSessionResponse {
       this.status = dto.status;
       this.startedAt = dto.startedAt;
       this.finishedAt = dto.finishedAt;
+      this.historyNumber = dto.historyNumber;
       this.exercises = dto.exercises;
     }
   }

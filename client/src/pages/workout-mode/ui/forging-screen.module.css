@@ -1,0 +1,194 @@
+/* Dark in both themes, as the backdrop of the dialog: fire is seen in the dark */
+.screen {
+  --forging-text: #f9fafb;
+  --forging-muted: #cbd5e1;
+  --forging-flash: #fff1c2;
+  --forging-ground: #05070c;
+  --forging-item-size: max(6rem, min(34vh, 95vh - 24rem));
+
+  display: grid;
+  grid-template-columns: minmax(0, 24rem);
+  justify-content: center;
+  gap: var(--space-6);
+  width: min(40rem, 90vw);
+  padding: var(--space-6) 0 var(--space-2);
+  overflow: clip; /* the falling stamp is wider than the screen for a moment */
+  color: var(--forging-text);
+  text-align: center;
+
+  @supports (height: 1dvh) {
+    --forging-item-size: max(6rem, min(34dvh, 95dvh - 24rem));
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  /* The workout behind would show through the backdrop and hinder reading */
+  &::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--forging-ground);
+    pointer-events: none;
+    opacity: 0.85;
+    content: '';
+  }
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.item {
+  width: min(15rem, 80%, var(--forging-item-size));
+}
+
+.stampPlace {
+  width: min(12rem, 80%);
+  aspect-ratio: 2.4;
+}
+
+.stamp {
+  animation: stamp 0.14s cubic-bezier(0.6, 0, 1, 0.6) both;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background-color: var(--forging-flash);
+  pointer-events: none;
+  opacity: 0;
+  animation: glimmer 0.3s ease-out;
+}
+
+.bright {
+  animation-name: flash;
+}
+
+.rough {
+  animation: shake-rough 0.22s;
+}
+
+.closer {
+  animation: shake-closer 0.22s;
+}
+
+.forged {
+  animation: shake-forged 0.3s;
+}
+
+.stamped {
+  animation: shake-stamped 0.3s;
+}
+
+/* Keeps its place from the start, so nothing jumps when it comes */
+.result {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  visibility: hidden;
+}
+
+.shown {
+  visibility: visible;
+}
+
+.rising {
+  animation: rise var(--duration-slow) var(--ease-out);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  overflow-wrap: anywhere;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.line {
+  margin: 0;
+  color: var(--forging-muted);
+}
+
+.hiddenWords {
+  composes: visuallyHidden from '@set-forge/ui/styles/visually-hidden.module.css';
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.45;
+  }
+}
+
+@keyframes glimmer {
+  from {
+    opacity: 0.15;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+/* The same blow under four names: an animation starts over only when its name changes */
+@keyframes shake-rough {
+  30% {
+    transform: translateY(0.35rem);
+  }
+
+  60% {
+    transform: translateY(-0.2rem);
+  }
+}
+
+@keyframes shake-closer {
+  30% {
+    transform: translateY(0.35rem);
+  }
+
+  60% {
+    transform: translateY(-0.2rem);
+  }
+}
+
+@keyframes shake-forged {
+  25% {
+    transform: translateY(0.7rem);
+  }
+
+  55% {
+    transform: translateY(-0.35rem);
+  }
+}
+
+@keyframes shake-stamped {
+  25% {
+    transform: translateY(0.7rem);
+  }
+
+  55% {
+    transform: translateY(-0.35rem);
+  }
+}

@@ -27,6 +27,7 @@ const SESSION = {
   status: 'active' as const,
   startedAt: '2026-06-03T12:00:00.000Z',
   finishedAt: null,
+  historyNumber: null,
   exercises: [
     {
       id: 'sx-1',

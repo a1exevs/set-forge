@@ -27,6 +27,7 @@ const renderWorkoutModePage = (session: WorkoutSession | null) => (): ReturnType
       <WorkoutModePageLogicLayer
         workoutList={mockWorkoutList}
         session={session}
+        userId={7}
         startSession={fn()}
         incrementProgress={fn(async (): Promise<WorkoutSession> => mockActiveWorkoutSession)}
         finishSession={fn()}

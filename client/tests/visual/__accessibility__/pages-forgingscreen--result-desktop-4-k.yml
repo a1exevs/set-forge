@@ -1,0 +1,8 @@
+- dialog "Workout completed":
+  - 'heading "Forged: battle axe" [level=2]'
+  - paragraph: Damascus steel
+  - paragraph: HANDMADE
+  - paragraph: 21 · 7 480 · 52
+  - link "View history":
+    - /url: /history
+  - button "Close"

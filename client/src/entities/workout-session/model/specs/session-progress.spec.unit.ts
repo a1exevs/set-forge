@@ -8,6 +8,7 @@ const buildSession = (overrides: Partial<WorkoutSession> = {}): WorkoutSession =
   status: 'completed',
   startedAt: '2026-06-03T12:00:00.000Z',
   finishedAt: '2026-06-03T13:00:00.000Z',
+  historyNumber: null,
   exercises: [
     {
       id: 'ex-1',
