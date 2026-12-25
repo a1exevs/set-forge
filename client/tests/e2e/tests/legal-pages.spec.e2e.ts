@@ -22,7 +22,8 @@ test.describe('Legal pages without scripts', () => {
       await expect(page).toHaveTitle(new RegExp(heading));
     }
 
-    await page.getByRole('link', { name: 'English' }).filter({ visible: true }).click();
+    await page.locator('summary').filter({ hasText: 'Русский', visible: true }).click();
+    await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL('/en/terms');
     await page.getByRole('article').getByRole('link', { name: 'Privacy Policy' }).first().click();
     await expect(page).toHaveURL('/en/privacy');

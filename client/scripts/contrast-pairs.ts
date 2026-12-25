@@ -33,4 +33,11 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { foreground: '--color-on-danger', background: '--color-danger-hover', level: 4.5 },
   ...on(CONTROL_EDGES, SURFACES, 3),
   { foreground: '--color-success', background: '--color-bg-raised', level: 3 },
+  // Every heat of the progress bar against its track, and the edge of the card in work
+  ...on(
+    ['--color-progress-from', '--color-progress-via', '--color-progress-to', '--color-progress-done'],
+    ['--color-progress-track'],
+    3,
+  ),
+  ...on(['--color-border-heat'], ['--color-bg-page', '--color-bg-raised'], 3),
 ];

@@ -1,3 +1,4 @@
+export { HISTORY_PATH } from './history-path';
 export { HOME_PATH } from './home-path';
 export { legalDocumentPath } from './legal-document-path';
 export {

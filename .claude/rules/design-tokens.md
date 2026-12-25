@@ -33,7 +33,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   the values, never the names. Only the token files read the palette.
 - **Semantic** — `--color-<element>-<role>[-<state>]`, what components read: bg `page` / `surface` / `raised` /
   `control` / `hover`, text `default` / `muted` / `subtle` and the status text `primary` / `danger` / `success`,
-  border `default` / `hover` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`) with `on-X` for what
+  border `default` / `hover` / `heat` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`) with `on-X` for what
   lies on it.
 
 ## Contrast
@@ -46,6 +46,14 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   token pair cannot show — a translucent layer, a mixed color, a local of a module — is caught by axe on the
   rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
   that text is checked by eye.
+
+## Heat
+
+- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge of the exercise
+  in work, the sparks of a logged set. Done, the metal is cold steel with a check mark. Buttons, links, navigation and
+  screens without progress stay in the brand color.
+- Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
+  ([public-site](public-site.md) § Look).
 
 ## Scales
 
@@ -72,7 +80,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 - A value of one component — art (the recap poster, the wordmark, the snow), a value set from TSX through `cssVars`
   — is a custom property of its module named after its owner (`--recap-size-year`, `--wordmark-fill`,
-  `--exercise-card-tint`), never in a global namespace (`--color-`, `--space-`, …). A px value of one component (the
+  `--heat-bar-covered`), never in a global namespace (`--color-`, `--space-`, …). A px value of one component (the
   wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
@@ -112,6 +120,7 @@ The dark page background `--palette-neutral-900` is repeated where CSS does not 
 | `px` only in custom property definitions | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
 | A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| No hot color outside work under way | ❌ review |
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
 | The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |

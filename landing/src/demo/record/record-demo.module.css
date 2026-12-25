@@ -3,8 +3,16 @@
   gap: var(--space-4);
 }
 
+/* The moment the demo pays off: a guest is asked in, and a recap is only for those who have an account */
+.guest {
+  composes: guest from '../../page/ways-in/ways-in.module.css';
+}
+
+.member {
+  composes: member from '../../page/ways-in/ways-in.module.css';
+}
+
 .recap {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch-target);
@@ -15,7 +23,9 @@
 
 .waiting {
   padding: var(--space-8) var(--space-6);
-  border: var(--border-width-thick) dashed var(--color-border-default);
+  text-align: center;
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-lg);
   color: var(--color-text-muted);
 }
@@ -34,10 +44,16 @@
     border-radius: var(--radius-lg);
     opacity: 0;
     pointer-events: none;
+  }
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-      animation: quench 1.4s ease-out;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .hot::after {
+    opacity: 1;
+  }
+
+  .quenched::after {
+    animation: quench 1.4s ease-out;
   }
 }
 

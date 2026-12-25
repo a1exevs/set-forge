@@ -4,7 +4,7 @@ import type { FC } from 'react';
 
 import classes from './not-found.module.css';
 import type { Texts } from '../../texts/texts';
-import Languages from '../languages/languages';
+import Languages from '../languages/languages-logic-layer';
 import Plate from '../plate/plate';
 import SiteFooter from '../site-footer/site-footer';
 import SiteHeader from '../site-header/site-header';

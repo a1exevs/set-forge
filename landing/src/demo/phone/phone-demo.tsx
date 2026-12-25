@@ -11,11 +11,12 @@ type Props = {
   texts: DemoTexts;
   workout: WorkoutSessionExercise[];
   liftedText: string;
-  /** The share of the logged sets, 0 to 1: the phone heats up with the workout. */
+  /** The share of the logged sets, 0 to 1: the phone heats up with the workout and cools when it is over. */
   heat: number;
-  justCompleted: string | null;
   isFinished: boolean;
-  onTap: (id: string) => void;
+  /** The exercise the next set most likely goes to. */
+  inTurnId: string | null;
+  onLogSet: (id: string) => void;
   onPointerDown: (event: PointerEvent) => void;
   onKeyDown: () => void;
 };
@@ -27,9 +28,9 @@ const PhoneDemo: FC<Props> = ({
   workout,
   liftedText,
   heat,
-  justCompleted,
   isFinished,
-  onTap,
+  inTurnId,
+  onLogSet,
   onPointerDown,
   onKeyDown,
 }) => (
@@ -52,12 +53,16 @@ const PhoneDemo: FC<Props> = ({
           t={t}
           language={language}
           exercise={exercise}
-          justCompleted={justCompleted === exercise.id}
           isFinished={isFinished}
-          onTap={onTap}
+          isInTurn={exercise.id === inTurnId}
+          onLogSet={onLogSet}
         />
       ))}
-      {isFinished && <ButtonLink href="#record">{texts.toRecord}</ButtonLink>}
+      <div className={isFinished ? undefined : classes.notYet}>
+        <ButtonLink href="#record" fullWidth>
+          {texts.toRecord}
+        </ButtonLink>
+      </div>
     </div>
   </div>
 );

@@ -13,6 +13,8 @@ export type ConfirmOptions = CancelButton & {
   description?: ReactNode;
   confirmationText: string;
   alternateText?: string;
+  /** The alternate answer loses something for good: it looks unlike Cancel next to it. */
+  isAlternateDestructive?: boolean;
   /**
    * The request behind Confirm. The dialog stays open with Confirm in progress until it settles: resolved → the
    * dialog closes and the answer resolves; rejected → the dialog stays open for a retry or Cancel — the action

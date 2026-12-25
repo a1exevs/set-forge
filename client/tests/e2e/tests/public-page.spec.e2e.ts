@@ -98,6 +98,7 @@ test.describe('Public page for a Russian browser without scripts', () => {
     await expect(page.getByRole('link', { name: 'Войти' }).first()).toHaveAttribute('href', '/login');
     await expect(page.getByRole('link', { name: 'Создать аккаунт' }).first()).toHaveAttribute('href', '/register');
 
+    await page.locator('summary').filter({ hasText: 'Русский', visible: true }).click();
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL('/en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

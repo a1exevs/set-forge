@@ -1,4 +1,5 @@
-import { getExerciseProgress, hasRemainingSets, isExerciseComplete } from '../exercise-progress';
+import { getExerciseInTurn, getExerciseProgress, hasRemainingSets, isExerciseComplete } from '../exercise-progress';
+import type { WorkoutSessionExercise } from '../workout-session-exercise';
 
 describe('exercise-progress', () => {
   // @invariant workout-session/exercise-complete
@@ -17,6 +18,30 @@ describe('exercise-progress', () => {
 
     it('is never complete without planned sets', () => {
       expect(isExerciseComplete({ sets: 0, completedSets: 0 })).toBe(false);
+    });
+  });
+
+  describe('getExerciseInTurn', () => {
+    const inTurn = (...completed: number[]): string | null =>
+      getExerciseInTurn(
+        completed.map(
+          (completedSets, index): WorkoutSessionExercise => ({
+            id: `sx-${index}`,
+            sourceExerciseId: `ex-${index}`,
+            name: 'Squat',
+            muscleGroup: 'legs',
+            weight: 100,
+            reps: 5,
+            sets: 3,
+            completedSets,
+          }),
+        ),
+      );
+
+    it('is the exercise in work, else the first one with sets left, else none', () => {
+      expect(inTurn(0, 1, 0)).toBe('sx-1');
+      expect(inTurn(3, 0, 0)).toBe('sx-1');
+      expect(inTurn(3, 3)).toBeNull();
     });
   });
 

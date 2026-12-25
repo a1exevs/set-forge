@@ -8,19 +8,19 @@ type Props = PropsWithChildren<{
   id: string;
   metal: ComponentProps<typeof Plate>['metal'];
   texts: SectionTexts;
-  /** A section that ends in an action, not in a demo: the action follows the words instead of standing alone beside them. */
-  isCall?: boolean;
+  /** `call` ends in an action under its words, not in a demo beside them; `aside` is a strip out of the story. */
+  kind?: 'demo' | 'call' | 'aside';
 }>;
 
-const Section: FC<Props> = ({ id, metal, texts, isCall = false, children }) => (
+const Section: FC<Props> = ({ id, metal, texts, kind = 'demo', children }) => (
   <Plate metal={metal} labelledBy={id}>
-    <div className={`${classes.layout} ${isCall ? classes.call : ''}`}>
+    <div className={`${classes.layout} ${kind === 'demo' ? '' : classes[kind]}`}>
       <div className={classes.words}>
-        <p className={classes.temperature}>{texts.temperature}</p>
+        {texts.temperature && <p className={classes.temperature}>{texts.temperature}</p>}
         <h2 id={id} className={classes.heading}>
           {texts.heading}
         </h2>
-        <p className={classes.text}>{texts.text}</p>
+        {texts.text && <p className={classes.text}>{texts.text}</p>}
       </div>
       {children}
     </div>

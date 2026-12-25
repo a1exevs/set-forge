@@ -29,12 +29,12 @@
     justify-content: flex-end;
   }
 
+  /* Three answers never fit a phone in a row: one under the other, the main one first */
   &.multiButton {
-    justify-content: stretch;
-
-    > * {
-      flex: 1 1 auto;
-      min-width: fit-content;
-    }
+    display: grid;
   }
+}
+
+.destructive {
+  --button-secondary-text: var(--color-text-danger);
 }

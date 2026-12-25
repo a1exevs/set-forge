@@ -13,6 +13,7 @@ type Props = {
   confirmationText: string;
   cancellationText: string;
   alternateText?: string;
+  isAlternateDestructive: boolean;
   hideCancelButton: boolean;
   confirmProgress: Progress;
   alternateProgress: Progress;
@@ -31,6 +32,7 @@ const ConfirmDialog: FC<Props> = ({
   confirmationText,
   cancellationText,
   alternateText,
+  isAlternateDestructive,
   hideCancelButton,
   confirmProgress,
   alternateProgress,
@@ -47,6 +49,17 @@ const ConfirmDialog: FC<Props> = ({
 
   const hasAlternate = alternateText != null && alternateText.length > 0;
 
+  const cancel = !hideCancelButton && (
+    <Button variant="secondary" progress={cancelProgress} onClick={onCancel}>
+      {cancellationText}
+    </Button>
+  );
+  const confirm = (
+    <Button variant="primary" progress={confirmProgress} onClick={onConfirm}>
+      {confirmationText}
+    </Button>
+  );
+
   return (
     <Dialog open={open} onClose={onClose} disableAnimation={true} ariaLabel={ariaLabel}>
       <div className={classes.container}>
@@ -55,19 +68,22 @@ const ConfirmDialog: FC<Props> = ({
         <div
           className={`${classes.buttons} ${hideCancelButton && !hasAlternate ? classes.singleButton : ''} ${hasAlternate ? classes.multiButton : ''}`}
         >
-          {!hideCancelButton && (
-            <Button variant="secondary" progress={cancelProgress} onClick={onCancel}>
-              {cancellationText}
-            </Button>
+          {hasAlternate ? (
+            <>
+              {confirm}
+              <div className={isAlternateDestructive ? classes.destructive : undefined}>
+                <Button variant="secondary" fullWidth progress={alternateProgress} onClick={onAlternate}>
+                  {alternateText}
+                </Button>
+              </div>
+              {cancel}
+            </>
+          ) : (
+            <>
+              {cancel}
+              {confirm}
+            </>
           )}
-          {hasAlternate && (
-            <Button variant="secondary" progress={alternateProgress} onClick={onAlternate}>
-              {alternateText}
-            </Button>
-          )}
-          <Button variant="primary" progress={confirmProgress} onClick={onConfirm}>
-            {confirmationText}
-          </Button>
         </div>
       </div>
     </Dialog>

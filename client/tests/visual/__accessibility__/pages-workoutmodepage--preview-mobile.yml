@@ -2,7 +2,7 @@
   - link "← Back":
     - /url: /lists
   - heading "Push Day" [level=1]
-  - text: 0 / 2 exercises 0%
+- text: 0 / 2 exercises 0%
 - main:
   - paragraph: Ready to train? Tap Start workout only when you are about to begin — the timer starts then, so your workout duration in history stays accurate.
   - button "Start workout"

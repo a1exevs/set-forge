@@ -26,6 +26,8 @@ const WorkoutModePageSkeleton: FC<Props> = ({ t }) => (
       <div className={classes.titleSkeleton}>
         <Skeleton width="12rem" height="1.5rem" />
       </div>
+    </header>
+    <div className={classes.progressBar}>
       <div className={classes.overallProgress}>
         <div className={classes.progressInfo}>
           <Skeleton width="6rem" height="1.3125rem" />
@@ -33,7 +35,7 @@ const WorkoutModePageSkeleton: FC<Props> = ({ t }) => (
         </div>
         <Skeleton variant="rect" height="8px" radius="lg" />
       </div>
-    </header>
+    </div>
 
     <main className={classes.main}>
       <div role="status" aria-label={t('workoutMode.loading')} className={classes.previewStart}>

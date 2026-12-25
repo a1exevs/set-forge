@@ -2,7 +2,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  flex-shrink: 0;
   min-width: 0;
 }
 
@@ -34,7 +33,7 @@
   -webkit-text-stroke: var(--wordmark-stroke-width) var(--wordmark-stroke);
   paint-order: stroke fill;
   text-shadow: 0 0.25rem 0.625rem var(--wordmark-glow);
-  white-space: nowrap;
+  min-width: 0;
   margin: 0;
 
   :global(:where(:root[data-theme='light'])) & {

@@ -3,7 +3,7 @@ import { FC, JSX, RefObject } from 'react';
 import type { WorkoutSession } from '@entities/workout-session';
 import { WorkoutRecord } from '@entities/workout-session-exercise';
 import type { Language, LoadingPhase, Translate } from '@shared/lib';
-import { BrandWordmark } from '@shared/ui';
+import { BrandWordmark, ColdAnvil } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HistoryPageSkeleton from './history-page-skeleton';
@@ -61,6 +61,7 @@ const HistoryPage: FC<Props> = ({
     if (sessions.length === 0) {
       return (
         <div className={classes.empty}>
+          <ColdAnvil />
           <p>{t('history.empty')}</p>
           <p className={classes.emptyHint}>{t('history.emptyHint')}</p>
         </div>
