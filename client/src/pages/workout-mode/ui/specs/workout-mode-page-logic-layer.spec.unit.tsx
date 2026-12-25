@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { StrictMode } from 'react';
 
 import { answerWith } from 'tests/common/answer-confirm';
 
@@ -432,6 +433,7 @@ describe('WorkoutModePageLogicLayer', () => {
       ['the entry of an already complete workout', COMPLETE_ACTIVE_SESSION],
     ])('is forged after %s too', async (_: string, active: WorkoutSession) => {
       const user = userEvent.setup();
+      const finishSession = jest.fn().mockResolvedValue(undefined);
       const page = (session: WorkoutSession): React.ReactElement => (
         <WorkoutModePageLogicLayer
           workoutList={WORKOUT_LIST}
@@ -439,13 +441,16 @@ describe('WorkoutModePageLogicLayer', () => {
           userId={7}
           startSession={jest.fn()}
           incrementProgress={jest.fn().mockResolvedValue(FINISHED)}
-          finishSession={jest.fn().mockResolvedValue(undefined)}
+          finishSession={finishSession}
           discardSession={jest.fn()}
         />
       );
-      const { rerender } = render(page(active));
+      const { rerender } = render(page(active), { wrapper: StrictMode });
       if (active !== COMPLETE_ACTIVE_SESSION) {
         await user.dblClick(screen.getByRole('button', { name: /^Bench Press/ }));
+      } else {
+        // Once, though the development mode runs the effects of a mount twice
+        await waitFor((): void => expect(finishSession).toHaveBeenCalledTimes(1));
       }
       rerender(page(FINISHED));
 

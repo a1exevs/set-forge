@@ -207,27 +207,26 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
   // Resync edge only: first time we see this session, if it is already fully complete while still
   // active, finish once and forge its item. Normal last-set completion is handled by progress auto-finish.
-  useEffect((): void => {
-    if (!session || phase !== 'training') {
-      return;
+  useEffect(() => {
+    if (!session || phase !== 'training' || entryHandledForSessionRef.current === session.id) {
+      return undefined;
     }
-    if (entryHandledForSessionRef.current === session.id) {
-      return;
-    }
-    entryHandledForSessionRef.current = session.id;
-
-    if (session.status !== 'active' || !isSessionFullyComplete(session)) {
-      return;
-    }
-
-    void (async (): Promise<void> => {
-      try {
-        await finishSession(session.id);
-        celebrateOnce();
-      } catch {
-        entryHandledForSessionRef.current = null;
+    // After the mount has settled: a request of an effect that is run anew loses its answer (StrictMode)
+    const timer = setTimeout((): void => {
+      entryHandledForSessionRef.current = session.id;
+      if (session.status !== 'active' || !isSessionFullyComplete(session)) {
+        return;
       }
-    })();
+      void (async (): Promise<void> => {
+        try {
+          await finishSession(session.id);
+          celebrateOnce();
+        } catch {
+          entryHandledForSessionRef.current = null;
+        }
+      })();
+    });
+    return (): void => clearTimeout(timer);
   }, [session, phase, finishSession]);
 
   return (
