@@ -21,26 +21,40 @@
     }
   }
 
-  /* In the fire: the exercise the work is on */
-  &.inWork {
+  /* In the fire: the exercise the next set goes to */
+  &.current {
+    --workout-session-exercise-card-glow: rgb(244 88 28 / 30%);
+
     border-color: var(--color-border-heat);
+    box-shadow:
+      0 0 0 var(--border-width-thin) var(--color-border-heat),
+      0 0 0.75rem var(--workout-session-exercise-card-glow);
   }
 
   &.closed {
     cursor: default;
   }
+
+  /* Done, it steps back: what is left to do comes forward */
+  &.done {
+    --workout-session-exercise-card-text: var(--color-text-subtle);
+
+    background-color: var(--color-bg-recessed);
+  }
 }
 
 .exerciseHeader {
   display: flex;
+  flex-wrap: wrap; /* enlarged text leaves the name no room next to the mark */
   justify-content: space-between;
   align-items: flex-start;
+  gap: var(--space-1) var(--space-2);
   margin-bottom: var(--space-4);
   min-height: var(--size-touch-target);
 }
 
 .exerciseInfo {
-  flex: 1;
+  flex: 1 1 7rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -49,7 +63,7 @@
   display: block;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-default);
+  color: var(--workout-session-exercise-card-text, var(--color-text-default));
   margin-bottom: var(--space-1);
 }
 
@@ -63,9 +77,39 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/* Both marks lie in one place, and the word keeps its width on every card: no name wraps anew when they change */
+.marks {
+  display: grid;
+  flex-shrink: 0;
+  place-items: start end;
+  margin-inline-start: auto;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.currentMark {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-heat);
+  color: var(--color-on-heat);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  visibility: hidden;
+
+  .current & {
+    visibility: visible;
+  }
+}
+
 .checkmark {
   display: inline-flex;
-  color: var(--color-text-success);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  color: var(--color-on-success);
   opacity: 0;
   transform: scale(0);
   transition: all var(--duration-slow) var(--ease-out);
@@ -105,35 +149,48 @@
   white-space: nowrap;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-default);
+  color: var(--workout-session-exercise-card-text, var(--color-text-default));
 }
 
 .status {
+  display: grid;
   text-align: center;
   font-size: var(--font-size-xs);
   color: var(--color-text-subtle);
   margin: var(--space-2) 0 0;
 
-  &.statusCompleted {
-    color: var(--color-text-success);
-    font-weight: var(--font-weight-semibold);
+  > *,
+  &::after {
+    grid-area: 1 / 1;
   }
 
-  /* Said once on the screen, on the card in turn; the description of the button reads it from every card */
-  &.statusUnseen {
+  /* The hint may take two lines where a shorter status takes one: its room is kept in every state */
+  &::after {
+    content: attr(data-hint);
     visibility: hidden;
   }
+}
+
+.statusCompleted {
+  color: var(--color-text-success);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Said once on the screen, on the card in turn; the description of the button reads it from every card */
+.statusUnseen {
+  visibility: hidden;
 }
 
 /* The card stays where it is: a lift would take it from under a pointer at its edge and make it shake */
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
-    &:hover:where(:not(.closed):not(.inWork)) {
+    &:hover:where(:not(.closed):not(.current)) {
       border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
     }
 
-    &:hover:where(:not(.closed)) {
-      box-shadow: var(--shadow-md);
+    &:hover:where(.current) {
+      --workout-session-exercise-card-glow: rgb(244 88 28 / 60%);
     }
   }
 }

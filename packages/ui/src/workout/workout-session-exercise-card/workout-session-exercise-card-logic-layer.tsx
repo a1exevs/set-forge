@@ -13,7 +13,7 @@ type Props = {
   language: Language;
   exercise: WorkoutSessionExercise;
   isFinished: boolean;
-  /** Whether the next set most likely goes here: the hint is drawn on this card only. */
+  /** Whether the next set most likely goes here: only this card is marked as the current one and draws the hint. */
   isInTurn?: boolean;
   onLogSet: (exerciseId: string) => void;
 };

@@ -6,6 +6,11 @@
   --color-danger: var(--palette-red-600);
   --color-success: var(--palette-green-400);
   --color-warning: var(--palette-amber-400);
+  --color-heat: var(--palette-ember-500);
+
+  /* On a fill of the same name */
+  --color-on-success: var(--palette-neutral-900);
+  --color-on-heat: var(--palette-neutral-900);
 
   /* Hover darkens a fill instead of fading it: a translucent fill loses AA under its text */
   --color-primary-hover: var(--palette-accent-500);
@@ -28,6 +33,7 @@
   --color-bg-raised: var(--palette-neutral-800);
   --color-bg-control: var(--palette-neutral-700);
   --color-bg-hover: var(--palette-neutral-750);
+  --color-bg-recessed: var(--palette-neutral-900); /* a card that has stepped back */
 
   /* Borders */
   --color-border-default: var(--palette-neutral-700);

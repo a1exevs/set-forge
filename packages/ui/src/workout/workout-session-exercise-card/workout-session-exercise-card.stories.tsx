@@ -61,9 +61,19 @@ export const CompletedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: COMPLETED_EXERCISE },
 });
 
-/** Before its first set: cold metal. */
+/** Before its first set: the metal is cold, and the exercise is the current one already. */
 export const NotStartedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: { ...IN_PROGRESS_EXERCISE, completedSets: 0 } },
+});
+
+/** Waits for its turn: neither the mark nor the hint. */
+export const OutOfTurnMobile = buildMobileStoryObj<typeof meta>({
+  args: { isInTurn: false },
+});
+
+/** A long name wraps next to the mark. */
+export const LongNameMobile = buildMobileStoryObj<typeof meta>({
+  args: { exercise: { ...IN_PROGRESS_EXERCISE, name: 'Single-arm dumbbell overhead triceps extension' } },
 });
 
 /** One set to go: the metal is at its hottest. */
