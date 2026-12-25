@@ -67,11 +67,10 @@ Our examples:
 | `Button`, `Select`, tokens | `packages/ui` (§10) | drawn by the app and the public site |
 | `NotFoundMessage`, `Toaster` | `shared/ui` | UI kit that needs the router or a store |
 | `useConfirm`, `toastError`, `formatDate`, `useThemeStore` | `shared/lib` | generic helpers and hooks |
-| screen widths | `shared/config` | constants |
+| screen widths, the addresses of the legal pages | `shared/config` | constants |
 | `useT`, the language store, the language list | `shared/lib/i18n` | the mechanism knows no texts, so it is domain-agnostic |
 | the dictionaries `en.json`, `ru.json` | `app/i18n` | the texts of every screen: wiring of the whole app, not of one slice |
 | `LanguageSelect` | `shared/ui/language-select` | one control on a page, a widget and another page |
-| `LegalDocument` (knows `/privacy`, `/terms`, `/login`, the brand) | `widgets/legal-document` | used by two pages; not domain-agnostic, so not `shared` |
 | export file name `set-forge-workout-lists-<day>.json` | `pages/home/lib` | domain naming, one consumer |
 | `useLogout` (sign out + go to `/login`) | `features/logout/model` | one user action used by two slices (profile page, re-consent gate) |
 | redirect after sign-in (`resolveRedirectTarget`, `useRedirectAfterAuth`) | `pages/auth/lib`, `pages/auth/model` | a flow of one page; entities never navigate |
@@ -300,8 +299,8 @@ src/
 │   ├── i18n/           en.json, ru.json, dictionaries (typed keys)
 │   ├── routes/         TanStack file routes (__root, index, create, edit/$id, workout/$id, …)
 │   └── styles/         global.css
-├── pages/              auth, create-workout, edit-workout, history, home, privacy, profile, settings, terms, workout-mode
-├── widgets/            document-reconsent, legal-document, legal-footer, main-tabs-bar, workout-list-form
+├── pages/              auth, create-workout, edit-workout, history, home, profile, settings, workout-mode
+├── widgets/            document-reconsent, legal-footer, main-tabs-bar, workout-list-form
 ├── features/           logout
 ├── entities/
 │   ├── session/                 index.ts, api/, model/ (queries, keys, bootstrap-session, validation)

@@ -8,8 +8,7 @@ paths:
   - "server/src/common/constants/document-versions.ts"
   - "scripts/legal-documents.ts"
   - "client/src/entities/session/**"
-  - "client/src/pages/privacy/**"
-  - "client/src/pages/terms/**"
+  - "landing/src/legal/**"
   - "client/src/widgets/document-reconsent/**"
 ---
 
@@ -44,9 +43,9 @@ EN ones of the policy; the RU text has the same numbering.
 
 ## Where to change things (keep in sync)
 
-- **Privacy text (RU + EN):** `client/src/pages/privacy/config/privacy-policy-content.ts` — update both languages;
+- **Privacy text (RU + EN):** `landing/src/legal/privacy-policy-content.ts` — update both languages;
   bump `PRIVACY_EFFECTIVE_DATE`.
-- **Terms text (RU + EN):** `client/src/pages/terms/config/terms-content.ts` — update both languages; bump
+- **Terms text (RU + EN):** `landing/src/legal/terms-content.ts` — update both languages; bump
   `TERMS_EFFECTIVE_DATE`.
 - **Required versions:** `TERMS_VERSION` / `PRIVACY_VERSION` in `server/src/common/constants/document-versions.ts`,
   shipped with the release; never in the server env. A changed visible text takes the version of the last release
@@ -61,8 +60,8 @@ only the code conventions that keep them. Items 4–5 are this rule's own conven
 
 1. **Separate consent** — `session/separate-consent`. The registration DTO declares `consent` and `termsAccepted` as
    two distinct, non-defaulted `@Equals(true)` fields: never merged, never defaulted to `true`.
-2. **Re-consent gate** — `session/pending-derived` and `session/reconsent-gate`, the `/privacy` / `/terms`
-   exception included.
+2. **Re-consent gate** — `session/pending-derived` and `session/reconsent-gate`; the documents stay
+   readable outside the app, `session/legal-pages`.
 3. **Deletion cascade** — `session/deletion-cascade`. A new user-owned table MUST add a cascading FK to `users` and be
    covered by `server/test/e2e/account-deletion-cascade.e2e-spec.ts`.
 4. **Operator identity stays out of source.** Real operator name / contact come from build-time env — the
@@ -91,7 +90,7 @@ A new PD-bearing entity meets invariant 3, the first row of the trigger table, a
 |---|---|
 | Separate, explicit consent and terms acceptance at registration | `npm run server:test:unit` · `server/src/auth/dto/register.request.spec.ts` |
 | Account deletion removes all user-owned data | `npm run server:test:e2e` · `server/test/e2e/account-deletion-cascade.e2e-spec.ts` |
-| Re-consent gate stays closed on the legal pages and blocks the other routes | `npm run client:test:unit` · `client/src/widgets/document-reconsent/ui/specs/document-reconsent-gate.spec.unit.tsx` |
+| Re-consent gate blocks the app until both boxes are checked | `npm run client:test:unit` · `client/src/widgets/document-reconsent/ui/specs/document-reconsent-gate.spec.unit.tsx` |
 | Text, effective date and version move together against the last release | `npm run lint:root` · `scripts/check-document-versions.ts` · `npm run test:scripts` · `scripts/specs/legal-documents.spec.ts` |
 | Policy / terms text matches the data handling | ❌ review (run `/privacy-audit`) |
 | No real operator identity in the repo; no new PD without a policy update | ❌ review |

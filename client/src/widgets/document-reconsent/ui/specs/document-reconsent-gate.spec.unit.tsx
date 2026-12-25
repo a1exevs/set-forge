@@ -1,6 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
 
 import { useAcceptDocumentsMutation, useCurrentUserQuery } from '@entities/session';
 import { useLogout } from '@features/logout';
@@ -17,14 +16,6 @@ jest.mock('@features/logout', () => ({
   useLogout: jest.fn(),
 }));
 
-jest.mock('@tanstack/react-router', () => ({
-  Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
-  useRouterState: ({ select }: { select: (state: { location: { pathname: string } }) => string }) =>
-    select({ location: { pathname: mockPathname } }),
-}));
-
-let mockPathname = '/';
-
 const mockedCurrentUser = useCurrentUserQuery as jest.Mock;
 const mockedAccept = useAcceptDocumentsMutation as jest.Mock;
 const mockedLogout = useLogout as jest.Mock;
@@ -35,7 +26,6 @@ describe('DocumentReconsentGate', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockPathname = '/';
     acceptMutation.mutateAsync.mockResolvedValue(undefined);
     mockedAccept.mockReturnValue(acceptMutation);
     mockedLogout.mockReturnValue(logout);
@@ -47,31 +37,20 @@ describe('DocumentReconsentGate', () => {
     expect(screen.queryByText(/updated our documents/i)).not.toBeInTheDocument();
   });
 
-  // @invariant session/reconsent-gate
-  it('stays closed on /privacy and /terms so the documents remain readable', () => {
-    mockedCurrentUser.mockReturnValue({ data: { id: 1, email: 'a@b.c', documentsPendingAcceptance: true } });
-    mockPathname = '/privacy';
-    const { rerender } = render(<DocumentReconsentGate />);
-    expect(screen.queryByText(/updated our documents/i)).not.toBeInTheDocument();
-
-    mockPathname = '/terms';
-    rerender(<DocumentReconsentGate />);
-    expect(screen.queryByText(/updated our documents/i)).not.toBeInTheDocument();
-  });
-
+  // @invariant session/legal-pages
   it('links each consent to its document inside the sentence, in the chosen language', async () => {
     mockedCurrentUser.mockReturnValue({ data: { id: 1, email: 'a@b.c', documentsPendingAcceptance: true } });
     render(<DocumentReconsentGate />);
 
-    expect(await screen.findByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
-    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute('href', '/terms');
+    expect(await screen.findByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/en/privacy');
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute('href', '/en/terms');
 
     act((): void => useLanguageStore.getState().setLanguage('ru'));
 
     expect(screen.getByText('Мы обновили документы')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Политикой обработки персональных данных' })).toHaveAttribute(
       'href',
-      '/privacy',
+      '/ru/privacy',
     );
     expect(
       screen.getByRole('checkbox', { name: /Я принимаю условия Пользовательского соглашения/ }),

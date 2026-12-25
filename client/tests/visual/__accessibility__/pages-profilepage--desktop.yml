@@ -8,9 +8,9 @@
   - paragraph: Deleting your account permanently removes all your data. This cannot be undone.
   - button "Delete account"
   - link "Privacy Policy":
-    - /url: /privacy
+    - /url: /en/privacy
   - link "Terms of Use":
-    - /url: /terms
+    - /url: /en/terms
 - tablist "Main navigation":
   - tab "Home"
   - tab "History"

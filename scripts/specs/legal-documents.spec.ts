@@ -110,6 +110,49 @@ describe('documentState', () => {
   });
 });
 
+describe('documentState of a moved document', () => {
+  const moved: LegalDocument = { ...DOCUMENT, contentPath: 'new.ts', formerContentPath: 'content.ts' };
+  const strictReader =
+    (files: Record<string, string>) =>
+    (path: string): string => {
+      const source = files[path];
+      if (source === undefined) {
+        throw new Error(`no ${path}`);
+      }
+      return source;
+    };
+  const content = "export const EFFECTIVE_DATE = '2026-07-18';\nexport const content = { en: 'Text' };";
+  const versions = { 'server/src/common/constants/document-versions.ts': versionsSource('1') };
+
+  it('reads an older release at the former place, and the same text there is no change', async () => {
+    const before = await documentState(moved, strictReader({ 'content.ts': content, ...versions }), 'v1.0.0');
+    const after = await documentState(moved, strictReader({ 'new.ts': content, ...versions }), 'working tree');
+
+    deepStrictEqual(documentProblems(moved, 'v1.0.0', before, after), []);
+  });
+
+  it('reads the text of a release whatever operator the environment names', async () => {
+    process.env.VITE_PRIVACY_CONTACT_EMAIL = 'real@site.test';
+    try {
+      const state = await documentState(
+        moved,
+        strictReader({
+          'new.ts':
+            "export const EFFECTIVE_DATE = '2026-07-18';\n" +
+            "export const content = { en: process.env.VITE_PRIVACY_CONTACT_EMAIL || 'nobody' };",
+          ...versions,
+        }),
+        'working tree',
+      );
+
+      strictEqual(state.text, '{"en":"nobody"}');
+      strictEqual(process.env.VITE_PRIVACY_CONTACT_EMAIL, 'real@site.test');
+    } finally {
+      delete process.env.VITE_PRIVACY_CONTACT_EMAIL;
+    }
+  });
+});
+
 describe('importSource', () => {
   it('names the module that has a runtime import', async () => {
     await rejects(importSource("import { a } from '@shared/lib';\nexport const b = a;", 'content.ts (v1.0.0)'), {

@@ -105,16 +105,6 @@ describe('Session bootstrap in the router', () => {
       expect(router.state.location.search).toEqual({ redirect: '/settings' });
     });
 
-    it('shows the legal pages to a guest without a session check', async () => {
-      const queryClient = createTestQueryClient();
-      const router = createTestRouter('/privacy', queryClient);
-      renderApp(router, queryClient);
-
-      await screen.findByRole('heading', { name: /Политика обработки персональных данных|Privacy Policy/ });
-      expect(router.state.location.pathname).toBe('/privacy');
-      expect(bootstrapSessionAndPrimeCache).not.toHaveBeenCalled();
-    });
-
     it('sends a signed-in user from the auth pages home without a session check', async () => {
       const queryClient = createTestQueryClient();
       queryClient.setQueryData(['session', 'me'], SIGNED_IN_USER);

@@ -31,7 +31,7 @@ For each relevant change:
    lists; a text change without a bump, or a bump without a text / date change, is a finding. `npm run
    lint:documents` checks it against the last release — run it and report its output.
 3. **Invariants intact** — the rule's "Hard invariants" 1–5: for 1–3 every `session/*` id they link that the
-   change touches (consent, pending acceptance, the gate with its `/privacy` / `/terms` exception, user-owned data)
+   change touches (consent, pending acceptance, the gate and the documents readable outside it, user-owned data)
    still holds with its `@invariant` test and the code convention of its item; 4–5 as the rule states them.
    `docs/domains/session.md` reflects the change (invariants, flows, Map).
 4. **New PD-bearing entity** — on top of §3.1, §3.2 (the first trigger row) and invariant 3 (the cascading FK, the

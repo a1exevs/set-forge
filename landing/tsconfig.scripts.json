@@ -1,4 +1,10 @@
 {
   "extends": "../scripts/tsconfig.json",
+  "compilerOptions": {
+    // The scripts read the sources of the site, which name the kit by its package
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["dom", "dom.iterable", "esnext"]
+  },
   "include": ["scripts/**/*.ts"]
 }
