@@ -50,6 +50,35 @@ describe('WorkoutSessionExerciseCard', () => {
       expect(screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' })).toBeInTheDocument();
     });
 
+    it.each([
+      ['before its first set', { ...EXERCISE, completedSets: 0 }, true, false, true],
+      ['between its sets', EXERCISE, true, false, true],
+      ['out of turn', EXERCISE, false, false, false],
+      ['done', COMPLETED_EXERCISE, true, false, false],
+      ['in an ended workout', EXERCISE, true, true, false],
+    ])('is the current one or not: %s', (_state, exercise, isInTurn, isFinished, isCurrent) => {
+      render(
+        <WorkoutSessionExerciseCard
+          t={t}
+          language="en"
+          exercise={exercise}
+          isFinished={isFinished}
+          isInTurn={isInTurn}
+          onLogSet={jest.fn()}
+        />,
+      );
+
+      const card = screen.getByRole('button');
+      expect(card).toHaveTextContent('Now');
+      if (isCurrent) {
+        expect(card).toHaveAttribute('aria-current', 'true');
+        expect(card).toHaveClass('current');
+      } else {
+        expect(card).not.toHaveAttribute('aria-current');
+        expect(card).not.toHaveClass('current');
+      }
+    });
+
     it('hides the hint of a card out of turn from the eye and keeps it in the description of the button', () => {
       render(
         <WorkoutSessionExerciseCard
@@ -98,7 +127,7 @@ describe('WorkoutSessionExerciseCard', () => {
       expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
     });
 
-    it('tells by more than its color which exercise is in work and which is done', () => {
+    it('tells a done exercise by more than its color', () => {
       const cardOf = (exercise: WorkoutSessionExercise): HTMLElement => {
         const { unmount } = render(
           <WorkoutSessionExerciseCard
@@ -114,11 +143,10 @@ describe('WorkoutSessionExerciseCard', () => {
         return card;
       };
 
-      expect(cardOf({ ...EXERCISE, completedSets: 0 })).not.toHaveClass('inWork');
-      expect(cardOf(EXERCISE)).toHaveClass('inWork');
       expect(cardOf(EXERCISE).querySelector('.shown')).toBeNull();
-      expect(cardOf(COMPLETED_EXERCISE)).not.toHaveClass('inWork');
+      expect(cardOf(EXERCISE)).not.toHaveClass('done');
       expect(cardOf(COMPLETED_EXERCISE).querySelector('.shown')).not.toBeNull();
+      expect(cardOf(COMPLETED_EXERCISE)).toHaveClass('done');
     });
   });
 

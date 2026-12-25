@@ -8,11 +8,12 @@ const SURFACES = [
   '--color-bg-raised',
   '--color-bg-control',
   '--color-bg-hover',
+  '--color-bg-recessed',
 ];
 const TEXT = ['--color-text-default', '--color-text-muted', '--color-text-subtle'];
 const STATUS_TEXT = ['--color-text-primary', '--color-text-danger', '--color-text-success'];
 // Status text stands on the page and on cards, not inside a field
-const CARDS = ['--color-bg-page', '--color-bg-surface', '--color-bg-raised'];
+const CARDS = ['--color-bg-page', '--color-bg-surface', '--color-bg-raised', '--color-bg-recessed'];
 // A focus ring, a selected or a failed field's border against what is around it
 const CONTROL_EDGES = ['--color-primary', '--color-border-danger'];
 
@@ -33,11 +34,16 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { foreground: '--color-on-danger', background: '--color-danger-hover', level: 4.5 },
   ...on(CONTROL_EDGES, SURFACES, 3),
   { foreground: '--color-success', background: '--color-bg-raised', level: 3 },
-  // Every heat of the progress bar against its track, and the edge of the card in work
+  // Every heat of the progress bar against its track
   ...on(
     ['--color-progress-from', '--color-progress-via', '--color-progress-to', '--color-progress-done'],
     ['--color-progress-track'],
     3,
   ),
+  // The marks of a card: the current exercise in a word, the done one in a sign
+  { foreground: '--color-on-heat', background: '--color-heat', level: 4.5 },
+  { foreground: '--color-on-success', background: '--color-success', level: 3 },
+  { foreground: '--color-success', background: '--color-bg-recessed', level: 3 },
+  // The edge of the current card
   ...on(['--color-border-heat'], ['--color-bg-page', '--color-bg-raised'], 3),
 ];

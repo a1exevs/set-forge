@@ -38,17 +38,26 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   onKeyDown,
 }) => {
   const isClosed = isCompleted || isFinished;
-  const state = isClosed ? classes.closed : exercise.completedSets > 0 ? classes.inWork : '';
+  const isCurrent = isInTurn && !isClosed;
+  const look = [
+    classes.exerciseCard,
+    isClosed && classes.closed,
+    isCompleted && classes.done,
+    isCurrent && classes.current,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const hint = t('workoutSession.card.hint');
   const status = isCompleted
     ? t('workoutSession.card.completed')
     : isFinished
       ? t('workoutSession.card.notFinished')
-      : t('workoutSession.card.hint');
+      : hint;
   const statusLook = isCompleted ? classes.statusCompleted : isClosed || isInTurn ? '' : classes.statusUnseen;
 
   return (
     <div
-      className={`${classes.exerciseCard} ${state}`}
+      className={look}
       role="button"
       tabIndex={0}
       aria-label={t('workoutSession.card.label', {
@@ -58,6 +67,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
       })}
       aria-describedby={`${detailsId} ${detailsId}-status`}
       aria-disabled={isClosed || undefined}
+      aria-current={isCurrent || undefined}
       onClick={onClick}
       onKeyDown={onKeyDown}
     >
@@ -66,9 +76,12 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
           <span className={classes.exerciseName}>{exercise.name}</span>
           <span className={classes.muscleBadge}>{muscleGroupText}</span>
         </div>
-        <span className={`${classes.checkmark} ${isCompleted ? classes.shown : ''}`} aria-hidden="true">
-          <Check size={24} strokeWidth={3} />
-        </span>
+        <div className={classes.marks} aria-hidden="true">
+          <span className={classes.currentMark}>{t('workoutSession.card.current')}</span>
+          <span className={`${classes.checkmark} ${isCompleted ? classes.shown : ''}`}>
+            <Check size={24} strokeWidth={3} />
+          </span>
+        </div>
       </div>
 
       <div id={detailsId} className={classes.exerciseDetails}>
@@ -92,9 +105,9 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
 
       <HeatBar progress={progress} isOver={isFinished} />
 
-      {/* A line in every state: the cards below would jump if it came and went */}
-      <p id={`${detailsId}-status`} className={`${classes.status} ${statusLook}`}>
-        {status}
+      {/* The same room in every state: the cards below would jump if it changed */}
+      <p id={`${detailsId}-status`} className={classes.status} data-hint={hint}>
+        <span className={statusLook}>{status}</span>
       </p>
     </div>
   );

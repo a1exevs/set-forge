@@ -32,9 +32,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   families by hue (`red`, `green`, `amber`); steps 50–950 run from light to dark, plus `white`. A rebrand changes
   the values, never the names. Only the token files read the palette.
 - **Semantic** — `--color-<element>-<role>[-<state>]`, what components read: bg `page` / `surface` / `raised` /
-  `control` / `hover`, text `default` / `muted` / `subtle` and the status text `primary` / `danger` / `success`,
-  border `default` / `hover` / `heat` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`) with `on-X` for what
-  lies on it.
+  `control` / `hover` / `recessed`, text `default` / `muted` / `subtle` and the status text `primary` / `danger` /
+  `success`, border `default` / `hover` / `heat` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`,
+  `heat`) with `on-X` for what lies on it.
 
 ## Contrast
 
@@ -49,9 +49,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 ## Heat
 
-- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge of the exercise
-  in work, the sparks of a logged set. Done, the metal is cold steel with a check mark. Buttons, links, navigation and
-  screens without progress stay in the brand color.
+- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge and
+  the mark of the current exercise, the sparks of a logged set. Done, the metal is cold steel with a check mark.
+  Buttons, links, navigation and screens without progress stay in the brand color.
 - Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
   ([public-site](public-site.md) § Look).
 

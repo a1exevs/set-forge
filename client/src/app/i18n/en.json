@@ -502,6 +502,7 @@
   "workoutSession": {
     "card": {
       "completed": "Completed",
+      "current": "Now",
       "hint": "Double tap to log a set",
       "label_one": "{{name}}: {{completed}} of {{count}} set",
       "label_other": "{{name}}: {{completed}} of {{count}} sets",

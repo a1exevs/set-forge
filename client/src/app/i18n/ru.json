@@ -544,6 +544,7 @@
   "workoutSession": {
     "card": {
       "completed": "Выполнено",
+      "current": "Сейчас",
       "hint": "Двойное касание отмечает подход",
       "label_one": "{{name}}: {{completed}} из {{count}} подхода",
       "label_few": "{{name}}: {{completed}} из {{count}} подходов",
