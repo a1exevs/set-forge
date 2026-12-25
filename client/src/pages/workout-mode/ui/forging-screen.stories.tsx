@@ -16,7 +16,7 @@ import type { ForgedItem } from '@entities/forged-item';
 import type { WorkoutSession } from '@entities/workout-session';
 
 import ForgingScreenPresentation from './forging-screen';
-import ForgingScreenLogicLayer from './forging-screen-logic-layer';
+import ForgingScreenDataLayer from './forging-screen-data-layer';
 
 const ForgingScreen = withTranslate(ForgingScreenPresentation);
 
@@ -48,8 +48,8 @@ const renderResult = renderResultOf(FORGED);
 
 const meta = {
   title: 'Pages/ForgingScreen',
-  component: ForgingScreenLogicLayer,
-} satisfies Meta<typeof ForgingScreenLogicLayer>;
+  component: ForgingScreenDataLayer,
+} satisfies Meta<typeof ForgingScreenDataLayer>;
 
 export default meta;
 
@@ -78,7 +78,7 @@ export const Forging: StoryObj = {
     renderWithPageRouter({
       initialEntries: ['/lists'],
       component: (): ReactElement => (
-        <ForgingScreenLogicLayer forged={FORGED} session={mockWorkoutSessions[1] as WorkoutSession} onClose={fn()} />
+        <ForgingScreenDataLayer forged={FORGED} session={mockWorkoutSessions[1] as WorkoutSession} onClose={fn()} />
       ),
     }),
 };

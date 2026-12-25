@@ -4,6 +4,7 @@ import type { FC, PointerEvent } from 'react';
 
 import classes from './phone-demo.module.css';
 import type { DemoTexts } from '../../texts/texts';
+import { LazyForgingDemo } from '../forging/lazy-forging';
 
 type Props = {
   t: Translate;
@@ -13,7 +14,9 @@ type Props = {
   liftedText: string;
   /** The share of the logged sets, 0 to 1: the phone heats up with the workout and cools when it is over. */
   heat: number;
-  isFinished: boolean;
+  finishedAt: number | null;
+  /** The last set was logged in the phone. */
+  isForgedHere: boolean;
   /** The exercise the next set most likely goes to. */
   inTurnId: string | null;
   onLogSet: (id: string) => void;
@@ -28,7 +31,8 @@ const PhoneDemo: FC<Props> = ({
   workout,
   liftedText,
   heat,
-  isFinished,
+  finishedAt,
+  isForgedHere,
   inTurnId,
   onLogSet,
   onPointerDown,
@@ -47,18 +51,27 @@ const PhoneDemo: FC<Props> = ({
         <p className={classes.name}>{texts.programName}</p>
         <p className={classes.lifted}>{liftedText}</p>
       </div>
-      {workout.map((exercise: WorkoutSessionExercise) => (
-        <WorkoutSessionExerciseCard
-          key={exercise.id}
-          t={t}
-          language={language}
-          exercise={exercise}
-          isFinished={isFinished}
-          isInTurn={exercise.id === inTurnId}
-          onLogSet={onLogSet}
-        />
-      ))}
-      <div className={isFinished ? undefined : classes.notYet}>
+      <div className={classes.work}>
+        <div className={`${classes.cards} ${finishedAt === null ? '' : classes.replaced}`}>
+          {workout.map((exercise: WorkoutSessionExercise) => (
+            <WorkoutSessionExerciseCard
+              key={exercise.id}
+              t={t}
+              language={language}
+              exercise={exercise}
+              isFinished={finishedAt !== null}
+              isInTurn={exercise.id === inTurnId}
+              onLogSet={onLogSet}
+            />
+          ))}
+        </div>
+        {finishedAt !== null && (
+          <div className={classes.forging}>
+            <LazyForgingDemo finishedAt={finishedAt} isForgedHere={isForgedHere} />
+          </div>
+        )}
+      </div>
+      <div className={finishedAt === null ? classes.notYet : undefined}>
         <ButtonLink href="#record" fullWidth>
           {texts.toRecord}
         </ButtonLink>

@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactElement } from 'react';
-
 import { withFrame } from 'storybook-dir/showcase';
 
 import ForgedItemPicture from './forged-item-picture';
 import classes from './forged-item-picture.stories.module.css';
-import { type ForgedItemId, ITEM_IDS, type Metal, METALS } from '../config/forged-items';
+import { type ForgedItemId, ITEM_IDS, type Metal, METALS } from '../forged-items';
 
 const meta = {
   title: 'Entities/ForgedItemPicture',

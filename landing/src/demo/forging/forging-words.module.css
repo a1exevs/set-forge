@@ -1,0 +1,14 @@
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.metal {
+  --forging-words-muted: #cbd5e1;
+
+  color: var(--forging-words-muted);
+}

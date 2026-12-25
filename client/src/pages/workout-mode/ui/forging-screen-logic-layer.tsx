@@ -1,60 +1,31 @@
-import { type FC, type RefObject, useEffect, useId, useRef, useState } from 'react';
+import { type FC, useEffect, useId, useRef } from 'react';
 
-import type { ForgedItem } from '@entities/forged-item';
+import type { ForgedItem, Forging } from '@entities/forged-item';
 import { formatDuration, type WorkoutSession } from '@entities/workout-session';
-import { formatNumber, strike, usePrefersReducedMotion, useT } from '@shared/lib';
+import { formatNumber, useT } from '@shared/lib';
 
 import ForgingScreen from './forging-screen';
-import { type ForgingStep, STRIKES } from '../config/forging';
 import { getLiftedWeight, getLoggedSets } from '../lib/workout-totals';
 
 type Props = {
   forged: ForgedItem;
+  forging: Forging;
   session: WorkoutSession;
   onClose: () => void;
 };
 
-const ForgingScreenLogicLayer: FC<Props> = ({ forged, session, onClose }) => {
+const ForgingScreenLogicLayer: FC<Props> = ({ forged, forging, session, onClose }) => {
   const { t, language } = useT();
-  const reducedMotion = usePrefersReducedMotion();
-  const [step, setStep] = useState<ForgingStep>(reducedMotion ? 'done' : 'ingot');
+  const { step, isOver, itemRef, stampRef, finish } = forging;
   const detailsId = useId();
   const sceneRef = useRef<HTMLDivElement>(null);
-  const itemRef = useRef<HTMLDivElement>(null);
-  const stampRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const strikes = STRIKES[forged.stage];
-  const isOver = step === 'done' || step === strikes.at(-1)?.step;
 
-  useEffect(() => {
+  useEffect((): void => {
     if (isOver) {
       titleRef.current?.focus({ preventScroll: true });
-      return undefined;
     }
-    const next = strikes[strikes.findIndex(each => each.step === step) + 1];
-    const last = strikes.find(each => each.step === step);
-    if (!next) {
-      return undefined;
-    }
-    const timer = setTimeout(
-      (): void => {
-        setStep(next.step);
-        const place: RefObject<HTMLDivElement | null> = next.step === 'stamped' ? stampRef : itemRef;
-        const box = place.current?.getBoundingClientRect();
-        for (let index = 0; box && index < next.sparks; index++) {
-          strike({ x: box.left + (box.width * (index + 0.5)) / next.sparks, y: box.top + box.height / 2 }, 'ember');
-        }
-      },
-      next.afterMs - (last?.afterMs ?? 0),
-    );
-    return (): void => clearTimeout(timer);
-  }, [step, isOver, strikes]);
-
-  const showResult = (): void => {
-    if (!isOver) {
-      setStep('done');
-    }
-  };
+  }, [isOver]);
 
   const lifted = getLiftedWeight(session.exercises);
   const totals = [
@@ -75,8 +46,8 @@ const ForgingScreenLogicLayer: FC<Props> = ({ forged, session, onClose }) => {
       itemRef={itemRef}
       stampRef={stampRef}
       titleRef={titleRef}
-      onSkip={showResult}
-      onDismiss={isOver ? onClose : showResult}
+      onSkip={finish}
+      onDismiss={isOver ? onClose : finish}
       onClose={onClose}
     />
   );

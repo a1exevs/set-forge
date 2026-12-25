@@ -54,6 +54,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The item is forged in the place of the cards, which hold it: the phone keeps its height */
+.work {
+  position: relative;
+  min-height: 25rem; /* one card is lower than the forging */
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.replaced {
+  visibility: hidden;
+}
+
+.forging {
+  position: absolute;
+  inset: 0;
+}
+
 /* Its place is kept: the heading beside the phone would move when it comes */
 .notYet {
   visibility: hidden;

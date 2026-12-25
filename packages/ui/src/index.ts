@@ -12,6 +12,21 @@ export { default as Skeleton } from './controls/skeleton/skeleton';
 export { type SortableHandle } from './controls/sortable-list/sortable-item';
 export { default as SortableList } from './controls/sortable-list/sortable-list-logic-layer';
 export { default as Transition } from './controls/transition/transition';
+export { forgedItemTitle, metalLabel, stampWords } from './workout/forged-item-labels';
+export { default as ForgedItemPicture } from './workout/forged-item/forged-item-picture';
+export {
+  type ForgedItem,
+  type ForgedItemId,
+  type ForgedStage,
+  ITEM_IDS,
+  type Metal,
+  METALS,
+  type StampId,
+  STAMPS,
+} from './workout/forged-items';
+export type { ForgingStep } from './workout/forging';
+export { default as ForgingScene } from './workout/forging-scene/forging-scene';
+export { type Forging, useForging } from './workout/use-forging';
 export { getExerciseInTurn, hasRemainingSets, isExerciseComplete } from './workout/exercise-progress';
 export { muscleGroupLabel, muscleGroups } from './workout/muscle-group';
 export type { MuscleGroup, WorkoutExercise } from './workout/workout-exercise';

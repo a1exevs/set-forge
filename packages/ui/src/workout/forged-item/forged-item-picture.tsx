@@ -1,9 +1,9 @@
 import type { FC } from 'react';
 
+import type { ForgedItemId, ForgedStage, ForgingPhase, Metal } from '../forged-items';
+import { INGOT_SHAPE, ITEM_SHAPES } from '../item-shapes';
 import MetalPiece from './metal-piece-logic-layer';
 import classes from './metal-piece.module.css';
-import type { ForgedItemId, ForgedStage, ForgingPhase, Metal } from '../config/forged-items';
-import { INGOT_SHAPE, ITEM_SHAPES } from '../config/item-shapes';
 
 type Props = {
   item: ForgedItemId;

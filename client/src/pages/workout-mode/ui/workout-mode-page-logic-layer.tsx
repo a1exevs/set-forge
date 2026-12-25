@@ -20,7 +20,7 @@ import {
   useT,
 } from '@shared/lib';
 
-import ForgingScreen from './forging-screen-logic-layer';
+import ForgingScreen from './forging-screen-data-layer';
 import WorkoutModePage from './workout-mode-page';
 
 type Props = {

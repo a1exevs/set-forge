@@ -61,10 +61,17 @@ function uiSegments(): UiSegment[] {
     }
   }
   // The kit keeps the groups its components have in the showcase
-  segments.push(
-    { layer: 'shared', dir: join(kitDir, 'controls') },
-    { layer: 'entities', dir: join(kitDir, 'workout') },
-  );
+  for (const [layer, group] of [
+    ['shared', 'controls'],
+    ['entities', 'workout'],
+  ] as const) {
+    // What lies beside the component folders is their data: types, rules, drawings
+    for (const folder of readdirSync(join(kitDir, group), { withFileTypes: true })) {
+      if (folder.isDirectory() && !SKIP_DIRS.has(folder.name)) {
+        segments.push({ layer, dir: join(kitDir, group, folder.name) });
+      }
+    }
+  }
   return segments.filter(segment => existsSync(segment.dir));
 }
 
