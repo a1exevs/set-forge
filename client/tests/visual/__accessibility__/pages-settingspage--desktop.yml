@@ -1,5 +1,7 @@
 - banner:
   - button "Back"
+  - link "Back to Home":
+    - /url: /lists
   - heading "Settings" [level=1]
 - main:
   - text: Language

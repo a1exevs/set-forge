@@ -53,6 +53,7 @@ describe('ProfilePage', () => {
     expect(screen.getByText('Profile')).toBeInTheDocument();
     expect(screen.getByText('J')).toBeInTheDocument();
     expect(screen.getByText('jane@example.com')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/lists');
     expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete account' })).toBeInTheDocument();
     expect(screen.getByTestId('main-tabs-bar')).toBeInTheDocument();

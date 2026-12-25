@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { FC, JSX, RefObject } from 'react';
 
 import { type ForgedItem, ForgedItemPicture, forgedItemTitle, metalLabel } from '@entities/forged-item';
@@ -122,7 +123,7 @@ const HistoryPage: FC<Props> = ({
     >
       <header className={classes.header}>
         <div className={classes.headerTop}>
-          <BrandWordmark title={t('history.title')} />
+          <BrandWordmark title={t('history.title')} home={{ as: Link, to: '/lists', label: t('common.backToHome') }} />
           {total > 0 && <span className={classes.count}>{t('history.count', { count: total })}</span>}
         </div>
       </header>
