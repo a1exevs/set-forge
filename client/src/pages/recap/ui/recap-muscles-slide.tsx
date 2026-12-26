@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import type { RecapMuscleBar, RecapMusclesView } from '../lib/recap-chart-slides';
 
 type Props = {

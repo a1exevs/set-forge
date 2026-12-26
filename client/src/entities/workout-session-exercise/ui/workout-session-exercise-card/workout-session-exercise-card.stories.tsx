@@ -60,6 +60,11 @@ export const CompletedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: COMPLETED_EXERCISE },
 });
 
+/** The workout ended before the exercise did. */
+export const NotFinishedMobile = buildMobileStoryObj<typeof meta>({
+  args: { isFinished: true },
+});
+
 /** The moment a set closes the exercise: the check mark is on the card. */
 export const JustCompletedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: COMPLETED_EXERCISE, justCompleted: true },

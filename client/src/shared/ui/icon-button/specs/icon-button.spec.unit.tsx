@@ -100,13 +100,14 @@ describe('IconButton', () => {
       },
     );
 
-    it('applies custom className', () => {
-      const { container } = render(
-        <IconButton className="custom" aria-label="Test action">
-          <TestIcon />
-        </IconButton>,
-      );
-      expect(container.querySelector('button')).toHaveClass('custom');
+    it('takes no outside class or inline style: the type check fails on either', () => {
+      const closed = [
+        // @ts-expect-error -- the look comes from the props and the `--icon-button-*` properties
+        <IconButton key="class" className="custom" aria-label="Test action" />,
+        // @ts-expect-error -- no inline style either
+        <IconButton key="style" style={{}} aria-label="Test action" />,
+      ];
+      expect(closed).toHaveLength(2);
     });
 
     it('renders as Link with href and without type attribute', () => {

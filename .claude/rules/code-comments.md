@@ -43,7 +43,7 @@ caller changes: "the caller decides when to leave", not "the button shows the pr
 
 Exempt: the header of a file (the comments before its first code — but a `/** */` right above a first statement
 that is not an `import` documents that statement and is counted), lint and compiler directives (`eslint-*`, `@ts-*`, `/// <reference>`, coverage and bundler
-pragmas). Comments in Markdown, YAML, JSON and SCSS are outside the lint.
+pragmas). Comments in Markdown, YAML, JSON and CSS are outside the lint.
 
 ## Related
 

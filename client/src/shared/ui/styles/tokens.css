@@ -1,0 +1,13 @@
+/* The design tokens, imported once by app/styles/global.css — .claude/rules/design-tokens.md */
+@import './tokens/palette.css';
+@import './tokens/theme-dark.css';
+@import './tokens/theme-light.css';
+@import './tokens/color.css';
+@import './tokens/space.css';
+@import './tokens/size.css';
+@import './tokens/type.css';
+@import './tokens/radius.css';
+@import './tokens/border.css';
+@import './tokens/motion.css';
+@import './tokens/layer.css';
+@import './tokens/viewport.css';

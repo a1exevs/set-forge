@@ -99,4 +99,9 @@ export async function openStory(page: Page, id: string): Promise<void> {
     throw new Error(`Story ${id} failed to render: ${error}`);
   }
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  // A click in `play` hovers its button, and whether the browser then reports its own pointer over the page is a
+  // race: the event that ends a hover is sent here, so no shot depends on it
+  await page.evaluate(() => {
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  });
 }

@@ -51,7 +51,7 @@ const BANNED_FILE =
 const SPEC_FILE = /\.spec\.unit\.tsx?$/;
 const SPEC_HELPERS = new Set(['test-utils.tsx', 'test-utils.ts']);
 
-/** kebab-case segments separated by dots: `home-page.tsx`, `button.module.scss`, `button.spec.unit.tsx`. */
+/** kebab-case segments separated by dots: `home-page.tsx`, `button.module.css`, `button.spec.unit.tsx`. */
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/;
 /** TanStack Router file routes: `__root.tsx`, `$id.tsx`. */
 const ROUTE_FILE = /^(__root|\$[a-z][a-zA-Z0-9]*)\.tsx$/;

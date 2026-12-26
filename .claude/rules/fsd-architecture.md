@@ -92,7 +92,7 @@ Five standard segments in slices. Names describe the **purpose**, never the esse
 
 | Segment | Put here | Examples |
 |---|---|---|
-| `ui/` | components (`.tsx` + `.module.scss`, one `*.stories.tsx` per component — see storybook, specs) | `home-page-logic-layer`, `workout-exercise-card` |
+| `ui/` | components (`.tsx` + `.module.css`, one `*.stories.tsx` per component — see storybook, specs) | `home-page-logic-layer`, `workout-exercise-card` |
 | `model/` | domain types, query hooks and keys, stores, business logic | `workout-list`, `use-workout-queries` |
 | `api/` | requests to the backend, mapping responses | `workout-list-api` |
 | `lib/` | helpers used inside the slice, pure utilities | `history-formatters` |
@@ -271,7 +271,7 @@ src/
 │   ├── router/         router, route-tree.gen (generated), specs/ (whole-app tests, test-utils)
 │   ├── i18n/           en.json, ru.json, dictionaries (typed keys)
 │   ├── routes/         TanStack file routes (__root, index, create, edit/$id, workout/$id, …)
-│   └── styles/         global.scss
+│   └── styles/         global.css
 ├── pages/              auth, create-workout, edit-workout, history, home, privacy, profile, settings, terms, workout-mode
 ├── widgets/            document-reconsent, legal-document, legal-footer, main-tabs-bar, workout-list-form
 ├── features/           logout

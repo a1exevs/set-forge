@@ -1,17 +1,14 @@
 import { FC } from 'react';
 
-import classes from './user-avatar.module.scss';
+import classes from './user-avatar.module.css';
 
 type Props = {
   letter: string;
-  className?: string;
 };
 
-const UserAvatar: FC<Props> = ({ letter, className }) => {
-  const classNames = [classes.avatar, className].filter(Boolean).join(' ');
-
+const UserAvatar: FC<Props> = ({ letter }) => {
   return (
-    <div className={classNames} aria-hidden>
+    <div className={classes.avatar} aria-hidden>
       <span className={classes.letter}>{letter}</span>
     </div>
   );

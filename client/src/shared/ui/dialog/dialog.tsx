@@ -3,7 +3,7 @@ import { FC, MutableRefObject, ReactNode, RefObject } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './dialog.module.scss';
+import classes from './dialog.module.css';
 
 type Props = {
   open: boolean;

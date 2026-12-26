@@ -10,7 +10,7 @@ import Button from './button';
 type Variant = NonNullable<ComponentProps<typeof Button>['variant']>;
 type Size = NonNullable<ComponentProps<typeof Button>['size']>;
 
-const VARIANTS: Variant[] = ['primary', 'secondary', 'danger', 'accent'];
+const VARIANTS: Variant[] = ['primary', 'secondary', 'danger'];
 const SIZES: Size[] = ['sm', 'md', 'lg'];
 const PROGRESSES: ProgressState[] = ['idle', 'pending', 'shown', 'locked'];
 
@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 /** Primary, medium: the everyday form. */
 export const Default: Story = {};
 
-/** `primary` confirms, `secondary` steps aside, `danger` destroys, `accent` starts the main thing of a screen. */
+/** `primary` confirms, `secondary` steps aside, `danger` destroys. */
 export const Variant: Story = {
   render: (args): ReactElement => (
     <Row>

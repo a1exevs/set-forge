@@ -1,0 +1,8 @@
+/* Global stacking layers; stacking inside a component uses small local numbers */
+:root {
+  --z-toaster: 1200;
+  --z-modal: 1100;
+  --z-dropdown: 1000;
+  --z-fab: 100;
+  --z-tabs-bar: 90;
+}

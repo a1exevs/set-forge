@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 
 import type { Progress } from '@shared/lib';
 
-import classes from './confirm-dialog.module.scss';
+import classes from './confirm-dialog.module.css';
 import Button from '../button/button';
 import Dialog from '../dialog/dialog';
 

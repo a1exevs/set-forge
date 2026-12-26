@@ -1,0 +1,4 @@
+/* A column as narrow as a phone on a wide screen: the form follows its container, not the screen */
+.narrowColumn {
+  width: 22.5rem;
+}

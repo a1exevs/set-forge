@@ -6,7 +6,7 @@ import { Caption, Panel, Row, Stack, withFrame } from 'storybook-dir/showcase';
 
 import Dialog from './dialog';
 import Button from '../button/button';
-import buttonClasses from '../button/button.module.scss';
+import buttonClasses from '../button/button.module.css';
 
 const OPEN_LABEL = 'Open dialog';
 

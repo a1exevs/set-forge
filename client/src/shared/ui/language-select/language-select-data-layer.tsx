@@ -7,7 +7,6 @@ import LanguageSelect from './language-select';
 type Props = {
   ariaLabel: string;
   variant?: 'field' | 'compact';
-  className?: string;
 };
 
 /** Reads and changes the app language (the store is read here, not in the presentation). */

@@ -4,7 +4,7 @@ import { FC } from 'react';
 
 import { formatBadgeCount } from '@shared/lib';
 
-import classes from './tabs-bar.module.scss';
+import classes from './tabs-bar.module.css';
 
 export type TabsBarItem = {
   id: string;
@@ -18,14 +18,11 @@ type Props = {
   items: TabsBarItem[];
   activeItemId: string;
   ariaLabel: string;
-  className?: string;
 };
 
-const TabsBar: FC<Props> = ({ items, activeItemId, ariaLabel, className }) => {
-  const classNames = [classes.tabsBar, className].filter(Boolean).join(' ');
-
+const TabsBar: FC<Props> = ({ items, activeItemId, ariaLabel }) => {
   return (
-    <nav className={classNames} role="tablist" aria-label={ariaLabel}>
+    <nav className={classes.tabsBar} role="tablist" aria-label={ariaLabel}>
       {items.map((item: TabsBarItem) => {
         const isActive = item.id === activeItemId;
         const Icon = item.icon;

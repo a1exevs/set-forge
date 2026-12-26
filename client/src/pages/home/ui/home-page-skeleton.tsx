@@ -3,7 +3,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { Skeleton } from '@shared/ui';
 
-import classes from './home-page.module.scss';
+import classes from './home-page.module.css';
 
 /**
  * The shape of the workout list cards while the lists load: the same grid and card geometry as the content, each

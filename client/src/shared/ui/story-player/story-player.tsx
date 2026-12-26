@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { FC, ReactNode, RefObject } from 'react';
 
-import classes from './story-player.module.scss';
+import classes from './story-player.module.css';
 import IconButton from '../icon-button/icon-button';
 
 type Props = {
@@ -46,7 +46,7 @@ const StoryPlayer: FC<Props> = ({
             <span key={bar} className={classes.bar} data-filled={bar <= current || undefined} />
           ))}
         </div>
-        <IconButton className={classes.close} aria-label={closeLabel} onClick={onClose}>
+        <IconButton variant="inherit" aria-label={closeLabel} onClick={onClose}>
           <X size={20} aria-hidden="true" />
         </IconButton>
       </div>
@@ -67,26 +67,30 @@ const StoryPlayer: FC<Props> = ({
         <div className={classes.tapNext} onClick={onNext} />
       </div>
 
-      <IconButton
-        className={`${classes.arrow} ${classes.previous}`}
-        shape="circle"
-        aria-label={previousLabel}
-        data-arrow="previous"
-        aria-disabled={isFirst || undefined}
-        onClick={onPrevious}
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-      </IconButton>
-      <IconButton
-        className={`${classes.arrow} ${classes.next}`}
-        shape="circle"
-        aria-label={nextLabel}
-        data-arrow="next"
-        aria-disabled={isLast || undefined}
-        onClick={onNext}
-      >
-        <ChevronRight size={22} aria-hidden="true" />
-      </IconButton>
+      <div className={`${classes.arrow} ${classes.previous}`}>
+        <IconButton
+          variant="inherit"
+          shape="circle"
+          aria-label={previousLabel}
+          data-arrow="previous"
+          aria-disabled={isFirst || undefined}
+          onClick={onPrevious}
+        >
+          <ChevronLeft size={22} aria-hidden="true" />
+        </IconButton>
+      </div>
+      <div className={`${classes.arrow} ${classes.next}`}>
+        <IconButton
+          variant="inherit"
+          shape="circle"
+          aria-label={nextLabel}
+          data-arrow="next"
+          aria-disabled={isLast || undefined}
+          onClick={onNext}
+        >
+          <ChevronRight size={22} aria-hidden="true" />
+        </IconButton>
+      </div>
 
       <p className={classes.position} aria-live="polite">
         {position}

@@ -1,0 +1,207 @@
+.container {
+  composes: screenHeight from '@shared/ui/styles/screen-height.module.css';
+}
+
+.header {
+  background: linear-gradient(135deg, var(--color-bg-surface), var(--color-bg-control));
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+}
+
+.headerTop {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+
+.backButton {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-base) var(--ease-standard);
+  min-height: var(--size-touch-target);
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    background-color: var(--color-bg-hover);
+  }
+}
+
+.previewStart {
+  margin-top: var(--space-8);
+}
+
+.previewHint {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  max-width: var(--width-narrow);
+  margin: 0 auto;
+}
+
+.actionBar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+/* The action of the screen: a large `Button` in the width of the action bar */
+.action {
+  --button-radius: var(--radius-lg);
+
+  display: flex;
+  width: 100%;
+  max-width: var(--width-narrow);
+}
+
+/* The workout is over: a message in the box of the large `Button` it replaces, so the action bar keeps its height */
+.finished {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-lg);
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-text-success);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-semibold);
+
+  /* A live region announces changes, not what it was born with: it waits empty, with no size */
+  &:empty {
+    flex: 0;
+    min-height: 0;
+    padding: 0;
+  }
+}
+
+.header h1 {
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-default);
+  margin-bottom: var(--space-1);
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-6);
+}
+
+.overallProgress {
+  max-width: var(--width-narrow);
+  margin: 0 auto;
+}
+
+.progressInfo {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.progressBarWrapper {
+  height: 0.5rem;
+  background-color: var(--color-progress-track);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.progressBarFill {
+  width: var(--progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
+  border-radius: var(--radius-lg);
+  transition: width var(--duration-slow) var(--ease-standard);
+}
+
+.main {
+  padding: var(--space-6) var(--space-4);
+  max-width: var(--width-form);
+  margin: 0 auto;
+}
+
+.exerciseList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.previewExerciseList {
+  margin-top: var(--space-8);
+}
+
+/* Tablet and up */
+@media (--viewport-md) {
+  .header {
+    padding: var(--space-8) var(--space-6) var(--space-12);
+  }
+
+  .main {
+    padding: var(--space-8);
+  }
+}
+
+/* Skeleton: the same geometry as the header title and the entity exercise cards */
+.titleSkeleton {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-1);
+  min-height: 1.8rem;
+  align-items: center;
+}
+
+.actionButtonSkeleton {
+  width: 100%;
+  max-width: var(--width-narrow);
+}
+
+.exerciseCardSkeleton {
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thick) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.exerciseHeaderSkeleton {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  min-height: var(--size-touch-target);
+}
+
+.exerciseInfoSkeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.exerciseDetailsSkeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.detailSkeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Loading: the skeleton fills the first screen and never scrolls */
+.containerLoading {
+  composes: loadingScreen from '@shared/ui/styles/loading-screen.module.css';
+}

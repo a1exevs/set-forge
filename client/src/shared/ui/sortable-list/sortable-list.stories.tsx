@@ -5,7 +5,7 @@ import { withFrame } from 'storybook-dir/showcase';
 
 import type { SortableHandle } from './sortable-item';
 import SortableList from './sortable-list-logic-layer';
-import classes from './sortable-list.stories.module.scss';
+import classes from './sortable-list.stories.module.css';
 
 const meta: Meta<typeof SortableList> = {
   title: 'Shared/SortableList',
@@ -46,27 +46,28 @@ const SortableListDemo: FC<DemoProps> = ({ disabled }) => {
   };
 
   return (
-    <SortableList
-      itemIds={items}
-      onMove={move}
-      disabled={disabled}
-      className={classes.list}
-      renderItem={(id: string, _index: number, handle: SortableHandle): ReactNode => (
-        <div className={classes.card}>
-          <button
-            type="button"
-            ref={handle.ref}
-            className={classes.handle}
-            disabled={disabled}
-            aria-label={`Drag ${id}`}
-            {...handle.listeners}
-          >
-            ⋮⋮
-          </button>
-          {id}
-        </div>
-      )}
-    />
+    <div className={classes.list}>
+      <SortableList
+        itemIds={items}
+        onMove={move}
+        disabled={disabled}
+        renderItem={(id: string, _index: number, handle: SortableHandle): ReactNode => (
+          <div className={classes.card}>
+            <button
+              type="button"
+              ref={handle.ref}
+              className={classes.handle}
+              disabled={disabled}
+              aria-label={`Drag ${id}`}
+              {...handle.listeners}
+            >
+              ⋮⋮
+            </button>
+            {id}
+          </div>
+        )}
+      />
+    </div>
   );
 };
 

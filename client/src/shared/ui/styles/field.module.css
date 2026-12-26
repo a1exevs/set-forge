@@ -1,0 +1,6 @@
+/* A disabled field — by its own prop or by a disabled fieldset around it — reads as unavailable */
+.fieldDisabled:disabled,
+.fieldDisabled[data-disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

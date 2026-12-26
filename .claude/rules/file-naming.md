@@ -13,7 +13,7 @@ the same convention as URLs and CSS classes.
 ## Files
 
 ```
-✅ home-page.tsx, add-exercise-form.tsx, workout-list-store.ts, storage.service.ts, button.module.scss
+✅ home-page.tsx, add-exercise-form.tsx, workout-list-store.ts, storage.service.ts, button.module.css
 ❌ HomePage.tsx (PascalCase), addExerciseForm.tsx (camelCase), storageService.ts (camelCase)
 ```
 

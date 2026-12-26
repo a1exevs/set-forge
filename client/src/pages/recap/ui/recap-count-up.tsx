@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './recap-count-up.module.scss';
+import classes from './recap-count-up.module.css';
 
 type Props = {
   /** The number as it is drawn right now. */

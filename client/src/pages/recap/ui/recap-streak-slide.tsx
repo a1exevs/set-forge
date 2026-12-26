@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { cssVars } from '@shared/lib';
 
 import RecapCountUp from './recap-count-up-logic-layer';
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import { RECAP_CHAIN, type RecapStreakView } from '../lib/recap-chart-slides';
 
 type Props = {

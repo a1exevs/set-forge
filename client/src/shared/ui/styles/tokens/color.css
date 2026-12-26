@@ -1,0 +1,5 @@
+/* Semantic colors equal in both themes or built on the theme ones */
+:root {
+  --color-on-danger: var(--palette-white);
+  --shadow-focus: 0 0 0 3px var(--color-primary-subtle);
+}

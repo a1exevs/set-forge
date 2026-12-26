@@ -1,0 +1,59 @@
+.exerciseCard {
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thick) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  user-select: none;
+}
+
+.exerciseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  min-height: var(--size-touch-target);
+}
+
+.exerciseInfo {
+  flex: 1;
+
+  h3 {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-default);
+    margin-bottom: var(--space-1);
+  }
+}
+
+.muscleBadge {
+  display: inline-block;
+  background-color: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.exerciseDetails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.detail {
+  text-align: center;
+}
+
+.detailLabel {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-1);
+}
+
+.detailValue {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+}

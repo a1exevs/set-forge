@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './skeleton.module.scss';
+import classes from './skeleton.module.css';
 
 type Props = {
   /** `text` is a line of text, `rect` a block (a field, a button, a bar), `circle` an avatar or an icon. */
@@ -19,7 +19,8 @@ type Props = {
    * for static copy whose line count changes with the screen. Overrides `variant`, `width` and `height`.
    */
   text?: string;
-  className?: string;
+  /** The corner of a `rect`: `md` for a field or a card, `lg` for a large button or a bar. */
+  radius?: 'md' | 'lg';
 };
 
 /** A placeholder bone with a calm pulse: hidden from assistive technology, so a loading is announced once, not per bone. */
@@ -28,14 +29,19 @@ const Skeleton: FC<Props> = ({
   width = undefined,
   height = undefined,
   text = undefined,
-  className = undefined,
+  radius = 'md',
 }) => {
   if (text !== undefined) {
-    const shapeClassNames: string = [classes.textShape, className].filter(Boolean).join(' ');
-    return <span aria-hidden className={shapeClassNames} data-text={text} />;
+    return <span aria-hidden className={classes.textShape} data-text={text} />;
   }
 
-  const classNames: string = [classes.skeleton, classes[variant], className].filter(Boolean).join(' ');
+  const classNames: string = [
+    classes.skeleton,
+    classes[variant],
+    variant === 'rect' && radius === 'lg' && classes.radiusLg,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <span

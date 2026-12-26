@@ -13,7 +13,7 @@ import type { YearRecap } from '@entities/workout-session';
 import { useT } from '@shared/lib';
 
 import RecapChronotypeSlide from './recap-chronotype-slide';
-import pageClasses from './recap-page.module.scss';
+import pageClasses from './recap-page.module.css';
 import { buildRecapChartSlides } from '../lib/recap-chart-slides';
 
 type Details = NonNullable<YearRecap['details']>;

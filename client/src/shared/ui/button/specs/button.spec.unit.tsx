@@ -5,6 +5,24 @@ import Button from '../button';
 
 describe('Button', () => {
   describe('rendering', () => {
+    it('takes no outside class or inline style: the type check fails on either', () => {
+      const closed = [
+        // @ts-expect-error -- the look comes from the props and the `--button-*` properties
+        <Button key="class" className="custom" />,
+        // @ts-expect-error -- no inline style either
+        <Button key="style" style={{}} />,
+      ];
+      expect(closed).toHaveLength(2);
+    });
+
+    it('takes the whole width only when asked', () => {
+      const { rerender } = render(<Button>Save</Button>);
+      expect(screen.getByRole('button')).not.toHaveClass('fullWidth');
+
+      rerender(<Button fullWidth>Save</Button>);
+      expect(screen.getByRole('button')).toHaveClass('fullWidth');
+    });
+
     it('renders children correctly', () => {
       render(<Button>Click me</Button>);
       expect(screen.getByRole('button', { name: 'Click me' })).toBeInTheDocument();
@@ -58,13 +76,6 @@ describe('Button', () => {
       const button = container.querySelector('button');
       expect(button).toBeInTheDocument();
       expect(button).toHaveClass('lg');
-    });
-
-    it('applies custom className', () => {
-      const { container } = render(<Button className="custom">Custom</Button>);
-      const button = container.querySelector('button');
-      expect(button).toBeInTheDocument();
-      expect(button).toHaveClass('custom');
     });
   });
 

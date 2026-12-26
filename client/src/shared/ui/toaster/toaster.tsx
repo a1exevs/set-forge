@@ -3,7 +3,7 @@ import { Toaster as SonnerToaster } from 'sonner';
 
 import type { Theme } from '@shared/lib';
 
-import classes from './toaster.module.scss';
+import classes from './toaster.module.css';
 
 type Props = {
   theme: Theme;
@@ -20,6 +20,7 @@ const Toaster: FC<Props> = ({ theme, ariaLabel }) => {
       closeButton
       className={classes.toaster}
       toastOptions={{
+        unstyled: true,
         classNames: {
           toast: classes.toast,
           title: classes.title,

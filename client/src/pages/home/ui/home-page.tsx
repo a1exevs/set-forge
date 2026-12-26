@@ -8,7 +8,7 @@ import { BrandWordmark, IconButton, MenuButton } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HomePageSkeleton from './home-page-skeleton';
-import classes from './home-page.module.scss';
+import classes from './home-page.module.css';
 import RecapBanner from './recap-banner';
 
 type Props = {
@@ -155,18 +155,19 @@ const HomePage: FC<Props> = ({
         {renderLists()}
       </main>
 
-      <IconButton
-        as={Link}
-        to="/create"
-        className={classes.createFab}
-        variant="primary"
-        shape="circle"
-        size="lg"
-        aria-label={t('home.createList')}
-        title={t('home.createList')}
-      >
-        <Plus size={24} strokeWidth={2} aria-hidden />
-      </IconButton>
+      <div className={classes.createFab}>
+        <IconButton
+          as={Link}
+          to="/create"
+          variant="primary"
+          shape="circle"
+          size="lg"
+          aria-label={t('home.createList')}
+          title={t('home.createList')}
+        >
+          <Plus size={24} strokeWidth={2} aria-hidden />
+        </IconButton>
+      </div>
 
       <MainTabsBar />
     </div>
