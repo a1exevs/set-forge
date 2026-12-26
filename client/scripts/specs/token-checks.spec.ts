@@ -104,6 +104,21 @@ describe('checkTokens', () => {
       /needs min-height: 100dvh/,
     );
   });
+
+  it('11. finds a query for the narrower screen', () => {
+    const page = (query: string): SourceFile => module(`.p { ${query} { gap: 0; } }`, 'src/pages/p/ui/p.module.css');
+    for (const query of [
+      '@media not (--viewport-md)',
+      '@media not all and (--viewport-md)',
+      '@media (hover: hover) and (not (--viewport-md))',
+      '@media print, not (--viewport-md)',
+      '@container not (min-width: 48em)',
+    ]) {
+      match(check([page(query)]).join('\n'), /mobile first/);
+    }
+    deepStrictEqual(check([page('@media not (hover: hover)'), page('@media not print, (--viewport-md)')]), []);
+  });
+
   describe('10. component properties', () => {
     const button = module(
       '.button { color: var(--button-text, var(--color-text-default)); }',

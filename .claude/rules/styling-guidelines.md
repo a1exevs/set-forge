@@ -89,6 +89,8 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 
 ## Responsive
 
+- Mobile first: the styles outside a query are the phone's, and a query about width only adds what a wider screen or
+  container changes. No `max-width` query and no `not` before a width: they undo the base instead of building on it.
 - A page and the app lay out by the viewport: `@media (--viewport-md)`, a breakpoint of
   [design-tokens](design-tokens.md); never a width literal.
 - A component below the pages adapts to its container, not to the screen — it never knows where it is shown.
@@ -119,6 +121,8 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 |---|---|
 | Valid standard CSS; camelCase classes; `composes` and `:global` known; prefix media notation; simple `:not()` | `npm run client:lint` · `client/stylelint.config.mjs` |
 | No width literal in `@media`; the viewport only in pages, app and the dialog | `npm run client:lint` · stylelint `media-feature-name-disallowed-list` · `client/scripts/check-tokens.ts` |
+| Mobile first: no `max-width` and no `not` in a query about width | `npm run client:lint` · stylelint `media-feature-name-disallowed-list` · `client/scripts/check-tokens.ts` |
+| The styles outside a query are the phone's | ❌ review |
 | A screen height in `vh` is followed by its `dvh` | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | An adaptive component queries a container on its own `.root`; a hover effect asks for hover, not width | ❌ review |
 | At most `0,2,0`, no `!important`, overrides in source order | `npm run client:lint` · stylelint `selector-max-specificity` · stylelint `no-descending-specificity` · stylelint `declaration-no-important` |

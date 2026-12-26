@@ -13,7 +13,8 @@
 //   9. a height by the screen in `vh` is followed by the same height in `dvh`, `vh` staying its fallback;
 //  10. a component's own properties (`--button-*` of `src/shared/ui/button/`) are read only by its folder, each in one
 //      place unless the folder sets it itself (CSS or `cssVars`), and every property set outside the token files is
-//      read somewhere.
+//      read somewhere;
+//  11. mobile first: a query about width is never negated, so it only adds to the styles of a narrower screen.
 
 /** A file of the client: its path relative to the client folder, with `/`, and its text. */
 export type SourceFile = { path: string; source: string };
@@ -330,6 +331,14 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       if (!VIEWPORT_MEDIA_PLACES.some(place => path.startsWith(place))) {
         problems.push(
           `${path}:${lineAt(bare, index)}: reads the viewport (${name}) — a component adapts to its container (@container)`,
+        );
+      }
+    }
+    // 11. mobile first
+    for (const query of bare.matchAll(/@(?:media|container)[^{]*/g)) {
+      if (query[0].split(',').some(part => /\bnot\b.*(?:--viewport-|width|inline-size)/s.test(part))) {
+        problems.push(
+          `${path}:${lineAt(bare, query.index)}: ${query[0].trim()} — mobile first: write the narrow look without a query and add the wide one`,
         );
       }
     }
