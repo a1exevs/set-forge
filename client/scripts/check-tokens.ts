@@ -37,5 +37,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 process.stdout.write(
-  `Tokens OK: ${tokenCount} tokens and ${breakpointCount} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages, app and the dialog, screen heights in dvh, component properties read by their owner, ${CONTRAST_PAIRS.length} color pairs at WCAG 2 AA in both themes.\n`,
+  `Tokens OK: ${tokenCount} tokens and ${breakpointCount} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages, app and the dialog, mobile first, screen heights in dvh, component properties read by their owner, ${CONTRAST_PAIRS.length} color pairs at WCAG 2 AA in both themes.\n`,
 );

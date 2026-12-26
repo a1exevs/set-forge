@@ -225,6 +225,25 @@ function readDeclarations(source: string): Declaration[] {
   return declarations;
 }
 
+const WIDTH_FEATURE = /--viewport-|(?<![\w-])(?:(?:min|max)-)?(?:width|inline-size)\b/;
+
+function firstGroup(text: string): string {
+  let depth = 0;
+  const end = [...text].findIndex(char => {
+    depth += char === '(' ? 1 : char === ')' ? -1 : 0;
+    return depth === 0;
+  });
+  return text.slice(0, end + 1);
+}
+
+/** `not` negates the brackets right after it; before a media type, its whole query of the list. */
+function negatesWidth(query: string): boolean {
+  return [...query.matchAll(/(?<![\w-])not(?![\w-])\s*/g)].some(({ 0: not, index }) => {
+    const rest = query.slice(index + not.length);
+    return WIDTH_FEATURE.test(rest.startsWith('(') ? firstGroup(rest) : (rest.split(',')[0] ?? ''));
+  });
+}
+
 export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
   const problems: string[] = [];
   const isTokenFile = (path: string): boolean => path.startsWith(TOKENS_DIR);
@@ -336,7 +355,7 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
     }
     // 11. mobile first
     for (const query of bare.matchAll(/@(?:media|container)[^{]*/g)) {
-      if (query[0].split(',').some(part => /\bnot\b.*(?:--viewport-|width|inline-size)/s.test(part))) {
+      if (negatesWidth(query[0])) {
         problems.push(
           `${path}:${lineAt(bare, query.index)}: ${query[0].trim()} — mobile first: write the narrow look without a query and add the wide one`,
         );
