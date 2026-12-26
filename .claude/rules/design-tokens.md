@@ -47,12 +47,23 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
   that text is checked by eye.
 
-## Heat
+## Roles of the colors
 
+One color, one meaning; a new element takes its color by what it is, not by how it should stand out:
+
+| Color | Means | Where |
+|---|---|---|
+| Brand blue (`primary`) | can be pressed, or has the focus | buttons, links, the edge of a field in use, the selected option |
+| Heat (`heat`, `border-heat`, `progress-*`) | work under way | below |
+| Green (`success`) | done | the check mark and the status of an exercise, its sets in the history, a success toast |
+| Red (`danger`) | destroys or failed | the button of a deletion, an error |
+| Neutral | everything else | labels of a muscle group, counters, numbers, an edge under the pointer |
+
+- A label that cannot be pressed is never blue: it would read as a link.
 - A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge and
   the mark of the current exercise, the sparks of a logged set. Done, the metal is cold steel with a check mark.
-  Buttons, links, navigation and screens without progress stay in the brand color.
-- Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
+  Navigation and screens without progress have none.
+- Outside the roles stand the logo, the art with its own palette (`forge-palette.module.css`) and the public site
   ([public-site](public-site.md) § Look).
 
 ## Scales
@@ -120,7 +131,7 @@ The dark page background `--palette-neutral-900` is repeated where CSS does not 
 | `px` only in custom property definitions | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
 | A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
-| No hot color outside work under way | ❌ review |
+| A color by its role: blue only on what is pressed, no hot color outside work under way | ❌ review |
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
 | The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |

@@ -69,8 +69,8 @@
 
 .muscleBadge {
   display: inline-block;
-  background-color: var(--color-primary-subtle);
-  color: var(--color-text-primary);
+  background-color: var(--color-bg-control);
+  color: var(--color-text-muted);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
@@ -185,7 +185,7 @@
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
     &:hover:where(:not(.closed):not(.current)) {
-      border-color: var(--color-primary);
+      border-color: var(--color-border-hover);
       box-shadow: var(--shadow-md);
     }
 
