@@ -20,9 +20,8 @@ Talk in the user's language; artifacts, code, commits and the PR are in English.
   before the yes.
 - **No skipping.** Unsure which step you are on → read `status.md`.
 - **Repository rules apply:** branch operations through `/branches` (its gate), commits through the `/commit`
-  template, no push — except the first pushes of a parent or a shared branch that steps 2–3 name in their gates,
-  the pushes of the PR horizon that step 6 names in its gate and, once the PR is open, the fixes of the
-  hand check (step 8 p. 6).
+  template. A push only when a gate named it: a gate of the steps below, or, once the PR is open, the gate line of
+  `/branches` §5 — every fix made then ends with it.
   `.claude/rules/*`, `CLAUDE.md` and the domain docs bind the code you write.
 - **Research before you propose** (§4). A business rule that neither the issue nor the domain docs state is a
   question for the user (or a change of the requirements through `/analyst #N`), never a guess.
@@ -262,10 +261,10 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
    stand stays up after the walk — the user checks on it (p. 6); never stop it here.
    A row checked again while the PR is open, with nothing to push → propose the refresh of the description (`/pr` §7).
 3. One commit with the `/commit` template. Manual: `/commit` asks for its approval as usual. Autonomous: choosing the
-   mode was that approval — commit without asking. No push — except the PR horizon (p. 4). The diff horizon: no
-   commit here — the report (p. 5) comes first, `status.md` becomes `step 8: Finish | diff ready`, and the commit waits
-   for the user's word, through `/commit` with its own approval; edits the user made in the diff are verified by the
-   checks of step 7 before it.
+   mode was that approval — commit without asking. No push with it unless a gate named one (§ Rules). The diff
+   horizon: no commit here — the report (p. 5) comes first, `status.md` becomes `step 8: Finish | diff ready`, and the
+   commit waits for the user's word, through `/commit` with its own approval; edits the user made in the diff are
+   verified by the checks of step 7 before it.
 4. **The PR horizon** (autonomous → PR only). Run `/pr` into the base of `/branches` §3, as the gate line of step 6
    named it; it pushes the branch (`git push -u origin <branch>`), and its confirmation was the yes of step 6 (`/pr`
    §6). A red local step (`/pr` §6) is fixed like a red check below. Into `develop`, the CI: the app binds the PR and
