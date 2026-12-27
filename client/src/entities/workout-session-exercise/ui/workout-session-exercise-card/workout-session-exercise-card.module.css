@@ -9,14 +9,14 @@
 
   &:active {
     transform: scale(0.98);
-    border-color: var(--color-primary);
+    border-color: var(--color-border-primary);
   }
 
   &.completed {
     /* Hex: a modern `rgb()` would move the gradient to oklab */
     --exercise-card-tint: #34d3990d;
 
-    border-color: var(--color-success);
+    border-color: var(--color-border-success);
     background: linear-gradient(135deg, var(--color-bg-raised), var(--exercise-card-tint));
   }
 }
@@ -42,7 +42,7 @@
 
 .muscleBadge {
   display: inline-block;
-  background-color: var(--color-primary-subtle);
+  background-color: var(--color-bg-primary-subtle);
   color: var(--color-text-primary);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
@@ -113,7 +113,7 @@
   --workout-session-exercise-card-bar-height: 0.75rem;
 
   height: var(--workout-session-exercise-card-bar-height);
-  background-color: var(--color-progress-track);
+  background-color: var(--color-bg-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: var(--space-2);
@@ -122,12 +122,12 @@
 .progressBar {
   width: var(--progress, 0%);
   height: 100%;
-  background: linear-gradient(90deg, var(--color-progress-from), var(--color-progress-to));
+  background: linear-gradient(90deg, var(--color-bg-progress-from), var(--color-bg-progress-to));
   border-radius: var(--radius-lg);
   transition: width var(--duration-slow) var(--ease-standard);
 
   &.progressCompleted {
-    background: var(--color-success);
+    background: var(--color-bg-success);
   }
 }
 
@@ -151,7 +151,7 @@
 @media (hover: hover) and (pointer: fine) {
   .exerciseCard {
     &:hover {
-      border-color: var(--color-primary);
+      border-color: var(--color-border-primary);
       transform: translateY(calc(var(--space-0-5) * -1));
       box-shadow: var(--shadow-md);
     }

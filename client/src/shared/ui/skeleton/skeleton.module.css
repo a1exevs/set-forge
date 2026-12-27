@@ -9,7 +9,7 @@
   --skeleton-pulse: 1.6s;
   --skeleton-dim: 0.55;
 
-  background-color: var(--color-skeleton);
+  background-color: var(--color-bg-skeleton);
   animation: pulse var(--skeleton-pulse) ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {

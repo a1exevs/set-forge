@@ -312,7 +312,7 @@
   /* Three winter pictures take turns along the strip; a part of a screening cuts its picture, never squeezes it */
   --reel-night: color-mix(in srgb, var(--forge-frost) 30%, black);
   --reel-snow: color-mix(in srgb, var(--forge-frost) 15%, white);
-  --reel-fir: color-mix(in srgb, var(--color-success) 65%, black);
+  --reel-fir: color-mix(in srgb, var(--color-bg-success) 65%, black);
   --reel-light: var(--forge-heat);
   --reel-dot: 0.5px;
   --reel-dot-edge: 1px;

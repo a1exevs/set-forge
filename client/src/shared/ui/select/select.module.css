@@ -35,7 +35,7 @@
 
   &:focus {
     outline: none;
-    border-color: var(--color-primary);
+    border-color: var(--color-border-primary);
     box-shadow: var(--shadow-focus);
   }
 }
@@ -85,7 +85,7 @@
 
   &:focus-visible {
     outline: none;
-    border-color: var(--color-primary);
+    border-color: var(--color-border-primary);
   }
 }
 

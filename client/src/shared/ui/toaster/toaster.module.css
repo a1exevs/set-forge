@@ -110,7 +110,7 @@
 }
 
 .success {
-  border-color: var(--color-success);
+  border-color: var(--color-border-success);
 }
 
 .error {
@@ -118,5 +118,5 @@
 }
 
 .warning {
-  border-color: var(--color-warning);
+  border-color: var(--color-border-warning);
 }

@@ -69,8 +69,8 @@
   height: var(--tabs-bar-badge-size);
   padding: 0 var(--space-1);
   border-radius: var(--radius-full);
-  background-color: var(--color-danger);
-  color: var(--color-on-danger);
+  background-color: var(--color-bg-danger);
+  color: var(--color-text-on-danger);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-bold);
   line-height: var(--tabs-bar-badge-size);

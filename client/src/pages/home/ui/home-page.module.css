@@ -84,7 +84,7 @@
   transition: all var(--duration-base) var(--ease-standard);
 
   &:where(:has(.cardLink:focus-visible)) {
-    outline: var(--border-width-thick) solid var(--color-primary);
+    outline: var(--border-width-thick) solid var(--color-border-primary);
     outline-offset: var(--focus-ring-offset);
   }
 
@@ -128,8 +128,8 @@
 }
 
 .badge {
-  background-color: var(--color-primary);
-  color: var(--color-bg-page);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   font-size: var(--font-size-xs);

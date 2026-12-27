@@ -20,7 +20,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 |---|---|
 | `palette.css` | raw hues `--palette-<family>-<step>` |
 | `theme-dark.css`, `theme-light.css` | the semantic colors and shadows of each theme, on the palette; the same keys in both |
-| `color.css` | semantic colors equal in both themes or built on the theme ones (`--color-on-danger`, `--shadow-focus`) |
+| `color.css` | semantic colors equal in both themes or built on the theme ones (`--color-text-on-danger`, `--shadow-focus`) |
 | `space.css`, `size.css`, `type.css`, `radius.css`, `border.css`, `motion.css`, `opacity.css`, `layer.css` | the theme-independent scales |
 | `viewport.css` | the breakpoints: `@custom-media --viewport-*`, global to every module through `@csstools/postcss-global-data` (`client/vite.config.ts`) |
 
@@ -29,18 +29,25 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 - **Palette** — `--palette-<family>-<step>`: families by purpose, `neutral` (grays) and `accent` (the brand), status
   families by hue (`red`, `green`, `amber`); steps 50–950 run from light to dark, plus `white`. A rebrand changes
   the values, never the names. Only the token files read the palette.
-- **Semantic** — `--color-<element>-<role>[-<state>]`, what components read: bg `page` / `surface` / `raised` /
-  `control` / `hover`, text `default` / `muted` / `subtle` and the status text `primary` / `danger` / `success`,
-  border `default` / `hover` / `danger`; a fill `X` (`primary`, `danger`, `success`, `warning`) with `on-X` for what
-  lies on it.
+- **Semantic** — `--color-<element>-<role>[-<state>]`, what components read. The element says where the color stands,
+  and only there it is used: `bg` in a background, `text` in text, its underline and icons, `border` in a border, an
+  outline or a divider. The `fill` and `stroke` of an SVG shape take any of the three.
+  - `bg`: the layers `page` (a confirm dialog too) / `surface` / `raised`, `inset` (a recess in a card), `control`,
+    `hover`; the fills `primary`, `danger`, `success`; the parts `progress-*`, `skeleton`.
+  - `text`: `default` / `muted` / `subtle`, the status text `primary` / `danger` / `success`, `on-<fill>` for what
+    lies on a fill.
+  - `border`: `default` / `hover`, `primary` (focus, the current one) and the statuses.
+  - `hover` is whatever is highlighted: under the pointer, in keyboard focus, a selected tab.
+  - The same value in two places is two tokens: a new page background must not repaint the text of a button.
 
 ## Contrast
 
 - Every pair the interface draws meets WCAG 2 AA in both themes: 4.5:1 for text, 3:1 for a part of a control (a
   focus ring, a selected or a failed field's border).
 - A fill and the text of the same status are separate tokens: one value seldom carries white on it and also reads
-  on the page (`--color-danger` under `--color-on-danger`, `--color-text-danger` on a card).
-- The pairs are listed in `client/scripts/contrast-pairs.ts`; a pair drawn somewhere new joins the list. What a
+  on the page (`--color-bg-danger` under `--color-text-on-danger`, `--color-text-danger` on a card).
+- The pairs are listed in `client/scripts/contrast-pairs.ts`; a pair drawn somewhere new joins the list, and a color
+  in no pair stands among the exceptions there with its reason. What a
   token pair cannot show — a translucent layer, a mixed color, a local of a module — is caught by axe on the
   rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
   that text is checked by eye.
@@ -103,7 +110,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
 `client/index.html`, `theme_color` and `background_color` in `client/public/manifest.json`; the forge palette is
-repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-primary-subtle` repeats the RGB of
+repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-bg-primary-subtle` repeats the RGB of
 `--palette-accent-400` and `-600` in the theme files. A change of the value changes them too.
 
 ## Related
@@ -122,7 +129,10 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
 | The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |
-| A pair drawn somewhere new is on the list; a fill and its text are separate tokens | ❌ review |
+| Every `--color-*` token is in a pair or among the exceptions | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| A known color drawn on a new background joins the list; a fill and its text are separate tokens | ❌ review |
+| A color token is named by its element and stands only there | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `custom-property-pattern`, `declaration-property-value-disallowed-list` |
+| A color passed through a custom property still stands where its name says | ❌ review |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
 | A token in px only for a physical size | ❌ review |
 | A module defines nothing on `:root`, `html` or `body` | `npm run client:lint` · `client/scripts/check-tokens.ts` |

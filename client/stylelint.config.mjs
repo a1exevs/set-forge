@@ -35,10 +35,21 @@ export default {
     'selector-max-specificity': '0,2,0',
     'no-descending-specificity': true,
     'declaration-no-important': true,
-    // An easing curve is a token (`--ease-*`)
+    // A color token is named by where it stands: --color-<bg | text | border>-<role>
+    'custom-property-pattern': [
+      '^(?!color-(?!(bg|text|border)-))[a-z][a-z0-9]*(-[a-z0-9]+)*$',
+      { message: 'Expected %s in kebab-case, a color as --color-<bg | text | border>-<role>' },
+    ],
+    // An easing curve is a token
     'declaration-property-value-disallowed-list': [
-      { '/^(transition|animation)/': ['/cubic-bezier\\(/'] },
-      { message: 'Expected an --ease-* token in %s instead of %s' },
+      {
+        '/^(transition|animation)/': ['/cubic-bezier\\(/'],
+        // A color stands where its name says; the `fill` and `stroke` of a shape draw any of the three
+        '/^(?!--|fill$|stroke$|background)/': ['/--color-bg-/'],
+        '/^(?!--|fill$|stroke$|color$|caret-color$|text-decoration|-webkit-text-)/': ['/--color-text-/'],
+        '/^(?!--|fill$|stroke$|border|outline|column-rule)/': ['/--color-border-/'],
+      },
+      { message: 'Expected a token meant for %s (an --ease-*, a --color-* of its element) instead of %s' },
     ],
     // A length or a time stands only in a custom property definition, so every number has a name — inside a function
     // too; `%`, `fr`, degrees and shares of the screen say what they are
