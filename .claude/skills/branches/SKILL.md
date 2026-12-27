@@ -220,6 +220,10 @@ its gate line lists — they run without a second question.
   worktree), or, when none has it, `git worktree add <main>/.claude/worktrees/<key> <branch>`; then
   `git -C <that checkout> merge --ff-only origin/<branch>` — then `/pr` there.
 - **First push:** `git push -u origin <branch>` — the upstream is the branch itself.
+- **Push to a branch with an open PR** (`gh pr view --json number,state`) — the refresh of its description (`/pr` §7)
+  goes with it, whatever the commits came from: a remark of the review, a CI fix, a merged base. One gate line, one yes
+  for both: `git push — the review fixes to common/some-changes, then the description of PR #42`.
+  The user named only the push → push, then ask for the refresh.
 - **Wrong branch for a change** (on a protected branch, or the type does not match): say so and propose the branch;
   don't create it on your own.
 - **Coming back:** after a detour (stash → another branch → back), restore with `git stash pop` on the original
