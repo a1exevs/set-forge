@@ -79,7 +79,7 @@
     transform: var(--toast-close-button-transform, none);
     cursor: pointer;
     transition:
-      opacity 100ms,
+      opacity var(--duration-fast),
       background var(--duration-base),
       border-color var(--duration-base);
   }
@@ -106,7 +106,7 @@
 
 .description {
   color: var(--color-text-muted);
-  line-height: 1.4;
+  line-height: var(--line-height-normal);
 }
 
 .success {

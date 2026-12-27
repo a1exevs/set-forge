@@ -19,15 +19,19 @@
   background: var(--forge-surface);
 
   @media (--viewport-md) {
-    width: min(26rem, 100%);
+    --recap-frame-width: 26rem;
+    --recap-frame-radius: 1.75rem;
+    --recap-frame-glow: 0 1.875rem 5rem -1.875rem var(--forge-glow);
+
+    width: min(var(--recap-frame-width), 100%);
     height: auto;
     aspect-ratio: 9 / 16;
     max-height: 90vh;
     max-height: 90dvh;
-    border-radius: 1.75rem;
+    border-radius: var(--recap-frame-radius);
     box-shadow:
       0 0 0 var(--border-width-thin) var(--forge-coal),
-      0 1.875rem 5rem -1.875rem var(--forge-glow);
+      var(--recap-frame-glow);
   }
 }
 

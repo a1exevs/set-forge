@@ -55,7 +55,9 @@
 }
 
 .rowControl {
-  width: 12rem;
+  --settings-control-width: 12rem;
+
+  width: var(--settings-control-width);
 }
 
 @media (--viewport-md) {

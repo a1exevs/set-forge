@@ -41,6 +41,8 @@
 }
 
 .listboxOptions {
+  --select-list-height: 12.5rem;
+
   position: absolute;
   z-index: 10;
   width: 100%;
@@ -49,7 +51,7 @@
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  max-height: 12.5rem;
+  max-height: var(--select-list-height);
   overflow-y: auto;
   padding: var(--space-1);
 
@@ -100,8 +102,10 @@
 
 /* Anchored to the trigger (Floating UI places it and flips it when there is no room below). */
 .compactOptions {
+  --select-trigger-width: var(--button-width, 0rem);
+
   width: max-content;
-  min-width: max(var(--button-width, 0rem), 9rem);
+  min-width: max(var(--select-trigger-width), var(--width-menu));
   margin-top: 0;
 }
 

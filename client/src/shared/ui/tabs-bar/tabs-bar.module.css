@@ -58,17 +58,21 @@
 }
 
 .badge {
+  --tabs-bar-badge-size: 1.125rem;
+  --tabs-bar-badge-top: -0.35rem;
+  --tabs-bar-badge-right: -0.55rem;
+
   position: absolute;
-  top: -0.35rem;
-  right: -0.55rem;
-  min-width: 1.125rem;
-  height: 1.125rem;
+  top: var(--tabs-bar-badge-top);
+  right: var(--tabs-bar-badge-right);
+  min-width: var(--tabs-bar-badge-size);
+  height: var(--tabs-bar-badge-size);
   padding: 0 var(--space-1);
   border-radius: var(--radius-full);
   background-color: var(--color-danger);
   color: var(--color-on-danger);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-bold);
-  line-height: 1.125rem;
+  line-height: var(--tabs-bar-badge-size);
   text-align: center;
 }

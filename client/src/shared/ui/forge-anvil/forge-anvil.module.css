@@ -12,10 +12,12 @@
 }
 
 .edge {
+  --forge-anvil-edge-opacity: 0.8;
+
   stroke: var(--forge-heat);
   stroke-width: 3;
   stroke-linecap: round;
-  opacity: 0.8;
+  opacity: var(--forge-anvil-edge-opacity);
 }
 
 .wire {

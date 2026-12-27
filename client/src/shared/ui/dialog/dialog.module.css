@@ -5,10 +5,12 @@
 }
 
 .dialogBackdrop {
+  --dialog-backdrop-opacity: 0.9;
+
   position: absolute;
   inset: 0;
   background-color: var(--dialog-backdrop, transparent);
-  opacity: 0.9;
+  opacity: var(--dialog-backdrop-opacity);
 
   &[data-closed] {
     opacity: 0;

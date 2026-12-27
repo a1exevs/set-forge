@@ -1,9 +1,11 @@
 .trigger {
+  --user-avatar-menu-size: 2.5rem;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--user-avatar-menu-size);
+  height: var(--user-avatar-menu-size);
   padding: 0;
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-full);
@@ -34,7 +36,7 @@
 
 .items {
   z-index: var(--z-dropdown);
-  min-width: 9rem;
+  min-width: var(--width-menu);
   padding: var(--space-1);
   margin-top: var(--space-1);
   background-color: var(--color-bg-raised);

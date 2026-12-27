@@ -14,7 +14,8 @@
 //  10. a component's own properties (`--button-*` of `src/shared/ui/button/`) are read only by its folder, each in one
 //      place unless the folder sets it itself (CSS or `cssVars`), and every property set outside the token files is
 //      read somewhere;
-//  11. mobile first: a query about width is never negated, so it only adds to the styles of a narrower screen.
+//  11. mobile first: a query about width is never negated, so it only adds to the styles of a narrower screen;
+//  12. a CSS module styles no `:root`, `html` or `body`: a property there is global, whatever component it belongs to.
 
 /** A file of the client: its path relative to the client folder, with `/`, and its text. */
 export type SourceFile = { path: string; source: string };
@@ -42,6 +43,7 @@ const GLOBAL_PREFIXES = [
   '--focus-',
   '--duration-',
   '--ease-',
+  '--opacity-',
   '--z-',
 ];
 const HEIGHT_PROPERTIES = new Set(['height', 'block-size'].flatMap(name => [name, `min-${name}`, `max-${name}`]));
@@ -244,6 +246,18 @@ function negatesWidth(query: string): boolean {
   });
 }
 
+/** The last compound is what a selector styles: `:root.dark` is the root itself, `:root[data-theme='light'] &` is not. */
+function stylesDocumentRoot(selector: string): boolean {
+  const styled = selector
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/g, '')
+    .replace(/:(?:global|where|is)\(|\)/g, '')
+    .trim()
+    .split(/[\s>+~]+/)
+    .at(-1);
+  return /(?<![\w.#-])(?::root|html|body)(?![\w-])/.test(styled ?? '');
+}
+
 export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
   const problems: string[] = [];
   const isTokenFile = (path: string): boolean => path.startsWith(TOKENS_DIR);
@@ -376,6 +390,18 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
             `${where}: @container threshold ${threshold} is no breakpoint value (${[...thresholds].join(', ')})`,
           );
         }
+      }
+    }
+  }
+
+  // 12. locals stay in their component; the document root is fine as a scope: `:root[data-theme='light'] &`
+  for (const { path, bare } of sheets.filter(({ path }) => path.endsWith('.module.css'))) {
+    for (const rule of bare.matchAll(/([^{};\s][^{};]*)\{/g)) {
+      const selectors = (rule[1] ?? '').trim();
+      if (!selectors.startsWith('@') && selectors.split(/,(?![^(]*\))/).some(stylesDocumentRoot)) {
+        problems.push(
+          `${path}:${lineAt(bare, rule.index)}: ${selectors} in a module is global — define it on the component`,
+        );
       }
     }
   }

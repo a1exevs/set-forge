@@ -117,8 +117,11 @@
 
 .textarea {
   composes: fieldDisabled from '@shared/ui/styles/field.module.css';
+
+  --workout-list-form-textarea-height: 3.75rem;
+
   resize: vertical;
-  min-height: 3.75rem;
+  min-height: var(--workout-list-form-textarea-height);
 }
 
 .inputSmall {
@@ -196,12 +199,14 @@
 }
 
 .exerciseNumber {
+  --workout-list-form-number-size: 1.75rem;
+
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   background-color: var(--color-bg-page);
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--workout-list-form-number-size);
+  height: var(--workout-list-form-number-size);
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -254,11 +259,13 @@
   }
 
   .actions {
+    --workout-list-form-action-width: 7.5rem;
+
     justify-content: flex-end;
 
     > * {
       flex: 0 0 auto;
-      min-width: 7.5rem;
+      min-width: var(--workout-list-form-action-width);
     }
   }
 }
@@ -268,7 +275,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 1.8rem;
+  min-height: calc(var(--font-size-2xl) * var(--line-height-tight));
 }
 
 /* Loading: the skeleton fills the first screen and never scrolls */

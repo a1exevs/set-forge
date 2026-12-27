@@ -176,4 +176,36 @@ describe('checkTokens', () => {
       deepStrictEqual(check([page(query)]), []);
     }
   });
+
+  it('12. finds a property a module makes global', () => {
+    const isGlobal = /is global/;
+    for (const root of [
+      ':root',
+      ':global(:root)',
+      "[data-theme='light']:root",
+      ":global(:where(:root[data-theme='light']))",
+      ':global(html)',
+      ':global(body)',
+      '.other, :root',
+      ':root.dark',
+      ':root:not(.dark)',
+    ]) {
+      const card = module(`${root} { --card-width: 1rem; } .card { width: var(--card-width); }`);
+      match(check([card]).join('\n'), isGlobal, root);
+    }
+    for (const scope of [
+      ":global(:where(:root[data-theme='light'])) &",
+      ":global(:where(:root:not([data-theme='light']))) &",
+      ':global(:where(:root, html)) .body',
+      "[data-part='body']",
+      '&:has(:global(body))',
+    ]) {
+      const card = module(`.card { --card-width: 1rem; width: var(--card-width); ${scope} { --card-width: 2rem; } }`);
+      deepStrictEqual(check([card]), [], scope);
+    }
+    match(
+      check([module('.card {\n  gap: 0;\n}\n\n:root {\n  color: inherit;\n}')]).join('\n'),
+      /card\.module\.css:5: :root in/,
+    );
+  });
 });

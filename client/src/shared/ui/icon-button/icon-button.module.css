@@ -23,13 +23,13 @@
 
   /* `aria-disabled` keeps the focus, so a control at an end of its range stays reachable; in flight it is progress */
   &:where([aria-disabled='true']:not([data-progress])) {
-    opacity: var(--icon-button-inactive-opacity, 0.5);
+    opacity: var(--icon-button-inactive-opacity, var(--opacity-disabled));
     cursor: not-allowed;
   }
 
   &[data-disabled],
   &:disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -88,8 +88,8 @@
 
   /* Size */
   &.sm {
-    min-width: 1.75rem;
-    min-height: 1.75rem;
+    min-width: var(--size-icon-button-sm);
+    min-height: var(--size-icon-button-sm);
     padding: 0;
   }
 

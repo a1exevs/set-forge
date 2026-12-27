@@ -6,6 +6,35 @@
   --recap-size-progress: 2.75rem;
   --recap-size-persona: 2.5rem;
   --recap-size-favourite: 2.25rem;
+  --recap-line-height-title: 1.15;
+  --recap-line-height-display: 1.05;
+  --recap-line-height-year: 0.9;
+  --recap-tracking-eyebrow: 0.12em;
+  --recap-tracking-year: -0.04em;
+  --recap-tracking-big: -0.02em;
+
+  /* Its art */
+  --recap-anvil-width: 12rem;
+  --recap-unit-width: 3.5rem;
+  --recap-unit-outline-opacity: 0.6;
+  --recap-card-radius: 1.25rem;
+  --recap-glow-week: 0.5rem;
+  --recap-glow-rank: 0.75rem;
+  --recap-glow-hour: 0.625rem;
+  --recap-rank-size: 1.375rem;
+  --recap-rank-column: 1.75rem;
+  --recap-muscle-column: 5.5rem;
+  --recap-percent-column: 2.75rem;
+  --recap-track-height: 0.875rem;
+  --recap-hours-height: 7.5rem;
+
+  /* Its choreography: the points of the chart appear as the line reaches them */
+  --recap-fill-duration: 0.9s;
+  --recap-grow-duration: 0.7s;
+  --recap-draw-duration: 1s;
+  --recap-point-delay: 0.9s;
+  --recap-link-duration: 0.25s;
+  --recap-link-step: 60ms;
 
   display: flex;
   height: 100%;
@@ -24,7 +53,7 @@
 .eyebrow {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--recap-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--forge-heat);
 }
@@ -32,15 +61,15 @@
 .title {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-extrabold);
-  line-height: 1.15;
+  line-height: var(--recap-line-height-title);
   text-wrap: balance;
 }
 
 .year {
   font-size: var(--recap-size-year);
   font-weight: var(--font-weight-black);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  line-height: var(--recap-line-height-year);
+  letter-spacing: var(--recap-tracking-year);
   font-variant-numeric: tabular-nums;
   background: linear-gradient(180deg, var(--forge-text) 10%, var(--forge-heat) 60%, var(--forge-ember));
   background-clip: text;
@@ -50,8 +79,8 @@
 .big {
   font-size: var(--recap-size-big);
   font-weight: var(--font-weight-black);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: var(--line-height-none);
+  letter-spacing: var(--recap-tracking-big);
   font-variant-numeric: tabular-nums;
   background: linear-gradient(180deg, var(--forge-heat), var(--forge-ember));
   background-clip: text;
@@ -81,7 +110,7 @@
 
 .anvil {
   display: block;
-  width: 12rem;
+  width: var(--recap-anvil-width);
   max-width: 100%;
 }
 
@@ -93,7 +122,7 @@
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
-  border-radius: 1.25rem;
+  border-radius: var(--recap-card-radius);
   border: var(--border-width-thin) solid var(--forge-coal-edge);
   background:
     radial-gradient(120% 80% at 100% 0%, var(--forge-note-bg), transparent 55%),
@@ -161,7 +190,7 @@
 .weekLit {
   composes: week;
   background: var(--forge-ember);
-  box-shadow: 0 0 0.5rem var(--forge-glow);
+  box-shadow: 0 0 var(--recap-glow-week) var(--forge-glow);
 }
 
 .months {
@@ -182,7 +211,7 @@
 .icon {
   position: relative;
   display: block;
-  width: 3.5rem;
+  width: var(--recap-unit-width);
 }
 
 /* The whole unit stays outlined, so even a small share reads as a part of it */
@@ -193,7 +222,7 @@
     fill: none;
     stroke: var(--forge-muted);
     stroke-width: 1.5;
-    opacity: 0.6;
+    opacity: var(--recap-unit-outline-opacity);
   }
 }
 
@@ -204,7 +233,7 @@
   clip-path: inset(calc((1 - var(--recap-share, 1)) * 100%) 0 0 0);
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-fill-up 0.9s ease-out both;
+    animation: recap-fill-up var(--recap-fill-duration) ease-out both;
   }
 }
 
@@ -287,6 +316,7 @@
   --reel-light: var(--forge-heat);
   --reel-dot: 0.5px;
   --reel-dot-edge: 1px;
+  --reel-snow-tile: 0.3125rem;
 
   &::after {
     content: '';
@@ -313,8 +343,8 @@
       linear-gradient(90deg, transparent 46%, var(--reel-light) 46% 54%, transparent 54%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(transparent 44%, var(--reel-light) 44% 56%, transparent 56%) 50% 88% / 44% 52% no-repeat,
       linear-gradient(var(--forge-ember), var(--forge-ember)) 50% 88% / 44% 52% no-repeat,
-      radial-gradient(circle, var(--reel-snow) 0 var(--reel-dot), transparent var(--reel-dot-edge)) 0 0 / 0.3125rem
-        0.3125rem,
+      radial-gradient(circle, var(--reel-snow) 0 var(--reel-dot), transparent var(--reel-dot-edge)) 0 0 /
+        var(--reel-snow-tile) var(--reel-snow-tile),
       var(--reel-night);
   }
 }
@@ -322,7 +352,7 @@
 .favouriteName {
   font-size: var(--recap-size-favourite);
   font-weight: var(--font-weight-black);
-  line-height: 1.05;
+  line-height: var(--recap-line-height-display);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -383,7 +413,7 @@
 
 .rank {
   display: grid;
-  grid-template-columns: 1.75rem 1fr auto;
+  grid-template-columns: var(--recap-rank-column) 1fr auto;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
@@ -398,8 +428,8 @@
 }
 
 .rankDot {
-  width: 1.375rem;
-  height: 1.375rem;
+  width: var(--recap-rank-size);
+  height: var(--recap-rank-size);
   border-radius: var(--radius-full);
   border: var(--border-width-thick) solid var(--forge-coal-edge);
 
@@ -410,7 +440,7 @@
   [data-state='current'] > & {
     border-color: var(--forge-heat);
     background: var(--forge-ember);
-    box-shadow: 0 0 0.75rem var(--forge-ember);
+    box-shadow: 0 0 var(--recap-glow-rank) var(--forge-ember);
   }
 }
 
@@ -457,7 +487,7 @@
 .persona {
   font-size: var(--recap-size-persona);
   font-weight: var(--font-weight-black);
-  line-height: 1.05;
+  line-height: var(--recap-line-height-display);
   text-wrap: balance;
   color: var(--forge-heat);
 }
@@ -469,7 +499,7 @@
 
 .muscleRow {
   display: grid;
-  grid-template-columns: 5.5rem 1fr 2.75rem;
+  grid-template-columns: var(--recap-muscle-column) 1fr var(--recap-percent-column);
   align-items: center;
   gap: var(--space-2);
   font-size: var(--font-size-sm);
@@ -486,7 +516,7 @@
 }
 
 .muscleTrack {
-  height: 0.875rem;
+  height: var(--recap-track-height);
   border-radius: var(--radius-lg);
   background: var(--forge-coal);
   overflow: hidden;
@@ -523,7 +553,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-grow-x 0.7s ease-out both;
+    animation: recap-grow-x var(--recap-grow-duration) ease-out both;
   }
 }
 
@@ -571,7 +601,7 @@
   stroke-dasharray: 1;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-draw 1s ease-out both;
+    animation: recap-draw var(--recap-draw-duration) ease-out both;
   }
 }
 
@@ -579,7 +609,7 @@
   fill: var(--forge-heat);
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-appear 0.3s ease-out 0.9s both;
+    animation: recap-appear var(--duration-slow) ease-out var(--recap-point-delay) both;
   }
 }
 
@@ -589,7 +619,7 @@
   stroke-width: 2;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-appear 0.3s ease-out 1s both;
+    animation: recap-appear var(--duration-slow) ease-out var(--recap-draw-duration) both;
   }
 }
 
@@ -603,7 +633,7 @@
   display: flex;
   align-items: flex-end;
   gap: var(--space-1);
-  height: 7.5rem;
+  height: var(--recap-hours-height);
 }
 
 .hour {
@@ -615,11 +645,11 @@
 
   &[data-peak] {
     background: var(--forge-ember);
-    box-shadow: 0 0 0.625rem var(--forge-glow);
+    box-shadow: 0 0 var(--recap-glow-hour) var(--forge-glow);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-grow-y 0.7s ease-out both;
+    animation: recap-grow-y var(--recap-grow-duration) ease-out both;
   }
 }
 
@@ -641,8 +671,8 @@
   fill: none;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: recap-appear 0.25s ease-out both;
-    animation-delay: calc(var(--recap-index, 0) * 60ms);
+    animation: recap-appear var(--recap-link-duration) ease-out both;
+    animation-delay: calc(var(--recap-index, 0) * var(--recap-link-step));
   }
 }
 

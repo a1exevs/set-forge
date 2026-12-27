@@ -112,7 +112,9 @@
 }
 
 .progressBarWrapper {
-  height: 0.5rem;
+  --workout-mode-bar-height: 0.5rem;
+
+  height: var(--workout-mode-bar-height);
   background-color: var(--color-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -158,7 +160,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: var(--space-1);
-  min-height: 1.8rem;
+  min-height: calc(var(--font-size-2xl) * var(--line-height-tight));
   align-items: center;
 }
 

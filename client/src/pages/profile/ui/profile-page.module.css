@@ -38,10 +38,12 @@
 }
 
 .action {
+  --profile-action-width: 10rem;
+
   display: flex;
 
   > * {
-    min-width: 10rem;
+    min-width: var(--profile-action-width);
   }
 }
 
@@ -56,7 +58,7 @@
 }
 
 .dangerHint {
-  max-width: 28rem;
+  max-width: var(--width-narrow);
   margin: 0;
   text-align: center;
   font-size: var(--font-size-sm);
@@ -115,9 +117,11 @@
 }
 
 .recapAnvil {
+  --profile-recap-anvil-width: 2.25rem;
+
   display: block;
   flex-shrink: 0;
-  width: 2.25rem;
+  width: var(--profile-recap-anvil-width);
 }
 
 .recapLabel {

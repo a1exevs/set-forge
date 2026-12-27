@@ -1,5 +1,7 @@
 .list {
-  width: 17.5rem;
+  --sortable-list-story-width: 17.5rem;
+
+  width: var(--sortable-list-story-width);
 }
 
 .card {
@@ -28,6 +30,6 @@
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
   }
 }

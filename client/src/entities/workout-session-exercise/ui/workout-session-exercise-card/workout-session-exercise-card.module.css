@@ -110,7 +110,9 @@
 }
 
 .progressBarContainer {
-  height: 0.75rem;
+  --workout-session-exercise-card-bar-height: 0.75rem;
+
+  height: var(--workout-session-exercise-card-bar-height);
   background-color: var(--color-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -150,7 +152,7 @@
   .exerciseCard {
     &:hover {
       border-color: var(--color-primary);
-      transform: translateY(-0.125rem);
+      transform: translateY(calc(var(--space-0-5) * -1));
       box-shadow: var(--shadow-md);
     }
   }

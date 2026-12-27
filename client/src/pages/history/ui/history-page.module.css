@@ -160,7 +160,9 @@
 }
 
 .sentinel {
-  height: 0.0625rem;
+  --history-sentinel-height: 1px;
+
+  height: var(--history-sentinel-height);
 }
 
 /* The rows of the next page continue the list at its own spacing */
