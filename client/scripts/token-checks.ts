@@ -27,8 +27,8 @@ type Declaration = { property: string; value: string; line: number; block: numbe
 
 export const TOKENS_DIR = 'src/shared/ui/styles/tokens/';
 const SHARED_UI_DIR = 'src/shared/ui/';
-// Set by a library on its own elements: Headless UI gives an anchored panel the width of its trigger.
-const VENDOR_PROPERTIES = new Set(['--button-width', '--input-width']);
+// Shared with a library: Headless UI gives an anchored panel the width of its trigger and reads its edge padding.
+const VENDOR_PROPERTIES = new Set(['--button-width', '--input-width', '--anchor-padding']);
 const GLOBAL_PREFIXES = [
   '--palette-',
   '--color-',
@@ -466,7 +466,7 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
     }
   }
   for (const [name, paths] of setIn) {
-    if (!reads.has(name)) {
+    if (!reads.has(name) && !VENDOR_PROPERTIES.has(name)) {
       for (const path of [...paths].filter(path => !isTokenFile(path))) {
         problems.push(`${path}: ${name} is set but read nowhere — a typo, or a property its reader dropped`);
       }

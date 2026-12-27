@@ -102,6 +102,8 @@
 
 /* Anchored to the trigger (Floating UI places it and flips it when there is no room below). */
 .compactOptions {
+  /* Headless UI's own property: an anchored list keeps this far from the edges of the screen */
+  --anchor-padding: var(--size-safe-widest);
   --select-trigger-width: var(--button-width, 0rem);
 
   width: max-content;

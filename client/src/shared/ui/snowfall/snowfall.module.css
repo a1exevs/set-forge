@@ -21,6 +21,7 @@
 .flake {
   --snow-fall-duration: var(--snow-duration, 10s);
   --snow-fall-delay: var(--snow-delay, 0s);
+  --snow-fall-sway: var(--snow-sway, 0px);
 
   position: absolute;
   top: calc(var(--space-4) * -1);
@@ -40,7 +41,7 @@
   }
 
   25% {
-    transform: translate3d(var(--snow-sway, 0), 26vh, 0);
+    transform: translate3d(var(--snow-fall-sway), 26vh, 0);
   }
 
   50% {
@@ -48,7 +49,7 @@
   }
 
   75% {
-    transform: translate3d(calc(var(--snow-sway, 0) * -1), 78vh, 0);
+    transform: translate3d(calc(var(--snow-fall-sway) * -1), 78vh, 0);
   }
 
   100% {

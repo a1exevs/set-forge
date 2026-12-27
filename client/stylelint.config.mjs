@@ -43,13 +43,18 @@ export default {
     // An easing curve is a token
     'declaration-property-value-disallowed-list': [
       {
+        // The safe area is read through --size-safe-*, whose fallback carries a unit
+        '/^(?!--size-safe-)/': ['/env\\(/'],
         '/^(transition|animation)/': ['/cubic-bezier\\(/'],
         // A color stands where its name says; the `fill` and `stroke` of a shape draw any of the three
         '/^(?!--|fill$|stroke$|background)/': ['/--color-bg-/'],
         '/^(?!--|fill$|stroke$|color$|caret-color$|text-decoration|-webkit-text-)/': ['/--color-text-/'],
         '/^(?!--|fill$|stroke$|border|outline|column-rule)/': ['/--color-border-/'],
       },
-      { message: 'Expected a token meant for %s (an --ease-*, a --color-* of its element) instead of %s' },
+      {
+        message:
+          'Expected a token meant for %s (an --ease-*, a --size-safe-*, a --color-* of its element) instead of %s',
+      },
     ],
     // A length or a time stands only in a custom property definition, so every number has a name — inside a function
     // too; `%`, `fr`, degrees and shares of the screen say what they are

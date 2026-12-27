@@ -30,6 +30,9 @@
 }
 
 .items {
+  /* Headless UI's own property: an anchored list keeps this far from the edges of the screen */
+  --anchor-padding: var(--size-safe-widest);
+
   z-index: var(--z-dropdown);
   min-width: var(--width-menu);
   padding: var(--space-1);

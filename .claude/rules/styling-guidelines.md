@@ -106,6 +106,10 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
   toolbar shows; `dvh` follows it, and `vh` stays the fallback for the build targets without `dvh`. A block at
   least the screen high composes `screenHeight` (`screen-height.module.css`); the pair is written out only where
   the property, the share or a condition differs.
+- The page runs under the system's bars (`viewport-fit=cover`): `#root` keeps its content inside the safe area, so a
+  block as high as the screen takes `--size-safe-top` and `--size-safe-bottom` off. What is `position: fixed` or in a
+  portal is not held by `#root`: its content adds `--size-safe-*` itself, a layer over the whole screen (a backdrop, the
+  snow) stays edge to edge.
 - The prefix notation (`min-width:`): Safari 16 of the build targets (`build.target` in `client/vite.config.ts`)
   has no range syntax.
 
@@ -124,6 +128,7 @@ camelCase in `.module.css`: `.container`, `.primaryButton`, `.cardHeader` — no
 | Mobile first: no `max-width` and no `not` in a query about width | `npm run client:lint` · stylelint `media-feature-name-disallowed-list` · `client/scripts/check-tokens.ts` |
 | The styles outside a query are the phone's | ❌ review |
 | A screen height in `vh` is followed by its `dvh` | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| A screen-high block, a fixed element and a portal's content stay inside the safe area | ❌ review |
 | An adaptive component queries a container on its own `.root`; a hover effect asks for hover, not width | ❌ review |
 | At most `0,2,0`, no `!important`, overrides in source order | `npm run client:lint` · stylelint `selector-max-specificity` · stylelint `no-descending-specificity` · stylelint `declaration-no-important` |
 | No `className` / `style` on `Button` and `IconButton` | `npm run client:test:unit` · `client/src/shared/ui/button/specs/button.spec.unit.tsx` · `client/src/shared/ui/icon-button/specs/icon-button.spec.unit.tsx` |

@@ -152,6 +152,7 @@ describe('checkTokens', () => {
 
     it('leaves the properties of a library alone', () => {
       deepStrictEqual(check([button, module('.options { min-width: var(--button-width, 0rem); }')]), []);
+      deepStrictEqual(check([module('.options { --anchor-padding: var(--space-1, 0rem); }')]), []);
     });
   });
 

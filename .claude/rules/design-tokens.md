@@ -59,6 +59,8 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   `--border-width-*`, `--shadow-*`, `--duration-*`, `--ease-*`, `--opacity-*`, `--z-*`.
 - Layout sizes by meaning: `--size-*` (touch target, controls, bars), `--width-*` (content columns, menus). A control
   is never smaller than 24px (WCAG 2.5.8, AA); `--size-touch-target` is the default for touch.
+- The safe area of a phone (the notch, the gesture bar): `--size-safe-*`, the only readers of `env()`. The fallback is
+  `0px`, not `0`: a bare zero inside `calc()` is a number, and a length plus a number drops the whole declaration.
 - Breakpoints: `--viewport-sm` / `-md` / `-lg` in em; a `@container` threshold takes one of their values, so both
   kinds of query share one scale.
 - A value put on a token is snapped to the nearest step, and the change is listed where the work is planned; a
@@ -132,6 +134,7 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-
 | Every `--color-*` token is in a pair or among the exceptions | `npm run client:lint` · `client/scripts/check-tokens.ts` |
 | A known color drawn on a new background joins the list; a fill and its text are separate tokens | ❌ review |
 | A color token is named by its element and stands only there | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `custom-property-pattern`, `declaration-property-value-disallowed-list` |
+| `env()` only in the `--size-safe-*` tokens | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `declaration-property-value-disallowed-list` |
 | A color passed through a custom property still stands where its name says | ❌ review |
 | Names by the levels and scales above; a local named after its owner | ❌ review |
 | A token in px only for a physical size | ❌ review |

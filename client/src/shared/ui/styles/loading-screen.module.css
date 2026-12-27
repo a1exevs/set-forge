@@ -6,8 +6,8 @@
   --loading-screen-fade-height: 3rem;
 
   position: relative;
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - var(--size-safe-top) - var(--size-safe-bottom));
+  height: calc(100dvh - var(--size-safe-top) - var(--size-safe-bottom));
   overflow: hidden;
 
   &::after {

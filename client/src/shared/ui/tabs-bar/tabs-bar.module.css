@@ -7,7 +7,7 @@
   display: flex;
   align-items: stretch;
   justify-content: space-around;
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding: 0 var(--size-safe-right) var(--size-safe-bottom) var(--size-safe-left);
   background-color: var(--color-bg-surface);
   border-top: var(--border-width-thin) solid var(--color-border-default);
 }

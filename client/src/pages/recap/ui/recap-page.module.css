@@ -6,6 +6,9 @@
   justify-content: center;
   align-items: center;
   background: var(--forge-bg);
+
+  /* Past its own box too: the page stands inside the safe area, and the strips around it would show the app */
+  box-shadow: 0 0 0 100vmax var(--forge-bg);
   color: var(--forge-text);
 }
 
@@ -13,10 +16,11 @@
 .frame {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - var(--size-safe-top) - var(--size-safe-bottom));
+  height: calc(100dvh - var(--size-safe-top) - var(--size-safe-bottom));
   overflow: hidden;
   background: var(--forge-surface);
+  box-shadow: 0 0 0 100vmax var(--forge-surface);
 
   @media (--viewport-md) {
     --recap-frame-width: 26rem;

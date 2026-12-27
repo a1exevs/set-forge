@@ -6,6 +6,8 @@
 /* Sonner injects its own z-index after this sheet, at one class weight: the attribute outweighs it */
 .toaster[data-sonner-toaster] {
   z-index: var(--z-toaster);
+  margin-bottom: var(--size-safe-bottom);
+  margin-left: var(--size-safe-left);
 }
 
 .toast {
