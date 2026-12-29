@@ -1,4 +1,3 @@
 - button "primary" [disabled]
 - button "secondary" [disabled]
 - button "danger" [disabled]
-- button "accent" [disabled]

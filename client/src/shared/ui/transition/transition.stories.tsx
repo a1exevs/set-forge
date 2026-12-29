@@ -4,7 +4,7 @@ import { FC, ReactElement, useState } from 'react';
 import { Caption, Row, Stack, withFrame } from 'storybook-dir/showcase';
 
 import Transition from './transition';
-import classes from './transition.stories.module.scss';
+import classes from './transition.stories.module.css';
 import Button from '../button/button';
 
 const meta: Meta<typeof Transition> = {

@@ -1,0 +1,66 @@
+.dialogRoot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+}
+
+.dialogBackdrop {
+  --dialog-backdrop-opacity: 0.9;
+
+  position: absolute;
+  inset: 0;
+  background-color: var(--dialog-backdrop, transparent);
+  opacity: var(--dialog-backdrop-opacity);
+
+  &[data-closed] {
+    opacity: 0;
+  }
+
+  &[data-enter],
+  &[data-leave] {
+    transition: opacity var(--duration-slow) var(--ease-standard);
+  }
+}
+
+.dialogOverlay {
+  position: fixed;
+  inset: var(--size-safe-top) var(--size-safe-right) var(--size-safe-bottom) var(--size-safe-left);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.dialogPanel {
+  position: relative;
+  z-index: 1;
+  max-width: 95vw;
+  max-height: calc(95vh - var(--size-safe-top) - var(--size-safe-bottom));
+  max-height: calc(95dvh - var(--size-safe-top) - var(--size-safe-bottom));
+  overflow: auto;
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-closed] {
+    opacity: 0;
+  }
+
+  &[data-enter],
+  &[data-leave] {
+    transition: opacity var(--duration-slow) var(--ease-standard);
+  }
+}
+
+@media (--viewport-sm) {
+  .dialogOverlay {
+    padding: var(--space-4);
+  }
+
+  .dialogPanel {
+    max-width: 90vw;
+    max-height: calc(90vh - var(--size-safe-top) - var(--size-safe-bottom));
+    max-height: calc(90dvh - var(--size-safe-top) - var(--size-safe-bottom));
+  }
+}

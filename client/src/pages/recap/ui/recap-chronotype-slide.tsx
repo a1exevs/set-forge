@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import { RECAP_HOUR_TICKS, type RecapChronotypeView, type RecapHourColumn } from '../lib/recap-chart-slides';
 
 type Props = {

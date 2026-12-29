@@ -5,7 +5,7 @@ import { FC, Fragment } from 'react';
 import type { Translate } from '@shared/lib';
 import { BrandWordmark, LanguageSelect } from '@shared/ui';
 
-import classes from './legal-document.module.scss';
+import classes from './legal-document.module.css';
 import type { LegalBlock, LegalContent, LegalLink, LegalSection, LegalText } from '../model/legal-content';
 
 type LegalRichTextProps = { text: LegalText };
@@ -56,7 +56,7 @@ const LegalDocument: FC<Props> = ({ t, doc, effectiveDate, onBack }) => {
             </button>
             <LanguageSelect variant="compact" ariaLabel={t('language.label')} />
           </div>
-          <BrandWordmark title="Set Forge" titleAs="h1" className={classes.wordmark} />
+          <BrandWordmark title="Set Forge" titleAs="h1" />
           <h2 className={classes.title}>{doc.title}</h2>
           <p className={classes.effective}>
             {doc.effectiveLabel}: {effectiveDate}

@@ -1,0 +1,21 @@
+/* A phone-sized box for the player: it fills its container and the story gives it one. */
+.phone {
+  --story-device-width: 320px;
+  --story-device-height: 568px;
+
+  width: var(--story-device-width);
+  height: var(--story-device-height);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+}
+
+.slide {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-8);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+}

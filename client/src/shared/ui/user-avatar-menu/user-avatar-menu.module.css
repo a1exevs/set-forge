@@ -1,0 +1,73 @@
+.trigger {
+  --user-avatar-menu-size: 2.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--user-avatar-menu-size);
+  height: var(--user-avatar-menu-size);
+  padding: 0;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-none);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-hover],
+  &[data-focus] {
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-border-hover);
+  }
+}
+
+.letter {
+  user-select: none;
+}
+
+.items {
+  /* Headless UI's own property: an anchored list keeps this far from the edges of the screen */
+  --anchor-padding: var(--size-safe-widest);
+
+  z-index: var(--z-dropdown);
+  min-width: var(--width-menu);
+  padding: var(--space-1);
+  margin-top: var(--space-1);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.item {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-default);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-standard);
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-hover],
+  &[data-focus] {
+    background-color: var(--color-bg-hover);
+  }
+}

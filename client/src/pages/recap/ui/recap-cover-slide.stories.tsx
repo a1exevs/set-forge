@@ -9,7 +9,7 @@ import {
 } from 'storybook-dir/helpers';
 
 import RecapCoverSlide from './recap-cover-slide';
-import pageClasses from './recap-page.module.scss';
+import pageClasses from './recap-page.module.css';
 
 const meta = {
   title: 'Pages/RecapCoverSlide',

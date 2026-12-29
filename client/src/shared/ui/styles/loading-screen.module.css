@@ -1,0 +1,23 @@
+/*
+ * The loading state of a page: it fills the first screen and never scrolls, and the cut at the bottom fades into
+ * the page. `--loading-screen-fade-bottom` is where the fade ends — above a fixed bottom bar, or the screen's bottom.
+ */
+.loadingScreen {
+  --loading-screen-fade-height: 3rem;
+
+  position: relative;
+  height: calc(100vh - var(--size-safe-top) - var(--size-safe-bottom));
+  height: calc(100dvh - var(--size-safe-top) - var(--size-safe-bottom));
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--loading-screen-fade-bottom, 0);
+    height: var(--loading-screen-fade-height);
+    background: linear-gradient(to bottom, transparent, var(--color-bg-page));
+    pointer-events: none;
+  }
+}

@@ -4,7 +4,7 @@ import { FC } from 'react';
 
 import { ForgeAnvil, IconButton } from '@shared/ui';
 
-import classes from './recap-banner.module.scss';
+import classes from './recap-banner.module.css';
 
 type Props = {
   eyebrow: string;
@@ -22,11 +22,15 @@ type Props = {
 const RecapBanner: FC<Props> = ({ eyebrow, title, openLabel, openName, closeLabel, animate, onClose }) => (
   <div className={classes.reveal} data-animate={animate || undefined}>
     <section className={classes.banner} aria-label={eyebrow}>
-      <IconButton className={classes.close} size="sm" aria-label={closeLabel} onClick={onClose}>
-        <X size={16} aria-hidden />
-      </IconButton>
+      <div className={classes.close}>
+        <IconButton variant="inherit" size="sm" aria-label={closeLabel} onClick={onClose}>
+          <X size={16} aria-hidden />
+        </IconButton>
+      </div>
       <div className={classes.body}>
-        <ForgeAnvil className={classes.anvil} />
+        <span className={classes.anvil}>
+          <ForgeAnvil />
+        </span>
         <div className={classes.text}>
           <p className={classes.eyebrow}>{eyebrow}</p>
           <p className={classes.title}>{title}</p>

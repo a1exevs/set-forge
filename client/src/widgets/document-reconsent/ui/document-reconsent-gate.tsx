@@ -4,7 +4,7 @@ import { ChangeEvent, FC } from 'react';
 import { type Progress, Trans, type Translate } from '@shared/lib';
 import { Button, Dialog } from '@shared/ui';
 
-import classes from './document-reconsent-gate.module.scss';
+import classes from './document-reconsent-gate.module.css';
 
 type Props = {
   t: Translate;
@@ -84,20 +84,10 @@ const DocumentReconsentGate: FC<Props> = ({
         {isError && <p className={classes.error}>{t('reconsent.acceptFailed')}</p>}
 
         <div className={classes.actions}>
-          <Button
-            variant="secondary"
-            progress={logoutProgress}
-            onClick={(): void => onLogout()}
-            className={classes.action}
-          >
+          <Button variant="secondary" progress={logoutProgress} onClick={(): void => onLogout()}>
             {t('common.logOut')}
           </Button>
-          <Button
-            progress={acceptProgress}
-            onClick={(): void => onAccept()}
-            disabled={!consent || !termsAccepted}
-            className={classes.action}
-          >
+          <Button progress={acceptProgress} onClick={(): void => onAccept()} disabled={!consent || !termsAccepted}>
             {t('reconsent.accept')}
           </Button>
         </div>

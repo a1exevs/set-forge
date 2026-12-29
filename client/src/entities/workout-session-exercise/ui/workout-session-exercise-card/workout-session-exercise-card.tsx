@@ -1,9 +1,10 @@
+import { Check } from 'lucide-react';
 import { FC, KeyboardEvent } from 'react';
 
 import { cssVars, formatNumber, type Language, type Translate } from '@shared/lib';
 import { Transition } from '@shared/ui';
 
-import classes from './workout-session-exercise-card.module.scss';
+import classes from './workout-session-exercise-card.module.css';
 import type { WorkoutSessionExercise } from '../../model/workout-session-exercise';
 
 type Props = {
@@ -32,6 +33,8 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   onActivate,
   onKeyDown,
 }) => {
+  const hint = isFinished ? t('workoutSession.card.notFinished') : t('workoutSession.card.hint');
+
   return (
     <div
       className={`${classes.exerciseCard} ${isCompleted ? classes.completed : ''}`}
@@ -89,7 +92,17 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         />
       </div>
 
-      {!isCompleted && !isFinished && <p className={classes.hint}>{t('workoutSession.card.hint')}</p>}
+      {/* A line in every state: the cards below would jump if it came and went */}
+      <p className={`${classes.status} ${isCompleted ? classes.statusCompleted : ''}`}>
+        {isCompleted ? (
+          <>
+            <Check size={14} aria-hidden />
+            {t('workoutSession.card.completed')}
+          </>
+        ) : (
+          hint
+        )}
+      </p>
     </div>
   );
 };

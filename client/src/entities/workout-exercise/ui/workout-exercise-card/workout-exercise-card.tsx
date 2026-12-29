@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { formatNumber, type Language, type Translate } from '@shared/lib';
 
-import classes from './workout-exercise-card.module.scss';
+import classes from './workout-exercise-card.module.css';
 import { muscleGroupLabel } from '../../model/muscle-group';
 import type { WorkoutExercise } from '../../model/workout-exercise';
 

@@ -8,7 +8,7 @@ import {
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
 
-import pageClasses from './recap-page.module.scss';
+import pageClasses from './recap-page.module.css';
 import RecapSparks from './recap-sparks-logic-layer';
 
 const meta = {

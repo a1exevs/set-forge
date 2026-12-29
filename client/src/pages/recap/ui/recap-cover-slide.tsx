@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { ForgeAnvil } from '@shared/ui';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 
 type Props = {
   year: number;
@@ -14,7 +14,9 @@ type Props = {
 /** The opening slide: the year over an anvil strung with lights. */
 const RecapCoverSlide: FC<Props> = ({ year, title, subtitle, hint }) => (
   <div className={`${classes.slide} ${classes.cover}`}>
-    <ForgeAnvil className={classes.anvil} />
+    <span className={classes.anvil}>
+      <ForgeAnvil />
+    </span>
     <p className={classes.year}>{year}</p>
     <h1 className={classes.title}>{title}</h1>
     <p className={classes.sub}>{subtitle}</p>

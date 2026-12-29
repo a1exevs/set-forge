@@ -1,0 +1,57 @@
+.wordmark {
+  --wordmark-line-height: 1.1;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.center {
+  justify-content: center;
+}
+
+.icon {
+  --wordmark-icon-height: 2.5rem;
+
+  display: block;
+  height: var(--wordmark-icon-height);
+  width: auto;
+  flex-shrink: 0;
+}
+
+.title {
+  /* The brand lettering: white with a blue glow; the dark stroke only where it is the edge, on the light page */
+  --wordmark-fill: #fefefe;
+  --wordmark-stroke: #070606;
+  --wordmark-glow: rgb(96 165 250 / 70%);
+  --wordmark-stroke-width: 0;
+  --wordmark-size: clamp(1rem, 4vw, 1.35rem);
+  --wordmark-tracking: 0.06em;
+  --wordmark-shadow: 0 0.25rem 0.625rem var(--wordmark-glow);
+
+  color: var(--wordmark-fill);
+  font-size: var(--wordmark-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--wordmark-tracking);
+  line-height: var(--wordmark-line-height);
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--wordmark-stroke-width) var(--wordmark-stroke);
+  paint-order: stroke fill;
+  text-shadow: var(--wordmark-shadow);
+  white-space: nowrap;
+  margin: 0;
+
+  :global(:where(:root[data-theme='light'])) & {
+    --wordmark-stroke-width: 1.5px;
+  }
+}
+
+.leadingTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-default);
+  line-height: var(--wordmark-line-height);
+  white-space: nowrap;
+}

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
 import RecapCountUp from './recap-count-up-logic-layer';
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import {
   RECAP_PROGRESS_CHART,
   type RecapChartPoint,

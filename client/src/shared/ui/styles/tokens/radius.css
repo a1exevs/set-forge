@@ -1,0 +1,10 @@
+:root {
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* A circle on a square box, a pill on a wide one */
+  --radius-full: 9999px;
+}

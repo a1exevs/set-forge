@@ -9,7 +9,7 @@ import { BrandWordmark } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HistoryPageSkeleton from './history-page-skeleton';
-import classes from './history-page.module.scss';
+import classes from './history-page.module.css';
 
 type Props = {
   t: Translate;

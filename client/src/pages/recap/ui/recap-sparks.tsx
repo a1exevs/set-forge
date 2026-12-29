@@ -1,6 +1,6 @@
 import { FC, RefObject } from 'react';
 
-import classes from './recap-page.module.scss';
+import classes from './recap-page.module.css';
 
 type Props = {
   canvasRef: RefObject<HTMLCanvasElement>;

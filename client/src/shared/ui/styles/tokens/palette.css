@@ -1,0 +1,29 @@
+/* Raw hues, read only by the theme files; families by purpose so a rebrand changes values, never names */
+:root {
+  --palette-white: #fff;
+  --palette-neutral-50: #f9fafb;
+  --palette-neutral-100: #f3f4f6;
+  --palette-neutral-200: #e5e7eb;
+  --palette-neutral-300: #d1d5db;
+  --palette-neutral-400: #acb2bc;
+  --palette-neutral-500: #656c7a;
+  --palette-neutral-600: #4b5563;
+  --palette-neutral-700: #374151;
+  --palette-neutral-750: #2d3748;
+  --palette-neutral-800: #1f2937;
+  --palette-neutral-900: #111827;
+  --palette-accent-400: #60a5fa;
+  --palette-accent-500: #3b82f6;
+  --palette-accent-600: #2563eb;
+  --palette-accent-700: #1d4ed8;
+  --palette-red-300: #fca5a5;
+  --palette-red-400: #f87171;
+  --palette-red-600: #dc2626;
+  --palette-red-700: #b91c1c;
+  --palette-green-400: #34d399;
+  --palette-green-500: #10b981;
+  --palette-green-600: #059669;
+  --palette-green-700: #047857;
+  --palette-amber-400: #fbbf24;
+  --palette-amber-500: #f59e0b;
+}

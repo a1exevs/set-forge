@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 
 type Props = {
   eyebrow: string;

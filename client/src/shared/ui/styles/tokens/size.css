@@ -1,0 +1,32 @@
+/* Sizes by meaning: controls, fixed bars, content columns and menus */
+:root {
+  /* A comfortable touch target (WCAG 2.5.5 AAA, Apple HIG); AA 2.5.8 needs 24px */
+  --size-touch-target: 44px;
+  --size-control-sm: 36px;
+  --size-control-lg: 52px;
+  --size-fab: 56px;
+  --size-tabs-bar: 3.5rem;
+  --size-checkbox: 1rem;
+
+  /* The `sm` IconButton stands inside a field, so it grows with the field's text */
+  --size-icon-button-sm: 1.75rem;
+
+  /* What the system covers at the edges of a phone: the notch, the gesture bar. `0px`: calc() adds only lengths */
+  --size-safe-top: env(safe-area-inset-top, 0px);
+  --size-safe-right: env(safe-area-inset-right, 0px);
+  --size-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --size-safe-left: env(safe-area-inset-left, 0px);
+
+  /* For what takes one number for all four sides: the padding of an anchored menu */
+  --size-safe-widest: max(var(--size-safe-top), var(--size-safe-right), var(--size-safe-bottom), var(--size-safe-left));
+
+  /* Content columns */
+  --width-content: 50rem;
+  --width-prose: 45rem;
+  --width-form: 37.5rem;
+  --width-dialog: 31.25rem;
+  --width-narrow: 25rem;
+
+  /* The narrowest a menu gets */
+  --width-menu: 9rem;
+}

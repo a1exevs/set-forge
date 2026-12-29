@@ -9,9 +9,9 @@ import {
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
 
-import pageClasses from './recap-page.module.scss';
+import pageClasses from './recap-page.module.css';
 import RecapSummarySlide from './recap-summary-slide';
-import storyClasses from './recap-summary-slide.stories.module.scss';
+import storyClasses from './recap-summary-slide.stories.module.css';
 import { RECAP_POSTER_TEXTS, renderRecapPoster } from '../lib/recap-poster';
 import type { RecapSummary } from '../lib/recap-summary';
 

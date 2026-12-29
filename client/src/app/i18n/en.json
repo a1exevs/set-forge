@@ -423,9 +423,11 @@
   },
   "workoutSession": {
     "card": {
+      "completed": "Completed",
       "hint": "Double tap to mark a set",
       "label_one": "{{name}}: {{completed}} of {{count}} set",
-      "label_other": "{{name}}: {{completed}} of {{count}} sets"
+      "label_other": "{{name}}: {{completed}} of {{count}} sets",
+      "notFinished": "Not finished"
     }
   }
 }

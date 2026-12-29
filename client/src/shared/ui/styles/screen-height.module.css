@@ -1,0 +1,5 @@
+/* At least the visible screen inside its safe area: `dvh` follows a phone browser's toolbar, `vh` is the fallback without `dvh` */
+.screenHeight {
+  min-height: calc(100vh - var(--size-safe-top) - var(--size-safe-bottom));
+  min-height: calc(100dvh - var(--size-safe-top) - var(--size-safe-bottom));
+}

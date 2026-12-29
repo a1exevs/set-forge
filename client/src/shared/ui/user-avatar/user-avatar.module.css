@@ -1,0 +1,20 @@
+.avatar {
+  --user-avatar-size: 4.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--user-avatar-size);
+  height: var(--user-avatar-size);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-default);
+}
+
+.letter {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+  user-select: none;
+}

@@ -5,7 +5,7 @@ import { type FC, type PropsWithChildren, useLayoutEffect } from 'react';
 import { dictionaries } from 'src/app/i18n/dictionaries';
 import { initI18n, isLanguage, LANGUAGES, type Theme, useLanguageStore, useThemeStore } from 'src/shared/lib';
 
-import 'src/app/styles/global.scss';
+import 'src/app/styles/global.css';
 
 initI18n(dictionaries);
 
@@ -68,7 +68,7 @@ const preview: Preview = {
       },
     },
     theme: {
-      description: 'Colour theme',
+      description: 'Color theme',
       toolbar: {
         title: 'Theme',
         icon: 'mirror',

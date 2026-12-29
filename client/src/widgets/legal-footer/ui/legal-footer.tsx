@@ -3,7 +3,7 @@ import { FC } from 'react';
 
 import type { Translate } from '@shared/lib';
 
-import classes from './legal-footer.module.scss';
+import classes from './legal-footer.module.css';
 
 type Props = {
   t: Translate;

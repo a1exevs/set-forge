@@ -18,10 +18,9 @@ type Props = {
   onMove: (from: number, to: number) => void;
   renderItem: (id: string, index: number, handle: SortableHandle) => ReactNode;
   disabled?: boolean;
-  className?: string;
 };
 
-const SortableListLogicLayer: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false, className }) => {
+const SortableListLogicLayer: FC<Props> = ({ itemIds, onMove, renderItem, disabled = false }) => {
   // A few pixels before a drag starts: a tap on the handle stays a tap
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -47,7 +46,6 @@ const SortableListLogicLayer: FC<Props> = ({ itemIds, onMove, renderItem, disabl
     <SortableList
       itemIds={itemIds}
       disabled={disabled}
-      className={className}
       sensors={sensors}
       modifiers={[lockToVerticalAxis]}
       announcements={silentAnnouncements}

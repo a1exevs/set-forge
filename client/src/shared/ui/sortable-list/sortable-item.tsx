@@ -3,7 +3,7 @@ import { FC, ReactNode } from 'react';
 
 import { cssVars } from '@shared/lib';
 
-import classes from './sortable-list.module.scss';
+import classes from './sortable-list.module.css';
 
 /** What an item's drag handle takes: its element, the pointer listeners (none while disabled) and the drag state. */
 export type SortableHandle = {

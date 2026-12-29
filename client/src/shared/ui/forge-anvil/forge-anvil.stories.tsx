@@ -1,17 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Decorator, Meta, StoryObj } from '@storybook/react';
+import type { ReactElement } from 'react';
 
 import { withFrame } from 'storybook-dir/showcase';
 
 import ForgeAnvil from './forge-anvil';
-import classes from './forge-anvil.stories.module.scss';
+import classes from './forge-anvil.stories.module.css';
+
+// The anvil takes the width of its parent: the story gives it the box a caller would
+const withBox: Decorator = (Story): ReactElement => (
+  <div className={classes.anvil}>
+    <Story />
+  </div>
+);
 
 const meta = {
   title: 'Shared/ForgeAnvil',
   component: ForgeAnvil,
-  args: { className: classes.anvil },
-  decorators: [withFrame],
+  decorators: [withBox, withFrame],
   parameters: {
-    docs: { description: { component: 'An anvil strung with lights in the forge palette; sized by its caller.' } },
+    docs: { description: { component: 'An anvil strung with lights in the forge palette; as wide as its parent.' } },
   },
 } satisfies Meta<typeof ForgeAnvil>;
 

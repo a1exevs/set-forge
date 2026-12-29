@@ -1,0 +1,5 @@
+.anvil {
+  --forge-anvil-story-width: 12rem;
+
+  width: var(--forge-anvil-story-width);
+}

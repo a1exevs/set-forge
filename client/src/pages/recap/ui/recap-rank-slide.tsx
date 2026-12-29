@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import classes from './recap-slide.module.scss';
+import classes from './recap-slide.module.css';
 import type { RecapRankStep, RecapRankView } from '../lib/recap-number-slides';
 
 type Props = {

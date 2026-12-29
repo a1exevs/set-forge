@@ -1,0 +1,58 @@
+/*
+ * The progress of an action control (`data-progress` = `pending` | `shown` | `locked`): the label fades out but keeps
+ * the size, an indicator spins in the center. `.label` and `.indicator` are the classes of the parts it renders.
+ */
+.actionProgress {
+  --action-progress-icon-size: 1.125rem;
+  --action-progress-turn: 0.8s;
+
+  position: relative;
+
+  & .label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  & .indicator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    & :where(svg) {
+      width: var(--action-progress-icon-size);
+      height: var(--action-progress-icon-size);
+      animation: spin var(--action-progress-turn) linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  &[data-progress='pending'],
+  &[data-progress='shown'] {
+    cursor: progress;
+  }
+
+  /* Held by another action of its group: looks as disabled as it is */
+  &[data-progress='locked'] {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  &:where([data-progress='shown']) .label {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

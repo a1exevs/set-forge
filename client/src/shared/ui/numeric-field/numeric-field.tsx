@@ -1,7 +1,7 @@
 import { Description, Field, Input, Label } from '@headlessui/react';
 import { ChangeEvent, FC, FocusEvent } from 'react';
 
-import classes from './numeric-field.module.scss';
+import classes from './numeric-field.module.css';
 
 type Props = {
   label: string;

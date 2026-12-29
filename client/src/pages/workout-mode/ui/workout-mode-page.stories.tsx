@@ -36,6 +36,7 @@ const renderWorkoutModePage = (session: WorkoutSession | null) => (): ReturnType
 
 const renderPreview = renderWorkoutModePage(null);
 const renderTraining = renderWorkoutModePage(mockActiveWorkoutSession);
+const renderFinished = renderWorkoutModePage({ ...mockActiveWorkoutSession, status: 'completed' });
 
 const meta = {
   title: 'Pages/WorkoutModePage',
@@ -61,6 +62,11 @@ export const TrainingDesktop = buildDesktopStoryObj<typeof meta>({ render: rende
 export const TrainingTablet = buildTabletStoryObj<typeof meta>({ render: renderTraining });
 /** Training on a phone: progress and the set counter under the thumb. */
 export const TrainingMobile = buildMobileStoryObj<typeof meta>({ render: renderTraining });
+
+/** Finished: a message stands where Finish workout was, at the height of the button. */
+export const FinishedDesktop = buildDesktopStoryObj<typeof meta>({ render: renderFinished });
+/** Finished on a phone. */
+export const FinishedMobile = buildMobileStoryObj<typeof meta>({ render: renderFinished });
 
 const renderLoading = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({

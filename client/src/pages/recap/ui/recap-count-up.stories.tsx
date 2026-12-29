@@ -9,8 +9,8 @@ import {
 } from 'storybook-dir/helpers';
 
 import RecapCountUp from './recap-count-up-logic-layer';
-import pageClasses from './recap-page.module.scss';
-import slideClasses from './recap-slide.module.scss';
+import pageClasses from './recap-page.module.css';
+import slideClasses from './recap-slide.module.css';
 
 const meta = {
   title: 'Pages/RecapCountUp',

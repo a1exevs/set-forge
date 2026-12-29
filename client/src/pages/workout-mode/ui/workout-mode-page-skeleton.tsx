@@ -4,7 +4,7 @@ import { FC } from 'react';
 import type { Translate } from '@shared/lib';
 import { Skeleton } from '@shared/ui';
 
-import classes from './workout-mode-page.module.scss';
+import classes from './workout-mode-page.module.css';
 
 /**
  * The workout screen while the list and the active session load: the shape of the preview, clipped to the first
@@ -30,7 +30,7 @@ const WorkoutModePageSkeleton: FC<Props> = ({ t }) => (
           <Skeleton width="6rem" height="1.3125rem" />
           <Skeleton width="2.5rem" height="1.3125rem" />
         </div>
-        <Skeleton variant="rect" height="8px" className={classes.progressBarSkeleton} />
+        <Skeleton variant="rect" height="8px" radius="lg" />
       </div>
     </header>
 
@@ -40,7 +40,9 @@ const WorkoutModePageSkeleton: FC<Props> = ({ t }) => (
           <Skeleton text={t('workoutMode.previewHint')} />
         </p>
         <div className={classes.actionBar}>
-          <Skeleton variant="rect" height="3.35rem" className={classes.actionButtonSkeleton} />
+          <div className={classes.actionButtonSkeleton}>
+            <Skeleton variant="rect" height="3.35rem" radius="lg" />
+          </div>
         </div>
         <div className={`${classes.exerciseList} ${classes.previewExerciseList}`}>
           {Array.from({ length: 5 }, (_: unknown, index: number) => (

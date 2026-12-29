@@ -17,8 +17,11 @@ describe('BrandWordmark', () => {
     expect(document.querySelector('img[src="/favicon.svg"]')).toBeInTheDocument();
   });
 
-  it('applies custom className', () => {
-    const { container } = render(<BrandWordmark title="Profile" className="custom" />);
-    expect(container.firstChild).toHaveClass('custom');
+  it('centres itself only when asked', () => {
+    const { container, rerender } = render(<BrandWordmark title="Profile" />);
+    expect(container.firstChild).not.toHaveClass('center');
+
+    rerender(<BrandWordmark title="Profile" align="center" />);
+    expect(container.firstChild).toHaveClass('center');
   });
 });

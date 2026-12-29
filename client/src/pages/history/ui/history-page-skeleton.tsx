@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import { Skeleton } from '@shared/ui';
 
-import classes from './history-page.module.scss';
+import classes from './history-page.module.css';
 
 type Props = {
   /** Ten fill the first screen while the first page loads; two close the list while the next one does. */

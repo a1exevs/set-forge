@@ -1,0 +1,63 @@
+@keyframes pulse {
+  50% {
+    opacity: var(--skeleton-dim);
+  }
+}
+
+/* The shared look of every bone */
+.bone {
+  --skeleton-pulse: 1.6s;
+  --skeleton-dim: 0.55;
+
+  background-color: var(--color-bg-skeleton);
+  animation: pulse var(--skeleton-pulse) ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.skeleton {
+  composes: bone;
+
+  --skeleton-default-size: 1.5rem;
+
+  display: block;
+  width: var(--skeleton-width, 100%);
+  height: var(--skeleton-height, var(--skeleton-default-size));
+}
+
+.text {
+  border-radius: var(--radius-sm);
+}
+
+.rect {
+  --skeleton-default-size: 2.5rem;
+
+  border-radius: var(--radius-md);
+}
+
+.radiusLg {
+  border-radius: var(--radius-lg);
+}
+
+.circle {
+  width: var(--skeleton-width, var(--skeleton-default-size));
+  border-radius: var(--radius-full);
+}
+
+/*
+ * The text is laid out but not shown: the background paints one bar per wrapped line. It lives in a pseudo-element,
+ * so it is not in the DOM — tests, find-in-page and copy never see a placeholder as the real copy.
+ */
+.textShape {
+  composes: bone;
+  color: transparent;
+  border-radius: var(--radius-sm);
+  box-decoration-break: clone;
+  user-select: none;
+
+  &::before {
+    content: attr(data-text);
+  }
+}

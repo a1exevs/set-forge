@@ -12,11 +12,11 @@ import { FC, ReactNode } from 'react';
 
 import type { SortableHandle } from './sortable-item';
 import SortableItem from './sortable-item-logic-layer';
+import classes from './sortable-list.module.css';
 
 type Props = {
   itemIds: string[];
   disabled: boolean;
-  className?: string;
   sensors: SensorDescriptor<SensorOptions>[];
   modifiers: Modifier[];
   announcements: Announcements;
@@ -24,16 +24,7 @@ type Props = {
   renderItem: (id: string, index: number, handle: SortableHandle) => ReactNode;
 };
 
-const SortableList: FC<Props> = ({
-  itemIds,
-  disabled,
-  className,
-  sensors,
-  modifiers,
-  announcements,
-  onDragEnd,
-  renderItem,
-}) => (
+const SortableList: FC<Props> = ({ itemIds, disabled, sensors, modifiers, announcements, onDragEnd, renderItem }) => (
   <DndContext
     sensors={sensors}
     collisionDetection={closestCenter}
@@ -42,7 +33,7 @@ const SortableList: FC<Props> = ({
     onDragEnd={onDragEnd}
   >
     <SortableContext items={itemIds} strategy={verticalListSortingStrategy} disabled={disabled}>
-      <div className={className}>
+      <div className={classes.list}>
         {itemIds.map((id: string, index: number) => (
           <SortableItem
             key={id}
