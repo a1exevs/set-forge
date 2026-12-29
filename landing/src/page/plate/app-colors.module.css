@@ -7,6 +7,7 @@
   --color-text-success: var(--app-text-success);
   --color-bg-primary: var(--app-primary);
   --color-bg-primary-subtle: var(--app-primary-subtle);
+  --color-border-primary: var(--app-border-primary);
   --color-border-default: var(--app-border-default);
   --color-border-heat: var(--app-progress-via); /* the orange edge of the app is the color of the plate */
   --color-bg-progress-track: var(--app-progress-track);

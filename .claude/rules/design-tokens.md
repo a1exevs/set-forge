@@ -122,8 +122,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
 `client/index.html`, `themeColor` in `landing/src/app/[lang]/layout.tsx`, `theme_color` and `background_color` in
-`client/public/manifest.json`; the forge palette is repeated as fallbacks in
-`client/src/pages/recap/lib/recap-poster.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
+`client/public/manifest.json`, `OG_BACKGROUND` in `client/scripts/generate-public-icons.ts`; the forge palette is
+repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`, the ember one for the canvas in
+`packages/ui/src/lib/sparks.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
 `-600` in the theme files. A change of the value changes them too.
 
 ## Related

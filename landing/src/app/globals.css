@@ -14,6 +14,7 @@
   --app-text-success: var(--color-text-success);
   --app-primary: var(--color-bg-primary);
   --app-primary-subtle: var(--color-bg-primary-subtle);
+  --app-border-primary: var(--color-border-primary);
   --app-border-default: var(--color-border-default);
   --app-progress-track: var(--color-bg-progress-track);
   --app-progress-from: var(--color-bg-progress-from);

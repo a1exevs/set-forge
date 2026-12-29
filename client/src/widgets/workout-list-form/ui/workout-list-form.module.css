@@ -204,7 +204,7 @@
 
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
+  color: var(--color-text-default);
   background-color: var(--color-bg-control);
   width: var(--workout-list-form-number-size);
   height: var(--workout-list-form-number-size);
