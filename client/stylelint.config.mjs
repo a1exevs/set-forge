@@ -3,6 +3,11 @@ import { fileURLToPath } from 'node:url';
 
 const fromHere = path => fileURLToPath(new URL(path, import.meta.url));
 
+const TOKEN_FILES = [
+  fromHere('../packages/ui/src/styles/tokens.css'),
+  fromHere('../packages/ui/src/styles/forge-palette.module.css'),
+];
+
 export default {
   extends: ['stylelint-config-standard'],
   plugins: ['stylelint-value-no-unknown-custom-properties', 'stylelint-declaration-strict-value'],
@@ -85,11 +90,7 @@ export default {
     'csstools/value-no-unknown-custom-properties': [
       true,
       {
-        importFrom: [
-          fromHere('../packages/ui/src/styles/tokens.css'),
-          fromHere('../packages/ui/src/styles/forge-palette.module.css'),
-          fromHere('../landing/src/app/globals.css'),
-        ],
+        importFrom: TOKEN_FILES,
       },
     ],
     // A literal lives only in a custom property definition: these properties take tokens
@@ -119,4 +120,16 @@ export default {
       },
     ],
   },
+  // The public page adds properties of its own, which neither the client nor the kit has
+  overrides: [
+    {
+      files: ['../landing/src/**/*.css'],
+      rules: {
+        'csstools/value-no-unknown-custom-properties': [
+          true,
+          { importFrom: [...TOKEN_FILES, fromHere('../landing/src/app/globals.css')] },
+        ],
+      },
+    },
+  ],
 };

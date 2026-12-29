@@ -2,7 +2,7 @@
 .bar {
   border-block-end: var(--border-width-thin) solid var(--color-border-default);
 
-  @media (min-height: 40em) {
+  @media (min-height: 30em) {
     position: sticky;
     top: 0;
     z-index: 2;

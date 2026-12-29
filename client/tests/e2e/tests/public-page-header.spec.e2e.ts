@@ -16,7 +16,7 @@ test.describe('Header of the public page', () => {
   });
 
   test('keeps the sign-in at hand on a phone and shows no phone there', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 700 });
+    await page.setViewportSize({ width: 320, height: 553 });
     await page.goto('/en');
     await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
 

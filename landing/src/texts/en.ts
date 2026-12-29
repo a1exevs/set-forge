@@ -97,7 +97,7 @@ export const en = {
     history: { name: 'History of every workout', text: 'What you did, when, and how long it took.' },
     file: {
       name: 'Your data in a file',
-      text: 'Export all your programs and import them back, or hand one to a friend.',
+      text: 'Export all your programs and import them back, or hand the file to a friend.',
     },
     devices: { name: 'Phone and computer', text: 'One account on up to five devices, in English and Russian.' },
   },

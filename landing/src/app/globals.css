@@ -14,11 +14,13 @@
 }
 
 /* Under the sticky header and the panel of the engineering view nothing gets the focus unseen */
-@media (min-height: 40em) {
+@media (min-height: 30em) {
   :root {
     scroll-padding-block-start: calc(var(--site-header-height) + var(--space-4));
   }
+}
 
+@media (min-height: 40em) {
   :root[data-engineering] {
     --figures-panel-room: var(--figures-panel-height, 0rem);
 

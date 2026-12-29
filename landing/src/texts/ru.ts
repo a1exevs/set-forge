@@ -133,7 +133,7 @@ export const ru: Texts = {
     features: 'Возможности',
     questions: 'Вопросы',
   },
-  toApp: 'В приложение',
+  toApp: 'Открыть',
   signIn: 'Войти',
   signUp: 'Создать аккаунт',
   openApp: 'Перейти в приложение',
