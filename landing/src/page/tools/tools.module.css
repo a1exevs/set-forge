@@ -1,0 +1,34 @@
+/* Tools hung on one rail: lines instead of cards, so the live cards of the page stay the only ones */
+.tools {
+  display: grid;
+  gap: 0 var(--space-12);
+
+  @container (min-width: 37.5em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-4);
+  align-content: start;
+  padding-block: var(--space-6);
+  border-block-start: var(--border-width-thick) solid var(--color-border-default);
+}
+
+.icon {
+  grid-row: span 2;
+  color: var(--color-text-primary);
+}
+
+.name {
+  composes: display from '../display.module.css';
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  font-stretch: 90%;
+}
+
+.text {
+  color: var(--color-text-muted);
+}

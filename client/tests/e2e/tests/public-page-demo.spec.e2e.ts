@@ -58,6 +58,18 @@ test.describe('Demo of the public page', () => {
     await expect(record.getByRole('button', { name: /Upper body/ })).toBeVisible();
   });
 
+  test('the phone beside the heading trains the same workout', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await openPage(page);
+    const phone = page.getByRole('group', { name: 'The workout as the app shows it' });
+
+    await logSet(phone.getByRole('button', { name: /Bench press/ }));
+
+    await expect(phone).toContainText('500 kg lifted');
+    await expect(card(page, 'Bench press')).toContainText('1 / 3');
+    await expect(training(page).getByRole('img', { name: 'Sets done: 1 of 8' })).toBeVisible();
+  });
+
   test('waits for its script instead of losing what is typed before it', async ({ page }) => {
     await page.route('**/_next/**/*.js', route => route.abort());
     await page.goto('/en');

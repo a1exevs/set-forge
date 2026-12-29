@@ -123,6 +123,14 @@ export const isWorkoutBehind = ({ program, workout, startedAt, finishedAt }: Dem
 export const liftedTotal = (workout: WorkoutSessionExercise[]): number =>
   workout.reduce((total, { weight, reps, completedSets }) => total + weight * reps * completedSets, 0);
 
+export type SetsProgress = { done: number; count: number };
+
+/** How many sets of the workout are logged, of how many. */
+export const setsProgress = (workout: WorkoutSessionExercise[]): SetsProgress => ({
+  done: workout.reduce((total, { completedSets }) => total + completedSets, 0),
+  count: workout.reduce((total, { sets }) => total + sets, 0),
+});
+
 /** Whole minutes of the workout, at least one. */
 export const minutesOf = ({ startedAt, finishedAt }: FinishedWorkout): number =>
   Math.max(1, Math.round((finishedAt - startedAt) / 60_000));

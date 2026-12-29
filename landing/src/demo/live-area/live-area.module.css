@@ -1,4 +1,7 @@
+/* What stands inside takes the width the area is given */
 .area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 
   /* Without scripts the controls never come alive, and their text stays readable */

@@ -1,6 +1,6 @@
 import { type Feature, FEATURES } from './features';
 
-export type SectionId = 'program' | 'training' | 'record' | 'stamp' | 'hood';
+export type SectionId = 'program' | 'training' | 'record' | 'features' | 'questions' | 'stamp' | 'hood';
 
 type SectionPlace = {
   id: SectionId;
@@ -13,6 +13,8 @@ const SECTIONS: SectionPlace[] = [
   { id: 'program' },
   { id: 'training' },
   { id: 'record' },
+  { id: 'features' },
+  { id: 'questions' },
   { id: 'stamp' },
   { id: 'hood' },
 ];

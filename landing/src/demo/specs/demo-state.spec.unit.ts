@@ -7,6 +7,7 @@ import {
   liftedTotal,
   minutesOf,
   reduceDemo,
+  setsProgress,
   startDemo,
 } from '../demo-state';
 
@@ -36,6 +37,10 @@ describe('the demo workout', () => {
   it('adds weight by reps with every set and never logs more sets than planned', () => {
     expect(liftedTotal(run(log('bench'), log('row')).workout)).toBe(1000);
     expect(run(log('bench'), log('bench')).workout[0]?.completedSets).toBe(1);
+  });
+
+  it('counts the logged sets of all the planned ones', () => {
+    expect(setsProgress(run(log('bench'), log('row')).workout)).toEqual({ done: 2, count: 3 });
   });
 
   it('ends with the last set and starts again from the program', () => {
