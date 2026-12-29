@@ -49,14 +49,15 @@ test('the exercises of the workout preview stand where its skeleton shows them',
 });
 
 test('a workout of the history takes the place of its skeleton', async ({ page }) => {
-  const row = (p: Page): Locator => p.locator('[class*="_record_"]').first();
-  const title = (p: Page): Locator => p.locator('[class*="_info_"]').first();
-  const skeletonRow = await boxIn(page, 'pages-historypageskeleton--mobile', row);
-  const skeletonTitle = await boxIn(page, 'pages-historypageskeleton--mobile', title);
-  const workoutRow = await boxIn(page, 'pages-historypage--mobile', row);
-  const workoutTitle = await boxIn(page, 'pages-historypage--mobile', title);
+  const rowIn = async (storyId: string): Promise<{ height: number; textStart: number }> => {
+    const row = await boxIn(page, storyId, p => p.locator('[class*="_record_"]').first());
+    const text = await page.locator('[class*="_info_"]').first().boundingBox();
+    return { height: row.height, textStart: (text?.x ?? 0) - row.x };
+  };
+  const skeleton = await rowIn('pages-historypageskeleton--mobile');
+  const workout = await rowIn('pages-historypage--mobile');
 
   // The height of a line of small text differs by a pixel or two between the fonts of the systems
-  expect(Math.abs(workoutRow.height - skeletonRow.height)).toBeLessThan(6);
-  expect(workoutTitle.x - workoutRow.x).toBeCloseTo(skeletonTitle.x - skeletonRow.x, 1);
+  expect(Math.abs(workout.height - skeleton.height)).toBeLessThan(6);
+  expect(workout.textStart).toBeCloseTo(skeleton.textStart, 1);
 });

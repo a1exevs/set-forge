@@ -166,6 +166,24 @@ test.describe('Demo of the public page', () => {
     expect(await behavior()).toBe('auto');
   });
 
+  test('a row dragged to the edge of the screen takes the page along without delay', async ({ page }) => {
+    await openPage(page);
+    const handle = program(page).getByRole('button', { name: 'Drag to reorder' }).first();
+    await handle.scrollIntoViewIfNeeded();
+    const box = await handle.boundingBox();
+    if (!box) {
+      throw new Error('The handle is not laid out');
+    }
+    const root = page.locator('html');
+
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 40, { steps: 5 });
+    await expect(root).toHaveCSS('scroll-behavior', 'auto');
+    await page.mouse.up();
+    await expect(root).toHaveCSS('scroll-behavior', 'smooth');
+  });
+
   test('waits for its script instead of losing what is typed before it', async ({ page }) => {
     await page.route('**/_next/**/*.js', route => route.abort());
     await page.goto('/en');
