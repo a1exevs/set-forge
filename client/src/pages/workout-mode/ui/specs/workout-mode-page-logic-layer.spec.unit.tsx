@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { answerWith } from 'tests/common/answer-confirm';
@@ -18,7 +18,10 @@ jest.mock('@shared/lib', () => ({
   ...jest.requireActual('@shared/lib'),
   useConfirm: () => confirmDialogMock,
   toastError: (...args: unknown[]): void => toastErrorMock(...args),
-  strike: (...args: unknown[]): void => strikeMock(...args),
+}));
+
+jest.mock('../../lib/strike-finished-workout', () => ({
+  strikeFinishedWorkout: (): void => strikeMock(),
 }));
 
 jest.mock('@tanstack/react-router', () => ({
@@ -292,6 +295,27 @@ describe('WorkoutModePageLogicLayer', () => {
     });
   });
 
+  it('throws sparks when a tap logs a set', () => {
+    const drawing = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(
+      <WorkoutModePageLogicLayer
+        workoutList={WORKOUT_LIST}
+        session={SESSION}
+        startSession={jest.fn()}
+        incrementProgress={jest.fn().mockResolvedValue(SESSION)}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+    const card = screen.getByRole('button', { name: /Bench Press/ });
+
+    fireEvent.pointerDown(card);
+    fireEvent.click(card, { detail: 0 });
+
+    expect(drawing).toHaveBeenCalledTimes(1);
+    drawing.mockRestore();
+  });
+
   // @invariant workout-session/finish-on-entry-if-complete
   it('auto-finishes once on entry when an active session is already fully complete', async () => {
     const finishSession = jest.fn().mockResolvedValue(undefined);
@@ -310,7 +334,45 @@ describe('WorkoutModePageLogicLayer', () => {
     await waitFor((): void => {
       expect(finishSession).toHaveBeenCalledTimes(1);
       expect(finishSession).toHaveBeenCalledWith('sess-1');
-      expect(strikeMock).toHaveBeenCalled();
+      expect(strikeMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('with reduced motion', () => {
+    const originalMatchMedia = window.matchMedia;
+
+    beforeEach(() => {
+      window.matchMedia = jest.fn((query: string) => ({
+        matches: query.includes('reduce'),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })) as unknown as typeof window.matchMedia;
+    });
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+    });
+
+    it('finishes the workout without sparks', async () => {
+      const finishSession = jest.fn().mockResolvedValue(undefined);
+
+      render(
+        <WorkoutModePageLogicLayer
+          workoutList={WORKOUT_LIST}
+          session={COMPLETE_ACTIVE_SESSION}
+          startSession={jest.fn()}
+          incrementProgress={jest.fn()}
+          finishSession={finishSession}
+          discardSession={jest.fn()}
+        />,
+      );
+
+      await waitFor((): void => {
+        expect(finishSession).toHaveBeenCalledTimes(1);
+      });
+      await act(async () => {});
+
+      expect(strikeMock).not.toHaveBeenCalled();
     });
   });
 

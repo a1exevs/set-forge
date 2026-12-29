@@ -4,6 +4,7 @@ import WorkoutSessionExerciseCard from './workout-session-exercise-card';
 import { isDoubleTap } from '../../lib/double-tap';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
+import { isVirtualClick } from '../../lib/virtual-click';
 import { getExerciseProgress, isExerciseComplete } from '../exercise-progress';
 import { muscleGroupLabel } from '../muscle-group';
 import type { WorkoutSessionExercise } from '../workout-session-exercise';
@@ -33,8 +34,8 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
   const lastTapRef = useRef<number | undefined>(undefined);
 
   const handleClick = (event: MouseEvent): void => {
-    // A click with no pointer behind it is a screen reader or voice control: it cannot make two in time
-    if (event.detail === 0) {
+    // Assistive technology cannot make two clicks in time: one is enough
+    if (isVirtualClick(event.nativeEvent)) {
       onLogSet(exercise.id);
       return;
     }

@@ -52,5 +52,5 @@ export const COLORS_WITHOUT_PAIR: Record<string, string> = {
   '--color-border-primary-subtle': 'the glow of a focused field, next to its primary border',
   '--color-bg-skeleton': 'a placeholder with nothing to read',
   '--color-border-warning': 'the edge of a toast, whose text says the same',
-  '--color-bg-success': 'the fill of a finished progress bar, with the numbers next to it, and a tint of the recap art',
+  '--color-bg-success': 'a tint of the recap art',
 };
