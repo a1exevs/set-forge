@@ -131,6 +131,12 @@ describe('WorkoutSessionExerciseCard', () => {
       return { card: screen.getByRole('button', { name: 'Bench Press: 1 of 3 sets' }), onLogSet };
     };
 
+    const touch = (card: HTMLElement, size: number): void => {
+      const pointerDown = createEvent.pointerDown(card);
+      Object.defineProperties(pointerDown, { width: { value: size }, height: { value: size } });
+      fireEvent(card, pointerDown);
+    };
+
     it('logs a set by a double tap and not by a single one', () => {
       jest.useFakeTimers();
       const { card, onLogSet } = renderCard();
@@ -161,17 +167,24 @@ describe('WorkoutSessionExerciseCard', () => {
 
     it('logs a set by one press of VoiceOver on iOS, and takes the next finger for a finger', () => {
       const { card, onLogSet } = renderCard();
-      const press = (size: number): void => {
-        const pointerDown = createEvent.pointerDown(card);
-        Object.defineProperties(pointerDown, { width: { value: size }, height: { value: size } });
-        fireEvent(card, pointerDown);
-        fireEvent.click(card, { detail: 1 });
-      };
 
-      press(0);
+      touch(card, 0);
+      fireEvent.click(card, { detail: 1 });
       expect(onLogSet).toHaveBeenCalledTimes(1);
-      press(40);
+
+      touch(card, 40);
+      fireEvent.click(card, { detail: 1 });
       expect(onLogSet).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes a finger for a finger after a press of VoiceOver that ended without a click', () => {
+      const { card, onLogSet } = renderCard();
+
+      touch(card, 0);
+      touch(card, 40);
+      fireEvent.click(card, { detail: 1 });
+
+      expect(onLogSet).not.toHaveBeenCalled();
     });
 
     it('does not log sets while a key is held', () => {
