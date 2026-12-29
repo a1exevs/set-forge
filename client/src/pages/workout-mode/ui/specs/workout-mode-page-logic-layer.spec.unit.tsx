@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode } from 'react';
 
@@ -300,6 +300,27 @@ describe('WorkoutModePageLogicLayer', () => {
       expect(finishSession).not.toHaveBeenCalled();
       expect(discardSession).not.toHaveBeenCalled();
     });
+  });
+
+  it('throws sparks when a tap logs a set', () => {
+    const drawing = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(
+      <WorkoutModePageLogicLayer
+        workoutList={WORKOUT_LIST}
+        session={SESSION}
+        startSession={jest.fn()}
+        incrementProgress={jest.fn().mockResolvedValue(SESSION)}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+    const card = screen.getByRole('button', { name: /Bench Press/ });
+
+    fireEvent.pointerDown(card);
+    fireEvent.click(card, { detail: 0 });
+
+    expect(drawing).toHaveBeenCalledTimes(1);
+    drawing.mockRestore();
   });
 
   // @invariant workout-session/finish-on-entry-if-complete
