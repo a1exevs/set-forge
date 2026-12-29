@@ -35,12 +35,14 @@
 
   &:focus {
     outline: var(--border-width-thick) solid transparent; /* seen in forced colors, where the shadow is not */
-    border-color: var(--color-primary);
+    border-color: var(--color-border-primary);
     box-shadow: var(--shadow-focus);
   }
 }
 
 .listboxOptions {
+  --select-list-height: 12.5rem;
+
   position: absolute;
   z-index: 10;
   width: 100%;
@@ -49,7 +51,7 @@
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  max-height: 12.5rem;
+  max-height: var(--select-list-height);
   overflow-y: auto;
   padding: var(--space-1);
 
@@ -83,7 +85,7 @@
 
   &:focus-visible {
     outline: none;
-    border-color: var(--color-primary);
+    border-color: var(--color-border-primary);
   }
 }
 
@@ -100,8 +102,12 @@
 
 /* Anchored to the trigger (Floating UI places it and flips it when there is no room below). */
 .compactOptions {
+  /* Headless UI's own property: an anchored list keeps this far from the edges of the screen */
+  --anchor-padding: var(--size-safe-widest);
+  --select-trigger-width: var(--button-width, 0rem);
+
   width: max-content;
-  min-width: max(var(--button-width, 0rem), 9rem);
+  min-width: max(var(--select-trigger-width), var(--width-menu));
   margin-top: 0;
 }
 

@@ -3,14 +3,19 @@
 }
 
 .words {
+  --not-found-room: clamp(3rem, 12cqi, 8rem);
+
   display: grid;
   gap: var(--space-6);
-  padding-block: clamp(3rem, 12cqi, 8rem);
+  padding-block: var(--not-found-room);
 }
 
 .code {
   composes: display from '../display.module.css';
-  font-size: clamp(6rem, 30cqi, 16rem);
+
+  --not-found-code-size: clamp(6rem, 30cqi, 16rem);
+
+  font-size: var(--not-found-code-size);
   font-weight: var(--font-weight-black);
   font-stretch: 60%;
   line-height: var(--line-height-none);
@@ -19,7 +24,10 @@
 
 .heading {
   composes: display from '../display.module.css';
-  font-size: clamp(2rem, 8cqi, 3.75rem);
+
+  --not-found-heading-size: clamp(2rem, 8cqi, 3.75rem);
+
+  font-size: var(--not-found-heading-size);
   font-weight: var(--font-weight-black);
   line-height: var(--line-height-none);
   text-wrap: balance;

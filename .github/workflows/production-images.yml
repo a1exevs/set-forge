@@ -2,7 +2,7 @@ name: Production images
 
 on:
   pull_request:
-    branches: [ develop, testing, main ]
+    branches: [develop, testing, main]
 
 jobs:
   production-stack:
@@ -38,6 +38,10 @@ jobs:
           page http://127.0.0.1/ | grep -q '<html lang="en"'
           page --header 'Accept-Language: ru-RU,ru;q=0.9,en;q=0.8' http://127.0.0.1/ | grep -q '<html lang="ru"'
           page http://127.0.0.1/sitemap.xml | grep -q '<urlset'
+          page http://127.0.0.1/robots.txt | grep -q 'Sitemap:'
+          asset=$(page http://127.0.0.1/en | grep -o '/_next/static/[^"]*\.css' | head -n 1)
+          test -n "$asset"
+          page "http://127.0.0.1$asset" > /dev/null
           page http://127.0.0.1/lists | grep -q 'id="root"'
           page http://127.0.0.1/edit/7 | grep -q 'id="root"'
           page http://127.0.0.1/privacy | grep -q '<link rel="canonical" href="[^"]*/en/privacy"'

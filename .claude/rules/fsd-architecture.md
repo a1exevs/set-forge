@@ -108,7 +108,7 @@ Five standard segments in slices. Names describe the **purpose**, never the esse
   docs name `store/` for the query client and put the router into `routes/`, but Steiger bans `store`, and TanStack
   Router treats every file in `routes/` as a route — hence `api/` and a separate `router/`.
 - `shared/`: `ui/`, `model/`, `api/`, `lib/`, `config/` (FSD allows a `model` in shared for domain-agnostic state).
-  Grouping inside a segment is fine (`shared/lib/swipe/`, `shared/ui/button/`).
+  Grouping inside a segment is fine (`shared/lib/swipe/`, `shared/ui/menu-button/`).
 
 **`ui/` holds components only.** A constant, type or function found next to a component moves to its FSD home in
 the same slice — `config/`, `model/` or `lib/`, named by purpose (`config/muscle-group-options.ts`,
@@ -229,7 +229,7 @@ Forbidden — and who catches it:
 import { Button } from 'src/shared/ui';                                 // ❌ `src/` path — ESLint
 import { Button, useConfirm } from '@shared';                           // ❌ layer has no public API — ESLint
 import { WorkoutList } from '@entities/workout-list/model/workout-list'; // ❌ public-API sidestep — ESLint
-import Button from '@shared/ui/button/button';                          // ❌ shared segment sidestep — ESLint
+import MenuButton from '@shared/ui/menu-button/menu-button';           // ❌ shared segment sidestep — ESLint
 import { WorkoutList } from '@entities/workout-list';                   // ❌ in entities/workout-session: use @x — ESLint
 import { NotFoundMessage } from '@widgets/not-found-message';           // ❌ in a widget: cross-slice — ESLint
 import { MainTabsBar } from '../../main-tabs-bar';                      // ❌ relative path into another slice — Steiger
