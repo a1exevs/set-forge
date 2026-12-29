@@ -75,3 +75,30 @@ export function checkContrast(css: SourceFile[], pairs: ContrastPair[]): string[
   }
   return problems;
 }
+
+/** A new color joins the pairs, or the exceptions with its reason; an exception that is no longer one leaves. */
+export function checkContrastCoverage(
+  css: SourceFile[],
+  pairs: ContrastPair[],
+  withoutPair: Record<string, string>,
+): string[] {
+  const colors = new Set(
+    css
+      .filter(({ path }) => path.startsWith(TOKENS_DIR))
+      .flatMap(({ source }) => [...valuesOf(source).keys()])
+      .filter(token => token.startsWith('--color-')),
+  );
+  const paired = new Set(pairs.flatMap(({ foreground, background }) => [foreground, background]));
+  return [
+    ...[...colors]
+      .filter(token => !paired.has(token) && !(token in withoutPair))
+      .map(
+        token => `scripts/contrast-pairs.ts: ${token} is in no pair — add what it is drawn on, or why it needs none`,
+      ),
+    ...Object.keys(withoutPair)
+      .filter(token => paired.has(token) || !colors.has(token))
+      .map(
+        token => `scripts/contrast-pairs.ts: ${token} is no exception — it is in a pair, or no token file defines it`,
+      ),
+  ];
+}

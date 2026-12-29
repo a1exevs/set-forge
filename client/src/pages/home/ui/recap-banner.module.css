@@ -52,9 +52,11 @@
 }
 
 .anvil {
+  --recap-banner-anvil-width: 4.5rem;
+
   display: block;
   flex-shrink: 0;
-  width: 4.5rem;
+  width: var(--recap-banner-anvil-width);
 }
 
 .text {
@@ -62,9 +64,11 @@
 }
 
 .eyebrow {
+  --recap-banner-tracking: 0.1em;
+
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--recap-banner-tracking);
   text-transform: uppercase;
   color: var(--forge-heat);
 }

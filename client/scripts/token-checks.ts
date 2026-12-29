@@ -3,7 +3,7 @@
 //   1. every global token of `packages/ui/src/styles/tokens/` is read somewhere (`var(--x)` in CSS, `'--x'` in TS);
 //   2. the dark and the light theme define the same keys;
 //   3. the palette is read only inside the token files;
-//   4. a color literal (hex, a color function, `white` / `black`) is only the value of a custom property;
+//   4. a color literal (hex, a color function) is only the value of a custom property;
 //   5. a custom property defined outside the token files either re-points a global token or keeps out of the
 //      global namespaces, so a local never passes for a token;
 //   6. every breakpoint (`@custom-media` of the token files) is read;
@@ -13,7 +13,9 @@
 //   9. a height by the screen in `vh` is followed by the same height in `dvh`, `vh` staying its fallback;
 //  10. a component's own properties (`--button-*` of `packages/ui/src/controls/button/`) are read only by its folder, each in one
 //      place unless the folder sets it itself (CSS or `cssVars`), and every property set outside the token files is
-//      read somewhere.
+//      read somewhere;
+//  11. mobile first: a query about width is never negated, so it only adds to the styles of a narrower screen;
+//  12. a CSS module styles no `:root`, `html` or `body`: a property there is global, whatever component it belongs to.
 
 /** A file of the client: its path relative to the client folder, with `/`, and its text. */
 export type SourceFile = { path: string; source: string };
@@ -29,8 +31,8 @@ type Owner = { dir: string; folder: string };
 export const TOKENS_DIR = '../packages/ui/src/styles/tokens/';
 // The folders whose components are closed: their own properties are read by nobody else
 const CLOSED_COMPONENT_DIRS = ['src/shared/ui/', '../packages/ui/src/controls/'];
-// Set by a library on its own elements: Headless UI gives an anchored panel the width of its trigger.
-const VENDOR_PROPERTIES = new Set(['--button-width', '--input-width']);
+// Shared with a library: Headless UI gives an anchored panel the width of its trigger and reads its edge padding.
+const VENDOR_PROPERTIES = new Set(['--button-width', '--input-width', '--anchor-padding']);
 const GLOBAL_PREFIXES = [
   '--palette-',
   '--color-',
@@ -45,168 +47,14 @@ const GLOBAL_PREFIXES = [
   '--focus-',
   '--duration-',
   '--ease-',
+  '--opacity-',
   '--z-',
 ];
 const HEIGHT_PROPERTIES = new Set(['height', 'block-size'].flatMap(name => [name, `min-${name}`, `max-${name}`]));
 // Where a viewport breakpoint may be read: the page layout, and the dialog that is bound to the window.
 const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', '../packages/ui/src/controls/dialog/'];
-// Properties whose value is a name: `gold` there is no color
-const NAME_PROPERTIES = new Set(['composes', 'grid-area', 'grid-template-areas', 'animation-name', 'container-name']);
-// The CSS named colors; `transparent` and `currentcolor` are keywords and stay
-const NAMED_COLORS = [
-  'aliceblue',
-  'antiquewhite',
-  'aqua',
-  'aquamarine',
-  'azure',
-  'beige',
-  'bisque',
-  'black',
-  'blanchedalmond',
-  'blue',
-  'blueviolet',
-  'brown',
-  'burlywood',
-  'cadetblue',
-  'chartreuse',
-  'chocolate',
-  'coral',
-  'cornflowerblue',
-  'cornsilk',
-  'crimson',
-  'cyan',
-  'darkblue',
-  'darkcyan',
-  'darkgoldenrod',
-  'darkgray',
-  'darkgreen',
-  'darkgrey',
-  'darkkhaki',
-  'darkmagenta',
-  'darkolivegreen',
-  'darkorange',
-  'darkorchid',
-  'darkred',
-  'darksalmon',
-  'darkseagreen',
-  'darkslateblue',
-  'darkslategray',
-  'darkslategrey',
-  'darkturquoise',
-  'darkviolet',
-  'deeppink',
-  'deepskyblue',
-  'dimgray',
-  'dimgrey',
-  'dodgerblue',
-  'firebrick',
-  'floralwhite',
-  'forestgreen',
-  'fuchsia',
-  'gainsboro',
-  'ghostwhite',
-  'gold',
-  'goldenrod',
-  'gray',
-  'green',
-  'greenyellow',
-  'grey',
-  'honeydew',
-  'hotpink',
-  'indianred',
-  'indigo',
-  'ivory',
-  'khaki',
-  'lavender',
-  'lavenderblush',
-  'lawngreen',
-  'lemonchiffon',
-  'lightblue',
-  'lightcoral',
-  'lightcyan',
-  'lightgoldenrodyellow',
-  'lightgray',
-  'lightgreen',
-  'lightgrey',
-  'lightpink',
-  'lightsalmon',
-  'lightseagreen',
-  'lightskyblue',
-  'lightslategray',
-  'lightslategrey',
-  'lightsteelblue',
-  'lightyellow',
-  'lime',
-  'limegreen',
-  'linen',
-  'magenta',
-  'maroon',
-  'mediumaquamarine',
-  'mediumblue',
-  'mediumorchid',
-  'mediumpurple',
-  'mediumseagreen',
-  'mediumslateblue',
-  'mediumspringgreen',
-  'mediumturquoise',
-  'mediumvioletred',
-  'midnightblue',
-  'mintcream',
-  'mistyrose',
-  'moccasin',
-  'navajowhite',
-  'navy',
-  'oldlace',
-  'olive',
-  'olivedrab',
-  'orange',
-  'orangered',
-  'orchid',
-  'palegoldenrod',
-  'palegreen',
-  'paleturquoise',
-  'palevioletred',
-  'papayawhip',
-  'peachpuff',
-  'peru',
-  'pink',
-  'plum',
-  'powderblue',
-  'purple',
-  'rebeccapurple',
-  'red',
-  'rosybrown',
-  'royalblue',
-  'saddlebrown',
-  'salmon',
-  'sandybrown',
-  'seagreen',
-  'seashell',
-  'sienna',
-  'silver',
-  'skyblue',
-  'slateblue',
-  'slategray',
-  'slategrey',
-  'snow',
-  'springgreen',
-  'steelblue',
-  'tan',
-  'teal',
-  'thistle',
-  'tomato',
-  'turquoise',
-  'violet',
-  'wheat',
-  'white',
-  'whitesmoke',
-  'yellow',
-  'yellowgreen',
-];
-const COLOR_LITERAL = new RegExp(
-  `#[0-9a-f]{3,8}\\b|\\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(|(?<![\\w-])(?:${NAMED_COLORS.join('|')})(?![\\w-])`,
-  'i',
-);
+// A color by its name (`tomato`) is stylelint's: `color-named`
+const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
 
 /** A stylesheet with its comments blanked out, the lines kept. */
 const withoutComments = (source: string): string =>
@@ -226,6 +74,37 @@ function readDeclarations(source: string): Declaration[] {
     declarations.push({ property, value, line: lineAt(source, start), block });
   }
   return declarations;
+}
+
+const WIDTH_FEATURE = /--viewport-|(?<![\w-])(?:(?:min|max)-)?(?:width|inline-size)\b/;
+
+function firstGroup(text: string): string {
+  let depth = 0;
+  const end = [...text].findIndex(char => {
+    depth += char === '(' ? 1 : char === ')' ? -1 : 0;
+    return depth === 0;
+  });
+  return text.slice(0, end + 1);
+}
+
+/** `not` negates the brackets right after it; before a media type, its whole query of the list. */
+function negatesWidth(query: string): boolean {
+  return [...query.matchAll(/(?<![\w-])not(?![\w-])\s*/g)].some(({ 0: not, index }) => {
+    const rest = query.slice(index + not.length);
+    return WIDTH_FEATURE.test(rest.startsWith('(') ? firstGroup(rest) : (rest.split(',')[0] ?? ''));
+  });
+}
+
+/** The last compound is what a selector styles: `:root.dark` is the root itself, `:root[data-theme='light'] &` is not. */
+function stylesDocumentRoot(selector: string): boolean {
+  const styled = selector
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/g, '')
+    .replace(/:(?:global|where|is)\(|\)/g, '')
+    .trim()
+    .split(/[\s>+~]+/)
+    .at(-1);
+  return /(?<![\w.#-])(?::root|html|body)(?![\w-])/.test(styled ?? '');
 }
 
 export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
@@ -291,9 +170,9 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       if (!isTokenFile(path) && /var\(\s*--palette-/.test(value)) {
         problems.push(`${where}: ${property} reads the palette — use a semantic --color-* token`);
       }
-      // 4. color literals outside custom property definitions; names, strings and urls hold none
+      // 4. color literals outside custom property definitions; strings and urls hold none
       const colorPart = value.replace(/'[^']*'|"[^"]*"|url\([^)]*\)/g, '');
-      if (!property.startsWith('--') && !NAME_PROPERTIES.has(property) && COLOR_LITERAL.test(colorPart)) {
+      if (!property.startsWith('--') && COLOR_LITERAL.test(colorPart)) {
         problems.push(`${where}: ${property} holds a color literal — use a token or a named local property`);
       }
       // 5. locals in a global namespace
@@ -337,6 +216,14 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
         );
       }
     }
+    // 11. mobile first
+    for (const query of bare.matchAll(/@(?:media|container)[^{]*/g)) {
+      if (negatesWidth(query[0])) {
+        problems.push(
+          `${path}:${lineAt(bare, query.index)}: ${query[0].trim()} — mobile first: write the narrow look without a query and add the wide one`,
+        );
+      }
+    }
     for (const container of bare.matchAll(/@container[^{]*/g)) {
       const where = `${path}:${lineAt(bare, container.index)}`;
       for (const [, feature = ''] of container[0].matchAll(/\(([^()]*)\)/g)) {
@@ -352,6 +239,18 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
             `${where}: @container threshold ${threshold} is no breakpoint value (${[...thresholds].join(', ')})`,
           );
         }
+      }
+    }
+  }
+
+  // 12. locals stay in their component; the document root is fine as a scope: `:root[data-theme='light'] &`
+  for (const { path, bare } of sheets.filter(({ path }) => path.endsWith('.module.css'))) {
+    for (const rule of bare.matchAll(/([^{};\s][^{};]*)\{/g)) {
+      const selectors = (rule[1] ?? '').trim();
+      if (!selectors.startsWith('@') && selectors.split(/,(?![^(]*\))/).some(stylesDocumentRoot)) {
+        problems.push(
+          `${path}:${lineAt(bare, rule.index)}: ${selectors} in a module is global — define it on the component`,
+        );
       }
     }
   }
@@ -419,7 +318,7 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
     }
   }
   for (const [name, paths] of setIn) {
-    if (!reads.has(name)) {
+    if (!reads.has(name) && !VENDOR_PROPERTIES.has(name)) {
       for (const path of [...paths].filter(path => !isTokenFile(path))) {
         problems.push(`${path}: ${name} is set but read nowhere — a typo, or a property its reader dropped`);
       }

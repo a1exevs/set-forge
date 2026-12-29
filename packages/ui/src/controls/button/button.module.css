@@ -18,7 +18,7 @@
 
   &[data-disabled],
   &:disabled {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -27,11 +27,11 @@
   }
 
   &.primary {
-    background-color: var(--button-primary-bg, var(--color-primary));
-    color: var(--button-primary-text, var(--color-bg-page));
+    background-color: var(--button-primary-bg, var(--color-bg-primary));
+    color: var(--button-primary-text, var(--color-text-on-primary));
 
     &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
-      background-color: var(--button-primary-hover-bg, var(--color-primary-hover));
+      background-color: var(--button-primary-hover-bg, var(--color-bg-primary-hover));
       box-shadow: var(--shadow-md);
     }
   }
@@ -48,11 +48,11 @@
   }
 
   &.danger {
-    background-color: var(--color-danger);
-    color: var(--color-on-danger);
+    background-color: var(--color-bg-danger);
+    color: var(--color-text-on-danger);
 
     &:where([data-hover]:not([data-disabled]):not(:disabled):not([data-progress='locked'])) {
-      background-color: var(--color-danger-hover);
+      background-color: var(--color-bg-danger-hover);
       box-shadow: var(--shadow-md);
     }
   }

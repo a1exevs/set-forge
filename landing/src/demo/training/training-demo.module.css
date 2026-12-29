@@ -28,6 +28,8 @@
   composes: display from '../../page/display.module.css';
 
   --training-total-size: clamp(4rem, 16cqi, 8rem);
+  --training-strike: 0.28s;
+  --training-strike-ease: cubic-bezier(0.2, 0.9, 0.3, 1.3);
 
   display: block;
   font-size: var(--training-total-size);
@@ -38,7 +40,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transform-origin: left bottom;
-    animation: struck 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+    animation: struck var(--training-strike) var(--training-strike-ease);
   }
 }
 

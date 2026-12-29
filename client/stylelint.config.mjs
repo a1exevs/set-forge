@@ -35,10 +35,45 @@ export default {
     'selector-max-specificity': '0,2,0',
     'no-descending-specificity': true,
     'declaration-no-important': true,
-    // px only in a custom property definition: lengths are rem, so they follow the user's font size
+    // A color token is named by where it stands: --color-<bg | text | border>-<role>
+    'custom-property-pattern': [
+      '^(?!color-(?!(bg|text|border)-))[a-z][a-z0-9]*(-[a-z0-9]+)*$',
+      { message: 'Expected %s in kebab-case, a color as --color-<bg | text | border>-<role>' },
+    ],
+    // A color word stands only in a custom property definition; where a value is a name, `gold` is no color
+    'color-named': [
+      'never',
+      {
+        ignoreProperties: ['/^--/', 'composes', '/^grid-/', 'animation-name', 'container-name'],
+        message: 'Expected a token or a named property of the module instead of %s',
+      },
+    ],
+    // An easing curve is a token
+    'declaration-property-value-disallowed-list': [
+      {
+        // The safe area is read through --size-safe-*, whose fallback carries a unit
+        '/^(?!--size-safe-)/': ['/env\\(/'],
+        '/^(transition|animation)/': ['/cubic-bezier\\(/'],
+        // A color stands where its name says; the `fill` and `stroke` of a shape draw any of the three
+        '/^(?!--|fill$|stroke$|background)/': ['/--color-bg-/'],
+        '/^(?!--|fill$|stroke$|color$|caret-color$|text-decoration|-webkit-text-)/': ['/--color-text-/'],
+        '/^(?!--|fill$|stroke$|border|outline|column-rule)/': ['/--color-border-/'],
+      },
+      {
+        message:
+          'Expected a token meant for %s (an --ease-*, a --size-safe-*, a --color-* of its element) instead of %s',
+      },
+    ],
+    // A length or a time stands only in a custom property definition, so every number has a name — inside a function
+    // too; `%`, `fr`, degrees and shares of the screen say what they are
     'unit-disallowed-list': [
-      'px',
-      { ignoreProperties: { px: ['/^--/'] }, message: 'Expected rem or a token instead of px (%s)' },
+      ['px', 'rem', 'em', 's', 'ms'],
+      {
+        ignoreProperties: Object.fromEntries(['px', 'rem', 'em', 's', 'ms'].map(unit => [unit, ['/^--/']])),
+        // A media query cannot read a var(); a width in it is a breakpoint, checked below
+        ignoreMediaFeatureNames: { em: ['/height$/'] },
+        message: 'Expected a token or a named property of the module instead of a number in %s',
+      },
     ],
     // The width of the viewport is a breakpoint token (`@media (--viewport-md)`); a component queries its container
     'media-feature-name-disallowed-list': [
@@ -64,6 +99,8 @@ export default {
         'stroke',
         'font-weight',
         'font-size',
+        'line-height',
+        'opacity',
         'transition-duration',
         'transition-timing-function',
         'z-index',
@@ -74,6 +111,8 @@ export default {
         expandShorthand: true,
         ignoreValues: {
           '': ['inherit', 'initial', 'unset', 'currentColor', 'currentcolor', 'transparent', 'none', '0', 'auto'],
+          'line-height': ['inherit', 'initial', 'unset', 'normal', '0'],
+          opacity: ['inherit', 'initial', 'unset', '0', '1'],
           'z-index': ['/^(-1|\\d|10)$/', 'auto', 'inherit', 'initial', 'unset'],
         },
       },

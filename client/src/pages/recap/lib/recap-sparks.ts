@@ -4,8 +4,8 @@ export type Rgb = [number, number, number];
 
 export const SPARK_COUNT = 46;
 
-// The theme may change while the sparks fly: its colours are read again this often
-export const SPARK_COLOUR_READ_FRAMES = 60;
+// The theme may change while the sparks fly: its colors are read again this often
+export const SPARK_COLOR_READ_FRAMES = 60;
 
 export const SPARK_MAX_PIXEL_RATIO = 2;
 
@@ -44,7 +44,7 @@ export function parseHexColor(value: string): Rgb | null {
   return [parseInt(match[1] ?? '0', 16), parseInt(match[2] ?? '0', 16), parseInt(match[3] ?? '0', 16)];
 }
 
-/** The colour of a spark at `cooled` (0 at the forge, 1 at the top): hot fades into cool, brightest midway. */
+/** The color of a spark at `cooled` (0 at the forge, 1 at the top): hot fades into cool, brightest midway. */
 export function sparkFill(hot: Rgb, cool: Rgb, cooled: number): string {
   const mix = (from: number, to: number): number => Math.round(from + (to - from) * cooled);
   const alpha = 0.25 + 0.5 * (1 - Math.abs(cooled - 0.5));

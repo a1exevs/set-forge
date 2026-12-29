@@ -10,7 +10,7 @@
   min-height: var(--size-touch-target);
   color: var(--color-text-default);
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
 }
 
 .waiting {
@@ -26,6 +26,7 @@
 
   &::after {
     --record-heat: #f4581c;
+    --record-quench: 1.4s;
 
     content: '';
     position: absolute;
@@ -36,7 +37,7 @@
     pointer-events: none;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: quench 1.4s ease-out;
+      animation: quench var(--record-quench) var(--ease-out);
     }
   }
 }
