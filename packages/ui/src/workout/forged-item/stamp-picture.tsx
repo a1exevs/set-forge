@@ -1,12 +1,11 @@
 import type { FC } from 'react';
 
-import type { Translate } from '@shared/lib';
-
+import { stampWords } from '../forged-item-labels';
+import type { Metal, StampId } from '../forged-items';
 import MetalPiece from './metal-piece-logic-layer';
 import classes from './metal-piece.module.css';
-import type { Metal, StampId } from '../config/forged-items';
-import { STAMP_SHAPES } from '../config/stamp-shapes';
-import { stampWords } from '../lib/forged-item-labels';
+import type { Translate } from '../../lib/translate';
+import { STAMP_SHAPES } from '../stamp-shapes';
 
 type Props = {
   t: Translate;

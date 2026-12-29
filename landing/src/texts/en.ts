@@ -23,7 +23,7 @@ export const en = {
   record: {
     temperature: 'Into the water',
     heading: 'Cooled down, written down',
-    text: 'A finished workout goes to your history: what you did, when, and how long it took.',
+    text: 'A finished workout goes to your history: what you did, when, how long it took, and what it has forged.',
   },
   stamp: {
     temperature: '300 °C, steel turns blue',
@@ -99,7 +99,10 @@ export const en = {
       name: 'Changes on the go',
       text: 'Edit the list during a workout, and the app offers to update it. The sets you logged are kept.',
     },
-    history: { name: 'History of every workout', text: 'What you did, when, and how long it took.' },
+    history: {
+      name: 'History of every workout',
+      text: 'What you did, when, how long it took, and the item the workout forged.',
+    },
     file: {
       name: 'Lists in a file',
       text: 'Export all your workout lists to a file, import them back, or give the file to a friend.',

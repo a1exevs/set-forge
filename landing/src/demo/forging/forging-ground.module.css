@@ -1,0 +1,17 @@
+/* Dark in both themes: fire and the metals are drawn for the dark */
+.ground {
+  --forging-ground-color: #05070c;
+  --forging-ground-text: #f9fafb;
+  --forging-scene-item-size: 11rem;
+
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6) var(--space-4);
+  overflow: clip; /* the falling stamp is wider than its place for a moment */
+  text-align: center;
+  color: var(--forging-ground-text);
+  background-color: var(--forging-ground-color);
+  border-radius: var(--radius-lg);
+}

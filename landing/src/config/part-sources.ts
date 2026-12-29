@@ -12,4 +12,5 @@ export const PART_SOURCES = {
 
 export type PartId = keyof typeof PART_SOURCES;
 
-export const partSourceUrl = (id: PartId): string => `${SOURCE_CODE_URL}/tree/develop/${PART_SOURCES[id]}`;
+/** The released code: what the visitor of the site has before the eyes. */
+export const partSourceUrl = (id: PartId): string => `${SOURCE_CODE_URL}/tree/main/${PART_SOURCES[id]}`;

@@ -1,9 +1,8 @@
 import type { FC, PropsWithChildren } from 'react';
 
-import { cssVars } from '@shared/lib';
-
+import type { Metal } from '../forged-items';
 import classes from './metal-piece.module.css';
-import type { Metal } from '../config/forged-items';
+import { cssVars } from '../../lib/css-vars';
 
 type PaintProps = {
   id: string;

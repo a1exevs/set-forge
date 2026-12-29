@@ -1,4 +1,3 @@
-import { createRandom, shuffled } from './random';
 import {
   type ForgedItem,
   type ForgedItemId,
@@ -8,7 +7,9 @@ import {
   METALS,
   type StampId,
   STAMPS,
-} from '../config/forged-items';
+} from '@set-forge/ui';
+
+import { createRandom, shuffled } from './random';
 
 type Workout = {
   userId: number;

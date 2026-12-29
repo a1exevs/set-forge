@@ -1,4 +1,4 @@
-import type { ForgedStage, ForgingPhase } from '@entities/forged-item';
+import type { ForgedStage, ForgingPhase } from './forged-items';
 
 /** `done` is the result shown at once, with nothing left to move. */
 export type ForgingStep = 'ingot' | 'rough' | 'closer' | 'forged' | 'stamped' | 'done';

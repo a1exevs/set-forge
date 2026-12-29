@@ -1,0 +1,95 @@
+.scene {
+  --forging-scene-item-width: 15rem;
+  --forging-scene-stamp-width: 12rem;
+  --forging-scene-stamp-fall: 0.14s;
+  --forging-scene-stamp-ease: cubic-bezier(0.6, 0, 1, 0.6);
+  --forging-scene-blow: 0.22s;
+  --forging-scene-hard-blow: 0.3s;
+  --forging-scene-shake: 0.35rem;
+  --forging-scene-shake-back: -0.2rem;
+  --forging-scene-hard-shake: 0.7rem;
+  --forging-scene-hard-shake-back: -0.35rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.item {
+  width: min(var(--forging-scene-item-width), 80%, var(--forging-scene-item-size, 100%));
+}
+
+.stampPlace {
+  width: min(var(--forging-scene-stamp-width), 80%);
+  aspect-ratio: 2.4;
+}
+
+.stamp {
+  animation: stamp var(--forging-scene-stamp-fall) var(--forging-scene-stamp-ease) both;
+}
+
+.rough {
+  animation: shake-rough var(--forging-scene-blow);
+}
+
+.closer {
+  animation: shake-closer var(--forging-scene-blow);
+}
+
+.forged {
+  animation: shake-forged var(--forging-scene-hard-blow);
+}
+
+.stamped {
+  animation: shake-stamped var(--forging-scene-hard-blow);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* The same blow under four names: an animation starts over only when its name changes */
+@keyframes shake-rough {
+  30% {
+    transform: translateY(var(--forging-scene-shake));
+  }
+
+  60% {
+    transform: translateY(var(--forging-scene-shake-back));
+  }
+}
+
+@keyframes shake-closer {
+  30% {
+    transform: translateY(var(--forging-scene-shake));
+  }
+
+  60% {
+    transform: translateY(var(--forging-scene-shake-back));
+  }
+}
+
+@keyframes shake-forged {
+  25% {
+    transform: translateY(var(--forging-scene-hard-shake));
+  }
+
+  55% {
+    transform: translateY(var(--forging-scene-hard-shake-back));
+  }
+}
+
+@keyframes shake-stamped {
+  25% {
+    transform: translateY(var(--forging-scene-hard-shake));
+  }
+
+  55% {
+    transform: translateY(var(--forging-scene-hard-shake-back));
+  }
+}

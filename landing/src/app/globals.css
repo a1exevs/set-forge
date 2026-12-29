@@ -29,6 +29,18 @@
   }
 }
 
+/* A link to a place on the page shows the way there */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+
+    /* A drag to the edge scrolls the page in many small steps, and each would start the smooth way anew */
+    &:has([data-dragging]) {
+      scroll-behavior: auto;
+    }
+  }
+}
+
 /* Under the sticky header and the panel of the engineering view nothing gets the focus unseen */
 @media (min-height: 30em) {
   :root {

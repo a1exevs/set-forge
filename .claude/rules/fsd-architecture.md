@@ -274,7 +274,7 @@ no build of its own.
 | `styles/` | the design tokens and the modules taken with `composes` |
 | `lib/` | helpers without a component, the entry `@set-forge/ui/lib` |
 | `controls/` | controls that know no workout |
-| `workout/` | the exercise and workout record: types, rules, cards |
+| `workout/` | the exercise, the workout record and the forged item: types, rules, drawings, cards |
 
 - **It knows no site**: no router, store, server state or dictionary. The language and the texts come as `language`
   and `t`. A component that needs more stays in `shared/ui` or its slice.
@@ -304,7 +304,7 @@ src/
 ├── widgets/            document-reconsent, legal-document, legal-footer, main-tabs-bar, workout-list-form
 ├── features/           logout
 ├── entities/
-│   ├── forged-item/             index.ts, config/ (ids, drawings), lib/, model/, ui/
+│   ├── forged-item/             index.ts, model/
 │   ├── session/                 index.ts, api/, model/ (queries, keys, bootstrap-session, validation)
 │   ├── workout-exercise/        index.ts, @x/ (workout-list, workout-session), model/
 │   ├── workout-list/            index.ts, api/, model/

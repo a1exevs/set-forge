@@ -3,10 +3,10 @@ import type { FC, KeyboardEvent, RefObject } from 'react';
 
 import {
   type ForgedItem,
-  ForgedItemPicture,
   forgedItemTitle,
+  ForgingScene,
+  type ForgingStep,
   metalLabel,
-  StampPicture,
   stampWords,
 } from '@entities/forged-item';
 import { HISTORY_PATH } from '@shared/config';
@@ -14,7 +14,6 @@ import type { Translate } from '@shared/lib';
 import { Button, ButtonLink, Dialog } from '@shared/ui';
 
 import classes from './forging-screen.module.css';
-import { FORGING_PHASES, type ForgingStep } from '../config/forging';
 
 type Props = {
   t: Translate;
@@ -53,7 +52,7 @@ const ForgingScreen: FC<Props> = ({
   onDismiss,
   onClose,
 }) => {
-  const { item, metal, stage, stamp } = forged;
+  const { metal, stamp } = forged;
   const isStruck = step !== 'ingot' && step !== 'done';
 
   return (
@@ -83,20 +82,7 @@ const ForgingScreen: FC<Props> = ({
             className={`${classes.flash} ${step === 'forged' || step === 'stamped' ? classes.bright : ''}`}
           />
         )}
-        <div className={`${classes.scene} ${isStruck ? classes[step] : ''}`}>
-          <div ref={itemRef} className={classes.item}>
-            <ForgedItemPicture item={item} metal={metal} stage={stage} phase={FORGING_PHASES[step]} />
-          </div>
-          {stamp && (
-            <div ref={stampRef} className={classes.stampPlace}>
-              {isOver && (
-                <div className={step === 'stamped' ? classes.stamp : ''}>
-                  <StampPicture t={t} stamp={stamp} metal={metal} isCooling={step === 'stamped'} />
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+        <ForgingScene t={t} forged={forged} step={step} isOver={isOver} itemRef={itemRef} stampRef={stampRef} />
         <div
           className={`${classes.result} ${isOver ? classes.shown : ''} ${isOver && step !== 'done' ? classes.rising : ''}`}
         >

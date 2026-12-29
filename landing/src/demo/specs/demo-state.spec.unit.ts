@@ -19,7 +19,7 @@ const spare: WorkoutExercise[] = [
   { id: 'press', name: 'Press', muscleGroup: 'shoulders', weight: 30, reps: 8, sets: 3 },
 ];
 const run = (...actions: DemoAction[]): DemoState => actions.reduce(reduceDemo, startDemo({ program, spare }));
-const log = (id: string, at = 0): DemoAction => ({ type: 'logSet', id, at });
+const log = (id: string, at = 0): DemoAction => ({ type: 'logSet', id, at, place: 'training' });
 
 describe('the demo workout', () => {
   it('follows the program until the first set, then keeps its own exercises', () => {
@@ -60,7 +60,7 @@ describe('the demo workout', () => {
     expect(almost.finishedAt).toBeNull();
 
     const finished = reduceDemo(almost, log('row', 180_000));
-    expect(finished.finishedAt).toBe(180_000);
+    expect(finished).toMatchObject({ finishedAt: 180_000, finishedIn: 'training' });
     expect(finished.history.map(minutesOf)).toEqual([3]);
     expect(reduceDemo(finished, { type: 'restart' })).toEqual({
       ...startDemo({ program, spare }),
@@ -97,7 +97,7 @@ describe('the demo workout', () => {
 
   it('ends a workout that has no sets left after the change', () => {
     const state = run(log('bench'), { type: 'remove', id: 'row' }, { type: 'reforge', at: 5 });
-    expect(state.finishedAt).toBe(5);
+    expect(state).toMatchObject({ finishedAt: 5, finishedIn: null });
     expect(state.history).toHaveLength(1);
   });
 });

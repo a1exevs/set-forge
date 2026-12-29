@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactElement } from 'react';
-
 import { withFrame } from 'storybook-dir/showcase';
 import { withTranslate } from 'storybook-dir/with-translate';
 
 import classes from './forged-item-picture.stories.module.css';
+import { type Metal, METALS, type StampId, STAMPS } from '../forged-items';
 import StampPicturePresentation from './stamp-picture';
-import { type Metal, METALS, type StampId, STAMPS } from '../config/forged-items';
 
 const StampPicture = withTranslate(StampPicturePresentation);
 

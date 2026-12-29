@@ -1,6 +1,6 @@
 import { getExerciseInTurn } from '@set-forge/ui';
-import { formatNumber, usePrefersReducedMotion } from '@set-forge/ui/lib';
-import { type FC, useRef } from 'react';
+import { formatNumber } from '@set-forge/ui/lib';
+import { type FC, useEffect, useRef } from 'react';
 
 import TrainingDemo from './training-demo';
 import { useDemo } from '../demo-provider';
@@ -11,10 +11,18 @@ import { useSetLog } from '../use-set-log';
 
 const TrainingDemoLogicLayer: FC = () => {
   const { state, dispatch, t, language, texts } = useDemo();
-  const { onLogSet, onPointerDown, onKeyDown } = useSetLog('scale');
-  const reducedMotion = usePrefersReducedMotion();
+  const { onLogSet, onPointerDown, onKeyDown } = useSetLog('training');
   const cards = useRef<HTMLDivElement>(null);
+  const forging = useRef<HTMLDivElement>(null);
+  const isForgedHere = state.finishedIn === 'training';
   const progress = setsProgress(state.workout);
+
+  // The item is forged under the cards: on a phone that is out of sight
+  useEffect((): void => {
+    if (isForgedHere) {
+      forging.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [isForgedHere]);
 
   return (
     <LiveArea>
@@ -26,7 +34,8 @@ const TrainingDemoLogicLayer: FC = () => {
         liftedText={formatNumber(liftedTotal(state.workout), language)}
         progress={progress}
         progressText={setsDoneText(texts.setsDone, progress)}
-        isFinished={state.finishedAt !== null}
+        finishedAt={state.finishedAt}
+        isForgedHere={isForgedHere}
         inTurnId={getExerciseInTurn(state.workout)}
         onLogSet={onLogSet}
         onPointerDown={onPointerDown}
@@ -35,9 +44,10 @@ const TrainingDemoLogicLayer: FC = () => {
           dispatch({ type: 'restart' });
           cards.current?.focus({ preventScroll: true });
           // Up to the total over the cards: the header and the total stick, and would cover the first card
-          cards.current?.parentElement?.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+          cards.current?.parentElement?.scrollIntoView({ block: 'start' });
         }}
         cardsRef={cards}
+        forgingRef={forging}
       />
     </LiveArea>
   );

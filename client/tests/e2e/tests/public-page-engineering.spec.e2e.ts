@@ -77,15 +77,17 @@ test.describe('Under the hood of the public page', () => {
     await page.locator('summary').filter({ hasText: 'English', visible: true }).focus();
     for (let step = 0; step < 30; step++) {
       await page.keyboard.press('Tab');
-      const covered = await page.evaluate(() => {
-        const panel = document.querySelector('section[aria-labelledby="figures"]');
-        const focused = document.activeElement;
-        if (!panel || !focused || panel.contains(focused)) {
-          return null;
-        }
-        return focused.getBoundingClientRect().bottom > panel.getBoundingClientRect().top ? focused.outerHTML : null;
-      });
-      expect(covered).toBeNull();
+      const covered = (): Promise<string | null> =>
+        page.evaluate(() => {
+          const panel = document.querySelector('section[aria-labelledby="figures"]');
+          const focused = document.activeElement;
+          if (!panel || !focused || panel.contains(focused)) {
+            return null;
+          }
+          return focused.getBoundingClientRect().bottom > panel.getBoundingClientRect().top ? focused.outerHTML : null;
+        });
+      // The page scrolls to the focus smoothly
+      await expect.poll(covered).toBeNull();
     }
   });
 
