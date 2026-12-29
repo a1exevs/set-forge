@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { FC, KeyboardEvent, MouseEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 
 import classes from './workout-session-exercise-card.module.css';
 import HeatBar from '../../controls/heat-bar/heat-bar';
@@ -20,6 +20,7 @@ type Props = {
   progress: number;
   /** Ties the weight, the reps and the hint to the name of the button. */
   detailsId: string;
+  onPointerDown: (event: PointerEvent) => void;
   onClick: (event: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 };
@@ -34,6 +35,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   isCompleted,
   progress,
   detailsId,
+  onPointerDown,
   onClick,
   onKeyDown,
 }) => {
@@ -58,6 +60,7 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
       })}
       aria-describedby={`${detailsId} ${detailsId}-status`}
       aria-disabled={isClosed || undefined}
+      onPointerDown={onPointerDown}
       onClick={onClick}
       onKeyDown={onKeyDown}
     >
