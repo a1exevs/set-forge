@@ -1,10 +1,10 @@
-import { FC, KeyboardEvent, MouseEvent, useId, useRef } from 'react';
+import { FC, KeyboardEvent, MouseEvent, PointerEvent, useId, useRef } from 'react';
 
 import WorkoutSessionExerciseCard from './workout-session-exercise-card';
 import { isDoubleTap } from '../../lib/double-tap';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
-import { isVirtualClick } from '../../lib/virtual-click';
+import { isVirtualClick, isVirtualPointer } from '../../lib/virtual-click';
 import { getExerciseProgress, isExerciseComplete } from '../exercise-progress';
 import { muscleGroupLabel } from '../muscle-group';
 import type { WorkoutSessionExercise } from '../workout-session-exercise';
@@ -32,10 +32,17 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
 
   const detailsId = useId();
   const lastTapRef = useRef<number | undefined>(undefined);
+  const isPressVirtualRef = useRef(false);
+
+  const handlePointerDown = (event: PointerEvent): void => {
+    isPressVirtualRef.current = isVirtualPointer(event.nativeEvent);
+  };
 
   const handleClick = (event: MouseEvent): void => {
     // Assistive technology cannot make two clicks in time: one is enough
-    if (isVirtualClick(event.nativeEvent)) {
+    const isVirtual = isPressVirtualRef.current || isVirtualClick(event.nativeEvent);
+    isPressVirtualRef.current = false;
+    if (isVirtual) {
       onLogSet(exercise.id);
       return;
     }
@@ -69,6 +76,7 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
       isCompleted={isCompleted}
       progress={progress}
       detailsId={detailsId}
+      onPointerDown={handlePointerDown}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
     />
