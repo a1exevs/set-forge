@@ -58,6 +58,18 @@ test.describe('Demo of the public page', () => {
     await expect(record.getByRole('button', { name: /Upper body/ })).toBeVisible();
   });
 
+  test('an arrow with nowhere to go leaves the focus where the typing is', async ({ page }) => {
+    await openPage(page);
+    await logSet(card(page, 'Bench press'));
+    await program(page).getByRole('button', { name: 'Move up' }).first().click();
+
+    const weight = program(page).getByLabel('Weight (kg)').first();
+    await weight.clear();
+    await page.keyboard.type('75');
+
+    await expect(weight).toHaveValue('75');
+  });
+
   test('waits for its script instead of losing what is typed before it', async ({ page }) => {
     await page.route('**/_next/**/*.js', route => route.abort());
     await page.goto('/en');

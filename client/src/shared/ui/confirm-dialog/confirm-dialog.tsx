@@ -1,5 +1,4 @@
-import { Button } from '@set-forge/ui';
-import { Dialog } from '@set-forge/ui';
+import { Button, Dialog } from '@set-forge/ui';
 import type { FC, ReactNode } from 'react';
 
 import type { Progress } from '@shared/lib';

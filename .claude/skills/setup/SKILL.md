@@ -194,7 +194,8 @@ done
 kill "$API_PID"
 ```
 
-Client: `npm run client:dev` must serve `http://localhost:5173` (open it or `curl -fsS` the URL). Optionally
+Client: `npm run client:dev` must serve `http://localhost:5173/lists` (open it or `curl -fsS` the URL); `/` is the
+public site, there after `npm run landing:build`. Optionally
 `npm run client:lint` and `npm run server:lint` to confirm the toolchain.
 
 With `--full`:
