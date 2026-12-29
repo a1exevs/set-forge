@@ -24,7 +24,9 @@ test('the finished message takes the place of the Finish button', async ({ page 
   const button = await boxIn(page, 'pages-workoutmodepage--training-mobile', p =>
     p.getByRole('button', { name: 'Finish workout' }),
   );
-  const message = await boxIn(page, 'pages-workoutmodepage--finished-mobile', p => p.getByRole('status'));
+  const message = await boxIn(page, 'pages-workoutmodepage--finished-mobile', p =>
+    p.getByRole('status').filter({ hasText: 'Workout completed' }),
+  );
 
   expect(message.height).toBeCloseTo(button.height, 1);
   expect(message.y).toBeCloseTo(button.y, 1);

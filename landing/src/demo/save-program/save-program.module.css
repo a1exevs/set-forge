@@ -1,0 +1,8 @@
+/* A row of its own under the buttons; a live region waits empty, with no room of its own */
+.saved {
+  flex-basis: 100%;
+
+  &:empty {
+    position: absolute;
+  }
+}

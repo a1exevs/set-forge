@@ -1,8 +1,10 @@
-import { FC, KeyboardEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent, PointerEvent, useId, useRef } from 'react';
 
 import WorkoutSessionExerciseCard from './workout-session-exercise-card';
+import { isDoubleTap } from '../../lib/double-tap';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
+import { isVirtualClick, isVirtualPointer } from '../../lib/virtual-click';
 import { getExerciseProgress, isExerciseComplete } from '../exercise-progress';
 import { muscleGroupLabel } from '../muscle-group';
 import type { WorkoutSessionExercise } from '../workout-session-exercise';
@@ -11,30 +13,55 @@ type Props = {
   t: Translate;
   language: Language;
   exercise: WorkoutSessionExercise;
-  justCompleted: boolean;
   isFinished: boolean;
-  onTap: (exerciseId: string) => void;
+  /** Whether the next set most likely goes here: the hint is drawn on this card only. */
+  isInTurn?: boolean;
+  onLogSet: (exerciseId: string) => void;
 };
 
 const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
   t,
   language,
   exercise,
-  justCompleted,
   isFinished,
-  onTap,
+  isInTurn = true,
+  onLogSet,
 }) => {
   const progress = getExerciseProgress(exercise);
   const isCompleted = isExerciseComplete(exercise);
 
-  const handleActivate = (): void => {
-    onTap(exercise.id);
+  const detailsId = useId();
+  const lastTapRef = useRef<number | undefined>(undefined);
+  const isPressVirtualRef = useRef(false);
+
+  const handlePointerDown = (event: PointerEvent): void => {
+    isPressVirtualRef.current = isVirtualPointer(event.nativeEvent);
+  };
+
+  const handleClick = (event: MouseEvent): void => {
+    // Assistive technology cannot make two clicks in time: one is enough
+    const isVirtual = isPressVirtualRef.current || isVirtualClick(event.nativeEvent);
+    isPressVirtualRef.current = false;
+    if (isVirtual) {
+      onLogSet(exercise.id);
+      return;
+    }
+    const now = Date.now();
+    if (isDoubleTap(lastTapRef.current, now)) {
+      lastTapRef.current = undefined;
+      onLogSet(exercise.id);
+    } else {
+      lastTapRef.current = now;
+    }
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      handleActivate();
+      // A held key repeats itself, and a logged set cannot be taken back
+      if (!event.repeat) {
+        onLogSet(exercise.id);
+      }
     }
   };
 
@@ -44,11 +71,13 @@ const WorkoutSessionExerciseCardLogicLayer: FC<Props> = ({
       language={language}
       exercise={exercise}
       muscleGroupText={muscleGroupLabel(exercise.muscleGroup, t)}
-      justCompleted={justCompleted}
       isFinished={isFinished}
+      isInTurn={isInTurn}
       isCompleted={isCompleted}
       progress={progress}
-      onActivate={handleActivate}
+      detailsId={detailsId}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
     />
   );

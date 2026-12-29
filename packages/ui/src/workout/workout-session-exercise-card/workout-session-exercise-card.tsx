@@ -1,9 +1,8 @@
 import { Check } from 'lucide-react';
-import { FC, KeyboardEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 
 import classes from './workout-session-exercise-card.module.css';
-import Transition from '../../controls/transition/transition';
-import { cssVars } from '../../lib/css-vars';
+import HeatBar from '../../controls/heat-bar/heat-bar';
 import { formatNumber } from '../../lib/format';
 import type { Language } from '../../lib/languages';
 import type { Translate } from '../../lib/translate';
@@ -15,11 +14,14 @@ type Props = {
   exercise: WorkoutSessionExercise;
   /** The muscle group in the chosen language. */
   muscleGroupText: string;
-  justCompleted: boolean;
   isFinished: boolean;
+  isInTurn: boolean;
   isCompleted: boolean;
   progress: number;
-  onActivate: () => void;
+  /** Ties the weight, the reps and the hint to the name of the button. */
+  detailsId: string;
+  onPointerDown: (event: PointerEvent) => void;
+  onClick: (event: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 };
 
@@ -28,18 +30,27 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
   language,
   exercise,
   muscleGroupText,
-  justCompleted,
   isFinished,
+  isInTurn,
   isCompleted,
   progress,
-  onActivate,
+  detailsId,
+  onPointerDown,
+  onClick,
   onKeyDown,
 }) => {
-  const hint = isFinished ? t('workoutSession.card.notFinished') : t('workoutSession.card.hint');
+  const isClosed = isCompleted || isFinished;
+  const state = isClosed ? classes.closed : exercise.completedSets > 0 ? classes.inWork : '';
+  const status = isCompleted
+    ? t('workoutSession.card.completed')
+    : isFinished
+      ? t('workoutSession.card.notFinished')
+      : t('workoutSession.card.hint');
+  const statusLook = isCompleted ? classes.statusCompleted : isClosed || isInTurn ? '' : classes.statusUnseen;
 
   return (
     <div
-      className={`${classes.exerciseCard} ${isCompleted ? classes.completed : ''}`}
+      className={`${classes.exerciseCard} ${state}`}
       role="button"
       tabIndex={0}
       aria-label={t('workoutSession.card.label', {
@@ -47,7 +58,10 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         completed: exercise.completedSets,
         count: exercise.sets,
       })}
-      onClick={onActivate}
+      aria-describedby={`${detailsId} ${detailsId}-status`}
+      aria-disabled={isClosed || undefined}
+      onPointerDown={onPointerDown}
+      onClick={onClick}
       onKeyDown={onKeyDown}
     >
       <div className={classes.exerciseHeader}>
@@ -55,20 +69,12 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
           <span className={classes.exerciseName}>{exercise.name}</span>
           <span className={classes.muscleBadge}>{muscleGroupText}</span>
         </div>
-        <Transition
-          show={justCompleted}
-          enter={classes.checkEnter}
-          enterFrom={classes.checkEnterFrom}
-          enterTo={classes.checkEnterTo}
-          leave={classes.checkLeave}
-          leaveFrom={classes.checkLeaveFrom}
-          leaveTo={classes.checkLeaveTo}
-        >
-          <span className={classes.checkmark}>✓</span>
-        </Transition>
+        <span className={`${classes.checkmark} ${isCompleted ? classes.shown : ''}`} aria-hidden="true">
+          <Check size={24} strokeWidth={3} />
+        </span>
       </div>
 
-      <div className={classes.exerciseDetails}>
+      <div id={detailsId} className={classes.exerciseDetails}>
         <div className={classes.detail}>
           <span className={classes.detailLabel}>{t('exercise.weight')}</span>
           <span className={classes.detailValue}>
@@ -87,23 +93,11 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
         </div>
       </div>
 
-      <div className={classes.progressBarContainer} aria-hidden="true">
-        <div
-          className={`${classes.progressBar} ${isCompleted ? classes.progressCompleted : ''}`}
-          style={cssVars({ '--progress': `${progress}%` })}
-        />
-      </div>
+      <HeatBar progress={progress} isOver={isFinished} />
 
       {/* A line in every state: the cards below would jump if it came and went */}
-      <p className={`${classes.status} ${isCompleted ? classes.statusCompleted : ''}`}>
-        {isCompleted ? (
-          <>
-            <Check size={14} aria-hidden />
-            {t('workoutSession.card.completed')}
-          </>
-        ) : (
-          hint
-        )}
+      <p id={`${detailsId}-status`} className={`${classes.status} ${statusLook}`}>
+        {status}
       </p>
     </div>
   );

@@ -8,7 +8,7 @@ type SectionPlace = {
   feature?: Feature;
 };
 
-/** The sections after the opening one, in the order metal goes through a forge. */
+/** The sections after the opening one, in the order metal goes through a forge; the way in ends the story. */
 const SECTIONS: SectionPlace[] = [
   { id: 'program' },
   { id: 'training' },

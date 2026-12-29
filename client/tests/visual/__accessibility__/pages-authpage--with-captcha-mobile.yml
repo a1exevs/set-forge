@@ -1,5 +1,7 @@
 - banner:
-  - heading "Set Forge" [level=1]
+  - link "Set Forge":
+    - /url: /
+    - heading "Set Forge" [level=1]
   - paragraph: Sign in to sync workouts across devices
 - tablist "Authentication":
   - link "Log in":

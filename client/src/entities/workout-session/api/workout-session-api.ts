@@ -19,7 +19,7 @@ export async function startWorkoutSession(workoutListId: string): Promise<Workou
     auth: true,
     body: { workoutListId },
   });
-  return unwrap(res, 'Failed to start workout session');
+  return unwrap(res, 'Failed to start the workout');
 }
 
 export async function fetchActiveWorkoutSession(workoutListId: string): Promise<WorkoutSession | null> {
@@ -45,12 +45,12 @@ export async function incrementSessionProgress(sessionId: string, exerciseId: st
     method: 'PATCH',
     auth: true,
   });
-  return unwrap(res, 'Failed to update session progress');
+  return unwrap(res, 'Failed to save the progress of the workout');
 }
 
 export async function finishWorkoutSession(sessionId: string): Promise<WorkoutSession> {
   const res = await apiRequest<WorkoutSession>(`${BASE}/${sessionId}/finish`, { method: 'POST', auth: true });
-  return unwrap(res, 'Failed to finish workout session');
+  return unwrap(res, 'Failed to finish the workout');
 }
 
 export async function resyncWorkoutSession(sessionId: string): Promise<WorkoutSession> {
@@ -60,7 +60,7 @@ export async function resyncWorkoutSession(sessionId: string): Promise<WorkoutSe
 
 export async function discardWorkoutSession(sessionId: string): Promise<void> {
   const res = await apiRequest<{ result: boolean }>(`${BASE}/${sessionId}`, { method: 'DELETE', auth: true });
-  unwrap(res, 'Failed to discard workout session');
+  unwrap(res, 'Failed to discard the workout');
 }
 
 /** Paginated completed-session history, newest first. */

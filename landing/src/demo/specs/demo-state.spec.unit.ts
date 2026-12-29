@@ -39,6 +39,18 @@ describe('the demo workout', () => {
     expect(run(log('bench'), log('bench')).workout[0]?.completedSets).toBe(1);
   });
 
+  it('opens with the sets logged ahead, keeps them while the program changes and starts again from zero', () => {
+    const opened = startDemo({ program, spare, headStart: { row: 5 } });
+    expect(opened.workout.map(({ completedSets }) => completedSets)).toEqual([0, 1]);
+    expect(opened.startedAt).toBeNull();
+
+    const changed = reduceDemo(opened, { type: 'change', id: 'row', numbers: { sets: 4 } });
+    expect(changed.workout[1]).toMatchObject({ sets: 4, completedSets: 3 });
+    expect(isWorkoutBehind(changed)).toBe(false);
+
+    expect(liftedTotal(reduceDemo(opened, { type: 'restart' }).workout)).toBe(0);
+  });
+
   it('counts the logged sets of all the planned ones', () => {
     expect(setsProgress(run(log('bench'), log('row')).workout)).toEqual({ done: 2, count: 3 });
   });

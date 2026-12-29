@@ -33,9 +33,8 @@ const meta = {
   component: LocalizedWorkoutSessionExerciseCard,
   args: {
     exercise: IN_PROGRESS_EXERCISE,
-    justCompleted: false,
     isFinished: false,
-    onTap: (): void => undefined,
+    onLogSet: (): void => undefined,
   },
 } satisfies Meta<typeof LocalizedWorkoutSessionExerciseCard>;
 
@@ -62,13 +61,17 @@ export const CompletedMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: COMPLETED_EXERCISE },
 });
 
+/** Before its first set: cold metal. */
+export const NotStartedMobile = buildMobileStoryObj<typeof meta>({
+  args: { exercise: { ...IN_PROGRESS_EXERCISE, completedSets: 0 } },
+});
+
+/** One set to go: the metal is at its hottest. */
+export const AlmostDoneMobile = buildMobileStoryObj<typeof meta>({
+  args: { exercise: { ...IN_PROGRESS_EXERCISE, sets: 5, completedSets: 4 } },
+});
+
 /** The workout ended before the exercise did. */
 export const NotFinishedMobile = buildMobileStoryObj<typeof meta>({
   args: { isFinished: true },
-});
-
-/** The moment a set closes the exercise: the check mark is on the card. */
-export const JustCompletedMobile = buildMobileStoryObj<typeof meta>({
-  args: { exercise: COMPLETED_EXERCISE, justCompleted: true },
-  parameters: { visual: { prefersReducedMotion: 'reduce' } },
 });

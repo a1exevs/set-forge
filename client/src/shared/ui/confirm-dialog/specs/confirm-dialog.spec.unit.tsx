@@ -393,6 +393,7 @@ describe('ConfirmDialog', () => {
         title="Delete list?"
         confirmationText="Delete"
         cancellationText="Cancel"
+        isAlternateDestructive={false}
         hideCancelButton={false}
         confirmProgress="idle"
         alternateProgress="idle"

@@ -1,13 +1,26 @@
 import { FC, useEffect, useRef, useState } from 'react';
 
 import type { WorkoutList } from '@entities/workout-list';
-import { countCompletedExercises, isSessionFullyComplete, type WorkoutSession } from '@entities/workout-session';
-import { hasRemainingSets } from '@entities/workout-session-exercise';
+import {
+  countCompletedExercises,
+  getSessionProgress,
+  isSessionFullyComplete,
+  type WorkoutSession,
+} from '@entities/workout-session';
+import { getExerciseInTurn, hasRemainingSets } from '@entities/workout-session-exercise';
 import { apiErrorText } from '@shared/api';
-import { isDoubleTap, toastError, useConfirm, useLoadingPhase, useProgress, useT } from '@shared/lib';
+import {
+  toastError,
+  useConfirm,
+  useLoadingPhase,
+  usePrefersReducedMotion,
+  useProgress,
+  useStrike,
+  useT,
+} from '@shared/lib';
 
 import WorkoutModePage from './workout-mode-page';
-import { fireWorkoutCompleteConfetti } from '../lib/fire-workout-complete-confetti';
+import { strikeFinishedWorkout } from '../lib/strike-finished-workout';
 
 type Props = {
   workoutList: WorkoutList | null | undefined;
@@ -30,9 +43,13 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const { run, progressOf } = useProgress<'start'>();
   const { t, language } = useT();
   const loadingPhase = useLoadingPhase(workoutList === undefined);
-  const [justCompleted, setJustCompleted] = useState<string | null>(null);
-  const lastTapRef = useRef<Record<string, number>>({});
-  const confettiFiredRef = useRef(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const { onPointerDown, onKeyDown, throwSparks } = useStrike('ember');
+  const celebratedRef = useRef(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const finishedRef = useRef<HTMLDivElement>(null);
+  const [lastLoggedId, setLastLoggedId] = useState<string | null>(null);
+  const [hasJustFinished, setHasJustFinished] = useState(false);
   /** First observation of this sessionId — used only for the resync-all-complete-on-entry edge. */
   const entryHandledForSessionRef = useRef<string | null>(null);
 
@@ -42,11 +59,22 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
   const isFinished = session?.status === 'completed';
 
   const celebrateOnce = (): void => {
-    if (confettiFiredRef.current) {
+    if (celebratedRef.current) {
       return;
     }
-    confettiFiredRef.current = true;
-    fireWorkoutCompleteConfetti();
+    celebratedRef.current = true;
+    setHasJustFinished(true);
+    if (!reducedMotion) {
+      strikeFinishedWorkout();
+    }
+  };
+
+  /** The pressed button goes with its phase: reading starts again from the name of the list, in sight. */
+  const returnToTitle = (): void => {
+    requestAnimationFrame((): void => {
+      titleRef.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    });
   };
 
   const handleStart = async (): Promise<void> => {
@@ -56,12 +84,13 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
     try {
       await run('start', () => startSession(workoutList.id));
+      returnToTitle();
     } catch (error: unknown) {
       toastError(apiErrorText(error, t) ?? t('workoutMode.toasts.startFailed'));
     }
   };
 
-  const handleExerciseClick = (exerciseId: string): void => {
+  const handleLogSet = (exerciseId: string): void => {
     if (!session || isFinished) {
       return;
     }
@@ -75,10 +104,8 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       return;
     }
 
-    if (exercise.completedSets + 1 === exercise.sets) {
-      setJustCompleted(exerciseId);
-      setTimeout((): void => setJustCompleted(null), 1000);
-    }
+    throwSparks();
+    setLastLoggedId(exerciseId);
 
     // Server auto-finishes on last set; do not call finishSession here (races with progress).
     void (async (): Promise<void> => {
@@ -93,17 +120,6 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     })();
   };
 
-  const handleTap = (exerciseId: string): void => {
-    const now = Date.now();
-
-    if (isDoubleTap(lastTapRef.current[exerciseId], now)) {
-      handleExerciseClick(exerciseId);
-      lastTapRef.current[exerciseId] = 0;
-    } else {
-      lastTapRef.current[exerciseId] = now;
-    }
-  };
-
   const handleFinish = async (): Promise<void> => {
     if (!session || isFinished) {
       return;
@@ -114,6 +130,7 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       description: t('workoutMode.finishDialog.description'),
       confirmationText: t('workoutMode.finishDialog.finish'),
       alternateText: t('workoutMode.finishDialog.discard'),
+      isAlternateDestructive: true,
       cancellationText: t('common.cancel'),
       onConfirm: async (): Promise<void> => {
         try {
@@ -136,6 +153,9 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
     if (result === 'confirm') {
       celebrateOnce();
     }
+    if (result === 'alternate') {
+      returnToTitle();
+    }
   };
 
   const calculateProgress = (): { totalExercises: number; completedExercises: number; overallProgress: number } => {
@@ -150,22 +170,41 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
 
     const totalExercises = session.exercises.length;
     const completedExercises = countCompletedExercises(session);
-    const overallProgress = totalExercises > 0 ? (completedExercises / totalExercises) * 100 : 0;
+    // By sets, not by finished exercises: the bar answers every strike
+    const overallProgress = getSessionProgress(session);
 
     return { totalExercises, completedExercises, overallProgress };
   };
 
   const { totalExercises, completedExercises, overallProgress } = calculateProgress();
 
+  const lastLogged = session?.exercises.find(({ id }) => id === lastLoggedId);
+  const loggedText = lastLogged
+    ? t('workoutSession.card.label', {
+        name: lastLogged.name,
+        completed: lastLogged.completedSets,
+        count: lastLogged.sets,
+      })
+    : '';
+
   const sessionId = session?.id ?? null;
 
   useEffect((): void => {
-    confettiFiredRef.current = false;
+    celebratedRef.current = false;
+    setHasJustFinished(false);
+    setLastLoggedId(null);
     entryHandledForSessionRef.current = null;
   }, [sessionId]);
 
+  // What to do next comes after the last card, often under the fold
+  useEffect((): void => {
+    if (hasJustFinished && isFinished) {
+      finishedRef.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }, [hasJustFinished, isFinished, reducedMotion]);
+
   // Resync edge only: first time we see this session, if it is already fully complete while still
-  // active, finish once + confetti. Normal last-set completion is handled by progress auto-finish.
+  // active, finish once + sparks. Normal last-set completion is handled by progress auto-finish.
   useEffect((): void => {
     if (!session || phase !== 'training') {
       return;
@@ -197,13 +236,18 @@ const WorkoutModePageLogicLayer: FC<Props> = ({
       phase={phase}
       workoutList={workoutList ?? null}
       session={session}
-      justCompleted={justCompleted}
       isFinished={isFinished}
       totalExercises={totalExercises}
       completedExercises={completedExercises}
       overallProgress={overallProgress}
       startProgress={startProgress}
-      onTap={handleTap}
+      titleRef={titleRef}
+      finishedRef={finishedRef}
+      loggedText={loggedText}
+      inTurnId={session ? getExerciseInTurn(session.exercises) : null}
+      onLogSet={handleLogSet}
+      onPointerDown={onPointerDown}
+      onKeyDown={onKeyDown}
       onStart={handleStart}
       onFinish={handleFinish}
     />

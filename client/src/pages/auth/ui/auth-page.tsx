@@ -98,8 +98,11 @@ const AuthPage: FC<Props> = ({
     <div className={classes.page}>
       <div className={classes.card}>
         <header className={classes.header}>
-          <BrandWordmark title="Set Forge" titleAs="h1" align="center" />
-          <p className={classes.subtitle}>{t('auth.subtitle')}</p>
+          {/* The public page is another build at the same address: a plain link, not a route */}
+          <a href="/" className={classes.brand}>
+            <BrandWordmark title="Set Forge" titleAs="h1" align="center" />
+          </a>
+          <p className={classes.subtitle}>{t(isRegister ? 'auth.registerSubtitle' : 'auth.subtitle')}</p>
         </header>
 
         <div className={classes.tabs} role="tablist" aria-label={t('auth.tabs.label')}>

@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { CircleCheck } from 'lucide-react';
-import { FC } from 'react';
+import { FC, PointerEvent, Ref } from 'react';
 
 import { type WorkoutExercise, WorkoutExerciseCard } from '@entities/workout-exercise';
 import type { WorkoutList } from '@entities/workout-list';
 import type { WorkoutSession } from '@entities/workout-session';
 import { type WorkoutSessionExercise, WorkoutSessionExerciseCard } from '@entities/workout-session-exercise';
-import { HOME_PATH } from '@shared/config';
-import { cssVars, type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
-import { Button, NotFoundMessage } from '@shared/ui';
+import { HISTORY_PATH, HOME_PATH } from '@shared/config';
+import { type Language, type LoadingPhase, type Progress, type Translate } from '@shared/lib';
+import { Button, ButtonLink, HeatBar, NotFoundMessage } from '@shared/ui';
 
 import WorkoutModePageSkeleton from './workout-mode-page-skeleton';
 import classes from './workout-mode-page.module.css';
@@ -21,13 +21,23 @@ type Props = {
   phase: WorkoutPhase;
   workoutList: WorkoutList | null;
   session: WorkoutSession | null;
-  justCompleted: string | null;
   isFinished: boolean;
   totalExercises: number;
   completedExercises: number;
   overallProgress: number;
   startProgress: Progress;
-  onTap: (exerciseId: string) => void;
+  /** Takes the focus when a workout starts or is dropped. */
+  titleRef: Ref<HTMLHeadingElement>;
+  /** The end of the workout, brought into view when it comes. */
+  finishedRef: Ref<HTMLDivElement>;
+  /** The exercise of the last logged set with its count, said to those who do not see the card. */
+  loggedText: string;
+  /** The exercise the next set most likely goes to. */
+  inTurnId: string | null;
+  onLogSet: (exerciseId: string) => void;
+  /** Where a set is struck: the sparks fly from there. */
+  onPointerDown: (event: PointerEvent) => void;
+  onKeyDown: () => void;
   onStart: () => void;
   onFinish: () => void;
 };
@@ -39,13 +49,18 @@ const WorkoutModePage: FC<Props> = ({
   phase,
   workoutList,
   session,
-  justCompleted,
   isFinished,
   totalExercises,
   completedExercises,
   overallProgress,
   startProgress,
-  onTap,
+  titleRef,
+  finishedRef,
+  loggedText,
+  inTurnId,
+  onLogSet,
+  onPointerDown,
+  onKeyDown,
   onStart,
   onFinish,
 }) => {
@@ -76,17 +91,19 @@ const WorkoutModePage: FC<Props> = ({
             ← {t('common.back')}
           </Link>
         </div>
-        <h1>{listName}</h1>
+        <h1 ref={titleRef} tabIndex={-1}>
+          {listName}
+        </h1>
+      </header>
+      <div className={classes.progressBar}>
         <div className={classes.overallProgress}>
           <div className={classes.progressInfo}>
             <span>{t('workoutMode.progress', { completed: completedExercises, count: totalExercises })}</span>
             <span>{Math.round(overallProgress)}%</span>
           </div>
-          <div className={classes.progressBarWrapper}>
-            <div className={classes.progressBarFill} style={cssVars({ '--progress': `${overallProgress}%` })} />
-          </div>
+          <HeatBar size="sm" progress={overallProgress} isOver={isFinished} />
         </div>
-      </header>
+      </div>
 
       <main className={classes.main}>
         {phase === 'preview' ? (
@@ -108,21 +125,25 @@ const WorkoutModePage: FC<Props> = ({
         ) : (
           session && (
             <>
-              <div className={classes.exerciseList}>
+              <div className={classes.exerciseList} onPointerDownCapture={onPointerDown} onKeyDownCapture={onKeyDown}>
                 {session.exercises.map((exercise: WorkoutSessionExercise) => (
                   <WorkoutSessionExerciseCard
                     key={exercise.id}
                     t={t}
                     language={language}
                     exercise={exercise}
-                    justCompleted={justCompleted === exercise.id}
                     isFinished={isFinished}
-                    onTap={onTap}
+                    isInTurn={exercise.id === inTurnId}
+                    onLogSet={onLogSet}
                   />
                 ))}
               </div>
 
-              <div className={classes.actionBar}>
+              <p className={classes.logged} role="status">
+                {loggedText}
+              </p>
+
+              <div ref={finishedRef} className={classes.actionBar}>
                 <div className={classes.action}>
                   {!isFinished && (
                     <Button size="lg" fullWidth onClick={onFinish}>
@@ -137,6 +158,11 @@ const WorkoutModePage: FC<Props> = ({
                       </>
                     )}
                   </p>
+                  {isFinished && (
+                    <ButtonLink as={Link} to={HISTORY_PATH} size="lg" fullWidth>
+                      {t('workoutMode.toHistory')}
+                    </ButtonLink>
+                  )}
                 </div>
               </div>
             </>

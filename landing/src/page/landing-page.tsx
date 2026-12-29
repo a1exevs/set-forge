@@ -10,6 +10,7 @@ import SiteFooter from './site-footer/site-footer';
 import SiteHeader from './site-header/site-header';
 import Tools from './tools/tools';
 import WaysIn from './ways-in/ways-in';
+import { HEAD_START } from '../config/head-start';
 import { type SectionId, shownSections } from '../config/sections';
 import { ProgramDemo, RecordDemo, SaveProgram, TrainingDemo } from '../demo/demo-parts';
 import DemoProvider from '../demo/demo-provider';
@@ -61,7 +62,7 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
       );
     case 'stamp':
       return (
-        <Section key={id} id={id} metal="blue" texts={texts.stamp} isCall>
+        <Section key={id} id={id} metal="blue" texts={texts.stamp} kind="call">
           <Part id="save" texts={texts.engineering}>
             <WaysIn texts={texts}>
               <SaveProgram />
@@ -71,7 +72,7 @@ const section = (id: SectionId, language: Language, texts: Texts): ReactElement 
       );
     case 'hood':
       return (
-        <Section key={id} id={id} metal="cold" texts={texts.hood} isCall>
+        <Section key={id} id={id} metal="surface" texts={texts.hood} kind="aside">
           <Part id="hood" texts={texts.engineering}>
             <LazyEngineeringView language={language} texts={texts.engineering} />
           </Part>
@@ -87,6 +88,7 @@ const LandingPage: FC<Props> = ({ language, texts }) => (
     kitTexts={KIT_TEXTS[language]}
     program={texts.exercises}
     spare={texts.spare}
+    headStart={HEAD_START}
   >
     <SiteHeader language={language} texts={texts} />
     <main>

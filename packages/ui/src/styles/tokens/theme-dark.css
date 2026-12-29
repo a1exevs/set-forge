@@ -33,6 +33,7 @@
   /* Borders */
   --color-border-default: var(--palette-neutral-700);
   --color-border-hover: var(--palette-neutral-600);
+  --color-border-heat: var(--palette-ember-500);
   --color-border-primary: var(--palette-accent-400);
   --color-border-danger: var(--palette-red-400);
   --color-border-success: var(--palette-green-400);
@@ -40,8 +41,12 @@
 
   /* Progress bar */
   --color-bg-progress-track: var(--palette-neutral-700);
-  --color-bg-progress-from: var(--palette-accent-500);
-  --color-bg-progress-to: var(--palette-green-500);
+
+  /* Heated metal: the hotter, the brighter; done, it is cold steel */
+  --color-bg-progress-from: var(--palette-ember-500);
+  --color-bg-progress-via: var(--palette-ember-300);
+  --color-bg-progress-to: var(--palette-ember-100);
+  --color-bg-progress-done: var(--palette-neutral-400);
 
   /* Translucent, so the bones read on every surface (page, card, field) */
   --color-bg-skeleton: rgb(255 255 255 / 9%);

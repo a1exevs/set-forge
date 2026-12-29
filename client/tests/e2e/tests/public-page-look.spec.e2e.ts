@@ -14,7 +14,10 @@ test.describe('Look of the public page', () => {
     const button = ['background-color', 'color', 'border-radius', 'font-family'];
 
     await page.goto('/en');
-    await expect(page.getByText('Set Forge', { exact: true }).first()).toBeVisible();
+    const header = page.getByRole('banner');
+    // A phone has room for the mark of the brand only
+    const brand = header.getByText('Set Forge', { exact: true }).or(header.getByRole('img', { name: 'Set Forge' }));
+    await expect(brand.filter({ visible: true })).toHaveCount(1);
     const pageLook = [await look('html', ['background-color']), await look('a[href="/register"]', button)];
 
     await page.getByRole('link', { name: 'Log in' }).first().click();
@@ -68,7 +71,7 @@ test.describe('Look of the public page', () => {
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
     const training = page.getByRole('region', { name: 'Strike by strike' });
     for (const [name, sets] of [
-      [/Bench press/, 3],
+      [/Bench press/, 1],
       [/Bent-over row/, 3],
       [/Biceps curl/, 2],
     ] as const) {

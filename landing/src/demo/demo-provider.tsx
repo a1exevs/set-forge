@@ -4,7 +4,7 @@ import type { WorkoutExercise } from '@set-forge/ui';
 import type { Language, Translate } from '@set-forge/ui/lib';
 import { createContext, type Dispatch, type FC, type PropsWithChildren, useContext, useMemo, useReducer } from 'react';
 
-import { type DemoAction, type DemoState, reduceDemo, startDemo } from './demo-state';
+import { type DemoAction, type DemoState, type HeadStart, reduceDemo, startDemo } from './demo-state';
 import { createTranslate } from '../lib/translate';
 import type { KitTexts } from '../texts/kit-texts';
 import type { DemoTexts } from '../texts/texts';
@@ -33,11 +33,12 @@ type Props = PropsWithChildren<{
   kitTexts: KitTexts;
   program: WorkoutExercise[];
   spare: WorkoutExercise[];
+  headStart: HeadStart;
 }>;
 
 /** One program for the whole page: built in one section, trained in the next, saved in the last. */
-const DemoProvider: FC<Props> = ({ language, texts, kitTexts, program, spare, children }) => {
-  const [state, dispatch] = useReducer(reduceDemo, { program, spare }, startDemo);
+const DemoProvider: FC<Props> = ({ language, texts, kitTexts, program, spare, headStart, children }) => {
+  const [state, dispatch] = useReducer(reduceDemo, { program, spare, headStart }, startDemo);
   const demo = useMemo(
     () => ({ state, dispatch, t: createTranslate(language, kitTexts), language, texts }),
     [state, language, kitTexts, texts],

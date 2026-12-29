@@ -32,6 +32,7 @@
   /* Borders */
   --color-border-default: var(--palette-neutral-200);
   --color-border-hover: var(--palette-neutral-300);
+  --color-border-heat: var(--palette-ember-600);
   --color-border-primary: var(--palette-accent-600);
   --color-border-danger: var(--palette-red-600);
   --color-border-success: var(--palette-green-600);
@@ -39,8 +40,12 @@
 
   /* Progress bar */
   --color-bg-progress-track: var(--palette-neutral-200);
-  --color-bg-progress-from: var(--palette-accent-500);
-  --color-bg-progress-to: var(--palette-green-500);
+
+  /* Heated metal: on white only the darker heat stands out; done, it is cold steel */
+  --color-bg-progress-from: var(--palette-ember-800);
+  --color-bg-progress-via: var(--palette-ember-700);
+  --color-bg-progress-to: var(--palette-ember-600);
+  --color-bg-progress-done: var(--palette-neutral-500);
 
   /* Skeleton bones */
   --color-bg-skeleton: rgb(0 0 0 / 8%);

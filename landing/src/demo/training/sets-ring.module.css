@@ -3,6 +3,7 @@
 
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: var(--sets-ring-size);
   aspect-ratio: 1;
 

@@ -7,10 +7,14 @@ export type FinishedWorkout = {
   finishedAt: number;
 };
 
+export type HeadStart = Partial<Record<string, number>>;
+
 export type DemoState = {
   program: WorkoutExercise[];
   /** The exercises out of the program, ready to be put in. */
   spare: WorkoutExercise[];
+  /** The sets logged before the visitor's first one, by exercise: the metal is hot when the page opens. */
+  headStart: HeadStart;
   /** The workout by the program: it follows the program until its first set is logged. */
   workout: WorkoutSessionExercise[];
   startedAt: number | null;
@@ -29,20 +33,30 @@ export type DemoAction =
   | { type: 'reforge'; at: number }
   | { type: 'restart' };
 
-const workoutBy = (program: WorkoutExercise[]): WorkoutSessionExercise[] =>
-  program.map(exercise => ({ ...exercise, sourceExerciseId: exercise.id, completedSets: 0 }));
+/** At least one set of every exercise is left to the visitor. */
+const workoutBy = (program: WorkoutExercise[], headStart: HeadStart = {}): WorkoutSessionExercise[] =>
+  program.map(exercise => ({
+    ...exercise,
+    sourceExerciseId: exercise.id,
+    completedSets: Math.max(0, Math.min(headStart[exercise.id] ?? 0, exercise.sets - 1)),
+  }));
 
-export const startDemo = ({ program, spare }: Pick<DemoState, 'program' | 'spare'>): DemoState => ({
+type Start = Pick<DemoState, 'program' | 'spare'> & { headStart?: HeadStart };
+
+export const startDemo = ({ program, spare, headStart = {} }: Start): DemoState => ({
   program,
   spare,
-  workout: workoutBy(program),
+  headStart,
+  workout: workoutBy(program, headStart),
   startedAt: null,
   finishedAt: null,
   history: [],
 });
 
 const withProgram = (state: DemoState, program: WorkoutExercise[], spare = state.spare): DemoState =>
-  state.startedAt === null ? { ...state, program, spare, workout: workoutBy(program) } : { ...state, program, spare };
+  state.startedAt === null
+    ? { ...state, program, spare, workout: workoutBy(program, state.headStart) }
+    : { ...state, program, spare };
 
 /** Takes the exercise from one list and puts it at the end of the other; a program keeps at least one exercise. */
 function transfer(state: DemoState, id: string, to: 'program' | 'spare'): DemoState {
@@ -105,7 +119,7 @@ export function reduceDemo(state: DemoState, action: DemoAction): DemoState {
     case 'logSet':
       return logSet(state, action.id, action.at);
     case 'restart':
-      return { ...startDemo(state), history: state.history };
+      return { ...startDemo({ program: state.program, spare: state.spare }), history: state.history };
   }
 }
 

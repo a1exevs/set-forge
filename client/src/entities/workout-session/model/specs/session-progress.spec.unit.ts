@@ -1,4 +1,4 @@
-import { countCompletedExercises, isSessionFullyComplete } from '../session-progress';
+import { countCompletedExercises, getSessionProgress, isSessionFullyComplete } from '../session-progress';
 import type { WorkoutSession } from '../workout-session';
 
 const buildSession = (overrides: Partial<WorkoutSession> = {}): WorkoutSession => ({
@@ -34,6 +34,16 @@ const buildSession = (overrides: Partial<WorkoutSession> = {}): WorkoutSession =
 });
 
 describe('session-progress', () => {
+  describe('getSessionProgress', () => {
+    it('grows with every set, not only with a finished exercise', () => {
+      expect(getSessionProgress(buildSession())).toBeCloseTo(66.7, 1);
+    });
+
+    it('is zero for a session without sets', () => {
+      expect(getSessionProgress(buildSession({ exercises: [] }))).toBe(0);
+    });
+  });
+
   // @invariant workout-session/exercise-complete
   describe('countCompletedExercises', () => {
     it('counts exercises where completedSets meets or exceeds sets', () => {

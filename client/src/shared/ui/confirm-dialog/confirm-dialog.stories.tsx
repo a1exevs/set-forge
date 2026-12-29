@@ -87,6 +87,7 @@ export const ThreeAnswers: Story = {
     description: 'Two exercises still have sets left.',
     confirmationText: 'Finish',
     alternateText: 'Discard',
+    isAlternateDestructive: true,
     cancellationText: 'Keep going',
   }),
   play: openDialog,
@@ -102,6 +103,7 @@ export const InProgress: Story = {
       confirmationText="Delete"
       cancellationText="Cancel"
       hideCancelButton={false}
+      isAlternateDestructive={false}
       confirmProgress="shown"
       alternateProgress="locked"
       cancelProgress="locked"

@@ -15,3 +15,9 @@ export const hasRemainingSets = (exercise: ExerciseSets): boolean => exercise.co
 /** Completed share of the planned sets, 0–100. */
 export const getExerciseProgress = (exercise: ExerciseSets): number =>
   exercise.sets > 0 ? Math.min((exercise.completedSets / exercise.sets) * 100, 100) : 0;
+
+/** The exercise the next set most likely goes to: the one in work, or the first with sets left. Null when all is done. */
+export const getExerciseInTurn = (exercises: WorkoutSessionExercise[]): string | null => {
+  const open = exercises.filter(hasRemainingSets);
+  return (open.find(({ completedSets }) => completedSets > 0) ?? open[0])?.id ?? null;
+};

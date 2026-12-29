@@ -1,4 +1,5 @@
-import { formatNumber } from '@set-forge/ui/lib';
+import { getExerciseInTurn } from '@set-forge/ui';
+import { formatNumber, usePrefersReducedMotion } from '@set-forge/ui/lib';
 import { type FC, useRef } from 'react';
 
 import TrainingDemo from './training-demo';
@@ -10,7 +11,8 @@ import { useSetLog } from '../use-set-log';
 
 const TrainingDemoLogicLayer: FC = () => {
   const { state, dispatch, t, language, texts } = useDemo();
-  const { justCompleted, onTap, onPointerDown, onKeyDown } = useSetLog();
+  const { onLogSet, onPointerDown, onKeyDown } = useSetLog('scale');
+  const reducedMotion = usePrefersReducedMotion();
   const cards = useRef<HTMLDivElement>(null);
   const progress = setsProgress(state.workout);
 
@@ -24,14 +26,16 @@ const TrainingDemoLogicLayer: FC = () => {
         liftedText={formatNumber(liftedTotal(state.workout), language)}
         progress={progress}
         progressText={setsDoneText(texts.setsDone, progress)}
-        justCompleted={justCompleted}
         isFinished={state.finishedAt !== null}
-        onTap={onTap}
+        inTurnId={getExerciseInTurn(state.workout)}
+        onLogSet={onLogSet}
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}
         onRestart={(): void => {
           dispatch({ type: 'restart' });
-          cards.current?.focus();
+          cards.current?.focus({ preventScroll: true });
+          // Up to the total over the cards: the header and the total stick, and would cover the first card
+          cards.current?.parentElement?.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
         }}
         cardsRef={cards}
       />

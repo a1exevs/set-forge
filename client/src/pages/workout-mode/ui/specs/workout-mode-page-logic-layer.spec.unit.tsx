@@ -1,6 +1,5 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import confetti from 'canvas-confetti';
 
 import { answerWith } from 'tests/common/answer-confirm';
 
@@ -13,6 +12,7 @@ import WorkoutModePageLogicLayer from '../workout-mode-page-logic-layer';
 
 const confirmDialogMock = jest.fn();
 const toastErrorMock = jest.fn();
+const strikeMock = jest.fn();
 
 jest.mock('@shared/lib', () => ({
   ...jest.requireActual('@shared/lib'),
@@ -20,7 +20,9 @@ jest.mock('@shared/lib', () => ({
   toastError: (...args: unknown[]): void => toastErrorMock(...args),
 }));
 
-jest.mock('canvas-confetti', () => jest.fn());
+jest.mock('../../lib/strike-finished-workout', () => ({
+  strikeFinishedWorkout: (): void => strikeMock(),
+}));
 
 jest.mock('@tanstack/react-router', () => ({
   Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a>,
@@ -155,7 +157,7 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Start workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith('Failed to start workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to start the workout');
     });
   });
 
@@ -214,7 +216,7 @@ describe('WorkoutModePageLogicLayer', () => {
           confirmationText: 'Finish',
           cancellationText: 'Cancel',
           description:
-            'Finish saves this session to history. Discard deletes this active session without saving. Cancel keeps the workout open.',
+            'Finish saves the workout to your history. Discard deletes it without saving. Cancel takes you back to the workout.',
         }),
       );
       expect(finishSession).toHaveBeenCalledWith('sess-1');
@@ -241,7 +243,7 @@ describe('WorkoutModePageLogicLayer', () => {
     await user.click(screen.getByRole('button', { name: 'Finish workout' }));
 
     await waitFor((): void => {
-      expect(toastErrorMock).toHaveBeenCalledWith('Failed to finish workout session');
+      expect(toastErrorMock).toHaveBeenCalledWith('Failed to finish the workout');
     });
   });
 
@@ -293,6 +295,27 @@ describe('WorkoutModePageLogicLayer', () => {
     });
   });
 
+  it('throws sparks when a tap logs a set', () => {
+    const drawing = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(
+      <WorkoutModePageLogicLayer
+        workoutList={WORKOUT_LIST}
+        session={SESSION}
+        startSession={jest.fn()}
+        incrementProgress={jest.fn().mockResolvedValue(SESSION)}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+    const card = screen.getByRole('button', { name: /Bench Press/ });
+
+    fireEvent.pointerDown(card);
+    fireEvent.click(card, { detail: 0 });
+
+    expect(drawing).toHaveBeenCalledTimes(1);
+    drawing.mockRestore();
+  });
+
   // @invariant workout-session/finish-on-entry-if-complete
   it('auto-finishes once on entry when an active session is already fully complete', async () => {
     const finishSession = jest.fn().mockResolvedValue(undefined);
@@ -311,7 +334,45 @@ describe('WorkoutModePageLogicLayer', () => {
     await waitFor((): void => {
       expect(finishSession).toHaveBeenCalledTimes(1);
       expect(finishSession).toHaveBeenCalledWith('sess-1');
-      expect(confetti).toHaveBeenCalled();
+      expect(strikeMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('with reduced motion', () => {
+    const originalMatchMedia = window.matchMedia;
+
+    beforeEach(() => {
+      window.matchMedia = jest.fn((query: string) => ({
+        matches: query.includes('reduce'),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })) as unknown as typeof window.matchMedia;
+    });
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+    });
+
+    it('finishes the workout without sparks', async () => {
+      const finishSession = jest.fn().mockResolvedValue(undefined);
+
+      render(
+        <WorkoutModePageLogicLayer
+          workoutList={WORKOUT_LIST}
+          session={COMPLETE_ACTIVE_SESSION}
+          startSession={jest.fn()}
+          incrementProgress={jest.fn()}
+          finishSession={finishSession}
+          discardSession={jest.fn()}
+        />,
+      );
+
+      await waitFor((): void => {
+        expect(finishSession).toHaveBeenCalledTimes(1);
+      });
+      await act(async () => {});
+
+      expect(strikeMock).not.toHaveBeenCalled();
     });
   });
 

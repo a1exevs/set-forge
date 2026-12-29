@@ -60,13 +60,18 @@ const baseProps = {
   t,
   language: 'en' as const,
   loadingPhase: 'content' as const,
-  justCompleted: null,
   isFinished: false,
   totalExercises: 1,
   completedExercises: 0,
   overallProgress: 0,
   startProgress: 'idle' as const,
-  onTap: jest.fn(),
+  loggedText: '',
+  inTurnId: null,
+  onLogSet: jest.fn(),
+  titleRef: null,
+  finishedRef: null,
+  onPointerDown: jest.fn(),
+  onKeyDown: jest.fn(),
   onStart: jest.fn(),
   onFinish: jest.fn(),
 };
@@ -108,7 +113,7 @@ describe('WorkoutModePage', () => {
     expect(screen.getByText(/Ready to train\?/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start workout' })).toBeInTheDocument();
     expect(screen.getByText('Bench Press')).toBeInTheDocument();
-    expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
+    expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
   });
 
@@ -120,16 +125,23 @@ describe('WorkoutModePage', () => {
     expect(screen.queryByRole('button', { name: 'Start workout' })).not.toBeInTheDocument();
   });
 
+  it('says the last logged set to those who do not see the card', () => {
+    const training = { ...baseProps, phase: 'training' as const, workoutList: WORKOUT_LIST, session: SESSION };
+    render(<WorkoutModePage {...training} loggedText="Bench Press: 2 of 3 sets" />);
+
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('Bench Press: 2 of 3 sets');
+  });
+
   it('puts the finished message into the status region that was there during the training', () => {
     const training = { ...baseProps, phase: 'training' as const, workoutList: WORKOUT_LIST, session: SESSION };
     const { rerender } = render(<WorkoutModePage {...training} />);
     // A screen reader announces a change of a live region, not a region that appears with its text
-    const status = screen.getByRole('status');
+    const status = screen.getAllByRole('status')[1];
     expect(status).toBeEmptyDOMElement();
 
     rerender(<WorkoutModePage {...training} isFinished />);
 
-    expect(screen.getByRole('status')).toBe(status);
+    expect(screen.getAllByRole('status')[1]).toBe(status);
     expect(status).toHaveTextContent('Workout completed');
     expect(screen.queryByRole('button', { name: 'Finish workout' })).not.toBeInTheDocument();
   });

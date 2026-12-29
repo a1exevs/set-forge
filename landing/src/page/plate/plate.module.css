@@ -5,6 +5,7 @@
 
   /* A word wider than the column, as with enlarged text, breaks instead of leaving the plate */
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 
   &:not(:first-child) {
     border-block-start: var(--border-width-thin) solid var(--color-border-default);
@@ -37,13 +38,18 @@
   --color-border-default: var(--plate-line);
   --color-border-hover: var(--plate-ink);
   --color-border-primary: var(--plate-ink);
+  --color-border-primary-subtle: var(--plate-hover);
+  --color-border-heat: var(--plate-ink);
   --color-border-danger: var(--plate-danger, var(--plate-ink));
   --color-bg-primary: var(--plate-ink);
+  --color-bg-primary-subtle: var(--plate-hover);
   --color-bg-primary-hover: var(--plate-muted);
   --color-bg-success: var(--plate-ink);
   --color-bg-progress-track: var(--plate-line);
   --color-bg-progress-from: var(--plate-ink);
+  --color-bg-progress-via: var(--plate-ink);
   --color-bg-progress-to: var(--plate-ink);
+  --color-bg-progress-done: var(--plate-ink);
 }
 
 .hot {

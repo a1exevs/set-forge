@@ -32,9 +32,10 @@ app. What it promises to a visitor: [session](../../docs/domains/session.md) `se
 
 ## Header
 
-The header (`landing/src/page/site-header/`) keeps the way in at hand and leads to the sections of
-`landing/src/config/menu.ts`. Its height is `--site-header-height` in `landing/src/app/globals.css`: whatever sticks
-under it and the scroll to a section start from there.
+The header (`landing/src/page/site-header/`) keeps both ways in at hand, on a phone in place of the brand's name, and
+leads to the sections of `landing/src/config/menu.ts`. The languages (`landing/src/page/languages/`) are a list of links
+that opens without scripts, in the header or, on a phone, over the heading. Its height is `--site-header-height` in
+`landing/src/app/globals.css`: whatever sticks under it and the scroll to a section start from there.
 
 ## Texts
 
@@ -49,6 +50,8 @@ The features and the answers say only what the app does today: no ratings, revie
   gone when the page closes. It logs a set as the app does — by a double tap — and saves the file the app imports.
 - The phone beside the heading and the training section show one workout: a set is logged in either by `useSetLog`.
   The phone is drawn on a wide page only; a real phone needs no picture of one.
+- The page opens with a few sets logged (`landing/src/config/head-start.ts`): the first screen shows hot metal, not an
+  empty workout.
 - Each part is in the HTML, and its script comes after the page (`landing/src/demo/demo-parts.tsx`).
 - A section about a planned feature names its flag in `landing/src/config/sections.ts`. The flags
   (`landing/src/config/features.ts`) are read at build by server components only: switched off, the feature is neither
@@ -67,7 +70,9 @@ The features and the answers say only what the app does today: no ratings, revie
   tokens. `landing/src/lib/entry-script.ts` sets the theme chosen in the app before the first paint, dark without one.
 - The forge is the accent: a section is a `Plate` (`landing/src/page/plate/plate.module.css`), cold by default. Only
   the training section is hot and only the last call is blue; such a plate re-points the colors of the kit, so a
-  control or a card on it takes no color of its own.
+  control on it takes no color of its own. The exercise cards lie on the hot plate in the colors of the app
+  (`landing/src/page/plate/app-colors.module.css`): the heat of their bars would drown in its orange.
+- A section names the state of the metal over its heading only where it is a step of the forging.
 - Display type is one variable family (`landing/src/page/display.module.css`): `font-stretch` squeezes or rolls it out.
   A font of the page has Latin and Cyrillic and is served from `landing/src/fonts/` with its license.
 - A line of the rolled heading fills its column by the `fit` next to its text; a changed text is measured again.

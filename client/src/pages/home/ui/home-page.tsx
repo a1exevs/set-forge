@@ -4,7 +4,7 @@ import { ChangeEvent, FC, JSX, RefObject } from 'react';
 
 import type { WorkoutList } from '@entities/workout-list';
 import type { LoadingPhase, Progress, Translate } from '@shared/lib';
-import { BrandWordmark, IconButton, MenuButton } from '@shared/ui';
+import { BrandWordmark, Button, ColdAnvil, IconButton, MenuButton } from '@shared/ui';
 import { MainTabsBar } from '@widgets/main-tabs-bar';
 
 import HomePageSkeleton from './home-page-skeleton';
@@ -58,8 +58,14 @@ const HomePage: FC<Props> = ({
     if (workoutLists.length === 0) {
       return (
         <div className={classes.empty}>
+          <ColdAnvil />
           <p>{t('home.empty')}</p>
           <p className={classes.emptyHint}>{t('home.emptyHint')}</p>
+          <div className={classes.emptyAction}>
+            <Button variant="secondary" onClick={onImportClick}>
+              {t('home.importFromFile')}
+            </Button>
+          </div>
         </div>
       );
     }

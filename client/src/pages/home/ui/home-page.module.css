@@ -68,6 +68,10 @@
   color: var(--color-text-subtle);
 }
 
+.emptyAction {
+  margin-top: var(--space-6);
+}
+
 .listGrid {
   display: grid;
   gap: var(--space-4);
@@ -124,6 +128,7 @@
     color: var(--color-text-default);
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
 

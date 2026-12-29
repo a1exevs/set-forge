@@ -38,7 +38,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
     `hover`; the fills `primary`, `danger`, `success`; the parts `progress-*`, `skeleton`.
   - `text`: `default` / `muted` / `subtle`, the status text `primary` / `danger` / `success`, `on-<fill>` for what
     lies on a fill.
-  - `border`: `default` / `hover`, `primary` (focus, the current one) and the statuses.
+  - `border`: `default` / `hover`, `primary` (focus, the current one), `heat` (work under way) and the statuses.
   - `hover` is whatever is highlighted: under the pointer, in keyboard focus, a selected tab.
   - The same value in two places is two tokens: a new page background must not repaint the text of a button.
 
@@ -53,6 +53,14 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   token pair cannot show — a translucent layer, a mixed color, a local of a module — is caught by axe on the
   rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
   that text is checked by eye.
+
+## Heat
+
+- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge of the exercise
+  in work, the sparks of a logged set. Done, the metal is cold steel with a check mark. Buttons, links, navigation and
+  screens without progress stay in the brand color.
+- Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
+  ([public-site](public-site.md) § Look).
 
 ## Scales
 
@@ -80,7 +88,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 - A value of one component — a size of its own, art (the recap poster, the wordmark, the snow), a value set from TSX
   through `cssVars` — is a custom property of its module named after its owner (`--recap-size-year`,
-  `--wordmark-fill`, `--exercise-card-tint`), never in a global namespace (`--color-`, `--space-`, …). A px value of
+  `--wordmark-fill`, `--heat-bar-covered`), never in a global namespace (`--color-`, `--space-`, …). A px value of
   one component (the wordmark stroke, a story's device frame, the 1×1 of a visually hidden block) is such a local too.
 - A local is named by its role, not its value (`--settings-control-width`, not `--width-12`). It is defined at the
   top of the class that reads it, after `composes`, or of the component's root class when several parts read it or the
@@ -114,8 +122,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
 `client/index.html`, `themeColor` in `landing/src/app/[lang]/layout.tsx`, `theme_color` and `background_color` in
-`client/public/manifest.json`; the forge palette is repeated as fallbacks in
-`client/src/pages/recap/lib/recap-poster.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
+`client/public/manifest.json`, `OG_BACKGROUND` in `client/scripts/generate-public-icons.ts`; the forge palette is
+repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`, the ember one for the canvas in
+`packages/ui/src/lib/sparks.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
 `-600` in the theme files. A change of the value changes them too.
 
 ## Related
@@ -130,6 +139,7 @@ The dark page background `--palette-neutral-900` is repeated where CSS does not 
 | Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` · stylelint `property-disallowed-list` |
 | No `px`, `rem`, `em`, `s`, `ms` outside a custom property definition, in functions too | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
 | A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| No hot color outside work under way | ❌ review |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/stylelint.config.mjs` · stylelint `color-named` |
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |

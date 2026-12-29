@@ -1,7 +1,7 @@
 'use client';
 
-import { usePrefersReducedMotion } from '@set-forge/ui/lib';
-import { type ComponentProps, type FC, type PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { strike, usePrefersReducedMotion } from '@set-forge/ui/lib';
+import { type ComponentProps, type FC, type MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import RolledHeading, { type Heat } from './rolled-heading';
 
@@ -9,7 +9,7 @@ type Props = Pick<ComponentProps<typeof RolledHeading>, 'id' | 'billet' | 'sheet
 
 /** Where the page itself strikes once, in percent of the heading. */
 const FIRST_STRIKE = { x: 62, y: 58 };
-const HEATS_AT_ONCE = 3;
+const HEATS_AT_ONCE = 6;
 
 const RolledHeadingLogicLayer: FC<Props> = ({ id, billet, sheet }) => {
   const reducedMotion = usePrefersReducedMotion();
@@ -20,9 +20,7 @@ const RolledHeadingLogicLayer: FC<Props> = ({ id, billet, sheet }) => {
     nextId.current += 1;
     const heat = { id: nextId.current, x, y };
     setHeats(previous => [...previous, heat].slice(-HEATS_AT_ONCE));
-    void import('../../lib/sparks').then(({ strike }): void =>
-      strike({ x: box.left + (box.width * x) / 100, y: box.top + (box.height * y) / 100 }, 'ember'),
-    );
+    strike({ x: box.left + (box.width * x) / 100, y: box.top + (box.height * y) / 100 }, 'ember');
   }, []);
 
   useEffect(() => {
@@ -50,7 +48,7 @@ const RolledHeadingLogicLayer: FC<Props> = ({ id, billet, sheet }) => {
     };
   }, [id, reducedMotion, strikeAt]);
 
-  const handleStrike = ({ currentTarget, clientX, clientY }: PointerEvent<HTMLDivElement>): void => {
+  const handleStrike = ({ currentTarget, clientX, clientY }: MouseEvent<HTMLDivElement>): void => {
     if (reducedMotion) {
       return;
     }

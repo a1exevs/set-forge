@@ -6,6 +6,8 @@ const COLORS = {
   ember: ['#fff1c2', '#ffb02e', '#f4581c'],
   scale: ['#170904', '#fff1c2', '#fff'],
 };
+export type SparkKind = keyof typeof COLORS;
+
 const SPARKS_PER_STRIKE = 34;
 const LIFE_S = 0.9;
 const GRAVITY = 1500;
@@ -54,8 +56,8 @@ function fly(context: CanvasRenderingContext2D, before: number): void {
   });
 }
 
-/** Sparks off a strike at a point of the window. They live under a second, and nothing is left on the page after. */
-export function strike(point: Point, kind: keyof typeof COLORS): void {
+/** Sparks off a strike at a point of the window. They live under a second, and nothing is left on the screen after. */
+export function strike(point: Point, kind: SparkKind): void {
   sparks.push(...Array.from({ length: SPARKS_PER_STRIKE }, () => spark(point, COLORS[kind])));
   if (canvas) {
     return;

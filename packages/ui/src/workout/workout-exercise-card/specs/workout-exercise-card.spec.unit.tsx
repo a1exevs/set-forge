@@ -38,7 +38,7 @@ describe('WorkoutExerciseCard', () => {
     it('is read-only without training hint or button role', () => {
       render(<WorkoutExerciseCard exercise={EXERCISE} t={t} language="en" />);
 
-      expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
+      expect(screen.queryByText('Double tap to log a set')).not.toBeInTheDocument();
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
       expect(screen.queryByText(/\d+\s*\/\s*\d+/)).not.toBeInTheDocument();
     });

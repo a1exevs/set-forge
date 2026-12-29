@@ -27,6 +27,7 @@
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-black);
   font-stretch: 90%;
+  text-wrap: balance;
 }
 
 .text {
