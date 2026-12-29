@@ -34,8 +34,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 - **Semantic** — `--color-<element>-<role>[-<state>]`, what components read. The element says where the color stands,
   and only there it is used: `bg` in a background, `text` in text, its underline and icons, `border` in a border, an
   outline or a divider. The `fill` and `stroke` of an SVG shape take any of the three.
-  - `bg`: the layers `page` (a confirm dialog too) / `surface` / `raised`, `inset` (a recess in a card), `control`,
-    `hover`; the fills `primary`, `danger`, `success`; the parts `progress-*`, `skeleton`.
+  - `bg`: the layers `page` (a confirm dialog too) / `surface` / `raised`, `inset` (a recess in a card), `recessed`
+    (a card that has stepped back), `control`, `hover`; the fills `primary`, `danger`, `success`, `heat`; the parts
+    `progress-*`, `skeleton`.
   - `text`: `default` / `muted` / `subtle`, the status text `primary` / `danger` / `success`, `on-<fill>` for what
     lies on a fill.
   - `border`: `default` / `hover`, `primary` (focus, the current one), `heat` (work under way) and the statuses.
@@ -56,9 +57,9 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 
 ## Heat
 
-- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge of the exercise
-  in work, the sparks of a logged set. Done, the metal is cold steel with a check mark. Buttons, links, navigation and
-  screens without progress stay in the brand color.
+- A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge and
+  the mark of the current exercise, the sparks of a logged set. Done, the metal is cold steel with a check mark.
+  Buttons, links, navigation and screens without progress stay in the brand color.
 - Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
   ([public-site](public-site.md) § Look).
 

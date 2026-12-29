@@ -4,6 +4,7 @@
   --color-bg-primary: var(--palette-accent-600);
   --color-bg-danger: var(--palette-red-600);
   --color-bg-success: var(--palette-green-600);
+  --color-bg-heat: var(--palette-ember-700);
 
   /* Hover darkens a fill instead of fading it: a translucent fill loses AA under its text */
   --color-bg-primary-hover: var(--palette-accent-700);
@@ -20,6 +21,8 @@
   --color-text-danger: var(--palette-red-700);
   --color-text-success: var(--palette-green-700);
   --color-text-on-primary: var(--palette-white);
+  --color-text-on-success: var(--palette-white);
+  --color-text-on-heat: var(--palette-white);
 
   /* Backgrounds */
   --color-bg-page: var(--palette-white);
@@ -28,6 +31,7 @@
   --color-bg-inset: var(--palette-white);
   --color-bg-control: var(--palette-neutral-100);
   --color-bg-hover: var(--palette-neutral-100);
+  --color-bg-recessed: var(--palette-neutral-100); /* a card that has stepped back */
 
   /* Borders */
   --color-border-default: var(--palette-neutral-200);

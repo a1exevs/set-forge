@@ -8,6 +8,7 @@
 
   /* The colors of the app before a plate re-points them (plate/app-colors.module.css) */
   --app-bg-raised: var(--color-bg-raised);
+  --app-bg-recessed: var(--color-bg-recessed);
   --app-text-default: var(--color-text-default);
   --app-text-subtle: var(--color-text-subtle);
   --app-text-primary: var(--color-text-primary);
@@ -15,6 +16,9 @@
   --app-primary: var(--color-bg-primary);
   --app-primary-subtle: var(--color-bg-primary-subtle);
   --app-border-primary: var(--color-border-primary);
+  --app-success: var(--color-bg-success);
+  --app-on-success: var(--color-text-on-success);
+  --app-on-heat: var(--color-text-on-heat);
   --app-border-default: var(--color-border-default);
   --app-progress-track: var(--color-bg-progress-track);
   --app-progress-from: var(--color-bg-progress-from);

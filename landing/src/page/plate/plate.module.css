@@ -28,6 +28,7 @@
   --color-bg-inset: var(--plate-metal);
   --color-bg-control: var(--plate-raised);
   --color-bg-hover: var(--plate-hover);
+  --color-bg-recessed: var(--plate-metal);
   --color-text-default: var(--plate-ink);
   --color-text-muted: var(--plate-muted);
   --color-text-subtle: var(--plate-muted);
@@ -45,6 +46,9 @@
   --color-bg-primary-subtle: var(--plate-hover);
   --color-bg-primary-hover: var(--plate-muted);
   --color-bg-success: var(--plate-ink);
+  --color-bg-heat: var(--plate-ink);
+  --color-text-on-success: var(--plate-raised);
+  --color-text-on-heat: var(--plate-raised);
   --color-bg-progress-track: var(--plate-line);
   --color-bg-progress-from: var(--plate-ink);
   --color-bg-progress-via: var(--plate-ink);
