@@ -10,9 +10,11 @@
 }
 
 .panel {
+  --showcase-panel-min-width: 18.75rem;
+
   padding: var(--space-8);
-  min-width: 18.75rem;
-  max-width: 31.25rem;
+  min-width: var(--showcase-panel-min-width);
+  max-width: var(--width-dialog);
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-page);
 }
@@ -32,10 +34,12 @@
 }
 
 .stack {
+  --showcase-stack-width: 22.5rem;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 22.5rem;
+  max-width: var(--showcase-stack-width);
 }
 
 .caption {

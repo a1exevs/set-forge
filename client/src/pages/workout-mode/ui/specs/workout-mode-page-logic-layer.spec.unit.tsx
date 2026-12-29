@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode } from 'react';
 
@@ -300,6 +300,28 @@ describe('WorkoutModePageLogicLayer', () => {
     });
   });
 
+  it('throws sparks when a tap logs a set', () => {
+    const drawing = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(
+      <WorkoutModePageLogicLayer
+        userId={7}
+        workoutList={WORKOUT_LIST}
+        session={SESSION}
+        startSession={jest.fn()}
+        incrementProgress={jest.fn().mockResolvedValue(SESSION)}
+        finishSession={jest.fn()}
+        discardSession={jest.fn()}
+      />,
+    );
+    const card = screen.getByRole('button', { name: /Bench Press/ });
+
+    fireEvent.pointerDown(card);
+    fireEvent.click(card, { detail: 0 });
+
+    expect(drawing).toHaveBeenCalledTimes(1);
+    drawing.mockRestore();
+  });
+
   // @invariant workout-session/finish-on-entry-if-complete
   it('auto-finishes once on entry when an active session is already fully complete', async () => {
     const finishSession = jest.fn().mockResolvedValue(undefined);
@@ -403,7 +425,7 @@ describe('WorkoutModePageLogicLayer', () => {
       return user;
     };
 
-    it('forges the item of the workout with sparks and tells what was done', async () => {
+    it('forges the item of the workout and tells what was done', async () => {
       await finishWith(FINISHED);
 
       expect(screen.queryByText('FOREVER', STAMP)).not.toBeInTheDocument();
@@ -454,7 +476,7 @@ describe('WorkoutModePageLogicLayer', () => {
       expect(await screen.findByRole('dialog', { name: 'Workout completed' })).toBeInTheDocument();
     });
 
-    it('starts from the result without sparks under reduced motion', async () => {
+    it('starts from the result under reduced motion', async () => {
       const matchMedia = window.matchMedia;
       window.matchMedia = ((query: string) => ({
         matches: query.includes('prefers-reduced-motion'),

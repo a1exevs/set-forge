@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('the finished message is as high as the Finish button it replaces', async ({ page }) => {
+test('the finished message takes the place of the Finish button', async ({ page }) => {
   const button = await boxIn(page, 'pages-workoutmodepage--training-mobile', p =>
     p.getByRole('button', { name: 'Finish workout' }),
   );
@@ -29,6 +29,15 @@ test('the finished message is as high as the Finish button it replaces', async (
   );
 
   expect(message.height).toBeCloseTo(button.height, 1);
+  expect(message.y).toBeCloseTo(button.y, 1);
+});
+
+test('an exercise card keeps its height when its last set is done', async ({ page }) => {
+  const card = (p: Page): Locator => p.getByRole('button', { name: 'Bench Press' });
+  const inProgress = await boxIn(page, 'entities-workoutsessionexercisecard--in-progress-mobile', card);
+  const completed = await boxIn(page, 'entities-workoutsessionexercisecard--completed-mobile', card);
+
+  expect(completed.height).toBeCloseTo(inProgress.height, 1);
 });
 
 test('the exercises of the workout preview stand where its skeleton shows them', async ({ page }) => {
@@ -62,3 +71,17 @@ for (const text of ['100%', '200%']) {
     expect(heights[2]).toBeCloseTo(heights[0] ?? 0, 1);
   });
 }
+
+test('a workout of the history takes the place of its skeleton', async ({ page }) => {
+  const rowIn = async (storyId: string): Promise<{ height: number; textStart: number }> => {
+    const row = await boxIn(page, storyId, p => p.locator('[class*="_record_"]').first());
+    const text = await page.locator('[class*="_info_"]').first().boundingBox();
+    return { height: row.height, textStart: (text?.x ?? 0) - row.x };
+  };
+  const skeleton = await rowIn('pages-historypageskeleton--mobile');
+  const workout = await rowIn('pages-historypage--mobile');
+
+  // The height of a line of small text differs by a pixel or two between the fonts of the systems
+  expect(Math.abs(workout.height - skeleton.height)).toBeLessThan(6);
+  expect(workout.textStart).toBeCloseTo(skeleton.textStart, 1);
+});

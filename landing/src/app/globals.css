@@ -14,16 +14,16 @@
   --app-text-muted: var(--color-text-muted);
   --app-text-subtle: var(--color-text-subtle);
   --app-text-success: var(--color-text-success);
-  --app-success: var(--color-success);
-  --app-on-success: var(--color-on-success);
-  --app-on-heat: var(--color-on-heat);
+  --app-success: var(--color-bg-success);
+  --app-on-success: var(--color-text-on-success);
+  --app-on-heat: var(--color-text-on-heat);
   --app-border-default: var(--color-border-default);
   --app-border-hover: var(--color-border-hover);
-  --app-progress-track: var(--color-progress-track);
-  --app-progress-from: var(--color-progress-from);
-  --app-progress-via: var(--color-progress-via);
-  --app-progress-to: var(--color-progress-to);
-  --app-progress-done: var(--color-progress-done);
+  --app-progress-track: var(--color-bg-progress-track);
+  --app-progress-from: var(--color-bg-progress-from);
+  --app-progress-via: var(--color-bg-progress-via);
+  --app-progress-to: var(--color-bg-progress-to);
+  --app-progress-done: var(--color-bg-progress-done);
 
   color-scheme: dark;
 
@@ -36,16 +36,25 @@
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: smooth;
+
+    /* A drag to the edge scrolls the page in many small steps, and each would start the smooth way anew */
+    &:has([data-dragging]) {
+      scroll-behavior: auto;
+    }
   }
 }
 
 /* Under the sticky header and the panel of the engineering view nothing gets the focus unseen */
-@media (min-height: 40em) {
+@media (min-height: 30em) {
   :root {
     scroll-padding-block-start: calc(var(--site-header-height) + var(--space-4));
   }
+}
 
+@media (min-height: 40em) {
   :root[data-engineering] {
-    scroll-padding-block-end: calc(var(--figures-panel-height, 0rem) + var(--space-4));
+    --figures-panel-room: var(--figures-panel-height, 0rem);
+
+    scroll-padding-block-end: calc(var(--figures-panel-room) + var(--space-4));
   }
 }

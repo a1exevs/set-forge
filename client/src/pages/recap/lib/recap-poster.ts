@@ -10,7 +10,7 @@ const PANEL = { top: 720, padding: 64, gap: 48, radius: 48, rowGap: 64 } as cons
 const MAX_VALUE_LINES = 2;
 const ELLIPSIS = '…';
 
-type PosterColour = 'text' | 'muted' | 'heat' | 'rank';
+type PosterColor = 'text' | 'muted' | 'heat' | 'rank';
 
 export type PosterFont = { size: number; weight: number };
 
@@ -19,7 +19,7 @@ export type PosterLine = {
   x: number;
   y: number;
   font: PosterFont;
-  colour: PosterColour;
+  color: PosterColor;
   align: 'left' | 'right';
 };
 
@@ -95,15 +95,15 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
   const lines: PosterLine[] = [];
   const contentWidth = RECAP_POSTER.width - PAD * 2;
 
-  lines.push({ text: texts.brand, x: PAD, y: 180, font: BRAND, colour: 'heat', align: 'left' });
+  lines.push({ text: texts.brand, x: PAD, y: 180, font: BRAND, color: 'heat', align: 'left' });
   let y = 420;
   for (const text of wrapText(summary.heading, HEADING, contentWidth, MAX_VALUE_LINES, measure)) {
-    lines.push({ text, x: PAD, y, font: HEADING, colour: 'text', align: 'left' });
+    lines.push({ text, x: PAD, y, font: HEADING, color: 'text', align: 'left' });
     y += lineHeight(HEADING);
   }
   y += 24;
   for (const text of wrapText(summary.rank, RANK, contentWidth, MAX_VALUE_LINES, measure)) {
-    lines.push({ text, x: PAD, y, font: RANK, colour: 'rank', align: 'left' });
+    lines.push({ text, x: PAD, y, font: RANK, color: 'rank', align: 'left' });
     y += lineHeight(RANK);
   }
 
@@ -115,11 +115,11 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
     const row = summary.items.slice(index, index + 2);
     const heights = row.map((item: RecapSummaryItem, column: number) => {
       const x = PAD + PANEL.padding + column * (columnWidth + PANEL.gap);
-      lines.push({ text: item.label, x, y: rowTop, font: LABEL, colour: 'text', align: 'left' });
+      lines.push({ text: item.label, x, y: rowTop, font: LABEL, color: 'text', align: 'left' });
       let valueY = rowTop + 24 + VALUE.size;
       const values = wrapText(item.value, VALUE, columnWidth, MAX_VALUE_LINES, measure);
       for (const text of values) {
-        lines.push({ text, x, y: valueY, font: VALUE, colour: 'text', align: 'left' });
+        lines.push({ text, x, y: valueY, font: VALUE, color: 'text', align: 'left' });
         valueY += lineHeight(VALUE);
       }
       return 24 + values.length * lineHeight(VALUE);
@@ -133,7 +133,7 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
     x: RECAP_POSTER.width - PAD,
     y: RECAP_POSTER.height - 120,
     font: FOOTER,
-    colour: 'muted',
+    color: 'muted',
     align: 'right',
   });
 
@@ -149,7 +149,7 @@ export function layoutRecapPoster(summary: RecapSummary, texts: PosterTexts, mea
   };
 }
 
-/** The colours of the poster: the `--forge-*` tokens of the theme the user sees. */
+/** The colors of the poster: the `--forge-*` tokens of the theme the user sees. */
 export type PosterPalette = {
   bg: string;
   text: string;
@@ -195,13 +195,13 @@ export function drawRecapPoster(context: CanvasRenderingContext2D, layout: Poste
   for (const line of layout.lines) {
     context.font = fontOf(line.font, palette.fontFamily);
     context.textAlign = line.align;
-    if (line.colour === 'rank') {
+    if (line.color === 'rank') {
       const gradient = context.createLinearGradient(0, line.y - line.font.size, 0, line.y);
       gradient.addColorStop(0, palette.heat);
       gradient.addColorStop(1, palette.ember);
       context.fillStyle = gradient;
     } else {
-      context.fillStyle = palette[line.colour];
+      context.fillStyle = palette[line.color];
     }
     context.fillText(line.text, line.x, line.y);
   }

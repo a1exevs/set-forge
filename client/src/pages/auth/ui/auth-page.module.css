@@ -9,7 +9,7 @@
 
 .card {
   width: 100%;
-  max-width: 26.25rem;
+  max-width: var(--width-narrow);
   padding: var(--space-12) var(--space-8);
   border-radius: var(--radius-lg);
   border: var(--border-width-thin) solid var(--color-border-default);
@@ -92,12 +92,12 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   border: var(--border-width-thin) solid var(--color-border-default);
-  background: var(--color-bg-page);
+  background: var(--color-bg-inset);
   color: var(--color-text-default);
   font-size: var(--font-size-base);
 
   &:focus {
-    outline: var(--border-width-thick) solid var(--color-primary);
+    outline: var(--border-width-thick) solid var(--color-border-primary);
     outline-offset: var(--focus-ring-offset-tight);
   }
 }
@@ -138,8 +138,8 @@
 
 .consentCheckbox {
   margin-top: var(--space-0-5);
-  width: 1rem;
-  height: 1rem;
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
   flex-shrink: 0;
   cursor: pointer;
 }

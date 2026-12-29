@@ -1,4 +1,4 @@
-/* The player fills its container and inherits the text colour; the caller paints the background behind it. */
+/* The player fills its container and inherits the text color; the caller paints the background behind it. */
 .player {
   position: relative;
   width: 100%;
@@ -25,11 +25,14 @@
 }
 
 .bar {
+  --story-player-bar-height: 0.1875rem;
+  --story-player-bar-dim: 0.22;
+
   flex: 1;
-  height: 0.1875rem;
+  height: var(--story-player-bar-height);
   border-radius: var(--radius-xs);
   background: currentColor;
-  opacity: 0.22;
+  opacity: var(--story-player-bar-dim);
 
   &[data-filled] {
     opacity: 1;
@@ -67,7 +70,7 @@
 
 .tapZones {
   position: absolute;
-  inset: 3rem 0 0;
+  inset: var(--space-12) 0 0;
   z-index: 1;
   display: grid;
   grid-template-columns: 30% 70%;

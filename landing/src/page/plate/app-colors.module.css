@@ -7,16 +7,16 @@
   --color-text-muted: var(--app-text-muted);
   --color-text-subtle: var(--app-text-subtle);
   --color-text-success: var(--app-text-success);
-  --color-success: var(--app-success);
-  --color-on-success: var(--app-on-success);
-  --color-heat: var(--app-progress-via);
-  --color-on-heat: var(--app-on-heat);
+  --color-bg-success: var(--app-success);
+  --color-bg-heat: var(--app-progress-via);
+  --color-text-on-success: var(--app-on-success);
+  --color-text-on-heat: var(--app-on-heat);
   --color-border-default: var(--app-border-default);
   --color-border-hover: var(--app-border-hover);
   --color-border-heat: var(--app-progress-via); /* the orange edge of the app is the color of the plate */
-  --color-progress-track: var(--app-progress-track);
-  --color-progress-from: var(--app-progress-from);
-  --color-progress-via: var(--app-progress-via);
-  --color-progress-to: var(--app-progress-to);
-  --color-progress-done: var(--app-progress-done);
+  --color-bg-progress-track: var(--app-progress-track);
+  --color-bg-progress-from: var(--app-progress-from);
+  --color-bg-progress-via: var(--app-progress-via);
+  --color-bg-progress-to: var(--app-progress-to);
+  --color-bg-progress-done: var(--app-progress-done);
 }

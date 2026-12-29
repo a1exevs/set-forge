@@ -80,3 +80,8 @@ export const LongNameMobile = buildMobileStoryObj<typeof meta>({
 export const AlmostDoneMobile = buildMobileStoryObj<typeof meta>({
   args: { exercise: { ...IN_PROGRESS_EXERCISE, sets: 5, completedSets: 4 } },
 });
+
+/** The workout ended before the exercise did. */
+export const NotFinishedMobile = buildMobileStoryObj<typeof meta>({
+  args: { isFinished: true },
+});

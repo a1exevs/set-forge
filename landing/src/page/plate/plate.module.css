@@ -13,8 +13,10 @@
 }
 
 .column {
+  --plate-column-width: 75rem;
+
   container-type: inline-size;
-  width: min(100% - 2 * var(--space-6), 75rem);
+  width: min(100% - 2 * var(--space-6), var(--plate-column-width));
   margin-inline: auto;
 }
 
@@ -23,6 +25,7 @@
   --color-bg-page: var(--plate-metal);
   --color-bg-surface: var(--plate-raised);
   --color-bg-raised: var(--plate-raised);
+  --color-bg-inset: var(--plate-metal);
   --color-bg-control: var(--plate-raised);
   --color-bg-hover: var(--plate-hover);
   --color-bg-recessed: var(--plate-metal);
@@ -32,22 +35,24 @@
   --color-text-primary: var(--plate-ink);
   --color-text-success: var(--plate-ink);
   --color-text-danger: var(--plate-danger, var(--plate-ink));
+  --color-text-on-primary: var(--plate-metal);
   --color-border-default: var(--plate-line);
   --color-border-hover: var(--plate-ink);
+  --color-border-primary: var(--plate-ink);
+  --color-border-primary-subtle: var(--plate-hover);
   --color-border-heat: var(--plate-ink);
   --color-border-danger: var(--plate-danger, var(--plate-ink));
-  --color-primary: var(--plate-ink);
-  --color-primary-subtle: var(--plate-hover);
-  --color-primary-hover: var(--plate-muted);
-  --color-success: var(--plate-ink);
-  --color-on-success: var(--plate-raised);
-  --color-heat: var(--plate-ink);
-  --color-on-heat: var(--plate-raised);
-  --color-progress-track: var(--plate-line);
-  --color-progress-from: var(--plate-ink);
-  --color-progress-via: var(--plate-ink);
-  --color-progress-to: var(--plate-ink);
-  --color-progress-done: var(--plate-ink);
+  --color-bg-primary: var(--plate-ink);
+  --color-bg-primary-hover: var(--plate-muted);
+  --color-bg-success: var(--plate-ink);
+  --color-bg-heat: var(--plate-ink);
+  --color-text-on-success: var(--plate-raised);
+  --color-text-on-heat: var(--plate-raised);
+  --color-bg-progress-track: var(--plate-line);
+  --color-bg-progress-from: var(--plate-ink);
+  --color-bg-progress-via: var(--plate-ink);
+  --color-bg-progress-to: var(--plate-ink);
+  --color-bg-progress-done: var(--plate-ink);
 }
 
 .hot {

@@ -1,7 +1,7 @@
 /* The button's own hover comes from Headless UI data attributes, which a plain link does not have */
 @media (hover: hover) and (pointer: fine) {
   .primary:hover {
-    --button-primary-bg: var(--color-primary-hover);
+    --button-primary-bg: var(--color-bg-primary-hover);
   }
 
   .secondary:hover {

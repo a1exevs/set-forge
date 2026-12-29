@@ -53,4 +53,18 @@ describe('useForging', () => {
     act((): void => jest.runAllTimers());
     expect(strikeMock).not.toHaveBeenCalled();
   });
+
+  it('shows the result at once under reduced motion, without a strike', () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    })) as unknown as typeof window.matchMedia;
+
+    expect(forge('finished')()).toMatchObject({ step: 'done', isOver: true });
+    act((): void => jest.runAllTimers());
+    expect(strikeMock).not.toHaveBeenCalled();
+    window.matchMedia = matchMedia;
+  });
 });

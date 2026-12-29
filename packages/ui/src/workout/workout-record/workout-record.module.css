@@ -23,14 +23,15 @@
 /* The metals are drawn for the dark: the tile is dark in both themes */
 .emblem {
   --record-emblem-ground: #0b0e15;
+  --record-emblem-size: 3.5rem;
   --cold-anvil-width: 100%;
   --cold-anvil-gap: 0;
 
   display: grid;
   flex-shrink: 0;
   align-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: var(--record-emblem-size);
+  height: var(--record-emblem-size);
   padding: var(--space-1);
   margin-inline-end: var(--space-2);
   border-radius: var(--radius-md);

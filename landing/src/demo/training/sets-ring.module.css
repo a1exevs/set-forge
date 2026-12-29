@@ -1,8 +1,10 @@
 .ring {
+  --sets-ring-size: 5rem;
+
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 5rem;
+  width: var(--sets-ring-size);
   aspect-ratio: 1;
 
   & > * {
@@ -19,11 +21,11 @@
 }
 
 .track {
-  stroke: var(--color-progress-track);
+  stroke: var(--color-bg-progress-track);
 }
 
 .done {
-  stroke: var(--color-progress-from);
+  stroke: var(--color-bg-progress-from);
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--sets-ring-done, 0));
 
