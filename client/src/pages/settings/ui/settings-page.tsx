@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 import { FC } from 'react';
 
@@ -19,7 +20,11 @@ const SettingsPage: FC<Props> = ({ t, onBack }) => {
           <ArrowLeft size={18} strokeWidth={1.75} aria-hidden />
           {t('common.back')}
         </button>
-        <BrandWordmark title={t('settings.title')} titleAs="h1" />
+        <BrandWordmark
+          title={t('settings.title')}
+          titleAs="h1"
+          home={{ as: Link, to: '/lists', label: t('common.backToHome') }}
+        />
       </header>
 
       <main className={classes.main}>

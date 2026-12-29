@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef, JSX } from 'react';
+import { createRef, JSX, type ReactNode } from 'react';
 
 import { t, tRu } from 'tests/common/translate';
 
@@ -11,6 +11,11 @@ import HistoryPage from '../history-page';
 jest.mock('@tanstack/react-router', () => ({
   useRouterState: ({ select }: { select: (state: { location: { pathname: string } }) => string }) =>
     select({ location: { pathname: '/history' } }),
+  Link: ({ to, children, 'aria-label': ariaLabel }: Record<string, string> & { children: ReactNode }) => (
+    <a href={to} aria-label={ariaLabel}>
+      {children}
+    </a>
+  ),
 }));
 
 jest.mock('@widgets/main-tabs-bar', () => ({
@@ -65,6 +70,7 @@ describe('HistoryPage', () => {
     expect(screen.getByText('Push Day')).toBeInTheDocument();
     expect(screen.getByText('1/1 exercise · 60 min')).toBeInTheDocument();
     expect(screen.getByTestId('main-tabs-bar')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/lists');
   });
 
   it('shows the skeleton while history loads', () => {

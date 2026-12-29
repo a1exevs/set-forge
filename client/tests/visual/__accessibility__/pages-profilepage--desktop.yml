@@ -1,4 +1,6 @@
 - banner:
+  - link "Back to Home":
+    - /url: /lists
   - text: Profile
   - link "Settings":
     - /url: /settings

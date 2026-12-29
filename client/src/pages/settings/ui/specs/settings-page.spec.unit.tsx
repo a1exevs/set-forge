@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 
 import { useLanguageStore } from '@shared/lib';
 
@@ -10,6 +11,11 @@ const navigate = jest.fn();
 
 jest.mock('@tanstack/react-router', () => ({
   useRouter: (): unknown => ({ history, navigate }),
+  Link: ({ to, children, 'aria-label': ariaLabel }: Record<string, string> & { children: ReactNode }) => (
+    <a href={to} aria-label={ariaLabel}>
+      {children}
+    </a>
+  ),
 }));
 
 describe('SettingsPage', () => {
@@ -22,6 +28,7 @@ describe('SettingsPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Language/ })).toHaveTextContent('English');
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/lists');
   });
 
   it('switches the whole page to the chosen language at once', async () => {

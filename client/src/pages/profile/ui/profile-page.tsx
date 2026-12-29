@@ -37,7 +37,7 @@ const ProfilePage: FC<Props> = ({
     <div ref={swipeRef} className={classes.container}>
       <header className={classes.header}>
         <div className={classes.headerTop}>
-          <BrandWordmark title={t('profile.title')} />
+          <BrandWordmark title={t('profile.title')} home={{ as: Link, to: '/lists', label: t('common.backToHome') }} />
           <IconButton as={Link} to="/settings" aria-label={t('profile.openSettings')} title={t('profile.openSettings')}>
             <Settings size={20} strokeWidth={1.75} aria-hidden />
           </IconButton>
