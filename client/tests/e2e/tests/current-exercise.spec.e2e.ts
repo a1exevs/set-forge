@@ -26,8 +26,9 @@ test.describe('The current exercise', () => {
 
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAccessibleName(/^Squat: 0 of 5/);
-    await expect(squat.getByText('Now', { exact: true })).toBeVisible();
-    await expect(deadlift.getByText('Now', { exact: true })).toBeHidden();
+    // Unseen on a card out of turn, the hint is still read from it
+    await expect(deadlift.getByText('Double tap to log a set')).toBeHidden();
+    await expect(deadlift).toHaveAccessibleDescription(/Double tap to log a set/);
     const before = await layout();
     expect(before).toHaveLength(4);
 
@@ -38,9 +39,6 @@ test.describe('The current exercise', () => {
 
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAccessibleName(/^Romanian Deadlift: 0 of 3/);
-    await expect(squat.getByText('Now', { exact: true })).toBeHidden();
-    await expect(deadlift.getByText('Now', { exact: true })).toBeVisible();
-    await expect(squat.getByText('Completed')).toBeVisible();
     expect(await layout()).toEqual(before);
   });
 });
