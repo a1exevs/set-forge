@@ -19,18 +19,19 @@ const flatten = (tree: Tree, prefix = ''): KitTexts =>
 
 // Only what the demo shows: the texts travel to the browser with the page
 const shownOnPage = (app: typeof enApp | typeof ruApp): KitTexts => {
-  const { card } = app.workoutSession;
+  const { card, duration } = app.workoutSession;
   const { titles, metals, stamps } = app.forgedItem;
-  const { duration, ...history } = app.history;
-  const summary = Object.fromEntries(Object.entries(history).filter(([key]) => /^(summary|exerciseLine)_/.test(key)));
+  const summary = Object.fromEntries(
+    Object.entries(app.history).filter(([key]) => /^(summary|exerciseLine)_/.test(key)),
+  );
   const { removeExercise, dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors } = app.workoutListForm;
 
   return flatten({
     exercise: app.exercise,
     forgedItem: { titles, metals, stamps },
     muscleGroups: app.muscleGroups,
-    workoutSession: { card },
-    history: { ...summary, duration: { minutes: duration.minutes } },
+    workoutSession: { card, duration: { minutes: duration.minutes } },
+    history: summary,
     workoutListForm: { removeExercise, dragExercise, moveExerciseUp, moveExerciseDown, weightLabel, errors },
   });
 };

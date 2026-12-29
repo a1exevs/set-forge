@@ -4,13 +4,19 @@
   --forging-muted: #cbd5e1;
   --forging-flash: #fff1c2;
   --forging-ground: #05070c;
+  --forging-ground-opacity: 0.85;
+  --forging-width: 40rem;
+  --forging-column: 24rem;
+  --forging-flash-fade: 0.3s;
+  --forging-flash-glare: 0.45;
+  --forging-flash-glimmer: 0.15;
   --forging-scene-item-size: max(6rem, min(34vh, 95vh - 24rem));
 
   display: grid;
-  grid-template-columns: minmax(0, 24rem);
+  grid-template-columns: minmax(0, var(--forging-column));
   justify-content: center;
   gap: var(--space-6);
-  width: min(40rem, 90vw);
+  width: min(var(--forging-width), 90vw);
   padding: var(--space-6) 0 var(--space-2);
   overflow: clip; /* the falling stamp is wider than the screen for a moment */
   color: var(--forging-text);
@@ -31,7 +37,7 @@
     z-index: -1;
     background-color: var(--forging-ground);
     pointer-events: none;
-    opacity: 0.85;
+    opacity: var(--forging-ground-opacity);
     content: '';
   }
 }
@@ -42,7 +48,7 @@
   background-color: var(--forging-flash);
   pointer-events: none;
   opacity: 0;
-  animation: glimmer 0.3s ease-out;
+  animation: glimmer var(--forging-flash-fade) var(--ease-out);
 }
 
 .bright {
@@ -91,13 +97,13 @@
 
 @keyframes flash {
   from {
-    opacity: 0.45;
+    opacity: var(--forging-flash-glare);
   }
 }
 
 @keyframes glimmer {
   from {
-    opacity: 0.15;
+    opacity: var(--forging-flash-glimmer);
   }
 }
 

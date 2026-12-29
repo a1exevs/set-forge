@@ -127,10 +127,17 @@ read the task's status (`/analyst` §1 Setting a field) and, unless it is In rev
 parent branch → the parent's card only.
 
 7. REFRESH
-Reached from step 1 when the branch already has an open PR (`gh pr view --json number,body`). Rebuild the
-description by steps 2–4 from the current state — the commits, `stand-check.md` (its `## Hand check` included),
-`qa-check.md`, `code-review.md` and, for a parent branch, its sub-issue PRs — and keep the acceptance boxes exactly
-as ticked. Show the diff of the description in one line and apply it with `gh pr edit <n> --body-file <file>` after
-the user's yes — inside `/developer`'s autonomous PR horizon its step 6 yes covers it, as the yes of `/tester`'s
-last gate does. Called by `/developer` after a CI fix or the hand check (its step 8), by `/tester` with its result
-(its step 5), or by the user as `/pr` on the same branch.
+Reached from step 1 when the branch already has an open PR (`gh pr view --json number,body`): with every push to the
+branch (branches §5), from `/developer` after a check done again (its step 8 p. 2), from `/tester` with its result (its
+step 5), or when the user runs `/pr` on the same branch.
+
+First mark the checks that went out of date — a later commit changes what they prove: a `✓` row of `stand-check.md`,
+or a `hand:` row of `qa-check.md` (the tests prove the others on every run). The Result in the file becomes
+`✓ until <hash>`, the last commit it holds for. Name such criteria and propose to check them again, by `/developer`
+(its step 8 p. 2) or `/tester`. The user has ticked the acceptance box of such a criterion → ask whether to untick it.
+
+Then rebuild the description by steps 2–4 from the current state — the commits, `stand-check.md` (its `## Hand check`
+included), `qa-check.md`, `code-review.md` and, for a parent branch, its sub-issue PRs — and keep the acceptance boxes
+exactly as ticked, but for those the user agreed to untick. Show the diff of the description in one line and apply it
+with `gh pr edit <n> --body-file <file>` after the user's yes; a yes that already named the refresh covers it: the one
+to the push (branches §5), `/developer`'s step 6 for its autonomous PR horizon, `/tester`'s last gate.

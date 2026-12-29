@@ -20,8 +20,8 @@ Talk in the user's language; artifacts, code, commits and the PR are in English.
   before the yes.
 - **No skipping.** Unsure which step you are on → read `status.md`.
 - **Repository rules apply:** branch operations through `/branches` (its gate), commits through the `/commit`
-  template, no push — except the first pushes of a parent or a shared branch that steps 2–3 name in their gates
-  and the pushes of the PR horizon that step 6 names in its gate.
+  template. A push only when a gate named it: a gate of the steps below, or, once the PR is open, the gate line of
+  `/branches` §5 — every fix made then ends with it.
   `.claude/rules/*`, `CLAUDE.md` and the domain docs bind the code you write.
 - **Research before you propose** (§4). A business rule that neither the issue nor the domain docs state is a
   question for the user (or a change of the requirements through `/analyst #N`), never a guess.
@@ -254,24 +254,26 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
    | AC-6 | — | why the stand cannot show it |
    ```
 
-   `✓` seen working, `✗` broken, `—` cannot be checked on the stand. A `✗` → fix, verify the iteration, one more
-   `/code-review` round on the fix, check that criterion again. Manual: the table goes to the user before the
-   commit. Docker is not running → say so; the user starts it or the check is skipped and noted in the report.
-   A criterion that needs a state no preset gives gets a preset in the same task (`/stand` §2). The stand stays up
-   after the walk — the user checks on it (p. 6); never stop it here.
+   `✓` seen working, `✗` broken, `—` cannot be checked on the stand, `✓ until <hash>` out of date (`/pr` §7). A `✗` →
+   fix, verify the iteration, one more `/code-review` round on the fix, check that criterion again. Manual: the table
+   goes to the user before the commit. Docker is not running → say so; the user starts it or the check is skipped and
+   noted in the report. A criterion that needs a state no preset gives gets a preset in the same task (`/stand` §2). The
+   stand stays up after the walk — the user checks on it (p. 6); never stop it here.
+   A row checked again while the PR is open, with nothing to push → propose the refresh of the description (`/pr` §7).
 3. One commit with the `/commit` template. Manual: `/commit` asks for its approval as usual. Autonomous: choosing the
-   mode was that approval — commit without asking. No push — except the PR horizon (p. 4). The diff horizon: no
-   commit here — the report (p. 5) comes first, `status.md` becomes `step 8: Finish | diff ready`, and the commit waits
-   for the user's word, through `/commit` with its own approval; edits the user made in the diff are verified by the
-   checks of step 7 before it.
+   mode was that approval — commit without asking. No push with it unless a gate named one (§ Rules). The diff
+   horizon: no commit here — the report (p. 5) comes first, `status.md` becomes `step 8: Finish | diff ready`, and the
+   commit waits for the user's word, through `/commit` with its own approval; edits the user made in the diff are
+   verified by the checks of step 7 before it.
 4. **The PR horizon** (autonomous → PR only). Run `/pr` into the base of `/branches` §3, as the gate line of step 6
    named it; it pushes the branch (`git push -u origin <branch>`), and its confirmation was the yes of step 6 (`/pr`
    §6). A red local step (`/pr` §6) is fixed like a red check below. Into `develop`, the CI: the app binds the PR and
    reports its checks — never poll them yourself (no `gh` loops). The turn ends with one line, not the report: "PR #<n>
    is open, CI is running, the stand is up at <url>". A red check → read its log, fix it as an iteration (verify, one
-   `/code-review` round), one commit through `/commit`, push; a change in `server/` also restarts the stand
-   (`/stand` §4), so the stand shows the code of the PR. Up to 3 fix rounds; still red → stop and report it as
-   open. A change of `stand-check.md` while the PR exists → refresh its description (`/pr` §7).
+   `/code-review` round); a change in `server/` restarts the stand (`/stand` §4), so the stand shows the code of the
+   PR; a `✓` row of `stand-check.md` the fix puts out of date (`/pr` §7) is walked again; then one commit through
+   `/commit` and the push with the refresh of the description (`/branches` §5). Up to 3 fix rounds; still red → stop
+   and report it as open.
 5. Report, in the chat — after the commit; in the diff horizon after the review and the stand check (when chosen),
    with the checkout path of the uncommitted changes in place of the hashes; in the PR horizon after the checks are
    green (the CI, or the local steps of `/pr` §6) or the rounds are spent: the iterations, the review rounds and what
@@ -297,9 +299,10 @@ A decision the LLD did not foresee → the HLD consistency check (§3), in both 
    | AC-3 | what the user saw | why the walk of p. 2 did not catch it | <commit hash> |
    ```
 
-   A PR exists → refresh its description (`/pr` §7). Before any next step of the task that is not about the stand
-   (an iteration, `/pr`, a branch operation) ask once: "is the stand still needed?". On the user's stop →
-   `/stand` §5 for its slot and `stand: stopped` in `status.md`.
+   A PR exists → push the fix and refresh the description by the gate line of `/branches` §5, after the PR horizon too:
+   the yes of step 6 ends with the report. Before any next step of the task that is not about the stand (an iteration,
+   `/pr`, a branch operation) ask once: "is the stand still needed?". On the user's stop → `/stand` §5 for its slot and
+   `stand: stopped` in `status.md`.
 
 A part finishes on its sub-branch the same way (its PR goes into the shared branch); after the last part, the shared
 branch, brought up to date (`/branches` §5 Shared or parent branch to its PR), goes to `/pr` into its own base. A

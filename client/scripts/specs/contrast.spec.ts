@@ -1,12 +1,12 @@
 import { deepStrictEqual, match, strictEqual } from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { checkContrast, type ContrastPair, contrastRatio } from '../contrast.ts';
+import { checkContrast, checkContrastCoverage, type ContrastPair, contrastRatio } from '../contrast.ts';
 import { type SourceFile, TOKENS_DIR } from '../token-checks.ts';
 
 const tokens = (dark: string, light: string): SourceFile[] => [
   { path: `${TOKENS_DIR}palette.css`, source: ':root { --palette-white: #fff; --palette-ink: #111827; }' },
-  { path: `${TOKENS_DIR}color.css`, source: ':root { --color-on-fill: var(--palette-white); }' },
+  { path: `${TOKENS_DIR}color.css`, source: ':root { --color-text-on-fill: var(--palette-white); }' },
   { path: `${TOKENS_DIR}theme-dark.css`, source: `:root { ${dark} }` },
   { path: `${TOKENS_DIR}theme-light.css`, source: `:root[data-theme='light'] { ${light} }` },
 ];
@@ -21,7 +21,7 @@ describe('checkContrast', () => {
 
   it('passes a pair at its level in both themes, through palette and shared tokens', () => {
     const css = tokens(
-      '--color-text: var(--color-on-fill); --color-bg: var(--palette-ink);',
+      '--color-text: var(--color-text-on-fill); --color-bg: var(--palette-ink);',
       '--color-text: var(--palette-ink); --color-bg: var(--palette-white);',
     );
     deepStrictEqual(checkContrast(css, TEXT), []);
@@ -63,5 +63,27 @@ describe('checkContrast', () => {
     const css = tokens('--color-text: #fff; --color-bg: #000;', '--color-text: #000; --color-bg: #fff;');
     const typo: ContrastPair[] = [{ foreground: '--color-txet', background: '--color-bg', level: 4.5 }];
     deepStrictEqual(checkContrast(css, typo), ['scripts/contrast-pairs.ts: --color-txet is defined by no token file']);
+  });
+});
+
+describe('checkContrastCoverage', () => {
+  const css = tokens('--color-text: #fff; --color-bg: #000;', '--color-text: #000; --color-bg: #fff;');
+
+  it('passes when every color is in a pair or has a reason to be in none', () => {
+    deepStrictEqual(checkContrastCoverage(css, TEXT, { '--color-text-on-fill': 'a reason' }), []);
+  });
+
+  it('finds a color that is in neither', () => {
+    match(
+      checkContrastCoverage(css, TEXT, {}).join('\n'),
+      /^scripts\/contrast-pairs\.ts: --color-text-on-fill is in no pair/,
+    );
+  });
+
+  it('finds an exception that is in a pair or defined nowhere', () => {
+    const stale = { '--color-text-on-fill': 'a reason', '--color-bg': 'a reason', '--color-gone': 'a reason' };
+    const problems = checkContrastCoverage(css, TEXT, stale);
+    strictEqual(problems.length, 2);
+    match(problems.join('\n'), /--color-bg is no exception[\s\S]*--color-gone is no exception/);
   });
 });

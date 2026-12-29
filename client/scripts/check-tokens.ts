@@ -5,8 +5,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { CONTRAST_PAIRS } from './contrast-pairs.ts';
-import { checkContrast } from './contrast.ts';
+import { COLORS_WITHOUT_PAIR, CONTRAST_PAIRS } from './contrast-pairs.ts';
+import { checkContrast, checkContrastCoverage } from './contrast.ts';
 import { checkTokens, type SourceFile } from './token-checks.ts';
 
 const clientDir = join(import.meta.dirname, '..');
@@ -35,12 +35,16 @@ const read = (extensions: RegExp): SourceFile[] =>
 
 const css = read(/\.css$/);
 const { problems: tokenProblems, tokenCount, breakpointCount } = checkTokens(css, read(/\.tsx?$/));
-const problems = [...tokenProblems, ...checkContrast(css, CONTRAST_PAIRS)];
+const problems = [
+  ...tokenProblems,
+  ...checkContrast(css, CONTRAST_PAIRS),
+  ...checkContrastCoverage(css, CONTRAST_PAIRS, COLORS_WITHOUT_PAIR),
+];
 
 if (problems.length > 0) {
   process.stderr.write(`Tokens check failed:\n${problems.map(problem => `  ✘ ${problem}`).join('\n')}\n`);
   process.exit(1);
 }
 process.stdout.write(
-  `Tokens OK: ${tokenCount} tokens and ${breakpointCount} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages, app and the dialog, screen heights in dvh, component properties read by their owner, ${CONTRAST_PAIRS.length} color pairs at WCAG 2 AA in both themes.\n`,
+  `Tokens OK: ${tokenCount} tokens and ${breakpointCount} breakpoints read, themes in parity, palette and color literals only in definitions, viewport queries only in pages, app and the dialog, mobile first, screen heights in dvh, component properties read by their owner, ${CONTRAST_PAIRS.length} color pairs at WCAG 2 AA in both themes, no color left out.\n`,
 );

@@ -42,12 +42,14 @@
 
 /* It starts under the word that opens it and grows inwards: to the right on a phone, to the left in the header */
 .list {
+  --languages-list-height: 20rem;
+
   position: absolute;
   inset-block-start: calc(100% + var(--space-1));
   inset-inline: var(--languages-inset, 0 auto);
   width: max-content;
-  min-width: max(100%, 9rem);
-  max-height: 20rem;
+  min-width: max(100%, var(--width-menu));
+  max-height: var(--languages-list-height);
   margin: 0;
   padding: var(--space-1);
   overflow-y: auto;

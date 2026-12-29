@@ -2,22 +2,17 @@
 :root,
 :root[data-theme='dark'] {
   /* Fills */
-  --color-primary: var(--palette-accent-400);
-  --color-danger: var(--palette-red-600);
-  --color-success: var(--palette-green-400);
-  --color-warning: var(--palette-amber-400);
-  --color-heat: var(--palette-ember-500);
-
-  /* On a fill of the same name */
-  --color-on-success: var(--palette-neutral-900);
-  --color-on-heat: var(--palette-neutral-900);
+  --color-bg-primary: var(--palette-accent-400);
+  --color-bg-danger: var(--palette-red-600);
+  --color-bg-success: var(--palette-green-400);
+  --color-bg-heat: var(--palette-ember-500);
 
   /* Hover darkens a fill instead of fading it: a translucent fill loses AA under its text */
-  --color-primary-hover: var(--palette-accent-500);
-  --color-danger-hover: var(--palette-red-700);
+  --color-bg-primary-hover: var(--palette-accent-500);
+  --color-bg-danger-hover: var(--palette-red-700);
 
   /* The primary at 10%: `color-mix` is newer than the build targets */
-  --color-primary-subtle: rgb(96 165 250 / 10%);
+  --color-bg-primary-subtle: rgb(96 165 250 / 10%);
 
   /* Text */
   --color-text-default: var(--palette-neutral-50);
@@ -26,11 +21,15 @@
   --color-text-primary: var(--palette-accent-400);
   --color-text-danger: var(--palette-red-300);
   --color-text-success: var(--palette-green-400);
+  --color-text-on-primary: var(--palette-neutral-900);
+  --color-text-on-success: var(--palette-neutral-900);
+  --color-text-on-heat: var(--palette-neutral-900);
 
   /* Backgrounds */
   --color-bg-page: var(--palette-neutral-900);
   --color-bg-surface: var(--palette-neutral-800);
   --color-bg-raised: var(--palette-neutral-800);
+  --color-bg-inset: var(--palette-neutral-900);
   --color-bg-control: var(--palette-neutral-700);
   --color-bg-hover: var(--palette-neutral-750);
   --color-bg-recessed: var(--palette-neutral-900); /* a card that has stepped back */
@@ -39,19 +38,22 @@
   --color-border-default: var(--palette-neutral-700);
   --color-border-hover: var(--palette-neutral-600);
   --color-border-heat: var(--palette-ember-500);
+  --color-border-primary: var(--palette-accent-400);
   --color-border-danger: var(--palette-red-400);
+  --color-border-success: var(--palette-green-400);
+  --color-border-warning: var(--palette-amber-400);
 
   /* Progress bar */
-  --color-progress-track: var(--palette-neutral-700);
+  --color-bg-progress-track: var(--palette-neutral-700);
 
   /* Heated metal: the hotter, the brighter; done, it is cold steel */
-  --color-progress-from: var(--palette-ember-500);
-  --color-progress-via: var(--palette-ember-300);
-  --color-progress-to: var(--palette-ember-100);
-  --color-progress-done: var(--palette-neutral-400);
+  --color-bg-progress-from: var(--palette-ember-500);
+  --color-bg-progress-via: var(--palette-ember-300);
+  --color-bg-progress-to: var(--palette-ember-100);
+  --color-bg-progress-done: var(--palette-neutral-400);
 
   /* Translucent, so the bones read on every surface (page, card, field) */
-  --color-skeleton: rgb(255 255 255 / 9%);
+  --color-bg-skeleton: rgb(255 255 255 / 9%);
 
   /* Shadows */
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 40%);

@@ -1,8 +1,10 @@
 .container {
+  --confirm-dialog-min-width: 18.75rem;
+
   background-color: var(--color-bg-page);
   padding: var(--space-8);
   border-radius: var(--radius-lg);
-  min-width: 18.75rem;
+  min-width: var(--confirm-dialog-min-width);
   max-width: var(--width-dialog);
 }
 

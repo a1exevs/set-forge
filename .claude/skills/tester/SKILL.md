@@ -116,10 +116,12 @@ PR #<n> · <date> · e2e: <passed> passed
 | AC-5 | ✗ | defect: one line; the pull request waits for the fix |
 ```
 
-`✓` proven, `✗` a defect the user left open (§3). GATE, one question for everything that leaves the checkout: the
-commit of the tests (`/commit`; this yes is its approval), `git push` to the branch of the pull request, and the
-refresh of its description (`/pr` step 7), which carries `qa-check.md` as `## QA check`. On yes do the three and
-reply with the commit hash and the link. The card stays where it is: its statuses belong to `/analyst` §1.
+`✓` proven, `✗` a defect the user left open (§3), `✓ until <hash>` out of date (`/pr` step 7). GATE, one question for
+everything that leaves the checkout: the commit of the tests (`/commit`; this yes is its approval), `git push` to the
+branch of the pull request, and the refresh of its description (`/pr` step 7), which carries `qa-check.md` as
+`## QA check`. On yes do the three and reply with the commit hash and the link; no test
+changed → the gate names the refresh alone. The card stays where it is: its statuses
+belong to `/analyst` §1.
 
 ## 3. A defect
 
@@ -146,5 +148,5 @@ its `## QA check` included.
 ## 5. Resuming
 
 `/tester` on a pull request whose task folder has `qa-plan.md`: report where the work stopped in one line and go on
-from step 3 with the approved plan; criteria changed since (`Requirements update:` comments of the issue) → the
-plan again.
+from step 3 with the approved plan; a row `✓ until <hash>` of `qa-check.md` → its criterion is checked again by step 4;
+criteria changed since (`Requirements update:` comments of the issue) → the plan again.
