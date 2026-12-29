@@ -13,12 +13,10 @@ import { Route as CreateRouteImport } from './../routes/create'
 import { Route as HistoryRouteImport } from './../routes/history'
 import { Route as ListsRouteImport } from './../routes/lists'
 import { Route as LoginRouteImport } from './../routes/login'
-import { Route as PrivacyRouteImport } from './../routes/privacy'
 import { Route as ProfileRouteImport } from './../routes/profile'
 import { Route as RecapRouteImport } from './../routes/recap'
 import { Route as RegisterRouteImport } from './../routes/register'
 import { Route as SettingsRouteImport } from './../routes/settings'
-import { Route as TermsRouteImport } from './../routes/terms'
 import { Route as EditIdRouteImport } from './../routes/edit/$id'
 import { Route as WorkoutIdRouteImport } from './../routes/workout/$id'
 
@@ -42,11 +40,6 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -67,11 +60,6 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EditIdRoute = EditIdRouteImport.update({
   id: '/edit/$id',
   path: '/edit/$id',
@@ -88,12 +76,10 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
-  '/terms': typeof TermsRoute
   '/edit/$id': typeof EditIdRoute
   '/workout/$id': typeof WorkoutIdRoute
 }
@@ -102,12 +88,10 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
-  '/terms': typeof TermsRoute
   '/edit/$id': typeof EditIdRoute
   '/workout/$id': typeof WorkoutIdRoute
 }
@@ -117,12 +101,10 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
-  '/terms': typeof TermsRoute
   '/edit/$id': typeof EditIdRoute
   '/workout/$id': typeof WorkoutIdRoute
 }
@@ -133,12 +115,10 @@ export interface FileRouteTypes {
     | '/history'
     | '/lists'
     | '/login'
-    | '/privacy'
     | '/profile'
     | '/recap'
     | '/register'
     | '/settings'
-    | '/terms'
     | '/edit/$id'
     | '/workout/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -147,12 +127,10 @@ export interface FileRouteTypes {
     | '/history'
     | '/lists'
     | '/login'
-    | '/privacy'
     | '/profile'
     | '/recap'
     | '/register'
     | '/settings'
-    | '/terms'
     | '/edit/$id'
     | '/workout/$id'
   id:
@@ -161,12 +139,10 @@ export interface FileRouteTypes {
     | '/history'
     | '/lists'
     | '/login'
-    | '/privacy'
     | '/profile'
     | '/recap'
     | '/register'
     | '/settings'
-    | '/terms'
     | '/edit/$id'
     | '/workout/$id'
   fileRoutesById: FileRoutesById
@@ -176,12 +152,10 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   ListsRoute: typeof ListsRoute
   LoginRoute: typeof LoginRoute
-  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   RecapRoute: typeof RecapRoute
   RegisterRoute: typeof RegisterRoute
   SettingsRoute: typeof SettingsRoute
-  TermsRoute: typeof TermsRoute
   EditIdRoute: typeof EditIdRoute
   WorkoutIdRoute: typeof WorkoutIdRoute
 }
@@ -216,13 +190,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -251,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/edit/$id': {
       id: '/edit/$id'
       path: '/edit/$id'
@@ -280,12 +240,10 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   ListsRoute: ListsRoute,
   LoginRoute: LoginRoute,
-  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   RecapRoute: RecapRoute,
   RegisterRoute: RegisterRoute,
   SettingsRoute: SettingsRoute,
-  TermsRoute: TermsRoute,
   EditIdRoute: EditIdRoute,
   WorkoutIdRoute: WorkoutIdRoute,
 }

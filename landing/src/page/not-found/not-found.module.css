@@ -1,0 +1,40 @@
+.languages {
+  composes: languages from '../hero/hero.module.css';
+}
+
+.words {
+  --not-found-room: clamp(3rem, 12cqi, 8rem);
+
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--not-found-room);
+}
+
+.code {
+  composes: display from '../display.module.css';
+
+  --not-found-code-size: clamp(6rem, 30cqi, 16rem);
+
+  font-size: var(--not-found-code-size);
+  font-weight: var(--font-weight-black);
+  font-stretch: 60%;
+  line-height: var(--line-height-none);
+  color: var(--color-text-muted);
+}
+
+.heading {
+  composes: display from '../display.module.css';
+
+  --not-found-heading-size: clamp(2rem, 8cqi, 3.75rem);
+
+  font-size: var(--not-found-heading-size);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-none);
+  text-wrap: balance;
+}
+
+.text {
+  max-width: var(--width-form);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}

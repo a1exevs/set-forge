@@ -218,7 +218,7 @@ MYSQL_PASSWORD=strong_db_password
 SITE_ADDRESS=185-10-20-30.sslip.io
 VITE_PUBLIC_ORIGIN=https://185-10-20-30.sslip.io
 
-# Legal/privacy — baked into the client bundle at build time (see §8.3)
+# Legal/privacy — baked into the public site at build time (see §8.3)
 VITE_PRIVACY_OPERATOR_NAME_RU=ИП Иванов Иван Иванович
 VITE_PRIVACY_OPERATOR_NAME_EN=Ivan Ivanov, sole proprietor
 VITE_PRIVACY_CONTACT_EMAIL=privacy@set-forge.example.com
@@ -235,7 +235,7 @@ MYSQL_PASSWORD=strong_db_password
 SITE_ADDRESS=set-forge.example.com
 VITE_PUBLIC_ORIGIN=https://set-forge.example.com
 
-# Legal/privacy — baked into the client bundle at build time (see §8.3)
+# Legal/privacy — baked into the public site at build time (see §8.3)
 VITE_PRIVACY_OPERATOR_NAME_RU=ИП Иванов Иван Иванович
 VITE_PRIVACY_OPERATOR_NAME_EN=Ivan Ivanov, sole proprietor
 VITE_PRIVACY_CONTACT_EMAIL=privacy@set-forge.example.com
@@ -282,9 +282,9 @@ openssl rand -hex 32
 
 ### 8.3. Legal documents & privacy
 
-The app ships a Privacy Policy (`/privacy`) and Terms of Use (`/terms`) and requires new users to consent to personal-data processing and accept the terms at registration (152-ФЗ).
+The public site has a Privacy Policy (`/en/privacy`, `/ru/privacy`) and Terms of Use (`/en/terms`, `/ru/terms`); `/privacy` and `/terms` lead to the language of the browser. The app requires new users to consent to personal-data processing and accept the terms at registration (152-ФЗ).
 
-**Operator identity (client, build time).** The operator name is shown per language, so set both `VITE_PRIVACY_OPERATOR_NAME_RU` and `VITE_PRIVACY_OPERATOR_NAME_EN` (root `.env`) — the RU name appears on the Russian Privacy Policy, the EN name on the English one. `VITE_PRIVACY_OPERATOR_NAME` (unsuffixed) is an optional shared fallback used for any language you leave unset. `VITE_PRIVACY_CONTACT_EMAIL` is the language-agnostic contact address. All are baked into the client bundle at build time and shown in the Privacy Policy / Terms as the data controller and contact point. They are **required for a public deployment** — set the real operator names and a reachable mailbox before going live. When unset the pages fall back to placeholders (`Оператор сервиса Set Forge` / `Set Forge Operator` / `privacy@set-forge.example`). Because they are compiled into the bundle, you must **rebuild `client-prod`** after changing them:
+**Operator identity (public site, build time).** The operator name is shown per language, so set both `VITE_PRIVACY_OPERATOR_NAME_RU` and `VITE_PRIVACY_OPERATOR_NAME_EN` (root `.env`) — the RU name appears on the Russian Privacy Policy, the EN name on the English one. `VITE_PRIVACY_OPERATOR_NAME` (unsuffixed) is an optional shared fallback used for any language you leave unset. `VITE_PRIVACY_CONTACT_EMAIL` is the language-agnostic contact address. All are baked into the pages of the public site at build time and shown in the Privacy Policy / Terms as the data controller and contact point. They are **required for a public deployment** — set the real operator names and a reachable mailbox before going live. When unset the pages fall back to placeholders (`Оператор сервиса Set Forge` / `Set Forge Operator` / `privacy@set-forge.example`). Because they are written into the pages, you must **rebuild `client-prod`** after changing them:
 
 ```bash
 npm run prod:up   # rebuilds images (client-prod picks up the new build args)

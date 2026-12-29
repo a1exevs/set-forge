@@ -136,6 +136,19 @@ export const en = {
     features: 'Features',
     questions: 'Questions',
   },
+  documents: {
+    privacy:
+      'What personal data Set Forge processes, why and for how long, who it is shared with, and how to use your rights.',
+    terms:
+      'The rules of using Set Forge: the account, your data, acceptable use, liability and how to reach the operator.',
+  },
+  notFound: {
+    title: 'Page not found',
+    code: '404',
+    heading: 'This page was never forged',
+    text: 'There is nothing at this address. Check it for a typo or start from the home page.',
+    home: 'To the home page',
+  },
   toApp: 'Open app',
   signIn: 'Log in',
   signUp: 'Create account',

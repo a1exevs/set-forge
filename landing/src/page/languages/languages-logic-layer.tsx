@@ -4,14 +4,17 @@ import type { Language } from '@set-forge/ui/lib';
 import { type FC, useEffect, useRef } from 'react';
 
 import Languages from './languages';
+import type { SitePath } from '../../config/site';
 
 type Props = {
   language: Language;
   label: string;
+  /** The page the links stay on. */
+  path?: SitePath;
 };
 
 /** Closes the open list as any other: by Escape, by a press or a focus outside, on leaving the page. */
-const LanguagesLogicLayer: FC<Props> = ({ language, label }) => {
+const LanguagesLogicLayer: FC<Props> = ({ language, label, path }) => {
   const listRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -46,7 +49,7 @@ const LanguagesLogicLayer: FC<Props> = ({ language, label }) => {
     };
   }, []);
 
-  return <Languages language={language} label={label} listRef={listRef} />;
+  return <Languages language={language} label={label} path={path} listRef={listRef} />;
 };
 
 export default LanguagesLogicLayer;

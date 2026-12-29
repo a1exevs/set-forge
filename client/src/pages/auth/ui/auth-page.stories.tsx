@@ -9,11 +9,11 @@ import {
   buildTabletStoryObj,
 } from 'storybook-dir/helpers';
 import { renderWithAuthRouter } from 'storybook-dir/render-with-page-router';
-import { withTranslate } from 'storybook-dir/with-translate';
+import { withLocalization } from 'storybook-dir/with-translate';
 
 import AuthPagePresentation from './auth-page';
 
-const AuthPage = withTranslate(AuthPagePresentation);
+const AuthPage = withLocalization(AuthPagePresentation);
 
 const meta = {
   title: 'Pages/AuthPage',

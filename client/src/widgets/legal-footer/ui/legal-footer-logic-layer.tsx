@@ -10,9 +10,9 @@ type Props = {
 };
 
 const LegalFooterLogicLayer: FC<Props> = ({ className }) => {
-  const { t } = useT();
+  const { t, language } = useT();
 
-  return <LegalFooter t={t} className={className} />;
+  return <LegalFooter t={t} language={language} className={className} />;
 };
 
 export default LegalFooterLogicLayer;

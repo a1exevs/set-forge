@@ -72,18 +72,6 @@ export function renderWithPageRouter({ component, initialEntries }: RenderWithPa
     component: PlaceholderPage,
   });
 
-  const privacyRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/privacy',
-    component,
-  });
-
-  const termsRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/terms',
-    component,
-  });
-
   const recapRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: '/recap',
@@ -98,8 +86,6 @@ export function renderWithPageRouter({ component, initialEntries }: RenderWithPa
     createRouteNode,
     editRoute,
     workoutRoute,
-    privacyRoute,
-    termsRoute,
     recapRoute,
   ]);
   const router = createRouter({

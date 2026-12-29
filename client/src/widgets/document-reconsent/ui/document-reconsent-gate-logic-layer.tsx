@@ -15,7 +15,7 @@ type Props = {
 };
 
 const DocumentReconsentGateLogicLayer: FC<Props> = ({ open, isError, onAccept, onLogout, onLeave }) => {
-  const { t } = useT();
+  const { t, language } = useT();
   const [consent, setConsent] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   // Accept and Log out both end the gate: one in flight locks the other.
@@ -36,6 +36,7 @@ const DocumentReconsentGateLogicLayer: FC<Props> = ({ open, isError, onAccept, o
   return (
     <DocumentReconsentGate
       t={t}
+      language={language}
       open={gateOpen}
       busy={busy}
       isError={isError}

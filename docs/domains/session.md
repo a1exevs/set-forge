@@ -27,6 +27,8 @@ documents, logout and account deletion. Legal duties behind this domain: `.claud
   no session and asks the server nothing.
 - **Signed-in mark** — a flag on the device saying that someone is signed in, without who; it only chooses which way in
   the public page offers.
+- **Legal pages** — the Privacy Policy and the Terms of Use as pages of the public site, each at an address of its own
+  in every interface language.
 - **Interface language** — the language of the interface on this device (English or Russian); a device preference,
   not account data.
 
@@ -43,7 +45,7 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 | pending-derived | Pending acceptance is derived from accepted vs required versions (legacy users included) |
 | acceptance-stamps | Acceptance stamps the current versions and the time |
 | version-follows-text | A document whose visible text (in any language) changed since the last release requires that release's version plus one and a later effective date; an unchanged one keeps both — every change asks users to re-accept, and nothing else does; one release raises a document once |
-| reconsent-gate | The gate blocks app routes until accept or logout, and stays closed on `/privacy` and `/terms` |
+| reconsent-gate | The gate blocks every app route until accept or logout; the documents it asks about open outside the app, so they stay readable |
 | deletion-cascade | Account deletion removes every user-owned row (DB cascade) |
 | refresh-single-flight | Concurrent token refreshes share one request |
 | refresh-token-lifetime | A refresh token is accepted only within its lifetime from issue — each refresh issues a new one — and refused after it even when the browser still holds it; logout with it still succeeds |
@@ -57,8 +59,10 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 | trusted-device | A device the user signed in on — or registered on — is trusted for that account for 90 days from the last sign-in there: the account-wide count of failed sign-ins neither counts nor stops it, while its own address still counts; logout keeps the trust, deleting the account removes it, and only a mark the server issued is ever trusted |
 | logout-ends-on-login | Logout ends on `/login` also when the request fails; account deletion ends there once the account is deleted or the session has already ended, and keeps the user signed in on any other failure |
 | user-scoped | All workout data is scoped to the signed-in user |
-| route-guards | Guest-only (`/login`, `/register`), always-public (`/privacy`, `/terms`) and protected routes |
+| route-guards | Guest-only (`/login`, `/register`) and protected routes; an app route is never open to everyone |
 | public-page | The site root shows the public page to everyone, in the language the browser prefers (Russian → Russian, anything else → English) and switchable there; it offers a guest to sign in or sign up and a signed-in visitor to go to the app, whose home is `/lists`; the installed app opens at its home, never at the public page |
+| legal-pages | The Privacy Policy and the Terms of Use are public pages in every interface language, readable without scripts and without a session; the app opens them in its own language, an address without a language leads to the one of the browser, and the installed app keeps them open |
+| unknown-address | An address of neither the public site nor the app answers 404 with a page of the public site that leads to its home, in the language of its section or of the browser |
 | signed-in-mark | The device holds the signed-in mark exactly while the app holds an access token; it carries nothing about the user and opens nothing — the app verifies the auth session itself |
 | bootstrap-once | The auth session is verified once per app open; navigation between screens and link intent (hover, touch, focus) never request the current user again — a cleared refresh cookie is discovered by the next data request, a refresh token revoked on the server by the first refresh after the access token expires |
 | hooks-dont-navigate | Auth session hooks never navigate — the calling flow does — ❌ review |
@@ -73,8 +77,7 @@ The root route bootstraps the auth session once per app open, on the first route
 (protected or guest-only), and retries once; no user on a protected route → clear every cached query and redirect to `/login?redirect=<path>`.
 From then on every navigation reads the cached user and a screen starts loading its own data at once; hovering,
 touching or focusing a link sends nothing. The next bootstrap happens on the next app open, or after the
-session-expired handler cleared the cache. Signed-in users are sent home (`/lists`) from the auth pages; the legal pages are open
-to everyone without a bootstrap.
+session-expired handler cleared the cache. Signed-in users are sent home (`/lists`) from the auth pages.
 
 ### Opening the site
 
@@ -101,10 +104,10 @@ the gate on every app route: accepting stamps the new versions, logging out ends
 ### Choosing the language
 
 The first open on a device takes the browser's first language (Russian → Russian, anything else → English) and keeps
-it. From then on the choice changes only by hand — on Settings (from Profile), on the sign-in and register screens, or
-on the privacy policy and terms — in one and the same control; the whole app follows at once and the device remembers
-it. The legal documents open in the chosen language, also from the re-consent gate; their versions do not depend on
-it.
+it. From then on the choice changes only by hand — on Settings (from Profile), or on the sign-in and register
+screens — in one and the same control; the whole app follows at once and the device remembers it. The legal pages open
+in the chosen language, also from the re-consent gate; switching the language there changes the page only, and the
+versions of the documents do not depend on it.
 
 ### Logout and account deletion
 
@@ -127,11 +130,12 @@ the shared cookie at the same moment get one new token between them: the other t
 | Client entity | `client/src/entities/session` |
 | Token and refresh | `client/src/shared/api` |
 | Route guards | `client/src/app/routes/__root.tsx` |
-| Public page | `landing` · `client/nginx.conf` · `client/scripts/public-site.ts` |
+| Public page, unknown address | `landing` · `client/nginx.conf` · `client/scripts/public-site.ts` |
+| Legal pages | `landing/src/legal` · `landing/src/page/legal-document` |
 | Logout | `client/src/features/logout` |
-| Screens | `client/src/pages/auth` · `client/src/pages/profile` · `client/src/pages/settings` · `client/src/pages/privacy` · `client/src/pages/terms` |
+| Screens | `client/src/pages/auth` · `client/src/pages/profile` · `client/src/pages/settings` |
 | Interface language | `client/src/shared/lib/i18n` · `client/src/shared/ui/language-select` · `client/src/app/i18n` |
-| Legal UI and gate | `client/src/widgets/legal-document` · `client/src/widgets/legal-footer` · `client/src/widgets/document-reconsent` |
+| Legal links and gate | `client/src/widgets/legal-footer` · `client/src/widgets/document-reconsent` |
 | Server modules | `server/src/auth` · `server/src/users` · `server/src/roles` · `server/src/security` · `server/src/redis` |
 | Models | `server/src/users/users.model.ts` · `server/src/users/users-roles.model.ts` · `server/src/roles/roles.model.ts` · `server/src/auth/refresh-tokens.model.ts` · `server/src/auth/trusted-devices.model.ts` |
 | Document versions | `server/src/common/constants/document-versions.ts` · `scripts/legal-documents.ts` (the check against the last release) |

@@ -49,7 +49,7 @@ const AuthPageLogicLayer: FC<Props> = ({
   const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({});
   const [failure, setFailure] = useState<Nullable<ServerFailure>>(null);
   const { run, progressOf, busy } = useProgress<'submit'>();
-  const { t } = useT();
+  const { t, language } = useT();
 
   const redirectTo = typeof redirectSearch.redirect === 'string' ? redirectSearch.redirect : undefined;
 
@@ -164,6 +164,7 @@ const AuthPageLogicLayer: FC<Props> = ({
   return (
     <AuthPage
       t={t}
+      language={language}
       activeTab={activeTab}
       email={email}
       password={password}

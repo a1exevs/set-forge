@@ -14,6 +14,8 @@ export type LegalDocument = {
   name: string;
   /** The module with the text in every language and the effective date. */
   contentPath: string;
+  /** Where the releases before the documents moved to the public site keep that module. */
+  formerContentPath?: string;
   contentExport: string;
   dateExport: string;
   versionConstant: string;
@@ -31,7 +33,8 @@ export const VERSIONS_PATH = 'server/src/common/constants/document-versions.ts';
 export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   {
     name: 'Privacy Policy',
-    contentPath: 'client/src/pages/privacy/config/privacy-policy-content.ts',
+    contentPath: 'landing/src/legal/privacy-policy-content.ts',
+    formerContentPath: 'client/src/pages/privacy/config/privacy-policy-content.ts',
     contentExport: 'privacyContent',
     dateExport: 'PRIVACY_EFFECTIVE_DATE',
     versionConstant: 'PRIVACY_VERSION',
@@ -39,7 +42,8 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   },
   {
     name: 'Terms of Use',
-    contentPath: 'client/src/pages/terms/config/terms-content.ts',
+    contentPath: 'landing/src/legal/terms-content.ts',
+    formerContentPath: 'client/src/pages/terms/config/terms-content.ts',
     contentExport: 'termsContent',
     dateExport: 'TERMS_EFFECTIVE_DATE',
     versionConstant: 'TERMS_VERSION',
@@ -47,8 +51,16 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   },
 ];
 
-// Older releases read the versions from these variables; unset, they answer the release's own default.
-const VERSION_ENV = ['TERMS_VERSION', 'PRIVACY_VERSION'];
+// Read by the sources of a release: the versions by older ones, the operator by the texts. Unset, each answers its own
+// default, the same in every release.
+const SOURCE_ENV = [
+  'TERMS_VERSION',
+  'PRIVACY_VERSION',
+  'VITE_PRIVACY_OPERATOR_NAME',
+  'VITE_PRIVACY_OPERATOR_NAME_RU',
+  'VITE_PRIVACY_OPERATOR_NAME_EN',
+  'VITE_PRIVACY_CONTACT_EMAIL',
+];
 
 export const readWorkingTree: SourceReader = path => readFileSync(join(rootDir, path), 'utf8');
 
@@ -99,25 +111,37 @@ function isVersions(value: unknown): value is VersionsModule['DocumentVersions']
   return typeof value === 'object' && value !== null && 'terms' in value && 'privacy' in value;
 }
 
+function contentSource(document: LegalDocument, read: SourceReader): { path: string; source: string } {
+  try {
+    return { path: document.contentPath, source: read(document.contentPath) };
+  } catch (error) {
+    if (!document.formerContentPath) {
+      throw error;
+    }
+    return { path: document.formerContentPath, source: read(document.formerContentPath) };
+  }
+}
+
 /** The state of a document as the sources of one release give it. */
 export async function documentState(
   document: LegalDocument,
   read: SourceReader,
   where: string,
 ): Promise<DocumentState> {
-  const contentLabel = `${document.contentPath} (${where})`;
+  const { path: contentPath, source } = contentSource(document, read);
+  const contentLabel = `${contentPath} (${where})`;
   const versionsLabel = `${VERSIONS_PATH} (${where})`;
-  const content = await importSource(read(document.contentPath), contentLabel);
-  const versions = await importSource(read(VERSIONS_PATH), versionsLabel);
-  const documentVersions = exported<VersionsModule['DocumentVersions']>(
-    versions,
-    'DocumentVersions',
-    versionsLabel,
-    isVersions,
-  );
-  const saved = VERSION_ENV.map(name => [name, process.env[name]] as const);
-  VERSION_ENV.forEach(name => delete process.env[name]);
+  const saved = SOURCE_ENV.map(name => [name, process.env[name]] as const);
+  SOURCE_ENV.forEach(name => delete process.env[name]);
   try {
+    const content = await importSource(source, contentLabel);
+    const versions = await importSource(read(VERSIONS_PATH), versionsLabel);
+    const documentVersions = exported<VersionsModule['DocumentVersions']>(
+      versions,
+      'DocumentVersions',
+      versionsLabel,
+      isVersions,
+    );
     return {
       text: JSON.stringify(exported(content, document.contentExport, contentLabel, value => typeof value === 'object')),
       date: exported<string>(content, document.dateExport, contentLabel, value => typeof value === 'string'),

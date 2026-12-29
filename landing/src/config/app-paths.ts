@@ -4,8 +4,6 @@ export const APP_PATHS = {
   recap: '/recap',
   signIn: '/login',
   signUp: '/register',
-  privacy: '/privacy',
-  terms: '/terms',
 } as const;
 
 export const SOURCE_CODE_URL = 'https://github.com/a1exevs/set-forge';

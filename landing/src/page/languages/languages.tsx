@@ -3,15 +3,18 @@ import { ChevronDown, Globe } from 'lucide-react';
 import type { FC, RefObject } from 'react';
 
 import classes from './languages.module.css';
+import { SITE_PATHS, type SitePath } from '../../config/site';
 
 type Props = {
   language: Language;
   label: string;
+  /** The page the links stay on. */
+  path?: SitePath;
   listRef: RefObject<HTMLDetailsElement | null>;
 };
 
 /** The language list of the app made of plain links, each to its own address: it opens without scripts. */
-const Languages: FC<Props> = ({ language, label, listRef }) => (
+const Languages: FC<Props> = ({ language, label, path = SITE_PATHS.home, listRef }) => (
   <nav aria-label={label}>
     <details ref={listRef} className={classes.languages}>
       <summary className={classes.current}>
@@ -25,7 +28,7 @@ const Languages: FC<Props> = ({ language, label, listRef }) => (
           <li key={code}>
             <a
               className={classes.language}
-              href={`/${code}`}
+              href={`/${code}${path}`}
               hrefLang={code}
               lang={code}
               aria-current={code === language ? 'page' : undefined}

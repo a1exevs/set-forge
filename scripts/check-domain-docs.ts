@@ -18,7 +18,7 @@ const docsDir = join(repoRoot, 'docs', 'domains');
 const SECTIONS = ['Glossary', 'Invariants', 'Flows', 'Map'];
 const OPTIONAL_LAST = 'Related';
 const MAX_LINES = 150;
-const PATH_PREFIXES = ['client/', 'server/', 'docs/', '.claude/'];
+const PATH_PREFIXES = ['client/', 'landing/', 'server/', 'docs/', '.claude/'];
 const TEST_FILE = /(\.spec\.(unit|e2e)\.tsx?|\.spec\.ts|\.e2e-spec\.ts)$/;
 const REVIEW = '❌ review';
 /** Server modules that are infrastructure, not a domain. */
