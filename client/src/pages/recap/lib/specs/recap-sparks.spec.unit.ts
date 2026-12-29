@@ -16,7 +16,7 @@ describe('recap sparks', () => {
     expect(stepSpark(leaving, 100, 200, half).y).toBe(204);
   });
 
-  it('reads the hex colours of the theme tokens', () => {
+  it('reads the hex colors of the theme tokens', () => {
     expect(parseHexColor(' #ff7a1a ')).toEqual([255, 122, 26]);
     expect(parseHexColor('rgb(1 2 3)')).toBeNull();
   });

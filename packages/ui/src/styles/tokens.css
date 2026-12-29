@@ -9,5 +9,6 @@
 @import './tokens/radius.css';
 @import './tokens/border.css';
 @import './tokens/motion.css';
+@import './tokens/opacity.css';
 @import './tokens/layer.css';
 @import './tokens/viewport.css';
