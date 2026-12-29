@@ -1,0 +1,15 @@
+.grid,
+.wideGrid {
+  --forged-story-ground: #0b0e15;
+  --forged-story-cell: 7rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--forged-story-cell));
+  gap: var(--space-8);
+  padding: var(--space-8);
+  background-color: var(--forged-story-ground);
+}
+
+.wideGrid {
+  --forged-story-cell: 12rem;
+}

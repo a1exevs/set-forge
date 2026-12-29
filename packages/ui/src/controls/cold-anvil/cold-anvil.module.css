@@ -1,8 +1,8 @@
 .anvil {
-  --cold-anvil-width: 6rem;
+  --cold-anvil-own-width: 6rem;
 
   display: block;
-  width: var(--cold-anvil-width);
-  margin: 0 auto var(--space-6);
+  width: var(--cold-anvil-width, var(--cold-anvil-own-width));
+  margin: 0 auto var(--cold-anvil-gap, var(--space-6));
   fill: var(--color-border-hover);
 }

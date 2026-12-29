@@ -30,12 +30,12 @@ export class WorkoutSessionsService {
 
   public async getOne(userId: number, id: string): Promise<WorkoutSessionResponse.Dto> {
     const session = await this.findOwnedOrThrow(userId, id);
-    return WorkoutSessionsService.mapToResponse(session);
+    return WorkoutSessionsService.mapToResponse(session, await this.countUpTo(session));
   }
 
   public async getActive(userId: number, workoutListId: string): Promise<WorkoutSessionResponse.Dto | null> {
     const session = await this.findActiveSession(userId, workoutListId);
-    return session ? WorkoutSessionsService.mapToResponse(session) : null;
+    return session ? WorkoutSessionsService.mapToResponse(session, null) : null;
   }
 
   // Paginated history of completed sessions, newest first. Exercises are ordered in mapToResponse.
@@ -57,7 +57,7 @@ export class WorkoutSessionsService {
     });
 
     return new WorkoutHistoryResponse.Dto({
-      items: rows.map(session => WorkoutSessionsService.mapToResponse(session)),
+      items: rows.map((session, index) => WorkoutSessionsService.mapToResponse(session, count - skip - index)),
       total: count,
       hasMore: skip + rows.length < count,
     });
@@ -244,6 +244,24 @@ export class WorkoutSessionsService {
     });
   }
 
+  /** The place of a completed session in the history, by the order of `getHistory`. */
+  private async countUpTo({ id, userId, status, startedAt, finishedAt }: WorkoutSession): Promise<number | null> {
+    if (status !== SESSION_STATUS.COMPLETED || !finishedAt) {
+      return null;
+    }
+    return this.workoutSessionRepository.count({
+      where: {
+        userId,
+        status: SESSION_STATUS.COMPLETED,
+        [Op.or]: [
+          { finishedAt: { [Op.lt]: finishedAt } },
+          { finishedAt, startedAt: { [Op.lt]: startedAt } },
+          { finishedAt, startedAt, id: { [Op.lte]: id } },
+        ],
+      },
+    });
+  }
+
   private async findOwnedOrThrow(userId: number, id: string): Promise<WorkoutSession> {
     const session = await this.workoutSessionRepository.findOne({
       where: { id, userId },
@@ -280,7 +298,7 @@ export class WorkoutSessionsService {
     return exercises.every(exercise => exercise.sets > 0 && exercise.completedSets >= exercise.sets);
   }
 
-  private static mapToResponse(session: WorkoutSession): WorkoutSessionResponse.Dto {
+  private static mapToResponse(session: WorkoutSession, historyNumber: number | null): WorkoutSessionResponse.Dto {
     const exercises = [...(session.exercises ?? [])]
       .sort((a, b) => a.position - b.position)
       .map(exercise => ({
@@ -301,6 +319,7 @@ export class WorkoutSessionsService {
       status: session.status,
       startedAt: session.startedAt instanceof Date ? session.startedAt.toISOString() : String(session.startedAt),
       finishedAt: session.finishedAt ? new Date(session.finishedAt).toISOString() : null,
+      historyNumber,
       exercises,
     });
   }

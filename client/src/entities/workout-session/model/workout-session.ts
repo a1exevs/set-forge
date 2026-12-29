@@ -9,6 +9,8 @@ export interface WorkoutSession {
   status: SessionStatus;
   startedAt: string;
   finishedAt: string | null;
+  /** The place in the history, from 1; none while the workout is active. */
+  historyNumber: number | null;
   exercises: WorkoutSessionExercise[];
 }
 

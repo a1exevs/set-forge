@@ -339,6 +339,24 @@ describe('Workout lists and sessions business logic', () => {
       expect(response.body.data.total).toBeGreaterThanOrEqual(2);
     });
 
+    it('gives a finished session the same place in the history on its own and in the list', async () => {
+      const list = await withAuth(
+        auth,
+        request(app.getHttpServer()).get(`${api}/${Routes.ENDPOINT_WORKOUT_SESSIONS}?limit=50&offset=0`),
+      ).expect(HttpStatus.OK);
+      const { items, total } = list.body.data as { items: { id: string; historyNumber: number }[]; total: number };
+
+      expect(items.map(({ historyNumber }) => historyNumber)).toEqual(items.map((_, index) => total - index));
+      // Finishing again changes nothing and answers with the session
+      for (const { id, historyNumber } of items) {
+        const one = await withAuth(
+          auth,
+          request(app.getHttpServer()).post(`${api}/${Routes.ENDPOINT_WORKOUT_SESSIONS}/${id}/finish`),
+        ).expect(HttpStatus.CREATED);
+        expect(one.body.data.historyNumber).toBe(historyNumber);
+      }
+    });
+
     it('paginates with offset', async () => {
       const response = await withAuth(
         auth,

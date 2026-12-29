@@ -47,3 +47,17 @@ test('the exercises of the workout preview stand where its skeleton shows them',
 
   expect(preview.y).toBeCloseTo(skeleton.y, 1);
 });
+
+test('a workout of the history takes the place of its skeleton', async ({ page }) => {
+  const rowIn = async (storyId: string): Promise<{ height: number; textStart: number }> => {
+    const row = await boxIn(page, storyId, p => p.locator('[class*="_record_"]').first());
+    const text = await page.locator('[class*="_info_"]').first().boundingBox();
+    return { height: row.height, textStart: (text?.x ?? 0) - row.x };
+  };
+  const skeleton = await rowIn('pages-historypageskeleton--mobile');
+  const workout = await rowIn('pages-historypage--mobile');
+
+  // The height of a line of small text differs by a pixel or two between the fonts of the systems
+  expect(Math.abs(workout.height - skeleton.height)).toBeLessThan(6);
+  expect(workout.textStart).toBeCloseTo(skeleton.textStart, 1);
+});

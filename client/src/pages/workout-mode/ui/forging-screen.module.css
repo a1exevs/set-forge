@@ -1,0 +1,210 @@
+/* Dark in both themes, as the backdrop of the dialog: fire is seen in the dark */
+.screen {
+  --forging-text: #f9fafb;
+  --forging-muted: #cbd5e1;
+  --forging-flash: #fff1c2;
+  --forging-ground: #05070c;
+  --forging-ground-opacity: 0.85;
+  --forging-width: 40rem;
+  --forging-column: 24rem;
+  --forging-item-width: 15rem;
+  --forging-stamp-width: 12rem;
+  --forging-stamp-fall: 0.14s;
+  --forging-stamp-ease: cubic-bezier(0.6, 0, 1, 0.6);
+  --forging-flash-fade: 0.3s;
+  --forging-flash-glare: 0.45;
+  --forging-flash-glimmer: 0.15;
+  --forging-blow: 0.22s;
+  --forging-hard-blow: 0.3s;
+  --forging-shake: 0.35rem;
+  --forging-shake-back: -0.2rem;
+  --forging-hard-shake: 0.7rem;
+  --forging-hard-shake-back: -0.35rem;
+  --forging-item-size: max(6rem, min(34vh, 95vh - 24rem));
+
+  display: grid;
+  grid-template-columns: minmax(0, var(--forging-column));
+  justify-content: center;
+  gap: var(--space-6);
+  width: min(var(--forging-width), 90vw);
+  padding: var(--space-6) 0 var(--space-2);
+  overflow: clip; /* the falling stamp is wider than the screen for a moment */
+  color: var(--forging-text);
+  text-align: center;
+
+  @supports (height: 1dvh) {
+    --forging-item-size: max(6rem, min(34dvh, 95dvh - 24rem));
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  /* The workout behind would show through the backdrop and hinder reading */
+  &::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--forging-ground);
+    pointer-events: none;
+    opacity: var(--forging-ground-opacity);
+    content: '';
+  }
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.item {
+  width: min(var(--forging-item-width), 80%, var(--forging-item-size));
+}
+
+.stampPlace {
+  width: min(var(--forging-stamp-width), 80%);
+  aspect-ratio: 2.4;
+}
+
+.stamp {
+  animation: stamp var(--forging-stamp-fall) var(--forging-stamp-ease) both;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background-color: var(--forging-flash);
+  pointer-events: none;
+  opacity: 0;
+  animation: glimmer var(--forging-flash-fade) var(--ease-out);
+}
+
+.bright {
+  animation-name: flash;
+}
+
+.rough {
+  animation: shake-rough var(--forging-blow);
+}
+
+.closer {
+  animation: shake-closer var(--forging-blow);
+}
+
+.forged {
+  animation: shake-forged var(--forging-hard-blow);
+}
+
+.stamped {
+  animation: shake-stamped var(--forging-hard-blow);
+}
+
+/* Keeps its place from the start, so nothing jumps when it comes */
+.result {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  visibility: hidden;
+}
+
+.shown {
+  visibility: visible;
+}
+
+.rising {
+  animation: rise var(--duration-slow) var(--ease-out);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  overflow-wrap: anywhere;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.line {
+  margin: 0;
+  color: var(--forging-muted);
+}
+
+.hiddenWords {
+  composes: visuallyHidden from '@set-forge/ui/styles/visually-hidden.module.css';
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: var(--forging-flash-glare);
+  }
+}
+
+@keyframes glimmer {
+  from {
+    opacity: var(--forging-flash-glimmer);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+/* The same blow under four names: an animation starts over only when its name changes */
+@keyframes shake-rough {
+  30% {
+    transform: translateY(var(--forging-shake));
+  }
+
+  60% {
+    transform: translateY(var(--forging-shake-back));
+  }
+}
+
+@keyframes shake-closer {
+  30% {
+    transform: translateY(var(--forging-shake));
+  }
+
+  60% {
+    transform: translateY(var(--forging-shake-back));
+  }
+}
+
+@keyframes shake-forged {
+  25% {
+    transform: translateY(var(--forging-hard-shake));
+  }
+
+  55% {
+    transform: translateY(var(--forging-hard-shake-back));
+  }
+}
+
+@keyframes shake-stamped {
+  25% {
+    transform: translateY(var(--forging-hard-shake));
+  }
+
+  55% {
+    transform: translateY(var(--forging-hard-shake-back));
+  }
+}

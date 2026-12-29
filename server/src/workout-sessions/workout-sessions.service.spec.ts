@@ -91,6 +91,7 @@ describe('WorkoutSessionsService', () => {
     findAll: jest.Mock;
     create: jest.Mock;
     findAndCountAll: jest.Mock;
+    count: jest.Mock;
     destroy: jest.Mock;
   };
   let sessionExerciseModel: { bulkCreate: jest.Mock; destroy: jest.Mock };
@@ -106,6 +107,7 @@ describe('WorkoutSessionsService', () => {
       findAll: jest.fn(),
       create: jest.fn(),
       findAndCountAll: jest.fn(),
+      count: jest.fn().mockResolvedValue(12),
       destroy: jest.fn(),
     };
     sessionExerciseModel = { bulkCreate: jest.fn(), destroy: jest.fn() };
@@ -350,6 +352,13 @@ describe('WorkoutSessionsService', () => {
       );
     });
 
+    it('tells the place of the finished session in the history, and none of an active one', async () => {
+      sessionModel.findOne.mockResolvedValue(buildSessionModel([buildSessionExercise()]));
+
+      expect((await service.getOne(userId, 'sess-1')).historyNumber).toBeNull();
+      expect((await service.finish(userId, 'sess-1')).historyNumber).toBe(12);
+    });
+
     it('is a no-op when the session is already completed', async () => {
       const session = buildSessionModel([buildSessionExercise()], { status: SESSION_STATUS.COMPLETED });
       sessionModel.findOne.mockResolvedValue(session);
@@ -522,6 +531,18 @@ describe('WorkoutSessionsService', () => {
       expect(result.hasMore).toBe(false);
       expect(result.items).toHaveLength(1);
       expect(result.items[0]).toEqual(expect.objectContaining({ id: 'sess-1', status: SESSION_STATUS.COMPLETED }));
+    });
+
+    // @invariant workout-session/forged-item-of-its-own
+    it('numbers the sessions from the oldest one, whatever the page', async () => {
+      const rows = ['b', 'a'].map(id =>
+        buildSessionModel([buildSessionExercise()], { id, status: SESSION_STATUS.COMPLETED }),
+      );
+      sessionModel.findAndCountAll.mockResolvedValue({ rows, count: 25 });
+
+      const result = await service.getHistory(userId, 2, 20);
+
+      expect(result.items.map(({ historyNumber }) => historyNumber)).toEqual([5, 4]);
     });
 
     it('flags hasMore when more rows exist beyond the page', async () => {

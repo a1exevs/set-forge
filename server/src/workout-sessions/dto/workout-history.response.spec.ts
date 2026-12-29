@@ -12,6 +12,7 @@ describe('WorkoutHistoryResponse', () => {
       status: SESSION_STATUS.COMPLETED,
       startedAt: '2026-06-03T12:00:00.000Z',
       finishedAt: '2026-06-03T13:00:00.000Z',
+      historyNumber: null,
       exercises: [],
     });
     const dto = new WorkoutHistoryResponse.Dto({ items: [session], total: 1, hasMore: false });

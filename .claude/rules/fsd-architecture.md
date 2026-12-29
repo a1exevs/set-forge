@@ -55,7 +55,7 @@ Our examples:
 | `WorkoutPhase`, `AuthTab` | `pages/<slice>/model` | page-local types, out of components |
 | `isExerciseComplete` | `packages/ui/src/workout` (§10) | a rule of the exercise card, which both sites draw |
 | `isSessionFullyComplete`, `countCompletedExercises` | `entities/workout-session/model` | a business rule used by several pages — one definition in the entity |
-| history date/duration formatters, the sparks of a finished workout | `pages/history/lib`, `pages/workout-mode/lib` | helpers of one page |
+| history date formatters, the totals of a finished workout | `pages/history/lib`, `pages/workout-mode/lib` | helpers of one page |
 | privacy / terms texts | `pages/<slice>/config` | constants |
 | `WorkoutListForm`, `MainTabsBar`, `DocumentReconsentGate` | `widgets/*/ui` | big blocks over several entities |
 | `MAIN_TAB_ROUTES`, `muscleGroupOptions` | `widgets/*/config` | constants of a widget |
@@ -304,6 +304,7 @@ src/
 ├── widgets/            document-reconsent, legal-document, legal-footer, main-tabs-bar, workout-list-form
 ├── features/           logout
 ├── entities/
+│   ├── forged-item/             index.ts, config/ (ids, drawings), lib/, model/, ui/
 │   ├── session/                 index.ts, api/, model/ (queries, keys, bootstrap-session, validation)
 │   ├── workout-exercise/        index.ts, @x/ (workout-list, workout-session), model/
 │   ├── workout-list/            index.ts, api/, model/

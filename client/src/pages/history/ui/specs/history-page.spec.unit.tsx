@@ -24,6 +24,7 @@ const SESSION: WorkoutSession = {
   status: 'completed',
   startedAt: '2026-06-03T12:00:00.000Z',
   finishedAt: '2026-06-03T13:00:00.000Z',
+  historyNumber: null,
   exercises: [
     {
       id: 'ex-1',
@@ -44,6 +45,7 @@ const baseProps = {
   swipeRef: createRef<HTMLDivElement>(),
   sessions: [SESSION],
   total: 1,
+  getForged: (): null => null,
   loadingPhase: 'content' as const,
   isError: false,
   showNextPageSkeleton: false,
