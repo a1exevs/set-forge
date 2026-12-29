@@ -425,7 +425,7 @@ describe('WorkoutModePageLogicLayer', () => {
       return user;
     };
 
-    it('forges the item of the workout with sparks and tells what was done', async () => {
+    it('forges the item of the workout and tells what was done', async () => {
       await finishWith(FINISHED);
 
       expect(screen.queryByText('FOREVER', STAMP)).not.toBeInTheDocument();
@@ -476,7 +476,7 @@ describe('WorkoutModePageLogicLayer', () => {
       expect(await screen.findByRole('dialog', { name: 'Workout completed' })).toBeInTheDocument();
     });
 
-    it('starts from the result without sparks under reduced motion', async () => {
+    it('starts from the result under reduced motion', async () => {
       const matchMedia = window.matchMedia;
       window.matchMedia = ((query: string) => ({
         matches: query.includes('prefers-reduced-motion'),
