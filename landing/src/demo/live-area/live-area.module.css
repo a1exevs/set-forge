@@ -7,7 +7,7 @@
   /* Without scripts the controls never come alive, and their text stays readable */
   @media (scripting: enabled) {
     &[inert] {
-      opacity: 0.5;
+      opacity: var(--opacity-disabled);
     }
   }
 }

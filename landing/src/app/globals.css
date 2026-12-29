@@ -20,6 +20,8 @@
   }
 
   :root[data-engineering] {
-    scroll-padding-block-end: calc(var(--figures-panel-height, 0rem) + var(--space-4));
+    --figures-panel-room: var(--figures-panel-height, 0rem);
+
+    scroll-padding-block-end: calc(var(--figures-panel-room) + var(--space-4));
   }
 }

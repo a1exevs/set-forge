@@ -51,13 +51,13 @@ describe('layoutRecapPoster', () => {
     expect(textsOf(labels)).toEqual(['Workouts']);
   });
 
-  it('draws the item labels in the text colour: the muted tone falls below AA over the glow', () => {
+  it('draws the item labels in the text color: the muted tone falls below AA over the glow', () => {
     const labels = layoutRecapPoster(SUMMARY, TEXTS, measure).lines.filter(
       line => line.font.weight === 400 && line.text !== TEXTS.footer,
     );
 
     expect(textsOf(labels)).toEqual(SUMMARY.items.map(item => item.label));
-    labels.forEach(line => expect(line.colour).toBe('text'));
+    labels.forEach(line => expect(line.color).toBe('text'));
   });
 
   it('keeps every line inside the 1080 × 1920 image and the items inside their panel', () => {
@@ -75,7 +75,7 @@ describe('layoutRecapPoster', () => {
       expect(line.y).toBeLessThanOrEqual(RECAP_POSTER.height);
     });
     lines
-      .filter(line => line.font.weight === 800 && line.colour === 'text' && line.y > panel.y)
+      .filter(line => line.font.weight === 800 && line.color === 'text' && line.y > panel.y)
       .forEach(line => expect(line.y).toBeLessThan(panel.y + panel.height));
   });
 });

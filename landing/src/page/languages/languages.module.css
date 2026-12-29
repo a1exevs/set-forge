@@ -8,7 +8,7 @@
   align-items: center;
   min-height: var(--size-touch-target);
   color: var(--color-text-muted);
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
 
   &[aria-current],
   &:hover {

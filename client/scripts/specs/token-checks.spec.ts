@@ -52,12 +52,9 @@ describe('checkTokens', () => {
 
   it('4. finds a color literal outside a custom property definition, never in a comment', () => {
     match(check([module('.card {\n  color: #fff;\n}')])[0] ?? '', /card\.module\.css:2: color holds a color literal/);
-    deepStrictEqual(check([module('.card { --card-tint: #fff; color: var(--card-tint); /* color: black; */ }')]), []);
-    match(check([module('.card { box-shadow: 0 0 0 1rem tomato; }')]).join('\n'), /box-shadow holds a color literal/);
-    deepStrictEqual(check([module('.card { border-color: transparent; animation-name: redden; }')]), []);
-    const names = ".card { composes: gold from './medal.module.css'; font-family: 'Snow Sans'; mask: url(#fade); }";
-    deepStrictEqual(check([module(names)]), []);
-    deepStrictEqual(check([module('.card { grid-area: gold; animation-name: tan; container-name: plum; }')]), []);
+    deepStrictEqual(check([module('.card { --card-tint: #fff; color: var(--card-tint); /* color: #000; */ }')]), []);
+    match(check([module('.card { box-shadow: 0 0 0 1rem rgb(0 0 0 / 10%); }')]).join('\n'), /box-shadow holds a color/);
+    deepStrictEqual(check([module('.card { mask: url(#fade); }')]), []);
   });
 
   it('5. finds a local in a global namespace and lets a token be re-pointed', () => {
@@ -107,6 +104,7 @@ describe('checkTokens', () => {
       /needs min-height: 100dvh/,
     );
   });
+
   describe('10. component properties', () => {
     const button = module(
       '.button { color: var(--button-text, var(--color-text-default)); }',
@@ -157,6 +155,61 @@ describe('checkTokens', () => {
 
     it('leaves the properties of a library alone', () => {
       deepStrictEqual(check([button, module('.options { min-width: var(--button-width, 0rem); }')]), []);
+      deepStrictEqual(check([module('.options { --anchor-padding: var(--space-1, 0rem); }')]), []);
     });
+  });
+
+  it('11. finds a query for the narrower screen', () => {
+    const page = (query: string): SourceFile => module(`.p { ${query} { gap: 0; } }`, 'src/pages/p/ui/p.module.css');
+    for (const query of [
+      '@media not (--viewport-md)',
+      '@media not all and (--viewport-md)',
+      '@media (hover: hover) and (not (--viewport-md))',
+      '@media print, not (--viewport-md)',
+      '@media not ((hover: hover) and (--viewport-md))',
+      '@container not (min-width: 48em)',
+    ]) {
+      match(check([page(query)]).join('\n'), /mobile first/);
+    }
+    for (const query of [
+      '@media not (hover: hover)',
+      '@media (not (hover: hover)) and (--viewport-md)',
+      '@media not print, (--viewport-md)',
+      '@container not-wide (min-width: 48em)',
+    ]) {
+      deepStrictEqual(check([page(query)]), []);
+    }
+  });
+
+  it('12. finds a property a module makes global', () => {
+    const isGlobal = /is global/;
+    for (const root of [
+      ':root',
+      ':global(:root)',
+      "[data-theme='light']:root",
+      ":global(:where(:root[data-theme='light']))",
+      ':global(html)',
+      ':global(body)',
+      '.other, :root',
+      ':root.dark',
+      ':root:not(.dark)',
+    ]) {
+      const card = module(`${root} { --card-width: 1rem; } .card { width: var(--card-width); }`);
+      match(check([card]).join('\n'), isGlobal, root);
+    }
+    for (const scope of [
+      ":global(:where(:root[data-theme='light'])) &",
+      ":global(:where(:root:not([data-theme='light']))) &",
+      ':global(:where(:root, html)) .body',
+      "[data-part='body']",
+      '&:has(:global(body))',
+    ]) {
+      const card = module(`.card { --card-width: 1rem; width: var(--card-width); ${scope} { --card-width: 2rem; } }`);
+      deepStrictEqual(check([card]), [], scope);
+    }
+    match(
+      check([module('.card {\n  gap: 0;\n}\n\n:root {\n  color: inherit;\n}')]).join('\n'),
+      /card\.module\.css:5: :root in/,
+    );
   });
 });

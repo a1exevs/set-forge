@@ -86,7 +86,7 @@ describe('WorkoutSessionExerciseCard', () => {
       expect(screen.getByText('Double tap to mark a set')).toBeInTheDocument();
     });
 
-    it('hides double-tap hint when exercise is completed', () => {
+    it('says the exercise is completed instead of the hint', () => {
       render(
         <WorkoutSessionExerciseCard
           t={t}
@@ -98,10 +98,11 @@ describe('WorkoutSessionExerciseCard', () => {
         />,
       );
 
+      expect(screen.getByText('Completed')).toBeInTheDocument();
       expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
     });
 
-    it('hides double-tap hint when workout is finished', () => {
+    it('says the exercise is not finished once the workout is over', () => {
       render(
         <WorkoutSessionExerciseCard
           t={t}
@@ -113,6 +114,7 @@ describe('WorkoutSessionExerciseCard', () => {
         />,
       );
 
+      expect(screen.getByText('Not finished')).toBeInTheDocument();
       expect(screen.queryByText('Double tap to mark a set')).not.toBeInTheDocument();
     });
 
