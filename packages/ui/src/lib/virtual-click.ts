@@ -20,6 +20,6 @@ export const isVirtualClick = ({ detail, buttons, pointerType, isTrusted }: Clic
 
 /**
  * Whether the pointer that goes before a click is made up by a screen reader: VoiceOver on iOS presses with no size
- * and then clicks like a finger. Android is left to the check of the click, as in React Aria.
+ * and then clicks like a finger. Android is left to the check of the click.
  */
 export const isVirtualPointer = ({ width, height }: Pointer): boolean => !isAndroid() && width === 0 && height === 0;
