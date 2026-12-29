@@ -62,7 +62,7 @@ export const Size: Story = {
   ),
 };
 
-/** Disabled in every variant: the colour dims, the label stays. */
+/** Disabled in every variant: the color dims, the label stays. */
 export const Disabled: Story = {
   render: (args): ReactElement => (
     <Row>

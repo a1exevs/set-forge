@@ -1,4 +1,4 @@
-/* The common shape of a recap slide; colours come from the --forge-* tokens of the page. */
+/* The common shape of a recap slide; colors come from the --forge-* tokens of the page. */
 .slide {
   /* The display sizes of the recap: one-off numbers of the poster, outside the app scale */
   --recap-size-year: 5.5rem;

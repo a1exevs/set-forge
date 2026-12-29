@@ -1,6 +1,6 @@
 /* Under every in-flow block: it shows on the page's background and hides behind cards, never over text */
 .snowfall {
-  --snow-colour: rgb(255 255 255 / 85%);
+  --snow-color: rgb(255 255 255 / 85%);
 
   position: fixed;
   inset: 0;
@@ -9,7 +9,7 @@
   pointer-events: none;
 
   :global(:where(:root[data-theme='light'])) & {
-    --snow-colour: rgb(110 140 175 / 80%);
+    --snow-color: rgb(110 140 175 / 80%);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -29,7 +29,7 @@
   width: var(--snow-size, 0);
   height: var(--snow-size, 0);
   border-radius: var(--radius-full);
-  background: var(--snow-colour);
+  background: var(--snow-color);
   opacity: var(--snow-opacity, 1);
   will-change: transform;
   animation: snow-fall var(--snow-fall-duration) linear var(--snow-fall-delay) infinite;

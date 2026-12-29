@@ -1,4 +1,4 @@
-/* The player fills its container and inherits the text colour; the caller paints the background behind it. */
+/* The player fills its container and inherits the text color; the caller paints the background behind it. */
 .player {
   position: relative;
   width: 100%;

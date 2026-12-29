@@ -8,7 +8,7 @@ import classes from './icon-button.module.css';
 import progressClasses from '../styles/action-progress.module.css';
 
 type CommonProps = PropsWithChildren<{
-  /** `inherit` takes the colour of its parent, the ghost's surface otherwise. */
+  /** `inherit` takes the color of its parent, the ghost's surface otherwise. */
   variant?: 'ghost' | 'primary' | 'inherit';
   shape?: 'square' | 'circle';
   size?: 'sm' | 'md' | 'lg';

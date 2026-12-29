@@ -68,7 +68,7 @@ const preview: Preview = {
       },
     },
     theme: {
-      description: 'Colour theme',
+      description: 'Color theme',
       toolbar: {
         title: 'Theme',
         icon: 'mirror',

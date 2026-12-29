@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 import classes from './forge-anvil.module.css';
 
-/** An anvil strung with lights, in the colours of the forge palette around it; decorative, hidden from readers. */
+/** An anvil strung with lights, in the colors of the forge palette around it; decorative, hidden from readers. */
 const ForgeAnvil: FC = () => (
   <svg className={classes.anvil} viewBox="0 0 200 130" aria-hidden="true">
     <path
