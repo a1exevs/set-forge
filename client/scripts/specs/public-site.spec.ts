@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { APP_PATHS, isUnknownPage, siteFile, siteLanguage } from '../public-site.ts';
+import { APP_PATHS, isUnknownPage, servePublicSite, siteFile, siteLanguage } from '../public-site.ts';
 
 describe('public site', () => {
   it('takes the first language of the browser', () => {
@@ -46,6 +47,20 @@ describe('public site', () => {
       assert.equal(isUnknownPage(path, html), false, path);
     }
     assert.equal(isUnknownPage('/src/app', '*/*'), false);
+  });
+
+  it('leads a page with a slash at the end to the page', async () => {
+    for (const page of ['/en', '/ru', '/en/privacy', '/ru/terms']) {
+      let answer: unknown[] = [];
+      const response = {
+        writeHead: (status: number, { Location }: { Location: string }) => {
+          answer = [status, Location];
+          return { end: (): void => undefined };
+        },
+      } as unknown as ServerResponse;
+      await servePublicSite({ url: `${page}/?from=mail`, headers: {} } as IncomingMessage, response, assert.fail);
+      assert.deepEqual(answer, [301, `${page}?from=mail`]);
+    }
   });
 
   it('never leaves its folder', () => {

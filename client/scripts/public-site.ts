@@ -9,6 +9,7 @@ import { extname, join, normalize, sep } from 'node:path';
 const SITE_DIR = join(import.meta.dirname, '..', '..', 'landing', 'out');
 const SITE_PATHS = /^\/(?:(?:en|ru)(?:\.txt|\/.*)?|_next\/.*|robots\.txt|sitemap\.xml)$/;
 const DOCUMENT_PATHS = /^\/(?:privacy|terms)\/?$/;
+const PAGE_WITH_SLASH_PATHS = /^\/(?:en|ru)(?:\/privacy|\/terms)?\/$/;
 const NOT_FOUND_PATHS = /^\/(?:en|ru)\/404(?:\.html|\.txt)?$/;
 
 /** The routes of the app; the same expression names them in client/nginx.conf. */
@@ -63,7 +64,7 @@ export async function servePublicSite(
     return;
   }
 
-  if (/^\/(?:en|ru)\/$/.test(pathname)) {
+  if (PAGE_WITH_SLASH_PATHS.test(pathname)) {
     response.writeHead(301, { Location: `${pathname.slice(0, -1)}${search}` }).end();
     return;
   }

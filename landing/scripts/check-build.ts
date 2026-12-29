@@ -56,7 +56,8 @@ for (const language of languages) {
   }
 
   for (const { path, content, date } of documents) {
-    const html = read(`${language}${path}.html`);
+    // Next repeats the text in its scripts: only the markup is there without them
+    const html = read(`${language}${path}.html`).replace(/<script\b[^>]*>.*?<\/script>/gs, '');
     const { sections } = content[language];
     if (!html.includes(date) || sections.some(({ heading }) => !html.includes(heading))) {
       problems.push(`/${language}${path}: the text or the effective date is not in the HTML`);
