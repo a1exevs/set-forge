@@ -39,7 +39,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
     `progress-*`, `skeleton`.
   - `text`: `default` / `muted` / `subtle`, the status text `primary` / `danger` / `success`, `on-<fill>` for what
     lies on a fill.
-  - `border`: `default` / `hover`, `primary` (focus, the current one), `heat` (work under way) and the statuses.
+  - `border`: `default` / `hover`, `primary` (focus), `heat` (work under way) and the statuses.
   - `hover` is whatever is highlighted: under the pointer, in keyboard focus, a selected tab.
   - The same value in two places is two tokens: a new page background must not repaint the text of a button.
 
@@ -55,13 +55,25 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   rendered stories ([storybook](storybook.md) Visual check); axe cannot measure text on a gradient or an image, so
   that text is checked by eye.
 
-## Heat
+## Roles of the colors
 
+One color, one meaning; a new element takes its color by what it is, not by how it should stand out:
+
+| Color | Means | Where |
+|---|---|---|
+| Brand blue (`primary`) | can be pressed, or has the focus | buttons, links, the edge of a field in use, the selected option |
+| Heat (`heat`, `border-heat`, `progress-*`) | work under way | below |
+| Green (`success`) | done | the check mark and the status of an exercise, its sets in the history, a success toast |
+| Red (`danger`) | destroys or failed | the button of a deletion, an error |
+| Amber (`warning`) | needs attention | the edge of a warning toast |
+| Neutral | everything else | labels of a muscle group, counters, numbers, an edge under the pointer |
+
+- A label that cannot be pressed is never blue: it would read as a link.
 - A hot color means work under way: the progress of an exercise and of a workout (`HeatBar`), the edge and
   the mark of the current exercise, the sparks of a logged set. Done, the metal is cold steel with a check mark.
-  Buttons, links, navigation and screens without progress stay in the brand color.
-- Outside it stand the art with its own palette (`forge-palette.module.css`) and the public site
-  ([public-site](public-site.md) § Look).
+  Navigation and screens without progress have none.
+- Outside the roles stand the logo, the art with colors of its own (`forge-palette.module.css`, the forged item of
+  `metal-piece.module.css`) and the public site ([public-site](public-site.md) § Look).
 
 ## Scales
 
@@ -125,7 +137,7 @@ The dark page background `--palette-neutral-900` is repeated where CSS does not 
 `client/index.html`, `themeColor` in `landing/src/app/[lang]/layout.tsx`, `theme_color` and `background_color` in
 `client/public/manifest.json`, `OG_BACKGROUND` in `client/scripts/generate-public-icons.ts`; the forge palette is
 repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`, the ember one for the canvas in
-`packages/ui/src/lib/sparks.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
+`packages/ui/src/lib/sparks.ts`; `--color-border-primary-subtle` repeats the RGB of `--palette-accent-400` and
 `-600` in the theme files. A change of the value changes them too.
 
 ## Related
@@ -140,7 +152,7 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`, the ember
 | Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` · stylelint `property-disallowed-list` |
 | No `px`, `rem`, `em`, `s`, `ms` outside a custom property definition, in functions too | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
 | A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
-| No hot color outside work under way | ❌ review |
+| A color by its role: blue only on what can be pressed or has the focus, no hot color outside work under way | ❌ review |
 | Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/stylelint.config.mjs` · stylelint `color-named` |
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |

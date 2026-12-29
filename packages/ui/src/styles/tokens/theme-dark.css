@@ -11,9 +11,6 @@
   --color-bg-primary-hover: var(--palette-accent-500);
   --color-bg-danger-hover: var(--palette-red-700);
 
-  /* The primary at 10%: `color-mix` is newer than the build targets */
-  --color-bg-primary-subtle: rgb(96 165 250 / 10%);
-
   /* Text */
   --color-text-default: var(--palette-neutral-50);
   --color-text-muted: var(--palette-neutral-300);
@@ -39,6 +36,9 @@
   --color-border-hover: var(--palette-neutral-600);
   --color-border-heat: var(--palette-ember-500);
   --color-border-primary: var(--palette-accent-400);
+
+  /* The primary at 10%: `color-mix` is newer than the build targets */
+  --color-border-primary-subtle: rgb(96 165 250 / 10%);
   --color-border-danger: var(--palette-red-400);
   --color-border-success: var(--palette-green-400);
   --color-border-warning: var(--palette-amber-400);

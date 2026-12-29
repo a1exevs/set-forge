@@ -1,19 +1,18 @@
 /* What lies on a heated plate and not in its color: the metal in the fire, which heats up and cools as in the app */
 .appColors {
   --color-bg-raised: var(--app-bg-raised);
+  --color-bg-control: var(--app-bg-control);
   --color-bg-recessed: var(--app-bg-recessed);
   --color-text-default: var(--app-text-default);
+  --color-text-muted: var(--app-text-muted);
   --color-text-subtle: var(--app-text-subtle);
-  --color-text-primary: var(--app-text-primary);
   --color-text-success: var(--app-text-success);
-  --color-bg-primary: var(--app-primary);
-  --color-bg-primary-subtle: var(--app-primary-subtle);
-  --color-border-primary: var(--app-border-primary);
   --color-bg-success: var(--app-success);
   --color-bg-heat: var(--app-progress-via);
   --color-text-on-success: var(--app-on-success);
   --color-text-on-heat: var(--app-on-heat);
   --color-border-default: var(--app-border-default);
+  --color-border-hover: var(--app-border-hover);
   --color-border-heat: var(--app-progress-via); /* the orange edge of the app is the color of the plate */
   --color-bg-progress-track: var(--app-progress-track);
   --color-bg-progress-from: var(--app-progress-from);

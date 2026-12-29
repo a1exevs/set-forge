@@ -54,7 +54,6 @@ export const COLORS_WITHOUT_PAIR: Record<string, string> = {
   '--color-border-default':
     'parts cards, which read without it; the resting edge of a field too, under 3:1 — a known gap',
   '--color-border-hover': 'the same edge, highlighted',
-  '--color-bg-primary-subtle': 'translucent: axe measures its text on a plain card',
   '--color-border-primary-subtle': 'the glow of a focused field, next to its primary border',
   '--color-bg-skeleton': 'a placeholder with nothing to read',
   '--color-border-warning': 'the edge of a toast, whose text says the same',

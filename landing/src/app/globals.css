@@ -8,18 +8,17 @@
 
   /* The colors of the app before a plate re-points them (plate/app-colors.module.css) */
   --app-bg-raised: var(--color-bg-raised);
+  --app-bg-control: var(--color-bg-control);
   --app-bg-recessed: var(--color-bg-recessed);
   --app-text-default: var(--color-text-default);
+  --app-text-muted: var(--color-text-muted);
   --app-text-subtle: var(--color-text-subtle);
-  --app-text-primary: var(--color-text-primary);
   --app-text-success: var(--color-text-success);
-  --app-primary: var(--color-bg-primary);
-  --app-primary-subtle: var(--color-bg-primary-subtle);
-  --app-border-primary: var(--color-border-primary);
   --app-success: var(--color-bg-success);
   --app-on-success: var(--color-text-on-success);
   --app-on-heat: var(--color-text-on-heat);
   --app-border-default: var(--color-border-default);
+  --app-border-hover: var(--color-border-hover);
   --app-progress-track: var(--color-bg-progress-track);
   --app-progress-from: var(--color-bg-progress-from);
   --app-progress-via: var(--color-bg-progress-via);
