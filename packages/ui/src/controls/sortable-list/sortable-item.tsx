@@ -24,6 +24,7 @@ const SortableItem: FC<Props> = ({ nodeRef, transform, transition, handle, rende
   <div
     ref={nodeRef}
     className={`${classes.item} ${handle.isDragging ? classes.dragging : ''}`}
+    data-dragging={handle.isDragging || undefined}
     style={cssVars({ '--sortable-transform': transform, '--sortable-transition': transition })}
   >
     {renderContent(handle)}
