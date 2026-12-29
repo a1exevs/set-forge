@@ -1,6 +1,6 @@
 import type { Meta } from '@storybook/react';
 import { fn, userEvent, within } from '@storybook/test';
-import { createRef } from 'react';
+import { createRef, JSX } from 'react';
 
 import { mockWorkoutSessions } from 'storybook-dir/fixtures/workout-sessions';
 import {
@@ -11,7 +11,6 @@ import {
 } from 'storybook-dir/helpers';
 import { renderWithPageRouter } from 'storybook-dir/render-with-page-router';
 
-import { type MuscleGroup, muscleGroupLabel } from '@entities/workout-exercise';
 import type { WorkoutSession } from '@entities/workout-session';
 import { useT } from '@shared/lib';
 
@@ -84,7 +83,6 @@ const renderHistoryPageIn =
             sentinelRef={createRef<HTMLDivElement>()}
             formatSessionDate={(iso: string | null): string => formatSessionDate(iso, language)}
             formatSummary={(session: WorkoutSession): string => formatSummary(session, t)}
-            formatMuscleGroup={(group: MuscleGroup): string => muscleGroupLabel(group, t)}
           />
         );
       },

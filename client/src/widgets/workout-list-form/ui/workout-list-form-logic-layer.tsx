@@ -2,7 +2,7 @@ import { FC, FormEvent, useEffect, useMemo, useState } from 'react';
 
 import { type MuscleGroup, muscleGroupLabel, muscleGroups } from '@entities/workout-exercise';
 import type { CreateWorkoutListDto, UpdateWorkoutListDto, WorkoutList } from '@entities/workout-list';
-import { type Progress, useConfirm, useT } from '@shared/lib';
+import { moveItem, type Progress, useConfirm, useT } from '@shared/lib';
 import type { SelectOption } from '@shared/ui';
 
 import WorkoutListForm from './workout-list-form';
@@ -16,7 +16,7 @@ import {
   toExerciseSubmitPayload,
 } from '../model/exercise-numeric-validation';
 import { exerciseFieldPath, isExerciseField, reindexExerciseErrors } from '../model/form-fields';
-import { moveButtonId, type MoveDirection, moveExercise } from '../model/move-exercise';
+import { moveButtonId, type MoveDirection } from '../model/move-button-id';
 
 type BaseProps = {
   onCancel: () => void;
@@ -141,17 +141,17 @@ const WorkoutListFormLogicLayer: FC<Props> = props => {
   };
 
   const reorderExercise = (from: number, to: number): void => {
-    if (moveExercise(exercises, from, to) === exercises) {
+    if (moveItem(exercises, from, to) === exercises) {
       return;
     }
     reorderServerErrors(
-      moveExercise(
+      moveItem(
         exercises.map((_ex, index) => index),
         from,
         to,
       ),
     );
-    setExercises(prev => moveExercise(prev, from, to));
+    setExercises(prev => moveItem(prev, from, to));
   };
 
   const stepExercise = (tempId: string, direction: MoveDirection): void => {

@@ -3,6 +3,8 @@ description: Design tokens — the token files, palette and semantic levels, nam
 paths:
   - "client/src/**/*.css"
   - "client/.storybook/**/*.css"
+  - "packages/ui/src/**/*.css"
+  - "landing/src/**/*.css"
   - "client/scripts/check-tokens.ts"
   - "client/stylelint.config.mjs"
   - "client/vite.config.ts"
@@ -11,7 +13,7 @@ paths:
 # Design Tokens
 
 Every value of the interface that repeats or follows a theme is a token: a custom property of
-`client/src/shared/ui/styles/tokens/`, gathered by `tokens.css` and imported once by `app/styles/global.css`. A
+`packages/ui/src/styles/tokens/`, gathered by `tokens.css` and imported once by `app/styles/global.css`. A
 stylesheet reads tokens; a literal lives only where a custom property is defined.
 
 ## Files
@@ -87,7 +89,7 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
   apart.
 - A property set from outside the module is read with a fallback: `var(--progress, 0%)`.
 - A module may re-point a global token for its subtree (`forge-palette.module.css`).
-- A component of `shared/ui` reads its own properties: [styling-guidelines](styling-guidelines.md) § Closed
+- A component of the kit reads its own properties: [styling-guidelines](styling-guidelines.md) § Closed
   components.
 
 ## Literals
@@ -111,9 +113,10 @@ stylesheet reads tokens; a literal lives only where a custom property is defined
 ## Copies
 
 The dark page background `--palette-neutral-900` is repeated where CSS does not reach: `theme-color` in
-`client/index.html`, `theme_color` and `background_color` in `client/public/manifest.json`; the forge palette is
-repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-bg-primary-subtle` repeats the RGB of
-`--palette-accent-400` and `-600` in the theme files. A change of the value changes them too.
+`client/index.html`, `themeColor` in `landing/src/app/[lang]/layout.tsx`, `theme_color` and `background_color` in
+`client/public/manifest.json`; the forge palette is repeated as fallbacks in
+`client/src/pages/recap/lib/recap-poster.ts`; `--color-bg-primary-subtle` repeats the RGB of `--palette-accent-400` and
+`-600` in the theme files. A change of the value changes them too.
 
 ## Related
 

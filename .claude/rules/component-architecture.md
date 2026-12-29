@@ -2,6 +2,7 @@
 description: Component architecture — data / logic / presentation layers, where hooks go
 paths:
   - "client/**"
+  - "packages/ui/**"
 ---
 
 # Component Architecture

@@ -23,6 +23,10 @@ documents, logout and account deletion. Legal duties behind this domain: `.claud
 - **Last release** — the newest `vX.Y.Z` tag; document versions and contract migrations are measured against it.
 - **Pending acceptance** — the user accepted an older version (or none, legacy users); derived, never stored.
 - **Re-consent gate** — a blocking dialog: accept the current documents or log out.
+- **Public page** — the page at the site root, a site of its own next to the app, in every interface language; it knows
+  no session and asks the server nothing.
+- **Signed-in mark** — a flag on the device saying that someone is signed in, without who; it only chooses which way in
+  the public page offers.
 - **Interface language** — the language of the interface on this device (English or Russian); a device preference,
   not account data.
 
@@ -54,6 +58,8 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 | logout-ends-on-login | Logout ends on `/login` also when the request fails; account deletion ends there once the account is deleted or the session has already ended, and keeps the user signed in on any other failure |
 | user-scoped | All workout data is scoped to the signed-in user |
 | route-guards | Guest-only (`/login`, `/register`), always-public (`/privacy`, `/terms`) and protected routes |
+| public-page | The site root shows the public page to everyone, in the language the browser prefers (Russian → Russian, anything else → English) and switchable there; it offers a guest to sign in or sign up and a signed-in visitor to go to the app, whose home is `/lists`; the installed app opens at its home, never at the public page |
+| signed-in-mark | The device holds the signed-in mark exactly while the app holds an access token; it carries nothing about the user and opens nothing — the app verifies the auth session itself |
 | bootstrap-once | The auth session is verified once per app open; navigation between screens and link intent (hover, touch, focus) never request the current user again — a cleared refresh cookie is discovered by the next data request, a refresh token revoked on the server by the first refresh after the access token expires |
 | hooks-dont-navigate | Auth session hooks never navigate — the calling flow does — ❌ review |
 | server-errors-in-language | An error the server answers is shown in the chosen language by its code — under its field when the screen has it, else for the whole form or as a toast, and follows a language switch while it is on screen; a code the client does not know shows the server's English text |
@@ -63,12 +69,20 @@ Each id is proven by the tests tagged `// @invariant session/<id>`; `npm run lin
 
 ### Opening the app
 
-The root route bootstraps the auth session once per app open, on the first protected route, and retries once; no
-user → clear every cached query and redirect to `/login?redirect=<path>`.
+The root route bootstraps the auth session once per app open, on the first route that asks who is there
+(protected or guest-only), and retries once; no user on a protected route → clear every cached query and redirect to `/login?redirect=<path>`.
 From then on every navigation reads the cached user and a screen starts loading its own data at once; hovering,
 touching or focusing a link sends nothing. The next bootstrap happens on the next app open, or after the
-session-expired handler cleared the cache. Signed-in users are sent home from the auth pages; the legal pages are open
+session-expired handler cleared the cache. Signed-in users are sent home (`/lists`) from the auth pages; the legal pages are open
 to everyone without a bootstrap.
+
+### Opening the site
+
+The site root redirects to the public page of the browser's language. Before the first paint the page reads the
+signed-in mark and shows the matching way in, following a sign-in or logout in another tab; without scripts everyone is a guest. A mark
+that outlived its session (it ended on the server) leads to the app, which finds that out and asks to sign in; a
+session without its mark is found by the sign-in form, which leads to the app. The language chosen on the public
+page is its address; the app detects its own on its first open.
 
 ### Sign in / register
 
@@ -113,6 +127,7 @@ the shared cookie at the same moment get one new token between them: the other t
 | Client entity | `client/src/entities/session` |
 | Token and refresh | `client/src/shared/api` |
 | Route guards | `client/src/app/routes/__root.tsx` |
+| Public page | `landing` · `client/nginx.conf` · `client/scripts/public-site.ts` |
 | Logout | `client/src/features/logout` |
 | Screens | `client/src/pages/auth` · `client/src/pages/profile` · `client/src/pages/settings` · `client/src/pages/privacy` · `client/src/pages/terms` |
 | Interface language | `client/src/shared/lib/i18n` · `client/src/shared/ui/language-select` · `client/src/app/i18n` |

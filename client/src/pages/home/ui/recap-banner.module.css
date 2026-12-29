@@ -24,7 +24,7 @@
 }
 
 .banner {
-  composes: forgePalette from '@shared/ui/styles/forge-palette.module.css';
+  composes: forgePalette from '@set-forge/ui/styles/forge-palette.module.css';
   position: relative;
   overflow: hidden;
   padding: var(--space-4);

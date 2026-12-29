@@ -1,1 +1,1 @@
-export type { MuscleGroup } from '../model/workout-exercise';
+export type { MuscleGroup } from '@set-forge/ui';

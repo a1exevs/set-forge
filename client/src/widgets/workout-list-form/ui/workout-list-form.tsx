@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp, GripVertical } from 'lucide-react';
 import { ChangeEvent, FC, FormEvent, ReactNode } from 'react';
 
 import { type MuscleGroup, muscleGroups } from '@entities/workout-exercise';
+import { HOME_PATH } from '@shared/config';
 import type { Progress, Translate } from '@shared/lib';
 import {
   Button,
@@ -17,7 +18,7 @@ import {
 import classes from './workout-list-form.module.css';
 import type { ExerciseFormData } from '../model/exercise-form-data';
 import { exerciseFieldPath } from '../model/form-fields';
-import { moveButtonId, type MoveDirection } from '../model/move-exercise';
+import { moveButtonId, type MoveDirection } from '../model/move-button-id';
 
 type Props = {
   t: Translate;
@@ -85,7 +86,11 @@ const WorkoutListForm: FC<Props> = ({
     return (
       <div className={classes.root}>
         <div className={classes.container}>
-          <NotFoundMessage title={t('workoutList.notFound')} backToLabel={t('common.backToHome')} backToLink="/" />
+          <NotFoundMessage
+            title={t('workoutList.notFound')}
+            backToLabel={t('common.backToHome')}
+            backToLink={HOME_PATH}
+          />
         </div>
       </div>
     );

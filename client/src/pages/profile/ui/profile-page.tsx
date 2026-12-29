@@ -11,7 +11,7 @@ import classes from './profile-page.module.css';
 
 type Props = {
   t: Translate;
-  swipeRef: RefObject<HTMLDivElement>;
+  swipeRef: RefObject<HTMLDivElement | null>;
   email: string;
   avatarLetter: string;
   logoutProgress: Progress;

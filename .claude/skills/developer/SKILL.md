@@ -158,7 +158,7 @@ work).
 
 | | |
 |---|---|
-| **Exists already** | components, hooks, helpers and server services that already do part of the job — `client/src/shared/ui/index.ts`, the slices of the touched domain, `server/src/<module>` |
+| **Exists already** | components, hooks, helpers and server services that already do part of the job — `client/src/shared/ui/index.ts`, `packages/ui/src/index.ts`, the slices of the touched domain, `server/src/<module>` |
 | **Domain and slice** | the domain doc's Map; the FSD layer and slice the change lands in (`.claude/rules/fsd-architecture.md`) |
 | **Reach** | for every file the change touches: who imports it (grep the import path), the invariants of the domain — the `❌ review` ones too — and the tests of every level that cover it (`testing` Levels) |
 | **Rules that bite** | the `.claude/rules/*.md` whose `paths` match the touched files, and the sections of them this change runs into |

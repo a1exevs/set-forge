@@ -1,8 +1,8 @@
+import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@set-forge/ui/lib';
 import i18next, { type ResourceLanguage } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import { useLanguageStore } from './language-store';
-import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from './languages';
 
 export type Dictionaries = Record<Language, ResourceLanguage>;
 

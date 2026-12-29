@@ -129,7 +129,7 @@ describe('EditWorkoutPageLogicLayer', () => {
       expect(confirmDialogMock).not.toHaveBeenCalled();
       expect(updateWorkoutList).toHaveBeenCalledWith('list-1', SAVE_DTO);
       expect(toastSuccessMock).toHaveBeenCalledWith('Workout list updated');
-      expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
+      expect(navigateMock).toHaveBeenCalledWith({ to: '/lists' });
       expect(toastErrorMock).not.toHaveBeenCalled();
     });
   });
@@ -180,7 +180,7 @@ describe('EditWorkoutPageLogicLayer', () => {
       expect(updateWorkoutList).toHaveBeenCalled();
       expect(resyncSession).not.toHaveBeenCalled();
       expect(toastSuccessMock).toHaveBeenCalledWith('Workout list updated');
-      expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
+      expect(navigateMock).toHaveBeenCalledWith({ to: '/lists' });
     });
   });
 
@@ -206,7 +206,7 @@ describe('EditWorkoutPageLogicLayer', () => {
       expect(updateWorkoutList).toHaveBeenCalled();
       expect(resyncSession).toHaveBeenCalledWith('sess-1');
       expect(toastSuccessMock).toHaveBeenCalledWith('Workout list updated');
-      expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
+      expect(navigateMock).toHaveBeenCalledWith({ to: '/lists' });
     });
   });
 

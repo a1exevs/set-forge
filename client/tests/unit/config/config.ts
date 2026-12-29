@@ -22,6 +22,8 @@ const config: Config = {
   preset: 'ts-jest',
   moduleFileExtensions: ['js', 'jsx', 'json', 'ts', 'tsx'],
   rootDir,
+  // The specs of the kit and of the public site run in the client's harness
+  roots: [rootDir, resolve(rootDir, '..', 'packages', 'ui'), resolve(rootDir, '..', 'landing', 'src')],
   testRegex: `.*/${TESTS_DIR_NAME}/.*.${UNIT_TESTS_POSTFIX}.[jt]sx?$`,
   testEnvironment: jsdomEnvironmentPath,
   transformIgnorePatterns: ['/node_modules/(?!(@wavesurfer/react|wavesurfer.js)/)'],

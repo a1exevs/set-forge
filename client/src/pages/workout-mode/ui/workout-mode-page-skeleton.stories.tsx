@@ -1,4 +1,5 @@
 import type { Meta } from '@storybook/react';
+import type { JSX } from 'react';
 
 import {
   buildDesktop4KStoryObj,
@@ -15,7 +16,7 @@ const WorkoutModePageSkeleton = withTranslate(WorkoutModePageSkeletonPresentatio
 
 const renderSkeleton = (): ReturnType<typeof renderWithPageRouter> =>
   renderWithPageRouter({
-    initialEntries: ['/'],
+    initialEntries: ['/lists'],
     component: (): JSX.Element => <WorkoutModePageSkeleton />,
   });
 

@@ -1,0 +1,22 @@
+import { type Feature, FEATURES } from './features';
+
+export type SectionId = 'program' | 'training' | 'record' | 'stamp' | 'hood';
+
+type SectionPlace = {
+  id: SectionId;
+  /** Shown once this feature is in the product. */
+  feature?: Feature;
+};
+
+/** The sections after the opening one, in the order metal goes through a forge. */
+const SECTIONS: SectionPlace[] = [
+  { id: 'program' },
+  { id: 'training' },
+  { id: 'record' },
+  { id: 'stamp' },
+  { id: 'hood' },
+];
+
+/** The sections whose features the product has. */
+export const shownSections = (sections = SECTIONS, features: Record<Feature, boolean> = FEATURES): SectionId[] =>
+  sections.filter(({ feature }) => feature === undefined || features[feature]).map(({ id }) => id);

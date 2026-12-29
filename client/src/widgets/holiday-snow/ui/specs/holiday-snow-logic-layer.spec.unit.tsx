@@ -37,7 +37,7 @@ describe('HolidaySnow', () => {
     window.matchMedia = originalMatchMedia;
   });
 
-  it.each(['/', '/history', '/profile', '/settings', '/create', '/edit/7', '/workout/7'])(
+  it.each(['/lists', '/history', '/profile', '/settings', '/create', '/edit/7', '/workout/7'])(
     'snows on %s during the window',
     (path: string) => {
       mockPathname = path;

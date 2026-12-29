@@ -6,7 +6,7 @@ describe('App', () => {
   describe('Routing', () => {
     it('renders HomePage at / with expected content', async () => {
       const queryClient = createTestQueryClient();
-      const testRouter = createTestRouter('/', queryClient);
+      const testRouter = createTestRouter('/lists', queryClient);
       renderApp(testRouter, queryClient);
 
       const wordmark = await screen.findByText('Workout lists');

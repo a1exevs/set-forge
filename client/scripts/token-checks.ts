@@ -1,6 +1,6 @@
 // The design token checks that stylelint does not cover (see .claude/rules/design-tokens.md), as a function of the
 // sources, so a test can feed it fixtures:
-//   1. every global token of `src/shared/ui/styles/tokens/` is read somewhere (`var(--x)` in CSS, `'--x'` in TS);
+//   1. every global token of `packages/ui/src/styles/tokens/` is read somewhere (`var(--x)` in CSS, `'--x'` in TS);
 //   2. the dark and the light theme define the same keys;
 //   3. the palette is read only inside the token files;
 //   4. a color literal (hex, a color function) is only the value of a custom property;
@@ -11,7 +11,7 @@
 //      adapts to its container;
 //   8. a `@container` threshold is a breakpoint value, so both kinds of query share one scale;
 //   9. a height by the screen in `vh` is followed by the same height in `dvh`, `vh` staying its fallback;
-//  10. a component's own properties (`--button-*` of `src/shared/ui/button/`) are read only by its folder, each in one
+//  10. a component's own properties (`--button-*` of `packages/ui/src/controls/button/`) are read only by its folder, each in one
 //      place unless the folder sets it itself (CSS or `cssVars`), and every property set outside the token files is
 //      read somewhere;
 //  11. mobile first: a query about width is never negated, so it only adds to the styles of a narrower screen;
@@ -25,8 +25,12 @@ export type TokenReport = { problems: string[]; tokenCount: number; breakpointCo
 // `block` counts the braces before a declaration: two declarations of one rule share it
 type Declaration = { property: string; value: string; line: number; block: number };
 
-export const TOKENS_DIR = 'src/shared/ui/styles/tokens/';
-const SHARED_UI_DIR = 'src/shared/ui/';
+/** A closed component: the folder that holds it and its own name there. */
+type Owner = { dir: string; folder: string };
+
+export const TOKENS_DIR = '../packages/ui/src/styles/tokens/';
+// The folders whose components are closed: their own properties are read by nobody else
+const CLOSED_COMPONENT_DIRS = ['src/shared/ui/', '../packages/ui/src/controls/'];
 // Shared with a library: Headless UI gives an anchored panel the width of its trigger and reads its edge padding.
 const VENDOR_PROPERTIES = new Set(['--button-width', '--input-width', '--anchor-padding']);
 const GLOBAL_PREFIXES = [
@@ -48,7 +52,7 @@ const GLOBAL_PREFIXES = [
 ];
 const HEIGHT_PROPERTIES = new Set(['height', 'block-size'].flatMap(name => [name, `min-${name}`, `max-${name}`]));
 // Where a viewport breakpoint may be read: the page layout, and the dialog that is bound to the window.
-const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', 'src/shared/ui/dialog/'];
+const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', '../packages/ui/src/controls/dialog/'];
 // A color by its name (`tomato`) is stylelint's: `color-named`
 const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
 
@@ -272,14 +276,15 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
   }
 
   // 10. component properties: a group is the API of its component, so only its folder reads it, once
-  const ownerOf = (name: string): string | undefined =>
-    sheets
-      .map(({ path }) => path)
-      .filter(path => path.startsWith(SHARED_UI_DIR) && !path.startsWith(`${SHARED_UI_DIR}styles/`))
-      .map(path => path.slice(SHARED_UI_DIR.length).split('/')[0] ?? '')
-      .filter(folder => folder !== '' && name.startsWith(`--${folder}-`))
-      .reduce<string | undefined>(
-        (longest, folder) => (folder.length > (longest?.length ?? 0) ? folder : longest),
+  const ownerOf = (name: string): Owner | undefined =>
+    CLOSED_COMPONENT_DIRS.flatMap(dir =>
+      sheets
+        .filter(({ path }) => path.startsWith(dir))
+        .map(({ path }) => ({ dir, folder: path.slice(dir.length).split('/')[0] ?? '' })),
+    )
+      .filter(({ folder }) => name.startsWith(`--${folder}-`))
+      .reduce<Owner | undefined>(
+        (longest, owner) => (owner.folder.length > (longest?.folder.length ?? 0) ? owner : longest),
         undefined,
       );
   const groupReads = new Map<string, { path: string; line: number }[]>();
@@ -295,8 +300,10 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
         continue;
       }
       const line = lineAt(bare, match.index);
-      if (!path.startsWith(`${SHARED_UI_DIR}${owner}/`)) {
-        problems.push(`${path}:${line}: reads ${name}, a property of ${owner} — set it, only ${owner} reads it`);
+      if (!path.startsWith(`${owner.dir}${owner.folder}/`)) {
+        problems.push(
+          `${path}:${line}: reads ${name}, a property of ${owner.folder} — set it, only ${owner.folder} reads it`,
+        );
         continue;
       }
       groupReads.set(name, [...(groupReads.get(name) ?? []), { path, line }]);

@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { FC } from 'react';
 
+import { HOME_PATH } from '@shared/config';
 import type { Translate } from '@shared/lib';
 import { Skeleton } from '@shared/ui';
 
@@ -18,7 +19,7 @@ const WorkoutModePageSkeleton: FC<Props> = ({ t }) => (
   <div className={`${classes.container} ${classes.containerLoading}`}>
     <header className={classes.header}>
       <div className={classes.headerTop}>
-        <Link to="/" className={classes.backButton}>
+        <Link to={HOME_PATH} className={classes.backButton}>
           ← {t('common.back')}
         </Link>
       </div>

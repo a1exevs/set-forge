@@ -90,7 +90,7 @@ describe('CreateWorkoutPageLogicLayer', () => {
     await waitFor((): void => {
       expect(onCreate).toHaveBeenCalledWith(CREATE_DTO);
       expect(toastSuccessMock).toHaveBeenCalledWith('Workout list created');
-      expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
+      expect(navigateMock).toHaveBeenCalledWith({ to: '/lists' });
       expect(toastErrorMock).not.toHaveBeenCalled();
     });
   });
@@ -146,7 +146,7 @@ describe('CreateWorkoutPageLogicLayer', () => {
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
 
-    expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
+    expect(navigateMock).toHaveBeenCalledWith({ to: '/lists' });
     expect(onCreate).not.toHaveBeenCalled();
   });
 

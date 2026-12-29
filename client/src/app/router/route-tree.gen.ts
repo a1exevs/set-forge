@@ -9,9 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './../routes/__root'
-import { Route as IndexRouteImport } from './../routes/index'
 import { Route as CreateRouteImport } from './../routes/create'
 import { Route as HistoryRouteImport } from './../routes/history'
+import { Route as ListsRouteImport } from './../routes/lists'
 import { Route as LoginRouteImport } from './../routes/login'
 import { Route as PrivacyRouteImport } from './../routes/privacy'
 import { Route as ProfileRouteImport } from './../routes/profile'
@@ -22,11 +22,6 @@ import { Route as TermsRouteImport } from './../routes/terms'
 import { Route as EditIdRouteImport } from './../routes/edit/$id'
 import { Route as WorkoutIdRouteImport } from './../routes/workout/$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CreateRoute = CreateRouteImport.update({
   id: '/create',
   path: '/create',
@@ -35,6 +30,11 @@ const CreateRoute = CreateRouteImport.update({
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListsRoute = ListsRouteImport.update({
+  id: '/lists',
+  path: '/lists',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -84,9 +84,9 @@ const WorkoutIdRoute = WorkoutIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/history': typeof HistoryRoute
+  '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -98,9 +98,9 @@ export interface FileRoutesByFullPath {
   '/workout/$id': typeof WorkoutIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/history': typeof HistoryRoute
+  '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -113,9 +113,9 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/history': typeof HistoryRoute
+  '/lists': typeof ListsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -129,9 +129,9 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/create'
     | '/history'
+    | '/lists'
     | '/login'
     | '/privacy'
     | '/profile'
@@ -143,9 +143,9 @@ export interface FileRouteTypes {
     | '/workout/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/create'
     | '/history'
+    | '/lists'
     | '/login'
     | '/privacy'
     | '/profile'
@@ -157,9 +157,9 @@ export interface FileRouteTypes {
     | '/workout/$id'
   id:
     | '__root__'
-    | '/'
     | '/create'
     | '/history'
+    | '/lists'
     | '/login'
     | '/privacy'
     | '/profile'
@@ -172,9 +172,9 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   CreateRoute: typeof CreateRoute
   HistoryRoute: typeof HistoryRoute
+  ListsRoute: typeof ListsRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
@@ -188,13 +188,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/create': {
       id: '/create'
       path: '/create'
@@ -207,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lists': {
+      id: '/lists'
+      path: '/lists'
+      fullPath: '/lists'
+      preLoaderRoute: typeof ListsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -276,9 +276,9 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   CreateRoute: CreateRoute,
   HistoryRoute: HistoryRoute,
+  ListsRoute: ListsRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,

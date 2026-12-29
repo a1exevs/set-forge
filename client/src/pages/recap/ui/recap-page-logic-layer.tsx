@@ -2,6 +2,7 @@ import { useRouter } from '@tanstack/react-router';
 import { FC, useCallback, useEffect, useMemo } from 'react';
 
 import type { YearRecap } from '@entities/workout-session';
+import { HOME_PATH } from '@shared/config';
 import { useLoadingPhase, useT } from '@shared/lib';
 
 import RecapPage from './recap-page';
@@ -35,7 +36,7 @@ const RecapPageLogicLayer: FC<Props> = ({ year, recap, isLoading, isError }) => 
     if (router.history.canGoBack()) {
       router.history.back();
     } else {
-      void router.navigate({ to: '/' });
+      void router.navigate({ to: HOME_PATH });
     }
   }, [router]);
 

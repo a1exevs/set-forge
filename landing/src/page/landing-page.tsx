@@ -1,0 +1,84 @@
+import type { Language } from '@set-forge/ui/lib';
+import type { FC, ReactElement } from 'react';
+
+import { LazyEngineeringView } from './engineering/lazy-engineering-view';
+import Part from './engineering/part';
+import Hero from './hero/hero';
+import Section from './section/section';
+import SiteFooter from './site-footer/site-footer';
+import WaysIn from './ways-in/ways-in';
+import { type SectionId, shownSections } from '../config/sections';
+import { ProgramDemo, RecordDemo, SaveProgram, TrainingDemo } from '../demo/demo-parts';
+import DemoProvider from '../demo/demo-provider';
+import { KIT_TEXTS } from '../texts/kit-texts';
+import type { Texts } from '../texts/texts';
+
+type Props = {
+  language: Language;
+  texts: Texts;
+};
+
+const section = (id: SectionId, language: Language, texts: Texts): ReactElement => {
+  switch (id) {
+    case 'program':
+      return (
+        <Section key={id} id={id} metal="cold" texts={texts.program}>
+          <Part id="program" texts={texts.engineering}>
+            <ProgramDemo />
+          </Part>
+        </Section>
+      );
+    case 'training':
+      return (
+        <Section key={id} id={id} metal="hot" texts={texts.training}>
+          <Part id="training" texts={texts.engineering}>
+            <TrainingDemo />
+          </Part>
+        </Section>
+      );
+    case 'record':
+      return (
+        <Section key={id} id={id} metal="cold" texts={texts.record}>
+          <Part id="record" texts={texts.engineering}>
+            <RecordDemo />
+          </Part>
+        </Section>
+      );
+    case 'stamp':
+      return (
+        <Section key={id} id={id} metal="blue" texts={texts.stamp}>
+          <Part id="save" texts={texts.engineering}>
+            <WaysIn texts={texts}>
+              <SaveProgram />
+            </WaysIn>
+          </Part>
+        </Section>
+      );
+    case 'hood':
+      return (
+        <Section key={id} id={id} metal="cold" texts={texts.hood}>
+          <Part id="hood" texts={texts.engineering}>
+            <LazyEngineeringView language={language} texts={texts.engineering} />
+          </Part>
+        </Section>
+      );
+  }
+};
+
+const LandingPage: FC<Props> = ({ language, texts }) => (
+  <DemoProvider
+    language={language}
+    texts={texts.demo}
+    kitTexts={KIT_TEXTS[language]}
+    program={texts.exercises}
+    spare={texts.spare}
+  >
+    <main>
+      <Hero language={language} texts={texts} />
+      {shownSections().map((id: SectionId) => section(id, language, texts))}
+    </main>
+    <SiteFooter texts={texts} />
+  </DemoProvider>
+);
+
+export default LandingPage;

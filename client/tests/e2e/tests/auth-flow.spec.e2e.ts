@@ -17,7 +17,7 @@ test.describe('Auth register and login', () => {
     await page.getByRole('checkbox', { name: /accept the/i }).check();
     await page.getByRole('button', { name: 'Create account' }).click();
 
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/lists');
     await expect(page.getByText('Workout lists', { exact: true })).toBeVisible();
     await expect(page.getByText('No workout lists yet')).toBeVisible();
   });
@@ -31,7 +31,7 @@ test.describe('Auth register and login', () => {
     await page.locator('#auth-password').fill(password);
     await page.getByRole('button', { name: 'Log in' }).click();
 
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/lists');
     await expect(page.getByText('Workout lists', { exact: true })).toBeVisible();
   });
 });

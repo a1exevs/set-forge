@@ -118,7 +118,7 @@ describe('RecapPageLogicLayer', () => {
     render(<RecapPageLogicLayer year={null} recap={null} isLoading={false} isError={false} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Close the recap' }));
-    expect(mockRouter.navigate).toHaveBeenCalledWith({ to: '/' });
+    expect(mockRouter.navigate).toHaveBeenCalledWith({ to: '/lists' });
   });
 
   it('closes every screen with Escape, once', async () => {

@@ -32,7 +32,7 @@ export function renderWithPageRouter({ component, initialEntries }: RenderWithPa
 
   const indexRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: '/',
+    path: '/lists',
     component,
   });
 

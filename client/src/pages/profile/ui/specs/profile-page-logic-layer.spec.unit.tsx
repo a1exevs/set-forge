@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 import { ConfirmDialogProvider } from '@shared/ui';
 

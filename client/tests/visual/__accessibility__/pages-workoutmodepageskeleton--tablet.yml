@@ -1,6 +1,6 @@
 - banner:
   - link "← Back":
-    - /url: /
+    - /url: /lists
 - main:
   - status "Loading workout":
     - paragraph

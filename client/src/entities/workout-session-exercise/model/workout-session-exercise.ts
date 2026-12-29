@@ -1,12 +1,2 @@
-import type { MuscleGroup } from '@entities/workout-exercise/@x/workout-session-exercise';
-
-export interface WorkoutSessionExercise {
-  id: string;
-  sourceExerciseId: string | null;
-  name: string;
-  muscleGroup: MuscleGroup;
-  weight: number;
-  reps: number;
-  sets: number;
-  completedSets: number;
-}
+// Defined in the kit: the public site draws the same exercise by the same rules
+export { hasRemainingSets, isExerciseComplete, type WorkoutSessionExercise } from '@set-forge/ui';

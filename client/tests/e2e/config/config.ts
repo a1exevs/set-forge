@@ -6,7 +6,8 @@ import { isCI } from 'tests/e2e/helpers/ci-helpers';
 import { E2E_CLIENT_ORIGIN, E2E_CLIENT_PORT, E2E_HEALTH_URL, E2E_SERVER_ORIGIN } from 'tests/e2e/stack/ports';
 
 /**
- * Full-stack Playwright e2e: ephemeral MySQL + Nest + Vite on the ports of this run (tests/e2e/stack/ports.ts).
+ * Full-stack Playwright e2e: ephemeral MySQL + Nest + Vite with the built public site, on the ports of this run
+ * (tests/e2e/stack/ports.ts).
  * Started by tests/e2e/stack/run-e2e.ts; see tests/e2e/stack/start-api-stack.ts.
  */
 export default defineConfig({
@@ -45,7 +46,7 @@ export default defineConfig({
       stderr: 'pipe',
     },
     {
-      command: `npx cross-env VITE_DEV_SERVER_PORT=${E2E_CLIENT_PORT} VITE_DEV_API_PROXY=${E2E_SERVER_ORIGIN} npm run dev -- --strictPort`,
+      command: `npm --prefix .. run landing:build && npx cross-env VITE_DEV_SERVER_PORT=${E2E_CLIENT_PORT} VITE_DEV_API_PROXY=${E2E_SERVER_ORIGIN} npm run dev -- --strictPort`,
       url: E2E_CLIENT_ORIGIN,
       cwd: rootDir,
       reuseExistingServer: false,

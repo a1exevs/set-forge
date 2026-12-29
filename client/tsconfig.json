@@ -29,7 +29,7 @@
 
     /* Path aliases */
     "baseUrl": ".",
-    "rootDir": ".",
+    "rootDir": "..",
     "paths": {
       "src/*": ["./src/*"],
       "@pages/*": ["./src/pages/*"],
@@ -37,6 +37,8 @@
       "@features/*": ["./src/features/*"],
       "@entities/*": ["./src/entities/*"],
       "@shared/*": ["./src/shared/*"],
+      // The specs' module resolution reads no "exports"
+      "@set-forge/ui/lib": ["../packages/ui/src/lib/index.ts"],
       "storybook-dir/*": [
         "./.storybook/*"
       ]

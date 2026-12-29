@@ -8,7 +8,7 @@
 // Exit code 1 lists every violation.
 //
 // TODO: this is a repo-wide check (it reads the root package.json, resolves paths from the repo root and asks ESLint
-//   of both projects), so it belongs next to scripts/check-domain-docs.ts and `npm run lint:root`. The root declares
+//   of the projects), so it belongs next to scripts/check-domain-docs.ts and `npm run lint:root`. The root declares
 //   `eslint` now; what keeps it here is `@feature-sliced/steiger-plugin` (a client tool). Move it once the Steiger
 //   rule list is resolved from the client workspace (`createRequire(join(repoRoot, 'client', 'package.json'))`).
 
@@ -17,7 +17,7 @@ import { ESLint } from 'eslint';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-type Project = 'client' | 'server';
+type Project = 'client' | 'server' | 'landing';
 
 type Heading = {
   level: 1 | 2;
@@ -30,7 +30,7 @@ const repoRoot = join(clientDir, '..');
 const rulesDir = join(repoRoot, '.claude', 'rules');
 
 const FRONTMATTER_KEYS = ['description', 'paths'];
-const PATH_PREFIXES = ['client/', 'server/', '.claude/', 'docs/', 'scripts/', 'packages/'];
+const PATH_PREFIXES = ['client/', 'server/', '.claude/', 'docs/', 'scripts/', 'packages/', 'landing/', '.github/'];
 const REVIEW = '❌ review';
 
 const problems: string[] = [];
@@ -77,6 +77,7 @@ async function enabledEslintRules(projectDir: string, roots: string[]): Promise<
 const eslintRules: Record<Project, Set<string>> = {
   client: await enabledEslintRules(clientDir, ['src', 'linter', 'tests', '.storybook']),
   server: await enabledEslintRules(join(repoRoot, 'server'), ['src', 'test']),
+  landing: await enabledEslintRules(join(repoRoot, 'landing'), ['src', 'scripts']),
 };
 
 /** First capture group of every match. */
@@ -140,9 +141,9 @@ function checkReferences(file: string, rule: string, cell: string): void {
     }
   }
   // The project comes from the scripts the row names (`client:lint`, `server:lint:eslint`, …); a row that names
-  // none must hold in both.
+  // none must hold in the client and the server.
   const projects = [...new Set(scripts.map(script => script.split(':')[0]))].filter(
-    (project): project is Project => project === 'client' || project === 'server',
+    (project): project is Project => project !== undefined && project in eslintRules,
   );
   for (const id of eslintIds) {
     for (const project of projects.length > 0 ? projects : (['client', 'server'] as const)) {

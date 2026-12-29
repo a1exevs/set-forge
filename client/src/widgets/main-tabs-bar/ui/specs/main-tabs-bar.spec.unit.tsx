@@ -28,7 +28,7 @@ describe('MainTabsBar', () => {
     render(<MainTabsBar activeItemId="history" t={t} />);
 
     expect(screen.getByRole('tablist', { name: 'Main navigation' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('tab', { name: 'Home' })).toHaveAttribute('href', '/lists');
     expect(screen.getByRole('tab', { name: 'History' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('tab', { name: 'Profile' })).toHaveAttribute('href', '/profile');
   });

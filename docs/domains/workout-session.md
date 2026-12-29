@@ -77,7 +77,7 @@ an error.
 
 | Part | Code |
 |---|---|
-| Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` |
+| Client entities | `client/src/entities/workout-session` · `client/src/entities/workout-session-exercise` · `packages/ui/src/workout` |
 | Screens | `client/src/pages/workout-mode` · `client/src/pages/history` · `client/src/pages/recap` |
 | Widgets | `client/src/widgets/holiday-snow` |
 | Server module (endpoints, rules) | `server/src/workout-sessions` |

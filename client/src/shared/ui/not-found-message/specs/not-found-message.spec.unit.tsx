@@ -36,7 +36,7 @@ describe('NotFoundMessage', () => {
       render(<NotFoundMessage backToLabel="Back to Home" title="Workout list not found" />);
 
       const link = screen.getByRole('link', { name: 'Back to Home' });
-      expect(link).toHaveAttribute('href', '/');
+      expect(link).toHaveAttribute('href', '/lists');
     });
 
     it('uses custom backToLink when provided', () => {

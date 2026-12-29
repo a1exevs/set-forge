@@ -1,10 +1,11 @@
 {
   "name": "@set-forge/workspace",
   "private": true,
-  "description": "Build workout lists, log sets and weights, rate perceived effort, and track strength progress over time.",
+  "description": "Plan workouts as lists of exercises, count every set as you train, and keep the history of finished workouts.",
   "workspaces": [
     "client",
     "server",
+    "landing",
     "packages/*"
   ],
   "engines": {
@@ -14,8 +15,8 @@
   "scripts": {
     "setup:env": "node scripts/setup-env.ts",
     "prepare": "node -e \"if (process.env.HUSKY === '0') process.exit(0); const {existsSync}=require('node:fs'); if (existsSync('node_modules/husky')) require('node:child_process').execSync('husky install',{stdio:'inherit'});\"",
-    "format:root": "prettier --write \"scripts/**/*.ts\" \"packages/**/*.ts\" eslint.config.ts",
-    "format:root:check": "prettier --check \"scripts/**/*.ts\" \"packages/**/*.ts\" eslint.config.ts",
+    "format:root": "prettier --write \"scripts/**/*.ts\" \"packages/eslint-config/**/*.ts\" eslint.config.ts",
+    "format:root:check": "prettier --check \"scripts/**/*.ts\" \"packages/eslint-config/**/*.ts\" eslint.config.ts",
     "lint:root": "npm run lint:scripts && npm run lint:packages && npm run lint:config && npm run lint:eslint && npm run lint:docs && npm run lint:migrations && npm run lint:documents",
     "lint:scripts": "tsc -p scripts/tsconfig.json",
     "lint:packages": "tsc -p packages/eslint-config/tsconfig.json",
@@ -66,6 +67,13 @@
     "client:stand:stop": "npm run stand:stop -w @set-forge/client --",
     "client:check-deps": "npm run check-deps -w @set-forge/client",
     "client:upgrade-deps": "npm run upgrade-deps -w @set-forge/client",
+    "landing:dev": "npm run dev -w @set-forge/landing",
+    "landing:build": "npm run build -w @set-forge/landing",
+    "landing:check:build": "npm run check:build -w @set-forge/landing",
+    "landing:format": "npm run format -w @set-forge/landing",
+    "landing:format:check": "npm run format:check -w @set-forge/landing",
+    "landing:lint": "npm run lint -w @set-forge/landing",
+    "landing:test:unit": "npm run test:unit -w @set-forge/landing",
     "server:start": "npm run start -w @set-forge/server",
     "server:start:dev": "npm run start:dev -w @set-forge/server",
     "server:start:debug": "npm run start:debug -w @set-forge/server",

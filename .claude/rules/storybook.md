@@ -3,6 +3,7 @@ description: Storybook — one stories file next to every component, titles by F
 paths:
   - "client/src/**/ui/**"
   - "client/src/**/*.stories.tsx"
+  - "packages/ui/src/**"
   - "client/.storybook/**"
 ---
 

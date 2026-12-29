@@ -1,7 +1,7 @@
 /**
  * The verification stand: the e2e stack kept running for a person or an agent to check a change by hand —
- * ephemeral MySQL and Redis → Nest → Vite, on the ports of a free slot (`stand-registry.ts`), with the data of a
- * preset.
+ * ephemeral MySQL and Redis → Nest → the public site and Vite, on the ports of a free slot (`stand-registry.ts`),
+ * with the data of a preset.
  *
  *   npm run client:stand -- [--preset=empty|user|data|active-session|history|reconsent|rate-limit]     (default: user)
  *   npm run client:stand:stop                         (every stand of this checkout)
@@ -9,8 +9,9 @@
  * Runs until Ctrl+C, SIGTERM or `client:stand:stop` (a signal, or on Windows the stop file of the slot), then stops
  * everything and frees the slot.
  */
-import { type ChildProcess } from 'node:child_process';
+import { type ChildProcess, execSync } from 'node:child_process';
 import { existsSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import { type StandEntry } from './stand-entry.ts';
@@ -169,6 +170,9 @@ async function main(): Promise<void> {
       }
     };
     stack.nest.on('exit', onNestExit);
+
+    log('Building the public site…');
+    execSync('npm run landing:build', { cwd: join(CLIENT_ROOT, '..'), stdio: 'inherit' });
 
     log(`Starting Vite on port ${entry.clientPort}…`);
     vite = spawnCommand('npm', ['run', 'dev', '--', '--strictPort'], {

@@ -1,5 +1,5 @@
 .container {
-  composes: screenHeight from '../styles/screen-height.module.css';
+  composes: screenHeight from '@set-forge/ui/styles/screen-height.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;

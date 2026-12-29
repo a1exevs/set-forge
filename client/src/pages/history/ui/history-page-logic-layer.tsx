@@ -1,6 +1,5 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 
-import { type MuscleGroup, muscleGroupLabel } from '@entities/workout-exercise';
 import type { WorkoutSession } from '@entities/workout-session';
 import { useLoadingPhase, useT } from '@shared/lib';
 import { useMainTabSwipe } from '@widgets/main-tabs-bar';
@@ -70,7 +69,6 @@ const HistoryPageLogicLayer: FC<Props> = ({
       sentinelRef={sentinelRef}
       formatSessionDate={(iso: string | null): string => formatSessionDate(iso, language)}
       formatSummary={(session: WorkoutSession): string => formatSummary(session, t)}
-      formatMuscleGroup={(group: MuscleGroup): string => muscleGroupLabel(group, t)}
     />
   );
 };

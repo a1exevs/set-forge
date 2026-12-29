@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from '@storybook/test';
-import type { FormEvent } from 'react';
+import type { FormEvent, JSX } from 'react';
 
 import {
   buildDesktop4KStoryObj,

@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, isLanguage, type Language } from '@set-forge/ui/lib';
 import i18next from 'i18next';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
@@ -6,7 +7,6 @@ import { immer } from 'zustand/middleware/immer';
 import { createSelectors } from '../create-selectors';
 import { detectLanguage } from './detect-language';
 import type { LanguageState } from './language';
-import { DEFAULT_LANGUAGE, isLanguage, type Language } from './languages';
 
 const applyLanguage = (language: Language): void => {
   document.documentElement.lang = language;
