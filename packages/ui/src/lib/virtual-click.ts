@@ -1,4 +1,5 @@
 type Click = { detail: number; buttons: number; pointerType?: string; isTrusted: boolean };
+type Pointer = { width: number; height: number };
 
 const isAndroid = (): boolean => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 
@@ -16,3 +17,9 @@ export const isVirtualClick = ({ detail, buttons, pointerType, isTrusted }: Clic
   }
   return detail === 0 && !pointerType;
 };
+
+/**
+ * Whether the pointer that goes before a click is made up by a screen reader: VoiceOver on iOS presses with no size
+ * and then clicks like a finger. Android is left to the check of the click, as in React Aria.
+ */
+export const isVirtualPointer = ({ width, height }: Pointer): boolean => !isAndroid() && width === 0 && height === 0;

@@ -1,4 +1,4 @@
-import { isVirtualClick } from '../virtual-click';
+import { isVirtualClick, isVirtualPointer } from '../virtual-click';
 
 const FINGER = { detail: 1, buttons: 0, pointerType: 'touch', isTrusted: true };
 
@@ -23,5 +23,22 @@ describe('isVirtualClick', () => {
     expect(isVirtualClick(FINGER)).toBe(false);
     expect(isVirtualClick({ ...FINGER, pointerType: 'mouse' })).toBe(false);
     expect(isVirtualClick({ detail: 1, buttons: 0, isTrusted: true })).toBe(false);
+  });
+});
+
+describe('isVirtualPointer', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('knows VoiceOver by a pointer with no size', () => {
+    expect(isVirtualPointer({ width: 0, height: 0 })).toBe(true);
+    expect(isVirtualPointer({ width: 1, height: 1 })).toBe(false);
+  });
+
+  it('leaves Android to the check of the click', () => {
+    jest.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Linux; Android 15)');
+
+    expect(isVirtualPointer({ width: 0, height: 0 })).toBe(false);
   });
 });
