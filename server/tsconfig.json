@@ -39,6 +39,7 @@
     ".stack",
     "**/*spec.ts",
     "coverage",
+    "logger-test",
     "assets",
     "test-environment.ts",
     "linter",

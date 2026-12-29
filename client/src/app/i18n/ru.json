@@ -169,11 +169,6 @@
     "count_few": "{{count}} тренировки",
     "count_many": "{{count}} тренировок",
     "count_other": "{{count}} тренировки",
-    "duration": {
-      "hours": "{{hours}} ч",
-      "hoursMinutes": "{{hours}} ч {{minutes}} мин",
-      "minutes": "{{minutes}} мин"
-    },
     "empty": "Пока нет завершённых тренировок",
     "emptyHint": "Завершите тренировку, и она появится здесь",
     "error": "Не удалось загрузить историю тренировок",
@@ -550,6 +545,11 @@
       "label_many": "{{name}}: {{completed}} из {{count}} подходов",
       "label_other": "{{name}}: {{completed}} из {{count}} подхода",
       "notFinished": "Не закончено"
+    },
+    "duration": {
+      "hours": "{{hours}} ч",
+      "hoursMinutes": "{{hours}} ч {{minutes}} мин",
+      "minutes": "{{minutes}} мин"
     }
   }
 }

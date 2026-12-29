@@ -25,7 +25,7 @@ const RecordItemLogicLayer: FC<Props> = ({ record }) => {
       language={language}
       title={texts.programName}
       dateText={formatDate(new Date(finishedAt).toISOString(), language, RECORD_DATE_FORMAT)}
-      summaryText={`${summary} · ${t('history.duration.minutes', { minutes: minutesOf(record) })}`}
+      summaryText={`${summary} · ${t('workoutSession.duration.minutes', { minutes: minutesOf(record) })}`}
       exercises={exercises}
       isOpen={isOpen}
       onToggle={(): void => setIsOpen(open => !open)}

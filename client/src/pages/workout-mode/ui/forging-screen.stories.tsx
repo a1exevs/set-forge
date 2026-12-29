@@ -78,7 +78,7 @@ export const Forging: StoryObj = {
     renderWithPageRouter({
       initialEntries: ['/lists'],
       component: (): ReactElement => (
-        <ForgingScreenLogicLayer forged={FORGED} session={mockWorkoutSessions[1] as WorkoutSession} onClose={fn()} />
+        <ForgingScreenLogicLayer forged={FORGED} session={mockWorkoutSessions[2] as WorkoutSession} onClose={fn()} />
       ),
     }),
 };
