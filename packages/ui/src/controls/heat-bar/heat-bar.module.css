@@ -1,18 +1,19 @@
 .track {
-  background-color: var(--color-progress-track);
+  background-color: var(--color-bg-progress-track);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  height: var(--heat-bar-height);
 
   @media (forced-colors: active) {
     border: var(--border-width-thin) solid CanvasText;
   }
 
   &.sm {
-    height: 0.5rem;
+    --heat-bar-height: 0.5rem;
   }
 
   &.md {
-    height: 0.75rem;
+    --heat-bar-height: 0.75rem;
   }
 }
 
@@ -24,9 +25,9 @@
   height: 100%;
   background-image: linear-gradient(
     90deg,
-    var(--color-progress-from),
-    var(--color-progress-via) 65%,
-    var(--color-progress-to)
+    var(--color-bg-progress-from),
+    var(--color-bg-progress-via) 65%,
+    var(--color-bg-progress-to)
   );
   clip-path: inset(0 var(--heat-bar-covered) 0 0 round var(--radius-lg));
   transition: clip-path var(--duration-slow) var(--ease-out);
@@ -45,7 +46,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-color: var(--color-progress-done);
+    background-color: var(--color-bg-progress-done);
     opacity: 0;
 
     @media (forced-colors: active) {

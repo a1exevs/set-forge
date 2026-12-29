@@ -167,11 +167,6 @@
   "history": {
     "count_one": "{{count}} workout",
     "count_other": "{{count}} workouts",
-    "duration": {
-      "hours": "{{hours}} h",
-      "hoursMinutes": "{{hours}} h {{minutes}} min",
-      "minutes": "{{minutes}} min"
-    },
     "empty": "No completed workouts yet",
     "emptyHint": "Finish a workout to see it here",
     "error": "Could not load your workout history",
@@ -506,6 +501,11 @@
       "label_one": "{{name}}: {{completed}} of {{count}} set",
       "label_other": "{{name}}: {{completed}} of {{count}} sets",
       "notFinished": "Not finished"
+    },
+    "duration": {
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "minutes": "{{minutes}} min"
     }
   }
 }

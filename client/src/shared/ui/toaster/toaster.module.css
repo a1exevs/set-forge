@@ -6,6 +6,8 @@
 /* Sonner injects its own z-index after this sheet, at one class weight: the attribute outweighs it */
 .toaster[data-sonner-toaster] {
   z-index: var(--z-toaster);
+  margin-bottom: var(--size-safe-bottom);
+  margin-left: var(--size-safe-left);
 }
 
 .toast {
@@ -79,7 +81,7 @@
     transform: var(--toast-close-button-transform, none);
     cursor: pointer;
     transition:
-      opacity 100ms,
+      opacity var(--duration-fast),
       background var(--duration-base),
       border-color var(--duration-base);
   }
@@ -106,11 +108,11 @@
 
 .description {
   color: var(--color-text-muted);
-  line-height: 1.4;
+  line-height: var(--line-height-normal);
 }
 
 .success {
-  border-color: var(--color-success);
+  border-color: var(--color-border-success);
 }
 
 .error {
@@ -118,5 +120,5 @@
 }
 
 .warning {
-  border-color: var(--color-warning);
+  border-color: var(--color-border-warning);
 }

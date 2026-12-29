@@ -1,7 +1,9 @@
 .layout {
+  --section-space: clamp(4rem, 12cqi, 8rem);
+
   display: grid;
   gap: var(--space-12);
-  padding-block: clamp(4rem, 12cqi, 8rem);
+  padding-block: var(--section-space);
 
   @container (min-width: 64em) {
     grid-template-columns: 5fr 7fr;
@@ -26,12 +28,13 @@
   composes: display from '../display.module.css';
 
   --section-heading-size: clamp(2.125rem, 10cqi, 2.75rem);
+  --section-heading-tracking: -0.01em;
 
   font-size: var(--section-heading-size);
   font-weight: var(--font-weight-black);
   font-stretch: 90%;
   line-height: var(--line-height-none);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--section-heading-tracking);
   text-wrap: balance;
   scroll-margin-block-start: var(--space-12); /* a link to the section shows the line of the temperature too */
 

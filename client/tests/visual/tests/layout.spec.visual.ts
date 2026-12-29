@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('the finished message is as high as the Finish button it replaces', async ({ page }) => {
+test('the finished message takes the place of the Finish button', async ({ page }) => {
   const button = await boxIn(page, 'pages-workoutmodepage--training-mobile', p =>
     p.getByRole('button', { name: 'Finish workout' }),
   );
@@ -29,6 +29,15 @@ test('the finished message is as high as the Finish button it replaces', async (
   );
 
   expect(message.height).toBeCloseTo(button.height, 1);
+  expect(message.y).toBeCloseTo(button.y, 1);
+});
+
+test('an exercise card keeps its height when its last set is done', async ({ page }) => {
+  const card = (p: Page): Locator => p.getByRole('button', { name: 'Bench Press' });
+  const inProgress = await boxIn(page, 'entities-workoutsessionexercisecard--in-progress-mobile', card);
+  const completed = await boxIn(page, 'entities-workoutsessionexercisecard--completed-mobile', card);
+
+  expect(completed.height).toBeCloseTo(inProgress.height, 1);
 });
 
 test('the exercises of the workout preview stand where its skeleton shows them', async ({ page }) => {
@@ -37,4 +46,17 @@ test('the exercises of the workout preview stand where its skeleton shows them',
   const preview = await boxIn(page, 'pages-workoutmodepage--preview-mobile', exercises);
 
   expect(preview.y).toBeCloseTo(skeleton.y, 1);
+});
+
+test('a workout of the history takes the place of its skeleton', async ({ page }) => {
+  const row = (p: Page): Locator => p.locator('[class*="_record_"]').first();
+  const title = (p: Page): Locator => p.locator('[class*="_info_"]').first();
+  const skeletonRow = await boxIn(page, 'pages-historypageskeleton--mobile', row);
+  const skeletonTitle = await boxIn(page, 'pages-historypageskeleton--mobile', title);
+  const workoutRow = await boxIn(page, 'pages-historypage--mobile', row);
+  const workoutTitle = await boxIn(page, 'pages-historypage--mobile', title);
+
+  // The height of a line of small text differs by a pixel or two between the fonts of the systems
+  expect(Math.abs(workoutRow.height - skeletonRow.height)).toBeLessThan(6);
+  expect(workoutTitle.x - workoutRow.x).toBeCloseTo(skeletonTitle.x - skeletonRow.x, 1);
 });
