@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { t, tRu } from 'tests/common/translate';
 
@@ -157,6 +157,21 @@ describe('WorkoutSessionExerciseCard', () => {
 
       fireEvent.click(card, { detail: 0 });
       expect(onLogSet).toHaveBeenCalledTimes(3);
+    });
+
+    it('logs a set by one press of VoiceOver on iOS, and takes the next finger for a finger', () => {
+      const { card, onLogSet } = renderCard();
+      const press = (size: number): void => {
+        const pointerDown = createEvent.pointerDown(card);
+        Object.defineProperties(pointerDown, { width: { value: size }, height: { value: size } });
+        fireEvent(card, pointerDown);
+        fireEvent.click(card, { detail: 1 });
+      };
+
+      press(0);
+      expect(onLogSet).toHaveBeenCalledTimes(1);
+      press(40);
+      expect(onLogSet).toHaveBeenCalledTimes(1);
     });
 
     it('does not log sets while a key is held', () => {
