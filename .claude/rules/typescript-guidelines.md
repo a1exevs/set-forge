@@ -38,8 +38,8 @@ function calculateTotal(items: Item[]): number {
 ## `interface` vs `type`
 
 - `interface` — only for domain entities (`WorkoutList`, `WorkoutSession`), and in the client only in
-  `client/src/entities/*/model/**`. Declaration merging (module augmentation in `app/router/router.ts`, ambient
-  `*.d.ts` such as `vite-env.d.ts`) is the exception.
+  `client/src/entities/*/model/**`, in the kit in `packages/ui/src/workout/*.ts`. Declaration
+  merging (module augmentation in `app/router/router.ts`, ambient `*.d.ts` such as `vite-env.d.ts`) is the exception.
 - `type` — everything else: DTOs and payloads, unions, intersections, props, view models, anything in `shared`.
   Doubt? It's a `type`.
 - Public API files re-export types with `export type { X }` or inline `type X`; file names: see fsd-architecture §4.
@@ -94,7 +94,7 @@ Node does not type-check either, so every script folder is covered by a `tsc` pr
 | No `any` (client) | `npm run client:lint` · ESLint `@typescript-eslint/no-explicit-any` |
 | Curly braces | `npm run client:lint` · `npm run server:lint` · ESLint `curly` |
 | Explicit return types (client) | `npm run client:lint` · ESLint `@typescript-eslint/explicit-function-return-type` · `client/linter/rules/return-type-rule.ts` |
-| `interface` only in `entities/*/model` (client) | `npm run client:lint` · ESLint `@typescript-eslint/consistent-type-definitions` · `client/eslint.config.ts` |
+| `interface` only in `entities/*/model` (client) and `workout/*.ts` (kit) | `npm run client:lint` · ESLint `@typescript-eslint/consistent-type-definitions` · `client/eslint.config.ts` · `packages/ui/eslint.config.ts` |
 | No `any`, explicit return types, `interface` vs `type` (server) | ❌ review (`no-explicit-any` is off in `server/eslint.config.ts`) |
 | Minimal `as`, DTOs as `type` inside entity models | ❌ review |
 | Node built-ins via `node:` | `npm run lint:root` · `npm run client:lint` · `npm run server:lint` · ESLint `import/enforce-node-protocol-usage` |

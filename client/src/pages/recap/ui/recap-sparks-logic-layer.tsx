@@ -7,7 +7,7 @@ import {
   parseHexColor,
   type Rgb,
   type Spark,
-  SPARK_COLOUR_READ_FRAMES,
+  SPARK_COLOR_READ_FRAMES,
   SPARK_COUNT,
   SPARK_MAX_PIXEL_RATIO,
   sparkFill,
@@ -41,12 +41,12 @@ const RecapSparksLogicLayer: FC = () => {
     // White until the tokens are read: a page without them still shows its sparks
     let hot: Rgb = [255, 255, 255];
     let cool: Rgb = [255, 255, 255];
-    const readColours = (): void => {
+    const readColors = (): void => {
       const style = getComputedStyle(canvas);
       hot = parseHexColor(style.getPropertyValue('--forge-ember')) ?? hot;
       cool = parseHexColor(style.getPropertyValue('--forge-frost')) ?? cool;
     };
-    readColours();
+    readColors();
 
     let sparks: Spark[] = Array.from({ length: SPARK_COUNT }, () => spawnSpark(width, height, true));
     const draw = (): void => {
@@ -64,7 +64,7 @@ const RecapSparksLogicLayer: FC = () => {
     if (reducedMotion) {
       const redraw = (): void => {
         resize();
-        readColours();
+        readColors();
         draw();
       };
       draw();
@@ -78,8 +78,8 @@ const RecapSparksLogicLayer: FC = () => {
     let request = 0;
     const animate = (): void => {
       frame += 1;
-      if (frame % SPARK_COLOUR_READ_FRAMES === 0) {
-        readColours();
+      if (frame % SPARK_COLOR_READ_FRAMES === 0) {
+        readColors();
       }
       sparks = sparks.map((spark: Spark) => stepSpark(spark, width, height));
       draw();

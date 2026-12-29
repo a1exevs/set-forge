@@ -5,10 +5,12 @@
 }
 
 .dialogBackdrop {
+  --dialog-backdrop-opacity: 0.9;
+
   position: absolute;
   inset: 0;
   background-color: var(--dialog-backdrop, transparent);
-  opacity: 0.9;
+  opacity: var(--dialog-backdrop-opacity);
 
   &[data-closed] {
     opacity: 0;
@@ -22,7 +24,7 @@
 
 .dialogOverlay {
   position: fixed;
-  inset: 0;
+  inset: var(--size-safe-top) var(--size-safe-right) var(--size-safe-bottom) var(--size-safe-left);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -33,8 +35,8 @@
   position: relative;
   z-index: 1;
   max-width: 95vw;
-  max-height: 95vh;
-  max-height: 95dvh;
+  max-height: calc(95vh - var(--size-safe-top) - var(--size-safe-bottom));
+  max-height: calc(95dvh - var(--size-safe-top) - var(--size-safe-bottom));
   overflow: auto;
 
   &:focus {
@@ -58,7 +60,7 @@
 
   .dialogPanel {
     max-width: 90vw;
-    max-height: 90vh;
-    max-height: 90dvh;
+    max-height: calc(90vh - var(--size-safe-top) - var(--size-safe-bottom));
+    max-height: calc(90dvh - var(--size-safe-top) - var(--size-safe-bottom));
   }
 }

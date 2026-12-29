@@ -13,11 +13,11 @@ export const formatDuration = (session: WorkoutSession, t: Translate): string | 
   }
   const totalMinutes = Math.round(ms / 60000);
   if (totalMinutes < 60) {
-    return t('history.duration.minutes', { minutes: totalMinutes });
+    return t('workoutSession.duration.minutes', { minutes: totalMinutes });
   }
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   return minutes === 0
-    ? t('history.duration.hours', { hours })
-    : t('history.duration.hoursMinutes', { hours, minutes });
+    ? t('workoutSession.duration.hours', { hours })
+    : t('workoutSession.duration.hoursMinutes', { hours, minutes });
 };

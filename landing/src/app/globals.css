@@ -12,14 +12,15 @@
   --app-text-subtle: var(--color-text-subtle);
   --app-text-primary: var(--color-text-primary);
   --app-text-success: var(--color-text-success);
-  --app-primary: var(--color-primary);
-  --app-primary-subtle: var(--color-primary-subtle);
+  --app-primary: var(--color-bg-primary);
+  --app-primary-subtle: var(--color-bg-primary-subtle);
+  --app-border-primary: var(--color-border-primary);
   --app-border-default: var(--color-border-default);
-  --app-progress-track: var(--color-progress-track);
-  --app-progress-from: var(--color-progress-from);
-  --app-progress-via: var(--color-progress-via);
-  --app-progress-to: var(--color-progress-to);
-  --app-progress-done: var(--color-progress-done);
+  --app-progress-track: var(--color-bg-progress-track);
+  --app-progress-from: var(--color-bg-progress-from);
+  --app-progress-via: var(--color-bg-progress-via);
+  --app-progress-to: var(--color-bg-progress-to);
+  --app-progress-done: var(--color-bg-progress-done);
 
   color-scheme: dark;
 
@@ -36,12 +37,16 @@
 }
 
 /* Under the sticky header and the panel of the engineering view nothing gets the focus unseen */
-@media (min-height: 40em) {
+@media (min-height: 30em) {
   :root {
     scroll-padding-block-start: calc(var(--site-header-height) + var(--space-4));
   }
+}
 
+@media (min-height: 40em) {
   :root[data-engineering] {
-    scroll-padding-block-end: calc(var(--figures-panel-height, 0rem) + var(--space-4));
+    --figures-panel-room: var(--figures-panel-height, 0rem);
+
+    scroll-padding-block-end: calc(var(--figures-panel-room) + var(--space-4));
   }
 }

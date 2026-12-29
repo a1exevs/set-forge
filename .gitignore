@@ -62,5 +62,8 @@ playwright-report
 # TypeDoc output — not the root docs/ folder (domain docs are tracked)
 client/docs
 server/docs
+
+# The error log of the server e2e run
+server/logger-test/
 storybook-static
 server/test/e2e/.runtime-env.json
