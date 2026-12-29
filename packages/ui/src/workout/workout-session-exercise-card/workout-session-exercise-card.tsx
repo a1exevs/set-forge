@@ -106,8 +106,11 @@ const WorkoutSessionExerciseCard: FC<Props> = ({
       <HeatBar progress={progress} isOver={isFinished} />
 
       {/* The same room in every state: the cards below would jump if it changed */}
-      <p id={`${detailsId}-status`} className={classes.status} data-hint={hint}>
-        <span className={statusLook}>{status}</span>
+      <p className={classes.status} data-hint={hint}>
+        {/* The description names the text itself: inside a named parent an unseen text is not read */}
+        <span id={`${detailsId}-status`} className={statusLook}>
+          {status}
+        </span>
       </p>
     </div>
   );

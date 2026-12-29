@@ -28,7 +28,7 @@ test.describe('The logo of the app', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/lists');
 
-    // A finger needs 44 px, the icon is 40: a press at its very edge counts too
+    // The pressed area is larger than the icon: a press just outside of it counts too
     await page.goto('/profile');
     const icon = await logo.boundingBox();
     if (!icon) {
