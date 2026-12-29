@@ -127,7 +127,7 @@ repeated as fallbacks in `client/src/pages/recap/lib/recap-poster.ts`; `--color-
 | Tokens, not literals, in the properties of § Literals | `npm run client:lint` · `client/stylelint.config.mjs` · `stylelint-declaration-strict-value` · stylelint `property-disallowed-list` |
 | No `px`, `rem`, `em`, `s`, `ms` outside a custom property definition, in functions too | `npm run client:lint` · `client/stylelint.config.mjs` · stylelint `unit-disallowed-list` |
 | A breakpoint is defined only in the token files and read; a `@container` threshold is a breakpoint value | `npm run client:lint` · `client/scripts/check-tokens.ts` |
-| Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` |
+| Every token is read; the themes have the same keys; the palette only in the token files; color literals only in definitions; locals out of the global namespaces | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/stylelint.config.mjs` · stylelint `color-named` |
 | Text on a gradient or an image is readable in both themes | ❌ review |
 | The listed pairs meet WCAG 2 AA in both themes | `npm run client:lint` · `client/scripts/check-tokens.ts` · `client/scripts/contrast-pairs.ts` |
 | The token checks find what they are for | `npm run client:test:unit` · `client/scripts/specs/token-checks.spec.ts` · `client/scripts/specs/contrast.spec.ts` |

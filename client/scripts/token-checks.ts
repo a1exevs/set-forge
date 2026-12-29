@@ -3,7 +3,7 @@
 //   1. every global token of `src/shared/ui/styles/tokens/` is read somewhere (`var(--x)` in CSS, `'--x'` in TS);
 //   2. the dark and the light theme define the same keys;
 //   3. the palette is read only inside the token files;
-//   4. a color literal (hex, a color function, `white` / `black`) is only the value of a custom property;
+//   4. a color literal (hex, a color function) is only the value of a custom property;
 //   5. a custom property defined outside the token files either re-points a global token or keeps out of the
 //      global namespaces, so a local never passes for a token;
 //   6. every breakpoint (`@custom-media` of the token files) is read;
@@ -49,163 +49,8 @@ const GLOBAL_PREFIXES = [
 const HEIGHT_PROPERTIES = new Set(['height', 'block-size'].flatMap(name => [name, `min-${name}`, `max-${name}`]));
 // Where a viewport breakpoint may be read: the page layout, and the dialog that is bound to the window.
 const VIEWPORT_MEDIA_PLACES = ['src/pages/', 'src/app/', 'src/shared/ui/dialog/'];
-// Properties whose value is a name: `gold` there is no color
-const NAME_PROPERTIES = new Set(['composes', 'grid-area', 'grid-template-areas', 'animation-name', 'container-name']);
-// The CSS named colors; `transparent` and `currentcolor` are keywords and stay
-const NAMED_COLORS = [
-  'aliceblue',
-  'antiquewhite',
-  'aqua',
-  'aquamarine',
-  'azure',
-  'beige',
-  'bisque',
-  'black',
-  'blanchedalmond',
-  'blue',
-  'blueviolet',
-  'brown',
-  'burlywood',
-  'cadetblue',
-  'chartreuse',
-  'chocolate',
-  'coral',
-  'cornflowerblue',
-  'cornsilk',
-  'crimson',
-  'cyan',
-  'darkblue',
-  'darkcyan',
-  'darkgoldenrod',
-  'darkgray',
-  'darkgreen',
-  'darkgrey',
-  'darkkhaki',
-  'darkmagenta',
-  'darkolivegreen',
-  'darkorange',
-  'darkorchid',
-  'darkred',
-  'darksalmon',
-  'darkseagreen',
-  'darkslateblue',
-  'darkslategray',
-  'darkslategrey',
-  'darkturquoise',
-  'darkviolet',
-  'deeppink',
-  'deepskyblue',
-  'dimgray',
-  'dimgrey',
-  'dodgerblue',
-  'firebrick',
-  'floralwhite',
-  'forestgreen',
-  'fuchsia',
-  'gainsboro',
-  'ghostwhite',
-  'gold',
-  'goldenrod',
-  'gray',
-  'green',
-  'greenyellow',
-  'grey',
-  'honeydew',
-  'hotpink',
-  'indianred',
-  'indigo',
-  'ivory',
-  'khaki',
-  'lavender',
-  'lavenderblush',
-  'lawngreen',
-  'lemonchiffon',
-  'lightblue',
-  'lightcoral',
-  'lightcyan',
-  'lightgoldenrodyellow',
-  'lightgray',
-  'lightgreen',
-  'lightgrey',
-  'lightpink',
-  'lightsalmon',
-  'lightseagreen',
-  'lightskyblue',
-  'lightslategray',
-  'lightslategrey',
-  'lightsteelblue',
-  'lightyellow',
-  'lime',
-  'limegreen',
-  'linen',
-  'magenta',
-  'maroon',
-  'mediumaquamarine',
-  'mediumblue',
-  'mediumorchid',
-  'mediumpurple',
-  'mediumseagreen',
-  'mediumslateblue',
-  'mediumspringgreen',
-  'mediumturquoise',
-  'mediumvioletred',
-  'midnightblue',
-  'mintcream',
-  'mistyrose',
-  'moccasin',
-  'navajowhite',
-  'navy',
-  'oldlace',
-  'olive',
-  'olivedrab',
-  'orange',
-  'orangered',
-  'orchid',
-  'palegoldenrod',
-  'palegreen',
-  'paleturquoise',
-  'palevioletred',
-  'papayawhip',
-  'peachpuff',
-  'peru',
-  'pink',
-  'plum',
-  'powderblue',
-  'purple',
-  'rebeccapurple',
-  'red',
-  'rosybrown',
-  'royalblue',
-  'saddlebrown',
-  'salmon',
-  'sandybrown',
-  'seagreen',
-  'seashell',
-  'sienna',
-  'silver',
-  'skyblue',
-  'slateblue',
-  'slategray',
-  'slategrey',
-  'snow',
-  'springgreen',
-  'steelblue',
-  'tan',
-  'teal',
-  'thistle',
-  'tomato',
-  'turquoise',
-  'violet',
-  'wheat',
-  'white',
-  'whitesmoke',
-  'yellow',
-  'yellowgreen',
-];
-const COLOR_LITERAL = new RegExp(
-  `#[0-9a-f]{3,8}\\b|\\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(|(?<![\\w-])(?:${NAMED_COLORS.join('|')})(?![\\w-])`,
-  'i',
-);
+// A color by its name (`tomato`) is stylelint's: `color-named`
+const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
 
 /** A stylesheet with its comments blanked out, the lines kept. */
 const withoutComments = (source: string): string =>
@@ -321,9 +166,9 @@ export function checkTokens(css: SourceFile[], ts: SourceFile[]): TokenReport {
       if (!isTokenFile(path) && /var\(\s*--palette-/.test(value)) {
         problems.push(`${where}: ${property} reads the palette — use a semantic --color-* token`);
       }
-      // 4. color literals outside custom property definitions; names, strings and urls hold none
+      // 4. color literals outside custom property definitions; strings and urls hold none
       const colorPart = value.replace(/'[^']*'|"[^"]*"|url\([^)]*\)/g, '');
-      if (!property.startsWith('--') && !NAME_PROPERTIES.has(property) && COLOR_LITERAL.test(colorPart)) {
+      if (!property.startsWith('--') && COLOR_LITERAL.test(colorPart)) {
         problems.push(`${where}: ${property} holds a color literal — use a token or a named local property`);
       }
       // 5. locals in a global namespace

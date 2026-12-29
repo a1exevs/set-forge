@@ -40,6 +40,14 @@ export default {
       '^(?!color-(?!(bg|text|border)-))[a-z][a-z0-9]*(-[a-z0-9]+)*$',
       { message: 'Expected %s in kebab-case, a color as --color-<bg | text | border>-<role>' },
     ],
+    // A color word stands only in a custom property definition; where a value is a name, `gold` is no color
+    'color-named': [
+      'never',
+      {
+        ignoreProperties: ['/^--/', 'composes', '/^grid-/', 'animation-name', 'container-name'],
+        message: 'Expected a token or a named property of the module instead of %s',
+      },
+    ],
     // An easing curve is a token
     'declaration-property-value-disallowed-list': [
       {
