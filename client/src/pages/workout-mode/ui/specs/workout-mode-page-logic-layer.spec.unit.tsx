@@ -306,6 +306,7 @@ describe('WorkoutModePageLogicLayer', () => {
     const drawing = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     render(
       <WorkoutModePageLogicLayer
+        userId={7}
         workoutList={WORKOUT_LIST}
         session={SESSION}
         startSession={jest.fn()}
