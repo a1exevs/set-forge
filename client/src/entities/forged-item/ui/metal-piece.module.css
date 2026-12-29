@@ -5,6 +5,10 @@
   --metal-red-hot: #f4581c;
   --metal-glow: rgb(244 88 28 / 80%);
   --metal-grip: #7c4a2a;
+  --metal-glow-size: 1.5rem;
+  --metal-cooling: 1.8s;
+  --metal-drawing-in: 0.9s;
+  --metal-drawing-delay: 0.8s;
 
   display: grid;
   width: 100%;
@@ -81,7 +85,7 @@
 .hot {
   color: var(--metal-hot);
   fill: currentColor;
-  filter: drop-shadow(0 0 1.5rem var(--metal-glow));
+  filter: drop-shadow(0 0 var(--metal-glow-size) var(--metal-glow));
 }
 
 /* Before the last strike the piece is its own shape swollen: every strike brings it closer to the drawing */
@@ -183,11 +187,11 @@
 }
 
 .cooling {
-  animation: cool 1.8s ease-out both;
+  animation: cool var(--metal-cooling) var(--ease-out) both;
 }
 
 .appearing {
-  animation: appear 0.9s ease-in 0.8s both;
+  animation: appear var(--metal-drawing-in) ease-in var(--metal-drawing-delay) both;
 }
 
 @keyframes cool {

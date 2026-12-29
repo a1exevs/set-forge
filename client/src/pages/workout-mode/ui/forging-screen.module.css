@@ -4,13 +4,29 @@
   --forging-muted: #cbd5e1;
   --forging-flash: #fff1c2;
   --forging-ground: #05070c;
+  --forging-ground-opacity: 0.85;
+  --forging-width: 40rem;
+  --forging-column: 24rem;
+  --forging-item-width: 15rem;
+  --forging-stamp-width: 12rem;
+  --forging-stamp-fall: 0.14s;
+  --forging-stamp-ease: cubic-bezier(0.6, 0, 1, 0.6);
+  --forging-flash-fade: 0.3s;
+  --forging-flash-glare: 0.45;
+  --forging-flash-glimmer: 0.15;
+  --forging-blow: 0.22s;
+  --forging-hard-blow: 0.3s;
+  --forging-shake: 0.35rem;
+  --forging-shake-back: -0.2rem;
+  --forging-hard-shake: 0.7rem;
+  --forging-hard-shake-back: -0.35rem;
   --forging-item-size: max(6rem, min(34vh, 95vh - 24rem));
 
   display: grid;
-  grid-template-columns: minmax(0, 24rem);
+  grid-template-columns: minmax(0, var(--forging-column));
   justify-content: center;
   gap: var(--space-6);
-  width: min(40rem, 90vw);
+  width: min(var(--forging-width), 90vw);
   padding: var(--space-6) 0 var(--space-2);
   overflow: clip; /* the falling stamp is wider than the screen for a moment */
   color: var(--forging-text);
@@ -31,7 +47,7 @@
     z-index: -1;
     background-color: var(--forging-ground);
     pointer-events: none;
-    opacity: 0.85;
+    opacity: var(--forging-ground-opacity);
     content: '';
   }
 }
@@ -45,16 +61,16 @@
 }
 
 .item {
-  width: min(15rem, 80%, var(--forging-item-size));
+  width: min(var(--forging-item-width), 80%, var(--forging-item-size));
 }
 
 .stampPlace {
-  width: min(12rem, 80%);
+  width: min(var(--forging-stamp-width), 80%);
   aspect-ratio: 2.4;
 }
 
 .stamp {
-  animation: stamp 0.14s cubic-bezier(0.6, 0, 1, 0.6) both;
+  animation: stamp var(--forging-stamp-fall) var(--forging-stamp-ease) both;
 }
 
 .flash {
@@ -63,7 +79,7 @@
   background-color: var(--forging-flash);
   pointer-events: none;
   opacity: 0;
-  animation: glimmer 0.3s ease-out;
+  animation: glimmer var(--forging-flash-fade) var(--ease-out);
 }
 
 .bright {
@@ -71,19 +87,19 @@
 }
 
 .rough {
-  animation: shake-rough 0.22s;
+  animation: shake-rough var(--forging-blow);
 }
 
 .closer {
-  animation: shake-closer 0.22s;
+  animation: shake-closer var(--forging-blow);
 }
 
 .forged {
-  animation: shake-forged 0.3s;
+  animation: shake-forged var(--forging-hard-blow);
 }
 
 .stamped {
-  animation: shake-stamped 0.3s;
+  animation: shake-stamped var(--forging-hard-blow);
 }
 
 /* Keeps its place from the start, so nothing jumps when it comes */
@@ -135,13 +151,13 @@
 
 @keyframes flash {
   from {
-    opacity: 0.45;
+    opacity: var(--forging-flash-glare);
   }
 }
 
 @keyframes glimmer {
   from {
-    opacity: 0.15;
+    opacity: var(--forging-flash-glimmer);
   }
 }
 
@@ -155,40 +171,40 @@
 /* The same blow under four names: an animation starts over only when its name changes */
 @keyframes shake-rough {
   30% {
-    transform: translateY(0.35rem);
+    transform: translateY(var(--forging-shake));
   }
 
   60% {
-    transform: translateY(-0.2rem);
+    transform: translateY(var(--forging-shake-back));
   }
 }
 
 @keyframes shake-closer {
   30% {
-    transform: translateY(0.35rem);
+    transform: translateY(var(--forging-shake));
   }
 
   60% {
-    transform: translateY(-0.2rem);
+    transform: translateY(var(--forging-shake-back));
   }
 }
 
 @keyframes shake-forged {
   25% {
-    transform: translateY(0.7rem);
+    transform: translateY(var(--forging-hard-shake));
   }
 
   55% {
-    transform: translateY(-0.35rem);
+    transform: translateY(var(--forging-hard-shake-back));
   }
 }
 
 @keyframes shake-stamped {
   25% {
-    transform: translateY(0.7rem);
+    transform: translateY(var(--forging-hard-shake));
   }
 
   55% {
-    transform: translateY(-0.35rem);
+    transform: translateY(var(--forging-hard-shake-back));
   }
 }

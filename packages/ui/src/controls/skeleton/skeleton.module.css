@@ -1,13 +1,16 @@
 @keyframes pulse {
   50% {
-    opacity: 0.55;
+    opacity: var(--skeleton-dim);
   }
 }
 
 /* The shared look of every bone */
 .bone {
-  background-color: var(--color-skeleton);
-  animation: pulse 1.6s ease-in-out infinite;
+  --skeleton-pulse: 1.6s;
+  --skeleton-dim: 0.55;
+
+  background-color: var(--color-bg-skeleton);
+  animation: pulse var(--skeleton-pulse) ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -16,9 +19,12 @@
 
 .skeleton {
   composes: bone;
+
+  --skeleton-default-size: 1.5rem;
+
   display: block;
   width: var(--skeleton-width, 100%);
-  height: var(--skeleton-height, 1.5rem);
+  height: var(--skeleton-height, var(--skeleton-default-size));
 }
 
 .text {
@@ -26,7 +32,8 @@
 }
 
 .rect {
-  height: var(--skeleton-height, 2.5rem);
+  --skeleton-default-size: 2.5rem;
+
   border-radius: var(--radius-md);
 }
 
@@ -35,8 +42,7 @@
 }
 
 .circle {
-  width: var(--skeleton-width, 1.5rem);
-  height: var(--skeleton-height, 1.5rem);
+  width: var(--skeleton-width, var(--skeleton-default-size));
   border-radius: var(--radius-full);
 }
 

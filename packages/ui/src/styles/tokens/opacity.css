@@ -1,0 +1,4 @@
+/* How far an element that is out of use fades */
+:root {
+  --opacity-disabled: 0.5;
+}

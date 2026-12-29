@@ -8,9 +8,11 @@
 }
 
 .layout {
+  --hero-phone-width: 20rem;
+
   @container (min-width: 64em) {
     display: grid;
-    grid-template-columns: 1fr 20rem;
+    grid-template-columns: 1fr var(--hero-phone-width);
     gap: var(--space-16);
     align-items: center;
     padding-block: var(--space-8);

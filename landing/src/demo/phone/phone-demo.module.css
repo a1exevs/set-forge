@@ -3,6 +3,7 @@
   --phone-demo-radius: 2.5rem;
   --phone-demo-ember: #f4581c;
   --phone-demo-glow: #f4581c80;
+  --phone-demo-glow-size: 4rem;
 
   position: relative;
   padding: var(--space-2);
@@ -16,7 +17,7 @@
     inset: 0;
     border: var(--border-width-thick) solid var(--phone-demo-ember);
     border-radius: inherit;
-    box-shadow: 0 0 4rem var(--phone-demo-glow);
+    box-shadow: 0 0 var(--phone-demo-glow-size) var(--phone-demo-glow);
     opacity: var(--phone-demo-heat, 0);
     pointer-events: none;
 

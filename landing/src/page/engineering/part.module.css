@@ -9,12 +9,12 @@
 .source {
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
 }
 
 /* The engineering view marks the page with an attribute: switched off, nothing of it is drawn */
 :global(:where(:root[data-engineering])) .part {
-  outline: var(--border-width-thick) dashed var(--color-text-default);
+  outline: var(--border-width-thick) dashed currentColor;
   outline-offset: var(--space-2);
   margin-block-end: var(--space-6);
 }
