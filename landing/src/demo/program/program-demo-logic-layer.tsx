@@ -39,10 +39,6 @@ const ProgramDemoLogicLayer: FC = () => {
         status={programStatus(state)}
         onMove={move}
         onStep={(from: number, to: number, button: HTMLElement): void => {
-          // An arrow at the end of its range is only `aria-disabled`: the focus would wait for the next change
-          if (to < 0 || to >= state.program.length) {
-            return;
-          }
           nextFocus.current = (): HTMLElement => button;
           move(from, to);
         }}
